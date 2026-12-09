@@ -28,7 +28,7 @@ cp -r "$RUNTIME" "$STAGE/GameData/Lonapse/PluginData/Runtime"
 LIST="$(unzip -Z1 "$ZIP")"
 n=$(grep -cE '\.(wav|ogg)$' <<<"$LIST" || true)
 r=$(grep -c 'PluginData/Runtime/' <<<"$LIST" || true)
-for f in Icons/button.png Plugins/Lonapse.dll LICENSE-UNICODE.txt Fonts/unicode.bin Fonts/OFL-1.1.txt Fonts/Jigmo-CC0.txt Fonts/README.md \
+for f in Icons/button.png Plugins/Lonapse.dll LICENSE-UNICODE.txt Fonts/unicode.bin Fonts/OFL-1.1.txt Fonts/Jigmo-CC0.txt Fonts/README.md Lonapse-Changelog.cfg \
          PluginData/Runtime/windows/piper.exe PluginData/Runtime/linux/piper \
          Phrases/choices.tsv Phrases/Crew/reports.tsv Phrases/Crew/launch.tsv Phrases/Probe/personalities.tsv \
          Phrases/Crew/intercom_chatter.tsv Phrases/Crew/radio_chatter.tsv \
