@@ -796,6 +796,18 @@ namespace Lonapse
                     f.vessel = v;
                     return f;
                 }
+                // command seat: the kerbal's own EVA model, as a part of the seat's vessel
+                ProtoCrewMember seated;
+                Part seat = SeatedKerbal.Find(name, out seated);
+                if (seat != null)
+                {
+                    Face f = MakeFace(name, seat.transform, true, dbg);
+                    if (f != null)
+                    {
+                        f.vessel = seat.vessel;
+                        return f;
+                    }
+                }
                 if (dbg) Log.Info("Face: no face found for " + name);
             }
             catch (Exception e) { Log.Exception("FaceDriver.Resolve", e); }

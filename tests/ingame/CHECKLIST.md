@@ -204,6 +204,7 @@ subtitle with the radio click and no voice. The Mods tab says `(subtitles, the r
 
 - In orbit, use EVA while holding a ladder, then release it. Reports say "outside the ship" and never give walking instructions. Land and walk to confirm the walking lines still play.
 - Fire the EVA jetpack in orbit around Kerbin and another body. Jetpack reports mention the current body. Coast, grab a ladder or board before a rendered report plays and confirm the outdated report is skipped.
+- Seat a kerbal in an External Command Seat and let it talk. The jaw moves and the face changes with the line, as on EVA. Leave the seat and confirm both still work.
 - Splash down, do an EVA report and take a surface sample. Expect water dialogue, including when keeping the data or working without a link. Dry ground and rock exchanges must stay out of the selection.
 - Listen through a crew radio exchange and an intercom chat. Regular telemetry and warp-end telemetry wait for the whole exchange, including pauses between speakers. An arriving conversation takes priority over a pending telemetry ping.
 - Listen to engine and ambient audio as speech starts and ends. Their volume should stay steady. Check whether the reported micro cuts are gone.

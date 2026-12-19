@@ -725,6 +725,14 @@ namespace Lonapse
                     Rig r = MakeRig(name, root, true, crew[0].gender.ToString(), dbg);
                     if (r != null) return r;
                 }
+                // command seat: the kerbal's own EVA model, as a part of the seat's vessel
+                ProtoCrewMember seated;
+                Part seat = SeatedKerbal.Find(name, out seated);
+                if (seat != null)
+                {
+                    Rig r = MakeRig(name, seat.transform, true, seated.gender.ToString(), dbg);
+                    if (r != null) return r;
+                }
                 if (dbg) Log.Info("Mouth: no rig found for " + name);
             }
             catch (Exception e) { Log.Exception("MouthDriver.Resolve", e); }
