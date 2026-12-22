@@ -401,6 +401,7 @@ namespace Lonapse
             RuntimeLandCheck();
             if (CriticalNow || FlightOnly) return;
             SunriseTick();
+            ArrivalTick();
             if (host.probeMode) return; // probe reports share the pet/hail scheduler and answer with beeps
             if (nextReport < 0f) nextReport = clock + U(ReportFirstMin, ReportFirstMax);
             if (clock < nextReport || reportPending) return;
@@ -1752,6 +1753,12 @@ namespace Lonapse
                 Scene = t.Id, Seq = 1, Gender = "m", Phase = "any", Cause = "any",
                 Spanish = RuntimeSpeech.Unmarked(spanish), LonapseText = RuntimeSpeech.Spoken(spanish), English = english,
             };
+            if (t.Kind == "arrival" || t.Kind == "arrival_probe")
+            {
+                Vessel visitor = ActiveVessel;
+                CelestialBody body = arrivalBody;
+                contextValid = () => host.settings.eventSoi && visitor != null && ActiveVessel == visitor && visitor.mainBody == body;
+            }
             e.Folder = PhraseTable.FolderFor(e.Role, e.Severity, e.Band, e.Event);
             if (report) reportPending = true;
             bool warpOnly = t.AboutWarp && host.warpChatter;
@@ -1966,6 +1973,102 @@ namespace Lonapse
             if (!QueueKind("sunrise", "orbit", nums, names, 0.3f, true)) return false;
             lastSunriseLine = clock;
             return true;
+        }
+
+        // ---------------- arrival at a world with a crewed base or station ----------------
+
+        /// <summary>Seconds after the SOI change before Mission Control passes on the greeting, so the soi_enter
+        /// welcome comes first.</summary>
+        const float ArrivalDelay = 25f;
+        /// <summary>A greeting that could not play this long after it was due is dropped, like a late welcome.</summary>
+        const float ArrivalMaxWait = 120f;
+        const double ArrivalReplyChance = 0.8;
+        Guid arrivalVessel;
+        float arrivalDue = -1f;
+        CelestialBody arrivalBody;
+
+        public void NoteArrival(Vessel v, CelestialBody to)
+        {
+            arrivalDue = -1f;
+            if (v == null || to == null || v.isEVA
+                || ReferenceEquals(to, FlightGlobals.GetHomeBody())) return;
+            arrivalVessel = v.id;
+            arrivalBody = to;
+            arrivalDue = clock + ArrivalDelay;
+        }
+
+        // Resolve residents after warp and radio holds. A crewed base takes precedence
+        // over a crewed station, then a local probe, relay or rover.
+        bool ArrivalNames(Vessel visitor, Dictionary<string, string[]> names, Dictionary<string, double> nums,
+                          out bool residentProbe)
+        {
+            residentProbe = false;
+            int best = 0;
+            List<ProtoCrewMember> residents = null;
+            foreach (Vessel o in FlightGlobals.Vessels)
+            {
+                if (o == null || o == visitor || o.mainBody != arrivalBody || o.state == Vessel.State.DEAD) continue;
+                bool surface = o.LandedOrSplashed;
+                bool orbit = o.situation == Vessel.Situations.ORBITING;
+                int rank = surface && o.vesselType == VesselType.Base ? 3
+                    : orbit && o.vesselType == VesselType.Station ? 2
+                    : host.settings.probeMode && (surface || orbit) && (o.vesselType == VesselType.Probe
+                        || o.vesselType == VesselType.Relay || o.vesselType == VesselType.Rover) ? 1 : 0;
+                if (rank <= best) continue;
+                List<ProtoCrewMember> crew;
+                try { crew = o.loaded ? o.GetVesselCrew() : o.protoVessel.GetVesselCrew(); }
+                catch (Exception) { continue; }
+                if (crew == null || (rank == 1 ? crew.Count != 0 : crew.Count == 0)) continue;
+                string[] candidate = NamesOfVessel(o);
+                if (candidate == null) continue;
+                names["base"] = candidate;
+                best = rank;
+                residents = crew;
+                if (best == 3) break;
+            }
+            if (best == 0) return false;
+            residentProbe = best == 1;
+            if (!residentProbe)
+            {
+                nums["arrival_base"] = best == 3 ? 1 : 0;
+                ProtoCrewMember k = residents[rng.Next(residents.Count)];
+                string first = RuntimeLines.CleanName(SubtitleSlots.FirstName(string.IsNullOrEmpty(k.displayName) ? k.name : k.displayName));
+                if (!string.IsNullOrEmpty(first)) names["resident"] = new[] { RuntimeSpeech.Respell(first), first };
+            }
+            return true;
+        }
+
+        void ArrivalTick()
+        {
+            if (arrivalDue < 0f) return;
+            Vessel v = ActiveVessel;
+            if (!host.settings.eventSoi || v == null || v.id != arrivalVessel || v.mainBody != arrivalBody
+                || clock > arrivalDue + ArrivalMaxWait)
+            {
+                arrivalDue = -1f;
+                return;
+            }
+            if (clock < arrivalDue || host.warpChatter || reportPending || airEventPrio > 0
+                || host.stress.stress > ReportMaxStress || pendingEvents.Exists(p => p.r.ev == EventWatchers.SoiEnter)
+                || !host.signal.connected || radioSilent || mcBlackout || !host.settings.radioEnabled
+                || !AirFree || probeContextPending || (host.probeMode && (ProbeAsleep || !ProbeLink
+                    || FlightPhase.IsSerious(CurrentPhase)))) return;
+            arrivalDue = -1f;
+            if (!host.probeMode && v.GetCrewCount() == 0) return;
+            string sit = SituationOf(v) ?? "other";
+            var nums = new Dictionary<string, double>();
+            var names = new Dictionary<string, string[]>();
+            CollectValues(v, sit, nums, names);
+            bool residentProbe;
+            if (!ArrivalNames(v, names, nums, out residentProbe)) return;
+            if (host.probeMode)
+            {
+                string topic = residentProbe ? "arrival_peer" : "arrival";
+                CelestialBody body = arrivalBody;
+                ContextExchange(topic, "{base} te da la bienvenida.", "{base} sends a welcome.",
+                    "happy", nums, names, false, valid: () => host.settings.eventSoi && ActiveVessel == v && v.mainBody == body);
+            }
+            else QueueKind(residentProbe ? "arrival_probe" : "arrival", sit, nums, names, 0.3f, true, ArrivalReplyChance);
         }
 
         // ---------------- replies to recorded MC lines ----------------

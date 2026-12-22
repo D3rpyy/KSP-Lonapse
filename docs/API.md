@@ -268,6 +268,7 @@ All triggers use the same dialogue format.
 - `dock`, `dock_close`, `dock_callout` and `undock` are docking and undocking responses.
 - `land` is descent telemetry.
 - `warp`, `sunrise`, `eva` and `flag` are follow-ups for those moments.
+- `arrival` and `arrival_probe` pass greetings to visiting crews. See [Arrival greetings](#arrival-greetings).
 - `event` is Mission Control's response to a mod's `Trigger` call. The `on` field names the event.
 - `reply` is a crew answer. The `to` field says which lines it can answer.
 - `meta` holds mod event settings and has no spoken text.
@@ -480,6 +481,7 @@ Other events:
 - `probe.contract` is a contract follow-up.
 - `probe.docking` is a docking follow-up.
 - `probe.warp` is a time-warp report.
+- `probe.arrival` and `probe.arrival_peer` greet visiting probes. See [Arrival greetings](#arrival-greetings).
 
 Crew and probe conversations on the same vessel:
 
@@ -595,6 +597,28 @@ Crew history values include `missions`, `flight_no`, `visits`, `landings` and `s
 in game modes that do not use them. Contract rewards use `{funds}`, `{con_sci}` and `{con_rep}` when available.
 Every Contract Configurator contract has the same class, `ConfiguredContract`. Register its contract type name
 instead, so each contract type of a pack gets its own lines.
+
+### Arrival greetings
+
+With SOI reactions, runtime reports and radio enabled, Mission Control can relay a local greeting about
+25 seconds after SOI entry away from home. It waits for the welcome, warp and a busy radio to clear for up
+to another 120 seconds. Each pairing has 30 scenes.
+
+| Visitor | Resident | Trigger | Topic in `on` | Response |
+| --- | --- | --- | --- | --- |
+| Crew | Crew | `arrival` | | Crew reply |
+| Crew | Probe | `arrival_probe` | | Crew reply |
+| Probe | Crew | `probe` | `probe.arrival` | Probe beeps |
+| Probe | Probe | `probe` | `probe.arrival_peer` | Probe beeps |
+
+The director prefers a crewed surface base, then a crewed orbiting station. With probe mode enabled,
+an uncrewed Probe, Relay or Rover on the surface or in orbit can also greet visitors. Vessels with
+unpronounceable names are skipped. The visitor never greets itself.
+
+Use `{base}` for the resident vessel name. For crewed residents, `arrival_base=1` selects a base and
+`arrival_base=0` selects a station. `{resident}` requires a usable crew member name. For visiting probes,
+`{probe}` names the visitor. Crew replies target one greeting ID in `to` in `Crew/voyage.tsv`.
+Visiting probes answer with the second row of their scene in `Probe/reports.tsv`.
 
 ## Lines for contract packs
 

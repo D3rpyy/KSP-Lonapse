@@ -3487,6 +3487,48 @@ public static class Tests
                   "shadow " + shadowOk + " persona " + personaOk + " (" + string.Join(" ; ", pErr.ToArray()) + ") / " + string.Join(",", rRec.ToArray()) + " / " + string.Join(",", rSun.ToArray()));
         }
         {
+            var aBase = new Dictionary<string, double> { { "arrival_base", 1 } };
+            var aStation = new Dictionary<string, double> { { "arrival_base", 0 } };
+            var aNames = new Dictionary<string, string[]> { { "base", new[] { "Duna Base", "Duna Base" } },
+                { "resident", new[] { "Bill", "Bill" } }, { "body", new[] { "Duna", "Duna" } }, { "self", new[] { "Yeb", "Jeb" } } };
+            var aBare = new Dictionary<string, string[]> { { "base", new[] { "Duna Base", "Duna Base" } },
+                { "body", new[] { "Duna", "Duna" } }, { "self", new[] { "Yeb", "Jeb" } } };
+            var aNone = new Dictionary<string, string[]> { { "body", new[] { "Duna", "Duna" } }, { "self", new[] { "Yeb", "Jeb" } } };
+            var emptyValues = new Dictionary<string, double>();
+            aNames["probe"] = new[] { "OKTO", "OKTO" };
+            var greetings = rtAll.FindAll(t => t.Kind == "arrival" || t.Kind == "arrival_probe");
+            var visitor = rtAll.FindAll(t => t.On.Contains("probe.arrival") || t.On.Contains("probe.arrival_peer"));
+            var arrivalIds = new HashSet<string>();
+            bool pairs = true;
+            foreach (var t in greetings)
+            {
+                var values = t.Kind == "arrival_probe" ? emptyValues : t.Id.StartsWith("arrival_station_") ? aStation : aBase;
+                var replies = RuntimeLines.Replies(rtAll, t, "orbit", values, aNames);
+                pairs &= arrivalIds.Add(t.Id) && RuntimeLines.Holds(t, "orbit", values)
+                    && RuntimeLines.FillableVersions(t, values, aNames).Count > 0
+                    && RuntimeLines.FillableVersions(t, values, aNone).Count == 0
+                    && replies.Count == 1 && replies[0].Id == "re_" + t.Id;
+            }
+            foreach (var t in visitor)
+            {
+                var values = t.On.Contains("probe.arrival") ? aStation : emptyValues;
+                pairs &= arrivalIds.Add(t.Id) && ProbeRuntimeTable.CanFill(t, values, aNames)
+                    && !ProbeRuntimeTable.CanFill(t, values, aNone) && t.ProbeLines.Count == 2
+                    && t.ProbeLines[0].Role == "mc" && t.ProbeLines[1].Role == "probe";
+            }
+            Check(pairs && arrivalIds.Count == 120 && greetings.FindAll(t => t.Kind == "arrival").Count == 30
+                && greetings.Count == 60 && visitor.Count == 60 && visitor.FindAll(t => t.On.Contains("probe.arrival")).Count == 30,
+                "arrival: 30 distinct scenes per visitor and resident pairing with matching answers", arrivalIds.Count.ToString());
+            var bases = RuntimeLines.Fitting(rtAll, "arrival", "orbit", aBase, aBare);
+            var stations = RuntimeLines.Fitting(rtAll, "arrival", "orbit", aStation, aBare);
+            var dockedRec = new RuntimeTemplate("arrival_radio_02_1", RuntimeLines.RecordedKind, "", "");
+            Check(bases.Exists(t => t.Id == "arrival_base_boots") && !bases.Exists(t => t.Id == "arrival_base_coffee")
+                && !bases.Exists(t => t.Id.StartsWith("arrival_station_")) && stations.Exists(t => t.Id == "arrival_station_port")
+                && !stations.Exists(t => t.Id.StartsWith("arrival_base_"))
+                && !RuntimeLines.Replies(rtAll, dockedRec, "orbit", aBase, aNames).Exists(t => t.Id.StartsWith("re_arrival_")),
+                "arrival: location, optional resident and docking reply isolation", null);
+        }
+        {
             // crew replies: a reply answers its to= lines, or any report and warp line without one
             var rn = new Dictionary<string, string[]> { { "self", new[] { "Yeb", "Jeb" } }, { "vessel", new[] { "Kerbal X", "Kerbal X" } },
                                                         { "body", new[] { "Kérbin", "Kerbin" } } };

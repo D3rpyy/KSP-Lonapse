@@ -135,7 +135,7 @@ namespace Lonapse
         }
 
         public static readonly string[] Kinds = { "report", "dock", "land", "science", "science_pts",
-                                                  "contract_funds", "contract_done", "contract_failed", "chat", "warp", "reply", "sunrise", "eva", "flag",
+                                                  "contract_funds", "contract_done", "contract_failed", "chat", "warp", "reply", "sunrise", "eva", "flag", "arrival", "arrival_probe",
                                                   "event", "meta", "experiment", "device", "contract", "undock", "dock_close", "dock_callout", "science_talk" };
         /// <summary>Kinds only other mods use (Lonapse itself ships no rows of them).</summary>
         public static readonly string[] ModKinds = { "event", "meta", "experiment", "device", "contract" };

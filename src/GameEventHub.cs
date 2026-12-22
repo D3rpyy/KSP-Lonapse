@@ -216,6 +216,7 @@ namespace Lonapse
                     r.bodyName = Names.OfBody(d.to);
                     Log.Info("Event soi_enter: " + (d.from != null ? d.from.bodyName : "?") + " -> " + d.to.bodyName);
                     Send(r);
+                    if (host.director != null) host.director.NoteArrival(d.host, d.to);
                 }
             }
             catch (Exception e) { Log.Exception("GameEventHub.OnSoiChanged", e); }

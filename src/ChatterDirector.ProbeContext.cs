@@ -82,6 +82,8 @@ namespace Lonapse
 
         bool TopicReady(string topic)
         {
+            // The SOI watcher already handles duplicate arrivals. A different body can follow in warp.
+            if (topic == "arrival" || topic == "arrival_peer") return true;
             float at;
             return !probeTopics.TryGetValue(topic, out at) || clock - at > 240f;
         }
