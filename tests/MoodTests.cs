@@ -34,10 +34,10 @@ static class MoodTests
         b.Happened("Bob", "land", Plain);
         Wait(b, "Bob", 1f, Plain);
         Emotion first = m.Shown;
-        Wait(b, "Bob", 60f, Plain);
+        Wait(b, "Bob", 14f, Plain);
         Emotion later = m.Shown;
-        Wait(b, "Bob", 120f, Plain);
-        check(first == Emotion.Relieved && later == Emotion.Happy && m.Shown == Emotion.Happy, "moods: relief after a landing goes over into minutes of happiness", first + " " + later + " " + m.Shown);
+        Wait(b, "Bob", 165f, Plain);
+        check(first == Emotion.Relieved && (later == Emotion.Excited || later == Emotion.Happy) && m.Shown == Emotion.Happy, "moods: a short relief after a landing, then a cheer and minutes of happiness", first + " " + later + " " + m.Shown);
         Wait(b, "Bob", 260f, Plain, false);
         check(m.Shown == Emotion.None && m.Level == 0f, "moods: it fades in the end", m.Shown + " " + m.Level);
 
@@ -95,6 +95,44 @@ static class MoodTests
         check(uneasy && b.Of("Nan").Shown == Emotion.Bored, "moods: a nervous kerbal worries on a coast and gets bored in the end", b.Of("Nan").Shown.ToString());
         Wait(b, "Pat", 600f, Plain, false);
         check(b.Of("Pat").Shown == Emotion.None, "moods: stress is not boring", null);
+
+        // a landing on the legs and one on the side
+        string land = "", side = "";
+        foreach (string who in new[] { "Ada", "Ben", "Cas", "Dot", "Eli", "Fay" })
+        {
+            Mood x = b.Of(who);
+            x.Line(Emotion.Worried, false, Plain);
+            for (int n = 0; n < 20; n++) { b.Happened(who, "descent", Plain); Wait(b, who, 3f, Plain, false); if (x.Shown != Emotion.Focused) land += who + " " + x.Shown + " "; }
+            b.Happened(who, "tipped", Plain);
+            Wait(b, who, 12f, Plain);
+            b.Happened(who, "contract_done", Plain);
+            Wait(b, who, 8f, Plain);
+            if (x.Shown != Emotion.Worried && x.Shown != Emotion.Focused) side += who + " " + x.Shown + " ";
+            Wait(b, who, 65f, Plain);
+            if (x.Shown != Emotion.Excited && x.Shown != Emotion.Happy) side += who + " later " + x.Shown + " ";
+        }
+        check(land == "", "moods: everybody is focused until the ground", land);
+        check(side == "", "moods: a ship that fell over worries them for a while and then they cheer, also with a contract that is done", side);
+        var f = new WorkWatch();
+        var falls = new List<string>();
+        for (float t = 0; t < 60f; t += 0.5f) f.Fall(0.5f, false, 60000, -300, falls);
+        int high = falls.Count;
+        for (float t = 0; t < 60f; t += 0.5f) f.Fall(0.5f, false, 1500 - 20 * t, -20, falls);
+        for (float t = 0; t < 9f; t += 0.5f) f.Fall(0.5f, false, 30, 0, falls);
+        int low = falls.Count;
+        for (float t = 0; t < 9f; t += 0.5f) f.Fall(0.5f, true, 0, 0, falls);
+        check(high == 0 && low >= 22 && low <= 25 && falls.Count == low, "moods: a descent counts from two minutes above the ground, also while it hovers", high + " " + low + " " + falls.Count);
+        falls.Clear();
+        f.Entry(0.5f, false, false, false, falls);
+        for (float t = 0; t < 9f; t += 0.5f) f.Entry(0.5f, true, false, false, falls);
+        for (float t = 0; t < 9f; t += 0.5f) f.Entry(0.5f, false, true, false, falls);
+        check(string.Join(" ", falls.ToArray()) == "entry entry entry chute", "moods: the heat goes on for a while and a parachute opens once", string.Join(" ", falls.ToArray()));
+
+        // a sad mouth does not let go, there is a stock grin under it
+        b.Happened("Gus", "crew_lost", Plain);
+        bool grin = false;
+        for (int n = 0; n < 1500; n++) { b.Update("Gus", 0.1f, true, Plain); grin |= b.Of("Gus").Breather; }
+        check(!grin && b.Of("Gus").Shown == Emotion.Sad, "moods: a sad face has no breathers", null);
 
         // work on the ship
         var w = new WorkWatch();

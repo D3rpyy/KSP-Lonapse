@@ -4,6 +4,7 @@ event	trait	emotion	strength	seconds	until
 # trait: badass, nervous, brave, dim or veteran. A kerbal with that trait uses those rows and not the ones without a trait.					
 # emotion: happy excited relieved doubtful focused bored worried scared sad angry. strength: 0 to 1. From 0.8 the face shows it at its fullest first.					
 # seconds: how long it stays before it fades. until: an event that ends it sooner.					
+# descent and entry come again every few seconds until they are over. tipped is a ship that falls over after the landing, and then land does not come.					
 # quiet and long_quiet come when nothing happened for minutes. There seconds is how long the feeling takes to come up. It stays until something happens.					
 					
 launch		excited	0.85	25	
@@ -18,11 +19,29 @@ orbit		happy	0.65	180
 orbit	nervous	relieved	0.8	120	
 arrive		excited	0.85	30	
 arrive		happy	0.6	180	
-land		relieved	0.75	20	
+entry		focused	0.7	15	
+entry	badass	excited	0.7	15	
+entry	nervous	worried	0.7	15	
+chute		relieved	0.85	12	
+chute		happy	0.55	90	
+descent		focused	0.75	15	
+land		relieved	0.95	5	
+land		excited	0.85	45	
 land		happy	0.7	240	
-land	badass	happy	0.8	240	
-land	nervous	relieved	0.9	120	
-splash		relieved	0.8	30	
+land	badass	excited	0.85	45	
+land	badass	happy	0.75	240	
+land	nervous	relieved	1	10	
+land	nervous	excited	0.8	35	
+land	nervous	happy	0.7	240	
+tipped		scared	1	4	
+tipped		worried	0.9	40	
+tipped		excited	0.65	130	
+tipped		happy	0.55	300	
+tipped	badass	doubtful	0.75	20	
+tipped	badass	excited	0.65	130	
+tipped	badass	happy	0.55	300	
+splash		relieved	0.95	5	
+splash		excited	0.85	35	
 splash		happy	0.65	180	
 dock		happy	0.7	120	
 eva		excited	0.8	30	

@@ -336,12 +336,12 @@ namespace Lonapse
         }
 
         /// <summary>
-        /// Every frame, outside a ship: the lids show whenever the eyeballs do. A kerbal that just left the hatch can still be
-        /// hidden when the lids are made. Inside a ship stock does this itself, see JoinHead.
+        /// Every frame: the lids show whenever the eyeballs do. A kerbal that just left the hatch can still be
+        /// hidden when the lids are made. Inside a ship stock does this for the portrait
+        /// itself (JoinHead), but a mod that shows the crew through the windows does not know the lids.
         /// </summary>
         public void Follow()
         {
-            if (kerbal != null) return;
             foreach (Lid l in lids)
                 if (l.ball != null && l.skinR.enabled != l.ball.enabled) l.skinR.enabled = l.lashR.enabled = l.ball.enabled;
         }

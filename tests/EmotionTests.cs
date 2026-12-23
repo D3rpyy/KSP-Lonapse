@@ -83,7 +83,7 @@ static class EmotionTests
 
         s = Run(new LidState(3), With(Emotion.Doubtful), 1f);
         LidPose left = s.Pose(0), right = s.Pose(1);
-        check(Math.Abs(left.up - right.up) > 0.12f && Math.Min(left.up, right.up) > 0.3f, "emotions: doubt narrows both eyes and one of them more", Text(left) + ", " + Text(right));
+        check(Math.Abs(left.up - right.up) > 0.12f && Math.Min(left.up, right.up) > 0.15f && Math.Max(left.slant, right.slant) < 0f, "emotions: doubt narrows both eyes and one of them more", Text(left) + ", " + Text(right));
         s = Run(new LidState(3), With(Emotion.Focused), 1f);
         check(Same(s.Pose(0), s.Pose(1)), "emotions: the other looks are the same for both eyes", null);
 
@@ -196,6 +196,14 @@ static class EmotionTests
         Auto(check, "flight.stress", "tense", "It shakes.", Emotion.Worried);
         Auto(check, "flight.rocket_poll", "calm", "Go!", Emotion.Focused);
         Auto(check, "flight.tower_clear", "calm", "Ready?", Emotion.Focused);
+        foreach (string call in new[] { "land_legs", "land_slope", "land_late_now", "land_fast", "dock_fast", "burn_late", "entry_shield" })
+            Auto(check, "flight." + call, "tense", "Now!", Emotion.Focused);
+        Auto(check, "flight.land_fuel_out", "tense", "Out of fuel.", Emotion.Worried);
+        Auto(check, "flight.land_tipped", "calm", "Why is the door up there?", Emotion.None);
+        Auto(check, "flight.land_party", "calm", "Did we really do that?", Emotion.Happy);
+        Auto(check, "flight.eva_check", "calm", "How is the voice?", Emotion.Focused);
+        check(Emotions.Of(new PhraseEntry { Role = "crew", Event = "chatter", Band = "tense", Cause = "ground", English = "Ground is close." }) == Emotion.Focused
+              && Emotions.Of(new PhraseEntry { Role = "crew", Event = "chatter", Band = "tense", Cause = "spin", English = "We spin." }) == Emotion.Worried, "emotions: the ground that comes closer is work", null);
         Auto(check, "chat", "calm", "Did you hear that?", Emotion.Doubtful);
         Auto(check, "chat", "calm", "Snacks!", Emotion.Excited);
         Auto(check, "chat", "calm", "It is quiet.", Emotion.None);

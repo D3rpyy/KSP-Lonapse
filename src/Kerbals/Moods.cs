@@ -29,7 +29,7 @@ namespace Lonapse
         public static readonly string[] Columns = { "event", "trait", "emotion", "strength", "seconds", "until" };
         /// <summary>Everything the mod reports. A row for another name would never do anything.</summary>
         public static readonly string[] Events = { "launch", "space", "orbit", "arrive", "land", "splash", "dock", "eva", "board", "flag", "experiment",
-            "engine_start", "staging", "node_plan", "node_close",
+            "engine_start", "staging", "node_plan", "node_close", "descent", "tipped", "entry", "chute",
             "part_lost", "crash", "crew_lost", "power_low", "power_ok", "signal_lost", "signal_back", "contract_done", "contract_failed",
             "calm_again", "woke_up", "quiet", "long_quiet" };
         /// <summary>The traits, and which one counts first for somebody with more than one.</summary>
@@ -149,8 +149,9 @@ namespace Lonapse
         public string From { get { return shown == coast && coastLevel > all[(int)shown].level ? "the quiet" : all[(int)shown].from ?? ""; } }
         /// <summary>A big moment just happened, so the whole face shows it.</summary>
         public bool Burst { get { return burst > 0f; } }
-        /// <summary>Now and then the mouth lets go for a moment. Then the small idle animations of KSP come by, and the face is no mask.</summary>
-        public bool Breather { get { return burst <= 0f && (clock / 26f + phase) % 1f > 0.84f; } }
+        /// <summary>Now and then the mouth lets go for a moment. Then the small idle animations of KSP come by, and the face is no mask.
+        /// Not with a bad feeling, because most of the stock faces grin.</summary>
+        public bool Breather { get { return burst <= 0f && !Emotions.Bad(shown) && (clock / 26f + phase) % 1f > 0.84f; } }
 
         /// <summary>Goes up at every breather. Then the face takes another mouth for the same feeling.</summary>
         public int Turn { get { return (int)(clock / 26f + phase + 0.16f); } }
@@ -176,7 +177,7 @@ namespace Lonapse
         static int Tone(Emotion e)
         {
             if (Emotions.Bad(e)) return -1;
-            return e == Emotion.Happy || e == Emotion.Excited || e == Emotion.Relieved ? 1 : 0;
+            return Emotions.Good(e) ? 1 : 0;
         }
 
         /// <summary>A nervous kerbal worries more and longer, a brave or badass one less.</summary>
@@ -216,7 +217,8 @@ namespace Lonapse
             }
             Awake();
             Push(good, bad, most);
-            bool own = trait == "" && p != null && StableHash.Unit(name + ev, 45 + news++ % 16) < OwnShare;
+            // a landing takes all of their attention. These two come again and again, and each time must be the same feeling
+            bool own = trait == "" && ev != "descent" && ev != "entry" && p != null && StableHash.Unit(name + ev, 45 + news++ % 16) < OwnShare;
             // relief that goes over into happiness must not become only relief
             bool relief = table.rows.Exists(r => r.ev == ev && r.trait == trait && r.emotion == Emotion.Relieved);
             foreach (MoodRow r in table.rows)
@@ -267,7 +269,9 @@ namespace Lonapse
                 var e = (Emotion)i;
                 int tone = Tone(e);
                 float by = tone < 0 ? good : tone > 0 ? bad : e == Emotion.Bored ? any : 0f;
-                all[i].level *= 1f - Math.Min(1f, by) * (e == Emotion.Sad ? 0.3f : 0.9f);
+                // a contract that is done by the landing does not put the ship upright again
+                bool stays = e == Emotion.Sad || all[i].from == "tipped" && all[i].hold > 0f;
+                all[i].level *= 1f - Math.Min(1f, by) * (stays ? e == Emotion.Sad ? 0.3f : 0.1f : 0.9f);
             }
         }
 
@@ -342,11 +346,38 @@ namespace Lonapse
         public const float EngineRest = 10f;
         /// <summary>Seconds before a maneuver when it is close.</summary>
         public const double Close = 60;
-        float off;
+        /// <summary>A descent is on when the ground is less than this many seconds away, and the ship is this high at the start.</summary>
+        public const double DescentTime = 120, DescentHigh = 10000, DescentLow = 25;
+        /// <summary>The descent comes again so often, so the feeling stays until the ground and ends soon after it.</summary>
+        const float DescentAgain = 3f;
+        float off, descentWait, entryWait;
+        bool descent;
+        int chute = -1;
         int nodes = -1;
         double last = -1;
 
-        public void Reset() { off = 0f; nodes = -1; last = -1; }
+        public void Reset() { off = descentWait = entryWait = 0f; chute = nodes = -1; last = -1; descent = false; }
+
+        /// <summary>height in m above the ground and vs in m/s, up is positive.</summary>
+        public void Fall(float dt, bool onGround, double height, double vs, List<string> into)
+        {
+            bool down = !onGround && vs < -1 && height < DescentHigh && height < -vs * DescentTime;
+            // a lander that hovers close to the ground is still landing
+            if (descent) descent = !onGround && (down || vs < 2 && height < 500);
+            else if (down && height > DescentLow && vs < -2) { descent = true; descentWait = 0f; }
+            if (!descent || (descentWait -= dt) > 0f) return;
+            descentWait = DescentAgain;
+            into.Add("descent");
+        }
+
+        /// <summary>The way back through the air: the heat, which goes on for a while, and the main parachute that opens.</summary>
+        public void Entry(float dt, bool hot, bool open, bool onGround, List<string> into)
+        {
+            if (!hot) entryWait = 0f;
+            else if ((entryWait -= dt) <= 0f) { entryWait = DescentAgain; into.Add("entry"); }
+            if (open && chute == 0 && !onGround) into.Add("chute");
+            chute = open ? 1 : 0;
+        }
 
         /// <summary>count is how many maneuvers there are and next the seconds to the first one, below 0 without one.</summary>
         public void Update(float dt, bool thrust, int count, double next, List<string> into)

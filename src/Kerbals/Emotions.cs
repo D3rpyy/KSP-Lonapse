@@ -26,24 +26,27 @@ namespace Lonapse
         public const float HeardShare = 0.6f;
 
         static readonly Dictionary<string, Emotion> events = new Dictionary<string, Emotion>();
-        // Working calls: a tense voice, a question or a shout does not change the look
-        static readonly HashSet<string> work = new HashSet<string>();
-
         static Emotions()
         {
             Add(Emotion.Sad, "crew_lost vessel_lost after_loss contract_failed");
             Add(Emotion.Scared, "fuel_out_last");
             Add(Emotion.Worried, "after_wreck after_split after_damage stranded stranded_open signal_lost power_low part_lost crash fuel_low fuel_short " +
-                                 "fuel_out low_fall fuel_out_fall eva_low eva_empty eva_far engine_out");
-            Add(Emotion.Relieved, "relief scare_over touchdown land_done land_late_done land_slope_done signal_back power_ok mayday_down entry_ease eva_in dock_good");
-            Add(Emotion.Happy, "land_party welcome_home docked burn_done refuel_done sci_done land_body orbit_done rocket_space landing_rating contract_done contract_funds sunrise");
+                                 "fuel_out fuel_out_fall eva_low eva_empty eva_far engine_out");
+            Add(Emotion.Relieved, "relief scare_over touchdown land_done land_late_done land_slope_done signal_back power_ok mayday_down entry_ease entry_chute_safe chute_full eva_in eva_fall dock_good");
+            Add(Emotion.Happy, "land_party welcome_home docked burn_done refuel_done sci_done land_body orbit_done rocket_space landing_rating contract_done contract_funds sunrise " +
+                               "rocket_clear flag eva_feet science science_pts sci_sample sci_value");
             Add(Emotion.Excited, "liftoff orbit_reached soi_enter splashdown");
-            Add(Emotion.Bored, "engine_wait stranded_bridge land_tipped warp");
-            Add(Emotion.Doubtful, "land_1202 sci_sample sci_value sci_again");
-            const string calls = "crew_ready rocket_ready rocket_poll crew_speed crew_v1 crew_rotate staging throttle_full throttle_cut mayday";
-            Add(Emotion.Focused, calls + " land_open land_again land_abort land_leave dock_open dock_abort dock_approach dock_close burn_open burn_soon plan_node " +
-                                 "entry_open refuel_open tanks_move eva_check eva_out low_climb crew_plane");
-            foreach (string s in calls.Split(' ')) work.Add(s);
+            Add(Emotion.Bored, "engine_wait stranded_bridge warp");
+            // jokes about a ship on its side, while the face goes from worried to excited (event tipped in moods.tsv)
+            Add(Emotion.None, "land_tipped");
+            Add(Emotion.Doubtful, "land_1202 sci_again burn_over entry_skip");
+            // Work. A tense voice, a question or a shout does not change that look
+            Add(Emotion.Focused, "crew_ready rocket_ready rocket_poll crew_speed crew_v1 crew_rotate crew_plane launch_pad countdown staging throttle_full throttle_cut " +
+                                 "rocket_mach rocket_maxq low_climb low_fall mayday orbit_apoapsis plan_node burn_open burn_soon burn_point burn_late burn_ignition " +
+                                 "land land_open land_again land_abort land_leave land_legs land_slope land_late_open land_late_now land_fast land_contact land_engine_off " +
+                                 "dock dock_callout dock_open dock_abort dock_approach dock_close dock_fast dock_crooked dock_away dock_capture " +
+                                 "dock_left dock_right dock_up dock_down dock_forward dock_back undock " +
+                                 "entry_open entry_shield entry_chute_now chute_drogue chute_semi refuel_open tanks_move eva_check eva_out eva_slow eva_pack eva_ladder");
         }
 
         static void Add(Emotion e, string names) { foreach (string s in names.Split(' ')) events[s] = e; }
@@ -58,6 +61,8 @@ namespace Lonapse
         {
             if (e == null || e.Role == "probe") return Emotion.None;
             int named = string.IsNullOrEmpty(e.Emotion) ? -1 : Array.IndexOf(Names, e.Emotion);
+            // the ground comes closer, and they are busy with it
+            if (named < 0 && e.Band == "tense" && (e.Cue ?? e.Event) == "chatter" && (e.Cause == "ground" || e.Phase == "descent" && e.Cause == "any")) return Emotion.Focused;
             return named >= 0 ? (Emotion)named : Auto(e.Cue ?? e.Event, e.Band, e.SubtitleText);
         }
 
@@ -68,14 +73,14 @@ namespace Lonapse
             string t = trigger ?? "";
             if (t.StartsWith("flight.", StringComparison.Ordinal)) t = t.Substring(7);
             if (t.EndsWith("_alone", StringComparison.Ordinal)) t = t.Substring(0, t.Length - 6);
-            bool job = work.Contains(t) || t.StartsWith("tower_", StringComparison.Ordinal) || t.StartsWith("plane_", StringComparison.Ordinal);
+            bool job = t.StartsWith("tower_", StringComparison.Ordinal) || t.StartsWith("plane_", StringComparison.Ordinal);
             Emotion e;
             if (!events.TryGetValue(t, out e)) e = job ? Emotion.Focused : Emotion.None;
-            if (e == Emotion.Sad || e == Emotion.Scared || e == Emotion.Worried) return e;
-            if (band == "tense") return e == Emotion.Focused ? e : Emotion.Worried;
-            if (job) return Emotion.Focused;
+            else if (e == Emotion.None) return e;
+            if (e == Emotion.Sad || e == Emotion.Scared || e == Emotion.Worried || e == Emotion.Focused) return e;
+            if (band == "tense") return Emotion.Worried;
             string text = (english ?? "").TrimEnd(' ', '"', '\'', ')');
-            if (text.EndsWith("?", StringComparison.Ordinal)) return Emotion.Doubtful;
+            if (text.EndsWith("?", StringComparison.Ordinal)) return e == Emotion.None ? Emotion.Doubtful : e;    // a joke at a party is no doubt
             if (text.IndexOf('!') >= 0) return Emotion.Excited;
             return e;
         }
@@ -156,7 +161,7 @@ namespace Lonapse
                 case Emotion.Happy: return new LidPose(0.2f, 0f, 0f);
                 case Emotion.Excited: return new LidPose(0f, 0f, 0f);
                 case Emotion.Relieved: return t < 0.9f ? new LidPose(1f, 1f, 0f) : new LidPose(0.5f, 0.04f, -0.25f);    // a long blink
-                case Emotion.Doubtful: return new LidPose(0.6f, 0.2f, 0.15f);
+                case Emotion.Doubtful: return new LidPose(0.65f, 0.2f, -0.12f);    // with the inner corners down it looks annoyed
                 case Emotion.Focused: return new LidPose(0.38f, 0.14f, 0.12f);
                 case Emotion.Bored: return new LidPose(0.62f, 0f, 0f);
                 case Emotion.Worried: return new LidPose(0.3f, 0f, -1f);
@@ -169,7 +174,7 @@ namespace Lonapse
 
         /// <summary>What the other eye of a doubtful kerbal has more than the narrow one. It is lowered too, or it looks like one lid
         /// got stuck.</summary>
-        public static readonly LidPose Skew = new LidPose(-0.18f, -0.08f, -0.2f);
+        public static readonly LidPose Skew = new LidPose(-0.45f, -0.1f, -0.25f);
 
         /// <summary>Degrees that a doubtful head leans to one side.</summary>
         public const float DoubtTilt = 8f;
@@ -192,6 +197,7 @@ namespace Lonapse
         public static float BlinkSlow(Emotion e) { return e == Emotion.Bored ? 1.8f : e == Emotion.Sad ? 1.6f : 1f; }
 
         /// <summary>Worry, fear, sorrow and anger stay under stress. The rest fades.</summary>
+        public static bool Good(Emotion e) { return e == Emotion.Happy || e == Emotion.Excited || e == Emotion.Relieved; }
         public static bool Bad(Emotion e) { return e == Emotion.Worried || e == Emotion.Scared || e == Emotion.Sad || e == Emotion.Angry; }
     }
 

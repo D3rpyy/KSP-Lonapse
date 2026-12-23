@@ -389,7 +389,7 @@ once when the line starts, so a line made during the flight has one too.
 | happy | open, a little lid from above | happy |
 | excited | wide open, big pupils | happy |
 | relieved | one long blink, then soft | relieved |
-| doubtful | both eyes narrow, one more than the other, and the head leans to one side | nothing |
+| doubtful | both eyes narrow, one more than the other, the inner corners go up a bit, and the head leans to one side | nothing |
 | focused | level lids a third down, few blinks | focused |
 | bored | heavy upper lids, slow blinks | nothing |
 | worried | outer corners far down, smaller pupils, fast blinks | worried |
@@ -422,11 +422,12 @@ goes slowly. A line leaves a weaker feeling behind (`Mood.Line`). A coast works
 differently. After 3.5 to 7.5 minutes without news the event `quiet` comes, and after 11 to 25 minutes `long_quiet`. That feeling comes up
 slowly, lies under the others and stays until something happens or stress comes. Talk does not end it, a line only breaks it for less than
 a minute. Work on the ship does end it: an engine that starts after 10 seconds of rest, staging, a new maneuver, or one that is a minute
-away (`WorkWatch`). The long one also makes them tired, with heavier lids and slower blinks. Time warp counts up to 20 times. While a line gives an emotion, that one shows. Stress, screams, G and mourning still win.
+away (`WorkWatch`). `descent` and `entry` come again every 3 seconds, so they hold until the ground and stop soon after it. `tipped` is
+a ship that falls over after the landing: worried for about 40 seconds and then excited. `land` stays away then. The long one also makes them tired, with heavier lids and slower blinks. Time warp counts up to 20 times. While a line gives an emotion, that one shows. Stress, screams, G and mourning still win.
 
 The `Wide` mouths of `FaceStyle` only show in the first seconds of something big. The voice moves the jaw on top of the mouth, so
 somebody who talks gets a `Talk` mouth. A longer mood has the `Quiet` ones. Every 26 seconds the mouth lets go for four, and then the
-idle animations of KSP come by. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
+idle animations of KSP come by, but not with a bad feeling. While the crew mourns every mouth is sad, whatever the mood was. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
 the head pose with the same numbers as the mouth, so `FaceDriver.Steady` lets the head follow at a normal speed. Nothing is saved, so after a load, a
 revert or a scene change everybody starts plain. `moodStrength` and a button for every event are in the Debug tab.
 

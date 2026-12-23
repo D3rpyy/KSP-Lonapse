@@ -106,6 +106,7 @@ namespace Lonapse
             public Mood feels;
             public Emotion lastSaid;           // the emotion of the line of last frame, it leaves something behind
             public bool lastHeard, panicked;
+            public bool mourns;                // knows about the death that everybody mourns now
             public Emotion held;               // the emotion of the last line, it stays a few seconds after the voice
             public bool heldHears;
             public float heldLeft, easeLeft;   // and then the face takes this long to glide to the mood
@@ -292,12 +293,13 @@ namespace Lonapse
             try
             {
                 if (host == null || host.roster == null) return;
+                if (ev == "land" && fell.Tipped) return;     // nobody cheers yet, the event tipped does that later
                 foreach (KerbalVoice k in host.roster.voices) if (only == null || k.name == only) moods.Happened(k.name, ev, PersonaOf(k));
                 // a death is felt by everybody near
                 if (ev == EventWatchers.CrewLost) foreach (KerbalVoice k in host.roster.radio) moods.Happened(k.name, ev, PersonaOf(k));
                 Vessel v = FlightGlobals.ActiveVessel;
                 if (host.probeMode && v != null) moods.Happened(ProbeKeyOf(v), ev, null);
-                Log.Debug("Mood: " + ev + (only != null ? " for " + only : ""));
+                if (ev != "descent" && ev != "entry") Log.Debug("Mood: " + ev + (only != null ? " for " + only : ""));
             }
             catch (Exception e) { Log.Exception("FaceDriver.Happened", e); }
         }
@@ -313,6 +315,8 @@ namespace Lonapse
 
         private readonly WorkWatch work = new WorkWatch();
         private readonly List<string> worked = new List<string>();
+        private readonly TipWatch fell = new TipWatch();   // the radio has its own, but that one stands still when nobody can talk
+        private float chuteAgo = 99f;
         private Vessel workVessel;
         private float workLeft;
 
@@ -322,7 +326,7 @@ namespace Lonapse
             if ((workLeft -= dt) > 0f) return;
             workLeft = 0.5f;
             Vessel v = FlightGlobals.ActiveVessel;
-            if (!ReferenceEquals(v, workVessel)) { workVessel = v; work.Reset(); }
+            if (!ReferenceEquals(v, workVessel)) { workVessel = v; work.Reset(); fell.Reset(); chuteAgo = 99f; }
             if (v == null || v.isEVA || !host.sample.valid) return;
             List<ManeuverNode> nodes = v.patchedConicSolver != null ? v.patchedConicSolver.maneuverNodes : null;
             double ut = Planetarium.GetUniversalTime(), next = -1;
@@ -334,7 +338,28 @@ namespace Lonapse
             }
             worked.Clear();
             work.Update(0.5f, host.sample.thrust, count, next, worked);
+            FlightSample s = host.sample;
+            work.Fall(0.5f, s.landed || s.mainOpen, s.h, s.vs, worked);     // under a parachute there is nothing left to do
+            work.Entry(0.5f, s.phase == FlightPhase.Reentry || s.phase == FlightPhase.Blackout, s.mainOpen, s.landed, worked);
+            if (TipsOver(v, s)) worked.Add("tipped");
             foreach (string ev in worked) Happened(ev);
+        }
+
+        /// <summary>True once, when the ship falls over after a landing.</summary>
+        private bool TipsOver(Vessel v, FlightSample s)
+        {
+            chuteAgo = s.mainOpen ? 0f : chuteAgo + 0.5f;
+            Transform t = v.rootPart != null ? v.rootPart.transform : null;
+            if (t == null) return false;
+            Vector3 up = t.InverseTransformDirection((Vector3)v.upAxis);
+            bool was = fell.Tipped;
+            fell.Update(new TipInput
+            {
+                onGround = s.landed, height = s.h, x = up.x, y = up.y, z = up.z,
+                // a plane, or a capsule under a parachute, lies down however it likes
+                counts = !s.rover && !s.plane && chuteAgo > 5f && v.situation != Vessel.Situations.SPLASHED
+            }, 0.5);
+            return fell.Tipped && !was;
         }
 
         private void TickMoods(float dt)
@@ -354,7 +379,18 @@ namespace Lonapse
         {
             Persona p = k != null ? PersonaOf(k) : null;
             f.feels = moods.Of(f.name);
+            // somebody behind the window of another ship is not on the radio, but what they felt has to fade too
+            if (k == null && !host.paused) moods.Update(f.name, dt, false, null);
             if (f.speaking || test) f.heardLine = null;
+            bool somber = !test && host.director != null && host.director.Somber;
+            if (!somber) f.mourns = false;
+            else
+            {
+                // who came aboard or became the active crew after it did not get the news yet
+                if (!f.mourns) { f.mourns = true; if (f.feels.Shown != Emotion.Sad) moods.Happened(f.name, EventWatchers.CrewLost, p); }
+                if (Emotions.Good(f.emotion)) { f.emotion = Emotion.None; f.hearsLine = false; f.feelLine = null; }
+                if (Emotions.Good(f.held)) f.heldLeft = 0f;
+            }
             bool holds = !test && f.heldLeft > 0f && !f.speaking && f.scream == Scream.None && !f.outCold;
             // the own line goes before what they think of the answer
             if (holds && !f.heldHears && f.hearsLine) { f.emotion = Emotion.None; f.hearsLine = false; f.feelLine = null; }
@@ -386,6 +422,8 @@ namespace Lonapse
                 else if (f.panicked && k.band == Band.Calm) { f.panicked = false; moods.Happened(f.name, "calm_again", p); }
             }
             f.mood = f.emotion == Emotion.None && !test && activeTuning.moodStrength > 0f ? f.feels.Shown : Emotion.None;
+            // the eyes mourn, so the mouth does too
+            if (somber && activeTuning.moodStrength > 0f && f.emotion == Emotion.None && !Emotions.Bad(f.mood)) f.mood = Emotion.Sad;
             Emotion now = f.emotion != Emotion.None ? f.emotion : f.mood;
             f.showT = now == f.showing ? f.showT + dt : 0f;
             PickMouth(f, now);
@@ -708,8 +746,8 @@ namespace Lonapse
                 // the own panicAt, not the escalated one: escalation keeps panic lines from repeating, the face should
                 // not look calmer for it
                 f.panicAt = kv != null ? kv.panicAt : 0.7f;
-                bool feels = f.emotion != Emotion.None && !test, mooded = f.mood != Emotion.None && !f.feels.Breather;
-                float share = feels ? tu.emotionStrength * LineShare(f) : mooded ? tu.moodStrength * Mathf.Min(1f, f.feels.Level * 1.2f) : 0f;
+                bool feels = f.emotion != Emotion.None && !test, mooded = f.mood != Emotion.None && (!f.feels.Breather || Emotions.Bad(f.mood));
+                float share = feels ? tu.emotionStrength * LineShare(f) : mooded ? tu.moodStrength * (f.mood != f.feels.Shown ? 1f : Mathf.Min(1f, f.feels.Level * 1.2f)) : 0f;
                 f.mouth.Update(feels || mooded, feels || mooded ? MouthOf(f, show != Emotion.None) : f.mouth.Pose, share, dt, Eases(f));
                 if (f.mouth.Moving && exprOn && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
                 f.moodW = FaceMath.Ramp(f.moodW, engaged || test, dt, MoodRise, MoodFall);
@@ -1443,9 +1481,11 @@ namespace Lonapse
             for (int i = 0; i < loaded.Count; i++)
             {
                 Vessel v = loaded[i];
-                if (v == null || !v.isEVA || ReferenceEquals(v, av)) continue;
-                List<ProtoCrewMember> outside = v.GetVesselCrew();
-                if (outside.Count > 0 && outside[0] != null) GetFace(outside[0].name, now);
+                if (v == null || ReferenceEquals(v, av)) continue;
+                List<ProtoCrewMember> others = v.GetVesselCrew();
+                // and so does the crew of a ship you can look into through the windows, with a mod
+                for (int j = 0; j < others.Count; j++)
+                    if (others[j] != null && (v.isEVA || ModelOf(others[j]) != null)) GetFace(others[j].name, now);
             }
         }
 
@@ -1469,36 +1509,52 @@ namespace Lonapse
             return f;
         }
 
+        /// <summary>The model in the seat of a ship. KSP or another mod must have made the inside of that ship.</summary>
+        private static Kerbal ModelOf(ProtoCrewMember pcm)
+        {
+            Kerbal k = pcm.KerbalRef;
+            if (k == null && pcm.seat != null) k = pcm.seat.kerbalRef;
+            return k;
+        }
+
+        private static Face Inside(Vessel v, string name, bool dbg)
+        {
+            if (v == null || v.isEVA) return null;
+            List<ProtoCrewMember> crew = v.GetVesselCrew();
+            for (int i = 0; i < crew.Count; i++)
+            {
+                if (crew[i] == null || crew[i].name != name) continue;
+                Kerbal k = ModelOf(crew[i]);
+                Face f = k != null ? MakeFace(name, k.transform, false, dbg) : null;
+                if (f == null) return null;
+                f.kerbal = k;
+                f.vessel = v;
+                f.part = k.InPart;
+                f.portraitCam = k.kerbalCam;
+                if (k.headTransform != null) f.lookSource = k.headTransform;
+                return f;
+            }
+            return null;
+        }
+
         private Face Resolve(string name)
         {
             bool dbg = host != null && host.settings != null && host.settings.mouthDebug;
             try
             {
                 Vessel av = FlightGlobals.ActiveVessel;
-                if (av != null && !av.isEVA)
-                {
-                    List<ProtoCrewMember> crew = av.GetVesselCrew();
-                    for (int i = 0; i < crew.Count; i++)
-                    {
-                        ProtoCrewMember pcm = crew[i];
-                        if (pcm == null || pcm.name != name) continue;
-                        Kerbal k = pcm.KerbalRef;
-                        if (k == null) break;
-                        Face f = MakeFace(name, k.transform, false, dbg);
-                        if (f == null) break;
-                        f.kerbal = k;
-                        f.vessel = av;
-                        f.part = k.InPart;
-                        f.portraitCam = k.kerbalCam;
-                        if (k.headTransform != null) f.lookSource = k.headTransform;
-                        return f;
-                    }
-                }
+                Face inside = Inside(av, name, dbg);
+                if (inside != null) return inside;
                 List<Vessel> loaded = FlightGlobals.VesselsLoaded;
                 for (int i = 0; i < loaded.Count; i++)
                 {
                     Vessel v = loaded[i];
-                    if (v == null || !v.isEVA || v.rootPart == null) continue;
+                    if (v == null || v.rootPart == null) continue;
+                    if (!v.isEVA)
+                    {
+                        if (!ReferenceEquals(v, av) && (inside = Inside(v, name, dbg)) != null) return inside;
+                        continue;
+                    }
                     List<ProtoCrewMember> crew = v.GetVesselCrew();
                     if (crew.Count == 0 || crew[0] == null || crew[0].name != name) continue;
                     KerbalEVA eva = v.rootPart.GetComponent<KerbalEVA>();
