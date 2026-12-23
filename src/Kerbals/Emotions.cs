@@ -135,7 +135,7 @@ namespace Lonapse
                 case Emotion.Happy: return new LidPose(0.2f, 0f, 0f);
                 case Emotion.Excited: return new LidPose(0f, 0f, 0f);
                 case Emotion.Relieved: return t < 0.9f ? new LidPose(1f, 1f, 0f) : new LidPose(0.5f, 0.04f, -0.25f);    // a long blink
-                case Emotion.Doubtful: return new LidPose(0.5f, 0.2f, 0.3f);
+                case Emotion.Doubtful: return new LidPose(0.6f, 0.2f, 0.15f);
                 case Emotion.Focused: return new LidPose(0.38f, 0.14f, 0.12f);
                 case Emotion.Bored: return new LidPose(0.62f, 0f, 0f);
                 case Emotion.Worried: return new LidPose(0.3f, 0f, -1f);
@@ -146,8 +146,12 @@ namespace Lonapse
             return new LidPose(0f, 0f, 0f);
         }
 
-        /// <summary>What the other eye of a doubtful kerbal has more than the narrow one.</summary>
-        public static readonly LidPose Skew = new LidPose(-0.45f, -0.15f, -0.4f);
+        /// <summary>What the other eye of a doubtful kerbal has more than the narrow one. It is lowered too, or it looks like one lid
+        /// got stuck.</summary>
+        public static readonly LidPose Skew = new LidPose(-0.18f, -0.08f, -0.2f);
+
+        /// <summary>Degrees that a doubtful head leans to one side.</summary>
+        public const float DoubtTilt = 8f;
 
         /// <summary>Times the normal seconds between two blinks.</summary>
         public static float BlinkGap(Emotion e)

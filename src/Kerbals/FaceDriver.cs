@@ -87,7 +87,8 @@ namespace Lonapse
             public float shakeYaw, shakeNod;   // degrees on top of the turn and the nod
             public float Yaw { get { return yaw + shakeYaw; } }
             public float Nod { get { return nod + shakeNod; } }
-            public bool Moved { get { return Yaw != 0f || Nod != 0f; } }
+            public float tilt;                 // degrees to one side, in doubt
+            public bool Moved { get { return Yaw != 0f || Nod != 0f || tilt != 0f; } }
             public Arm leftArm, rightArm;      // null: the bones were not found
             public KerbalEVA evaBody;          // null in IVA
             public bool armsWritten;           // the arms are off their Animator pose
@@ -1022,6 +1023,11 @@ namespace Lonapse
                 float nodTarget = headOn && !test ? NodTarget(f, dt, tu) : 0f;
                 f.nod = FaceMath.Follow(f.nod, nodTarget, dt, 14f);
                 if (nodTarget == 0f && Math.Abs(f.nod) < YawEps) f.nod = 0f;
+                float tiltTo = 0f;
+                if (headOn && !test && f.showing == Emotion.Doubtful && !f.outCold && f.scream == Scream.None && f.lid != null)
+                    tiltTo = Emotions.DoubtTilt * Math.Min(1f, f.lid.FeelingW) * (StableHash.Unit(f.name, 73) < 0.5 ? -1f : 1f);
+                f.tilt = FaceMath.Follow(f.tilt, tiltTo, dt, 4f);
+                if (tiltTo == 0f && Math.Abs(f.tilt) < YawEps) f.tilt = 0f;
                 f.shakeYaw = f.shakeNod = 0f;
                 if (headOn && !test && f.screamW > 0f)
                 {
@@ -1162,7 +1168,7 @@ namespace Lonapse
         private static Quaternion Compose(Face f, float yaw, float nod, Tuning tu)
         {
             Quaternion from = f.steadied ? f.steady : f.animPose;
-            if (yaw == 0f && nod == 0f) return from;
+            if (yaw == 0f && nod == 0f && f.tilt == 0f) return from;
             Transform p = f.head.parent;
             Vector3 axisW = AxisWorld(f, tu);
             Vector3 axisP = p != null ? p.InverseTransformDirection(axisW) : axisW;
@@ -1175,6 +1181,11 @@ namespace Lonapse
                     Vector3 sideP = p != null ? p.InverseTransformDirection(sideW.normalized) : sideW.normalized;
                     q = Quaternion.AngleAxis(nod, sideP) * q;
                 }
+            }
+            if (f.tilt != 0f)
+            {
+                Vector3 fwdW = ForwardWorld(f, tu);
+                q *= Quaternion.AngleAxis(f.tilt, p != null ? p.InverseTransformDirection(fwdW) : fwdW);
             }
             return q * from;
         }
@@ -1293,7 +1304,7 @@ namespace Lonapse
                     f.head.localRotation = f.animPose;
                 f.yaw = 0f;
                 f.nod = 0f;
-                f.shakeYaw = f.shakeNod = f.screamW = 0f;
+                f.tilt = f.shakeYaw = f.shakeNod = f.screamW = 0f;
                 if (f.armsWritten && f.leftArm.Alive && f.rightArm.Alive && (f.evaBody == null || !f.evaBody.isRagdoll)) ResetArms(f);
                 f.listenNodT = -1f;
                 f.steadied = false;

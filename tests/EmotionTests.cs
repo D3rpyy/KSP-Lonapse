@@ -83,7 +83,7 @@ static class EmotionTests
 
         s = Run(new LidState(3), With(Emotion.Doubtful), 1f);
         LidPose left = s.Pose(0), right = s.Pose(1);
-        check(Math.Abs(left.up - right.up) > 0.3f, "emotions: doubt narrows one eye", Text(left) + ", " + Text(right));
+        check(Math.Abs(left.up - right.up) > 0.12f && Math.Min(left.up, right.up) > 0.3f, "emotions: doubt narrows both eyes and one of them more", Text(left) + ", " + Text(right));
         s = Run(new LidState(3), With(Emotion.Focused), 1f);
         check(Same(s.Pose(0), s.Pose(1)), "emotions: the other looks are the same for both eyes", null);
 

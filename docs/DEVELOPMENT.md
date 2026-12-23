@@ -387,7 +387,7 @@ once when the line starts, so a line made during the flight has one too.
 | happy | open, a little lid from above | happy |
 | excited | wide open, big pupils | happy |
 | relieved | one long blink, then soft | relieved |
-| doubtful | one eye narrow | nothing |
+| doubtful | both eyes narrow, one more than the other, and the head leans to one side | nothing |
 | focused | level lids a third down, few blinks | focused |
 | bored | heavy upper lids, slow blinks | nothing |
 | worried | outer corners far down, smaller pupils, fast blinks | worried |
