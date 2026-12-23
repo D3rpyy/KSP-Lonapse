@@ -494,8 +494,17 @@ The highest score is the main topic. The second one is drawn by score, with a be
 
 [FlightHistory.cs](../src/Flight/FlightHistory.cs) keeps the counts and bests, in the same save node as the log. The last flights stay in
 the list, and older ones only count in the history. A flight is compared with the ones before it, so a talk that plays again says the
-same. An older save gets a head start from KSP's `ProgressTracking` and the careers of the kerbals. That says if something happened and
-not how often. Without it nothing is called a first.
+same.
+
+An older save gets a head start from KSP's `ProgressTracking` and the careers of the kerbals. That says if something happened and not how
+often. These rules keep the talk true in such a save:
+
+- KSP misses things, like the flyby of a world where a ship landed. `Hinted` finds those, and then nobody calls it a first or old news.
+- Without progress, or when the kerbals did more than the progress knows, nothing is called a first.
+- A distance record has to beat the farthest world somebody was at, and a time record the age of the save at the head start. g is not
+  known at all, so that record waits for ten flights.
+- Crew that was already on the way gets the first part of the flight from KSP's own log of that kerbal. A probe has no such log. Without
+  anything to tell, Mission Control says that the notes start halfway (`late`).
 
 KSP says why a part broke before it dies for heat, g and pressure, and after it for a crash. The log handles both. Ships that nobody was
 flying are not watched, so the log only knows that they are gone.

@@ -54,16 +54,16 @@ namespace Lonapse
         public const double MaxAge = 21600;
         public const double ShortFlight = 300;                  // s
         /// <summary>From so many flights on, a flight is compared with the others and not with a fixed limit.</summary>
-        public const int Enough = 3;
+        public const int Enough = 3, EnoughOld = 10;
         public const double LongDays = 20, HardG = 6;           // only while there are fewer flights
         public const double RecordDays = 1, RecordG = 3;        // less than this is no record worth a word
 
         public const string Prefix = "center.";
         /// <summary>The triggers of Phrases/SpaceCenter, after the prefix.</summary>
         public static readonly string[] Topics = {
-            "open", "land_body", "orbit_body", "flyby", "orbit_home", "space", "land_home", "splash", "quiet", "short", "long", "g", "faint", "panic",
+            "open", "land_body", "orbit_body", "flyby", "orbit_home", "space", "land_home", "splash", "quiet", "late", "short", "long", "g", "faint", "panic",
             "part_lost", "dock", "eva_space", "eva_ground", "flag", "experiment", "close", "open_sad", "mate_lost", "close_sad", "lost",
-            "probe_open", "probe_land", "probe_orbit", "probe_flyby", "probe_space", "probe_splash", "probe_quiet", "probe_short", "probe_long", "probe_g",
+            "probe_open", "probe_land", "probe_orbit", "probe_flyby", "probe_space", "probe_splash", "probe_quiet", "probe_late", "probe_short", "probe_long", "probe_g",
             "probe_part_lost", "probe_dock", "probe_experiment", "probe_close", "probe_lost",
             "contract_done", "contract_funds", "contract_failed", "contract_cost",
             "open_first", "open_rough", "land_first", "land_crew", "land_self", "land_again", "orbit_first", "orbit_crew", "orbit_self", "orbit_again",
@@ -155,7 +155,8 @@ namespace Lonapse
                 Costs();
                 Sizes();
                 Plan();
-                if (!All.Exists(t => t.Kind != Sort.Daily)) Add(Sort.Daily, 20, null, job.Trips, "quiet");
+                // the log missed a part of it, so nobody can say that it was a quiet flight
+                if (!All.Exists(t => t.Kind != Sort.Daily)) Add(Sort.Daily, 20, null, job.Trips, job.Trips.Exists(t => t.joined) ? "late" : "quiet");
                 // two flights that look the same do not get the same talk
                 foreach (Topic t in All) t.Score *= 0.85 + 0.3 * rng.NextDouble();
                 All.Sort((a, b) => b.Score.CompareTo(a.Score));
@@ -180,11 +181,14 @@ namespace Lonapse
                 if (past.Sure)
                 {
                     double crew = past.Count(FlightHistory.Crew, what, body), probes = past.Count(FlightHistory.Probe, what, body);
-                    List<Trip> fresh = job.Probe ? new List<Trip>() : did.FindAll(t => past.Count(FlightHistory.Kerbal + t.key, what, body) < 1);
-                    if (crew + probes < 1) { news = News.Ever; factor = 3; }
-                    else if (!job.Probe && crew < 1) { news = News.Crew; factor = 2.4; }
+                    bool crewWas = crew >= 1 || past.Hinted(FlightHistory.Crew, what, body, world.Home), probeWas = probes >= 1 || past.Hinted(FlightHistory.Probe, what, body, world.Home);
+                    List<Trip> fresh = job.Probe ? new List<Trip>() : did.FindAll(t => past.Count(FlightHistory.Kerbal + t.key, what, body) < 1
+                                                                                   && !past.Hinted(FlightHistory.Kerbal + t.key, what, body, world.Home));
+                    if (!crewWas && !probeWas) { news = News.Ever; factor = 3; }
+                    else if (!job.Probe && !crewWas) { news = News.Crew; factor = 2.4; }
                     else if (fresh.Count > 0) { news = News.Self; factor = 1.6; did = fresh; }
-                    else if (job.Probe && probes < 1) factor = 1.4;     // a crew was there, and no probe yet
+                    else if (job.Probe && !probeWas) factor = 1.4;     // a crew was there, and no probe yet
+                    else if ((job.Probe ? probes : crew) < 1) factor = 0.8;     // they must have been there, but it is not written down
                     else { news = News.Again; factor = 1 / (1 + 0.35 * Math.Min(6, job.Probe ? probes : crew)); }
                 }
                 // over the home world a first kerbal is a first, a probe up there before does not change that
@@ -239,7 +243,7 @@ namespace Lonapse
                         if (m.kind == "land" && !job.Probe && !All.Exists(x => x.Ids[0] == "land_home")) Add(Sort.Daily, 10, null, job.Trips, "land_home");
                     }
                 Trip a = job.Trips[0];
-                if (!far && !a.joined && !deeds.Contains("space|") && a.end >= a.start && a.end - a.start <= ShortFlight) Add(Sort.Daily, 14, null, job.Trips, "short");
+                if (!far && !job.Trips.Exists(t => t.joined) && !deeds.Contains("space|") && a.end >= a.start && a.end - a.start <= ShortFlight) Add(Sort.Daily, 14, null, job.Trips, "short");
                 Trip moved = job.Probe ? null : job.Trips.Find(ChangedShip);
                 if (moved != null) Add(Sort.Plan, 32, null, new List<Trip> { moved }, "other_ship");
             }
@@ -306,7 +310,8 @@ namespace Lonapse
                     var tell = new List<Trip> { most };
                     double best = past.Best(who, id), mean = past.Mean(who, id);
                     string plain = id == "g" ? "g" : id == "time" ? "long" : null;
-                    if (past.Known(who, id) < Enough)
+                    // how hard the flights before the log were is not known, so in an older save a record takes more flights
+                    if (past.Known(who, id) < (id == "g" && past.Older(who) ? EnoughOld : Enough))
                     {
                         // too few flights to compare with
                         if (id == "g" && v >= HardG || id == "time" && v >= LongDays * day) Add(Sort.Size, 30, null, tell, plain);
@@ -336,6 +341,8 @@ namespace Lonapse
                     Add(Sort.Plan, best.state == "failed" ? 36 : best.state == "done" ? 32 : 27, null, job.Trips.FindAll(t => t.goals.Exists(g => g.id == best.id)),
                         best.state == "failed" ? "goal_failed" : best.state == "done" ? "goal_done" : "goal_part");
                 // a target nobody came near. That is a guess about the plan, so the lines only ask
+                // and with a part of the flight missing, they may have been there
+                if (job.Trips.Exists(t => t.joined)) return;
                 foreach (Trip t in job.Trips)
                 {
                     TripMoment m = t.moments.FindLast(x => x.kind == "aim");

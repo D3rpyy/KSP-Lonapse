@@ -25,10 +25,30 @@ namespace Lonapse
 
         double Get(string key) { double v; return values.TryGetValue(key, out v) ? v : 0; }
 
+        /// <summary>It was never written down, but something else says that it must have happened or may have. KSP misses things
+        /// too, like the flyby of a world where a ship landed. Then nobody says that it is a first, and also not that it is
+        /// old news.</summary>
+        public bool Hinted(string who, string what, string body, string home)
+        {
+            string start = Trip.Clean(who) + "|";
+            body = Trip.Clean(body); home = Trip.Clean(home);
+            foreach (KeyValuePair<string, double> v in values)
+            {
+                if (v.Value < 1 || !v.Key.StartsWith(start, StringComparison.Ordinal)) continue;
+                string[] k = v.Key.Split('|');
+                bool stood = k[1] == "land" || k[1] == "flag" || k[1] == "eva_ground", been = stood || k[1] == "orbit" || k[1] == "arrive";
+                bool away = been && k[2].Length > 0 && k[2] != home, up = away || k[1] == "orbit" || k[1] == "eva_space" || k[1] == "dock";
+                if (what == "space" ? up
+                    : what == "orbit" && body == home ? away || k[1] == "eva_space" || k[1] == "dock"
+                    : k[2] == body && (what == "arrive" ? been : (what == "land" || what == "orbit") && stood)) return true;
+            }
+            return false;
+        }
+
         /// <summary>On how many flights this happened.</summary>
         public double Count(string who, string what, string body) { return Get(Key(who, what, body)); }
         public double Flights(string who) { return Count(who, "flight", ""); }
-        public double Best(string who, string id) { return Get(Key(who, "best_" + id, "")); }
+        public double Best(string who, string id) { return Math.Max(Get(Key(who, "best_" + id, "")), Get(Key(who, "old_" + id, ""))); }
         /// <summary>How many flights are behind the best and the mean.</summary>
         public double Known(string who, string id) { return Get(Key(who, "n_" + id, "")); }
         public double Mean(string who, string id) { double n = Known(who, id); return n > 0 ? Get(Key(who, "sum_" + id, "")) / n : 0; }
@@ -39,6 +59,17 @@ namespace Lonapse
             string k = Key(who, what, body);
             if (Get(k) < 1) values[k] = 1;
         }
+
+        /// <summary>What flights from before this log may have done at most. A record has to be more than that.</summary>
+        public void SeedBest(string who, string id, double v)
+        {
+            if (!(v > 0) || double.IsInfinity(v)) return;
+            string k = Key(who, "old_" + id, "");
+            values[k] = Math.Max(Get(k), v);
+        }
+
+        /// <summary>Somebody flew in this save before the log started.</summary>
+        public bool Older(string who) { return Get(Key(who, "old_time", "")) > 0; }
 
         void Plus(string who, string what, string body) { string k = Key(who, what, body); values[k] = Get(k) + 1; }
 

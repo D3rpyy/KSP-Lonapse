@@ -180,6 +180,38 @@ static class DebriefTests
         string few2 = string.Join(" / ", score(new[] { hard }, known(new[] { onMun })).ToArray());
         check(!few2.Contains("record"), "history: no records after one flight", few2);
 
+        // a save that is older than the log: KSP says that they were on Duna and not how often, and it can miss the flyby
+        var vets = new FlightHistory { Started = true, Sure = true };
+        foreach (string who in new[] { FlightHistory.Crew, FlightHistory.Kerbal + "Jebediah Kerman" }) vets.Seed(who, "land", "Duna");
+        vets.SeedBest(FlightHistory.Crew, "time", 9000000); vets.SeedBest(FlightHistory.Crew, "far", 4e10);
+        Func<Trip, FlightHistory, string> says = (t, h) => string.Join(" / ", score(new[] { t }, h).ToArray());
+        Func<string, string[], Trip> flew = (n, m) => T(n, "old", TripEnd.Recovered, 9000, m);
+        string was = says(flew("Jebediah Kerman", new[] { "space Kerbin", "orbit Kerbin", "arrive Duna", "orbit Duna", "land Duna", "land Kerbin" }), vets);
+        check(was.Contains("land_again") && !was.Contains("first") && !was.Contains("self"), "older save: another landing on Duna is no first", was);
+        was = says(flew("Jebediah Kerman", new[] { "space Kerbin", "arrive Duna", "land Kerbin" }), vets);
+        check(was.Contains("flyby Duna") && !was.Contains("new:"), "older save: who landed somewhere also flew by", was);
+        was = says(flew("Jebediah Kerman", new[] { "space Kerbin", "orbit Kerbin", "land Kerbin" }), vets);
+        check(was.Contains("orbit_home") && !was.Contains("new:"), "older save: who was on Duna was in orbit before", was);
+        was = says(flew("Valentina Kerman", new[] { "space Kerbin", "arrive Duna", "orbit Duna", "land Duna", "land Kerbin" }), vets);
+        check(was.Contains("land_self") && !was.Contains("first") && !was.Contains("land_crew"), "older save: a kerbal who never went still has a first time", was);
+        was = says(flew("Jebediah Kerman", new[] { "arrive Ike", "land Ike" }), vets);
+        check(was.Contains("land_first"), "older save: a new world is still a first", was);
+        foreach (Trip t in Enumerable.Range(0, 4).Select(i => T("Jebediah Kerman", "h" + i, TripEnd.Recovered, 100 + i, "space Kerbin", "land Kerbin"))) { t.Max("far", 100000); t.Max("max_g", 4); vets.Add(new List<Trip> { t }); }
+        Trip toMun = flew("Jebediah Kerman", new[] { "arrive Mun", "land Mun" }); toMun.start = toMun.end - 30 * 21600; toMun.Max("far", 1.2e7); toMun.Max("max_g", 9);
+        was = says(toMun, vets);
+        check(!was.Contains("record"), "older save: a trip to the Mun is no record for who was on Duna", was);
+        Trip eeloo = flew("Jebediah Kerman", new[] { "arrive Eeloo" }); eeloo.start = eeloo.end - 1e7; eeloo.Max("far", 1.2e11);
+        was = says(eeloo, vets);
+        check(was.Contains("far_record") && was.Contains("long_record"), "older save: farther and longer than anything before is a record", was);
+
+        // they were on the way when the log started
+        Trip half = new Trip { key = "Jebediah Kerman", name = "Jebediah Kerman", ship = "Old Ship", group = "u", how = TripEnd.Recovered, start = 8000, end = 9000, joined = true };
+        half.Note(8900, "land", "Kerbin", true); half.Note(8100, "aim", "Duna", false);
+        was = says(half, vets);
+        check(was.Contains("late") && !was.Contains("quiet") && !was.Contains("short") && !was.Contains("aim_missed"), "older save: half a flight is not called quiet", was);
+        half.Before("land", "Ike"); half.Before("land", "Ike");
+        check(half.Num("land") == 2 && half.Has("land", "Ike") == true && says(half, vets).Contains("land_first or land_body Ike"), "older save: KSP's own log fills in where they were", says(half, vets));
+
         // moons of moons, a second star and a home with another name
         var modded = new DebriefWorld { Home = "Earth", Day = 86400 }; modded.Stars.Add("the Sun"); modded.Stars.Add("Proxima");
         Trip deep = T("Jebediah Kerman", "q", TripEnd.Recovered, 9000, "space Earth", "arrive the Sun", "arrive Proxima", "orbit Proxima", "arrive Slate", "orbit Slate", "arrive Pebble", "land Pebble", "land Earth");

@@ -77,6 +77,18 @@ namespace Lonapse
             moments.Add(new TripMoment { ut = ut, kind = kind, detail = detail, body = body, phase = phase, crew = crew });
         }
 
+        /// <summary>Something from before the log saw this flight, out of KSP's own log of the kerbal. When and where in the
+        /// flight it was is not known.</summary>
+        public void Before(string kind, string where)
+        {
+            string b = body, p = phase;
+            where = kind == "flag" || kind == "land" || kind == "orbit" || kind == "arrive" ? where : "";
+            if (Has(kind, Clean(where))) return;
+            body = Clean(where); phase = "";
+            Note(start, kind, where, false);
+            body = b; phase = p;
+        }
+
         /// <summary>KSP says why a part broke after the part is gone, so the reason is filled in later. An older loss without
         /// a reason keeps it that way.</summary>
         public void Explain(double ut, string kind, string reason)

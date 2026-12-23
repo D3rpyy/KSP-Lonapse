@@ -153,6 +153,7 @@ namespace Lonapse
                 bool late = v.missionTime > LateJoin;
                 t = b.Begin(key, name, probe, ship, late ? ut : ut - Math.Max(0, v.missionTime), late);
                 if (t == null) return;
+                if (late && !probe) Before(t, key);
                 if (!late && !v.isEVA) t.from = Trip.Clean(ship);
                 Log.Info("Flight log: trip started, " + t.Describe(ut));
             }
@@ -160,6 +161,21 @@ namespace Lonapse
             if (!v.isEVA && t.ship != Trip.Clean(ship)) { t.ship = Trip.Clean(ship); t.Note(ut, "ship", ship, false); }
             if (probe && host.probeVoice != null) t.voice = host.probeVoice.Name ?? "";
             riders.Add(t);
+        }
+
+        /// <summary>This kerbal was already on the way when the log started, like after an update of Lonapse. KSP knows where
+        /// they were on this flight. For a probe there is nothing like it.</summary>
+        static void Before(Trip t, string key)
+        {
+            Game g = HighLogic.CurrentGame;
+            ProtoCrewMember pcm = g != null && g.CrewRoster != null ? g.CrewRoster[key] : null;
+            CelestialBody home = FlightGlobals.GetHomeBody();
+            foreach (KeyValuePair<string, CelestialBody> e in FlightLogModule.Entries(pcm != null ? pcm.flightLog : null))
+            {
+                // the ground at home is where every flight begins
+                if (ReferenceEquals(e.Value, home) && e.Key != "orbit") continue;
+                t.Before(e.Key, Names.OfBody(e.Value));
+            }
         }
 
         /// <summary>The world the player picked as a target, or where a maneuver goes. It is a guess about the plan, so the

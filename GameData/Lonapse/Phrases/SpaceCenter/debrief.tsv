@@ -868,3 +868,21 @@ sc_flyby_crew_01_2	sc_flyby_crew_01_2	sc_flyby_crew_01	2	kerbal_a	center.flyby_c
 sc_flyby_crew_01_2__v02	sc_flyby_crew_01_2	sc_flyby_crew_01	2	kerbal_a	center.flyby_crew	auto				0	¿Puedo verlo otra vez?	Can I see it again?	calm	chatter	both	any	any	any	any	any	any						
 sc_flyby_crew_02_1	sc_flyby_crew_02_1	sc_flyby_crew_02	1	mission_control	center.flyby_crew	auto				0	{body} tuvo por fin visita con ojos.	{body} finally had a visitor with eyes.	calm	chatter	both	any	any	any	any	any	any						
 sc_flyby_crew_02_2	sc_flyby_crew_02_2	sc_flyby_crew_02	2	kerbal_a	center.flyby_crew	auto				0	Los tuve abiertos todo el rato.	I kept them open the whole time.	calm	chatter	both	any	any	any	any	any	any						
+# late																											
+sc_late_01_1	sc_late_01_1	sc_late_01	1	mission_control	center.late	auto				0	Mis notas de este vuelo empiezan a la mitad. ¿Qué me perdí?	My notes on this flight start halfway. What did I miss?	calm	chatter	both	any	any	any	any	any	any						
+sc_late_01_2	sc_late_01_2	sc_late_01	2	kerbal_a	center.late	auto				0	La parte buena.	The good part.	calm	chatter	both	any	any	any	any	any	any						
+sc_late_01_2__v02	sc_late_01_2	sc_late_01	2	kerbal_a	center.late	auto				0	La mitad de los gritos.	Half of the screaming.	calm	chatter	both	any	any	any	any	any	any						
+sc_late_02_1	sc_late_02_1	sc_late_02	1	mission_control	center.late	auto				0	Ya estabas ahí arriba cuando abrí este cuaderno, {kerbal}.	You were already up there when I opened this notebook, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_late_02_2	sc_late_02_2	sc_late_02	2	kerbal_a	center.late	auto				0	Yo no esperé al cuaderno.	I didn't wait for the notebook.	calm	chatter	both	any	any	any	any	any	any						
+sc_late_02_2__v02	sc_late_02_2	sc_late_02	2	kerbal_a	center.late	auto				0	Entonces empiezo por el final.	Then I'll start at the end.	calm	chatter	both	any	any	any	any	any	any						
+sc_late_03_1	sc_late_03_1	sc_late_03	1	mission_control	center.late	auto				0	Me falta el principio de este vuelo. ¿Me ayudas?	I'm missing the start of this flight. Can you help?	calm	chatter	both	any	any	any	any	any	any						
+sc_late_03_2	sc_late_03_2	sc_late_03	2	kerbal_a	center.late	auto				0	Hubo mucho ruido. Luego nada.	It was very loud. Then it wasn't.	calm	chatter	both	any	any	any	any	any	any						
+sc_late_03_2__v02	sc_late_03_2	sc_late_03	2	kerbal_a	center.late	auto				0	Había una cuenta atrás. Creo.	There was a countdown. I think.	calm	chatter	both	any	any	any	any	any	any						
+sc_late_04_1	sc_late_04_1	sc_late_04	1	mission_control	center.late	auto			crew>=2	0	El registro no tiene vuestro despegue. ¿Quién se acuerda?	The log doesn't have your launch. Who remembers it?	calm	chatter	both	any	any	any	any	any	any						
+sc_late_04_2	sc_late_04_2	sc_late_04	2	kerbal_a	center.late	auto				0	{other} se acuerda de todo.	{other} remembers everything.	calm	chatter	both	any	any	any	any	any	any						
+sc_late_04_3	sc_late_04_3	sc_late_04	3	kerbal_b	center.late	auto				0	No me acuerdo de nada.	I remember nothing.	calm	chatter	both	any	any	any	any	any	any						
+# probe_late																											
+sc_probe_late_01_1	sc_probe_late_01_1	sc_probe_late_01	1	mission_control	center.probe_late	auto				0	Sonda, mis notas empiezan a la mitad de tu vuelo.	Probe, my notes start halfway through your flight.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_late_01_2	sc_probe_late_01_2	sc_probe_late_01	2	probe	center.probe_late	auto				0		[beeps the first half]	calm	chatter	both	any	any	any	any	any	any	happy					
+sc_probe_late_02_1	sc_probe_late_02_1	sc_probe_late_02	1	mission_control	center.probe_late	auto				0	Ya volabas cuando abrí este cuaderno, sonda.	You were already flying when I opened this notebook, probe.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_late_02_2	sc_probe_late_02_2	sc_probe_late_02	2	probe	center.probe_late	auto				0		[beeps a long story]	calm	chatter	both	any	any	any	any	any	any	happy					
