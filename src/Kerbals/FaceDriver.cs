@@ -91,7 +91,7 @@ namespace Lonapse
             public LidState lid;
             public bool lidsMissing;           // this model has no stock eyes
             public bool outCold, wasTalking;
-            public float stupidity, lidYaw;
+            public float stupidity, lidYaw, glare;
             // head
             public Face lookAt;                // face to turn toward this frame, null = straight
             public float lookScale;            // 1 listener, GlanceScale speaker
@@ -585,7 +585,40 @@ namespace Lonapse
         // ---- eyelids ----
 
         private const float LidTestStep = 2.5f;   // s per pose
-        private static readonly string[] LidTests = { "blinks", "high G", "impact", "fall", "gasp", "whimper", "mourning", "passed out" };
+        private static readonly string[] LidTests = { "blinks", "smile", "worried", "high G", "impact", "fall", "gasp", "whimper",
+                                                      "good news", "relief", "sun in the eyes", "startled", "bad news", "mourning", "drowsy", "passed out" };
+        private static readonly EyeReaction[] LidTestReactions = { EyeReaction.Joy, EyeReaction.Relief, EyeReaction.Glare, EyeReaction.Startle, EyeReaction.Grief };
+        private int lidTestStep = -1;
+        private readonly Dictionary<VoiceChannel, string> heardLines = new Dictionary<VoiceChannel, string>();
+
+        /// <summary>Something happened: the eyes of everybody aboard the active vessel react. Works without a voice line.</summary>
+        public void React(EyeReaction r)
+        {
+            if (r == EyeReaction.None || !lidsOn) return;
+            Vessel v = FlightGlobals.ActiveVessel;
+            foreach (Face f in faces.Values)
+                if (f.lid != null && f.vessel != null && ReferenceEquals(f.vessel, v)) f.lid.React(r);
+        }
+
+        /// <summary>The crew reacts to a line when it starts to play, also to one from Mission Control.</summary>
+        private void HearLine(VoiceChannel c)
+        {
+            if (c == null) return;
+            string key = c.src != null && c.Busy ? c.phraseKey : null, old;
+            heardLines.TryGetValue(c, out old);
+            if (key == old) return;
+            heardLines[c] = key;
+            PhraseEntry e = string.IsNullOrEmpty(key) || PhraseClips.table == null ? null : PhraseClips.table.Get(key);
+            if (e != null) React(EyeReactions.For(e.Event));
+        }
+
+        /// <summary>How much a kerbal outside looks into the sun, 0..1. Inside a ship nobody knows where the windows are.</summary>
+        private float SunGlare(Face f)
+        {
+            if (!f.eva || f.vessel == null || !f.vessel.directSunlight || Planetarium.fetch == null || Planetarium.fetch.Sun == null) return 0f;
+            Vector3 sun = ((Vector3)(Planetarium.fetch.Sun.position - f.vessel.GetWorldPos3D())).normalized;
+            return LidState.Smooth((Vector3.Dot(ForwardWorld(f, activeTuning), sun) - 0.6f) / 0.3f);
+        }
 
         private void TickLids()
         {
@@ -597,7 +630,15 @@ namespace Lonapse
             lastImpulse = impulse;
             bool sync = now >= lidSyncAt;
             if (sync) lidSyncAt = now + 1f;
+            if (lidsOn)
+            {
+                for (int k = 0; k < host.crew.Length; k++) HearLine(host.crew[k]);
+                HearLine(host.calloutCh);
+                HearLine(host.control);
+            }
             int test = now < lidTestUntil ? Math.Min((int)((now - lidTestStart) / LidTestStep), LidTests.Length - 1) : -1;
+            bool newTest = test >= 0 && test != lidTestStep;
+            lidTestStep = test;
             if (test >= 0) lidTestName = LidTests[test];
             bool somber = host.director != null && host.director.Somber;
             foreach (Face f in faces.Values)
@@ -612,22 +653,31 @@ namespace Lonapse
                     f.lids = Eyelids.Build(f.root, f.kerbal, out why);
                     if (f.lids == null) { f.lidsMissing = true; Log.Info("Eyelids: none for " + f.name + ", " + why); continue; }
                     if (f.lid == null) f.lid = new LidState((int)StableHash.Hash(f.name, 31));
+                    f.glare = 0f;
                 }
-                else if (sync) f.lids.Sync();
+                else if (sync) { f.lids.Sync(); f.glare = SunGlare(f); }
 
                 bool aboard = !f.eva && ReferenceEquals(f.vessel, FlightGlobals.ActiveVessel);   // the G force is only known there
                 bool talking = f.speaking || f.listening;
+                // the mood the face shows, so the eyes and the mouth say the same
+                float stock = f.kes != null ? exprSign * f.kes.expression : 0f;
                 LidInput i = new LidInput
                 {
                     outCold = f.outCold, scream = f.scream, screamW = f.screamW, gStrain = aboard && host.stress != null ? host.stress.gStrain : 0f,
+                    mood = FaceMath.FaceMood(f.moodTarget, FaceMath.Smooth01(f.moodW), stock, f.faceStress, f.tenseAt, f.panicAt),
                     stress = f.faceStress, tenseAt = f.tenseAt, panicAt = f.panicAt, badass = f.badass, somber = somber, stupidity = f.stupidity,
-                    flinch = aboard && jolt, cue = (f.wasTalking && !talking) || Math.Abs(f.yawTarget - f.lidYaw) > 8f, rest = activeTuning.lidRest
+                    flinch = aboard && jolt, cue = (f.wasTalking && !talking) || Math.Abs(f.yawTarget - f.lidYaw) > 8f, busy = talking,
+                    glare = f.glare, rest = activeTuning.lidCalm
                 };
                 f.wasTalking = talking;
                 f.lidYaw = f.yawTarget;
-                if (test >= 0) i = LidTest(test, i.rest);
+                if (test >= 0)
+                {
+                    i = LidTest(test, i.rest);
+                    if (newTest && test >= 8 && test < 8 + LidTestReactions.Length) f.lid.React(LidTestReactions[test - 8]);
+                }
                 f.lid.Update(i, dt);
-                if (f.lids.Apply(f.lid, lidForce) && f.kerbal != null && activeTuning.portraitRefresh > 0.5f && host.portraits != null)
+                if (f.lids.Apply(f.lid, lidForce, host.settings.eyelashes) && f.kerbal != null && activeTuning.portraitRefresh > 0.5f && host.portraits != null)
                     host.portraits.Request(f.kerbal);
             }
         }
@@ -638,13 +688,16 @@ namespace Lonapse
             switch (n)
             {
                 case 0: i.cue = true; break;
-                case 1: i.gStrain = 1f; break;
-                case 2: i.scream = Scream.Impact; break;
-                case 3: i.scream = Scream.Fall; break;
-                case 4: i.scream = Scream.Gasp; break;
-                case 5: i.scream = Scream.Whimper; break;
-                case 6: i.somber = true; break;
-                case 7: i.outCold = true; break;
+                case 1: i.mood = 1f; break;
+                case 2: i.mood = -1f; break;
+                case 3: i.gStrain = 1f; break;
+                case 4: i.scream = Scream.Impact; break;
+                case 5: i.scream = Scream.Fall; break;
+                case 6: i.scream = Scream.Gasp; break;
+                case 7: i.scream = Scream.Whimper; break;
+                case 13: i.somber = true; break;
+                case 14: i.drowsy = true; break;
+                case 15: i.outCold = true; break;
             }
             return i;
         }

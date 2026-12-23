@@ -1,49 +1,130 @@
-// Where the eyelids of a kerbal are: screams, passing out, high G, sorrow and normal blinks.
+// What the eyes of a kerbal do: screams, passing out, high G, sorrow, the mood of the face, news and normal blinks.
 // Pure maths, so the offline tests can check it. Eyelids puts it on the model and FaceDriver feeds it.
 using System;
 
 namespace Lonapse
 {
+    /// <summary>A short reaction of the eyes to something that happened. The later one wins over the earlier one.</summary>
+    public enum EyeReaction { None, Joy, Relief, Glare, Startle, Grief }
+
+    /// <summary>0 is open, 1 is shut. slant 1 is stern, with the inner corners down, and -1 is sad or worried.</summary>
+    public struct LidPose
+    {
+        public float up, low, slant;
+        public LidPose(float up, float low, float slant) { this.up = up; this.low = low; this.slant = slant; }
+
+        public LidPose To(LidPose p, float w)
+        {
+            return new LidPose(up + (p.up - up) * w, low + (p.low - low) * w, slant + (p.slant - slant) * w);
+        }
+    }
+
     public struct LidInput
     {
         public bool outCold;            // passed out from the G force, or comatose
         public Scream scream;
         public float screamW;           // 0..1, how much of the scream shows on the face
         public float gStrain;           // 0..1
+        public float mood;              // -1 fear .. 1 grin, the same mood the face shows
         public float stress, tenseAt, panicAt;
         public bool badass, somber;
         public float stupidity;
         public bool flinch;             // a sudden jolt this frame
         public bool cue;                // a moment to blink: a line ended or the head starts to turn
-        public float rest;              // 0..1, how far the lids hang in a calm face. 0 is the stock look
+        public bool drowsy;             // for the test in the Debug tab: drowsy right away
+        public bool busy;               // talking or listening, that keeps a kerbal awake
+        public float glare;             // 0..1, the sun in the face
+        public float rest;              // 0..1, how far the lids hang in a calm face
     }
 
-    /// <summary>The lids of one kerbal. 0 is open and out of sight, 1 is shut.</summary>
+    public static class EyeReactions
+    {
+        public const float DelayMax = 0.35f;    // s, so a crew does not react like one kerbal
+        public const float Again = 8f;          // s before the same reaction can come again
+
+        /// <summary>The reaction to a game event or to the event of a line. None for everything that is no news.</summary>
+        public static EyeReaction For(string ev)
+        {
+            switch (ev)
+            {
+                case "part_lost": case "crash": case "probe_crash": case "power_low": case "engine_out":
+                    return EyeReaction.Startle;
+                case "crew_lost": case "vessel_lost":
+                    return EyeReaction.Grief;
+                case "science": case "soi_enter": case "contract_done": case "land_party": case "dock_good":
+                    return EyeReaction.Joy;
+                case "relief": case "scare_over": case "touchdown": case "land_done": case "land_slope_done": case "land_late_done":
+                case "signal_back": case "power_ok": case "burn_done":
+                    return EyeReaction.Relief;
+                case "sunrise":
+                    return EyeReaction.Glare;
+            }
+            return EyeReaction.None;
+        }
+
+        public static float Length(EyeReaction r)
+        {
+            switch (r)
+            {
+                case EyeReaction.Startle: return 1.4f;
+                case EyeReaction.Relief: return 2.2f;
+                case EyeReaction.Joy: return 2.6f;
+                case EyeReaction.Grief: return 3.6f;
+                case EyeReaction.Glare: return 4f;
+            }
+            return 0f;
+        }
+
+        /// <summary>The pose t seconds into the reaction, and how much of it counts.</summary>
+        public static LidPose Pose(EyeReaction r, float t, out float w)
+        {
+            float len = Length(r);
+            w = len <= 0f ? 0f : LidState.Smooth(t / 0.2f) * LidState.Smooth((len - t) / 0.6f);
+            switch (r)
+            {
+                case EyeReaction.Startle: return new LidPose(0f, 0f, -0.25f);
+                case EyeReaction.Relief: return t < 1f ? new LidPose(1f, 1f, 0f) : new LidPose(0.2f, 0.3f, -0.1f);    // a long blink
+                case EyeReaction.Joy: return new LidPose(0.15f, 0.45f, 0.05f);
+                case EyeReaction.Grief: return t < 2f ? new LidPose(1f, 1f, -0.4f) : new LidPose(0.5f, 0.15f, -0.9f);
+            }
+            return Glare;
+        }
+
+        public static readonly LidPose Glare = new LidPose(0.5f, 0.68f, 0.35f);
+    }
+
+    /// <summary>The lids of one kerbal.</summary>
     public sealed class LidState
     {
-        // degrees around the side axis of the eye. Both edges end up below the middle, where the lids meet
-        public const float OpenUp = -80f, OpenLow = 80f, ShutUp = 22f, ShutLow = 18f;
-        /// <summary>Squeezed: the lower lid comes up too. That is why low can go over 1.</summary>
-        public const float SqueezeUp = 0.89f, SqueezeLow = 1.21f;
         public const float CloseTime = 0.07f, HoldTime = 0.04f, OpenTime = 0.12f;
         public const float BlinkTime = CloseTime + HoldTime + OpenTime;
         const float MinGap = 2.5f, MaxGap = 6.5f, LagTime = 0.07f;
+        /// <summary>Seconds of nothing happening before somebody gets drowsy, and how long the lids take to come down.</summary>
+        public const float DrowsyAfter = 240f, DrowsyTime = 90f;
+
+        static readonly LidPose Shut = new LidPose(1f, 1f, 0f);
 
         readonly Random rng;
-        float up, low;                  // the pose without the blink
+        readonly float patience;        // some get drowsy sooner than others
+        LidPose pose;                   // without the blink
         float blinkT = -1f, nextIn, sinceBlink = 10f;
-        float lag;
-        bool again;
+        float lag, quiet;
+        bool again, wasOut;
         Scream last;
-        bool wasOut;
+        EyeReaction react;
+        float reactT, sinceReact = 1000f;
+        EyeReaction lastReact;
 
         public LidState(int seed)
         {
             rng = new Random(seed);
             nextIn = 0.5f + (float)rng.NextDouble() * MaxGap;
+            patience = 0.8f + (float)rng.NextDouble() * 0.9f;
         }
 
         public bool Blinking { get { return blinkT >= 0f; } }
+        public EyeReaction Reaction { get { return react; } }
+        public float Drowsy { get { return Smooth((quiet - DrowsyAfter * patience) / DrowsyTime); } }
 
         public void Blink()
         {
@@ -52,16 +133,39 @@ namespace Lonapse
             sinceBlink = 0f;
         }
 
+        /// <summary>Something happened. A weaker reaction does not cut off a stronger one.</summary>
+        public void React(EyeReaction r)
+        {
+            if (r == EyeReaction.None || (react != EyeReaction.None && r <= react)) return;
+            if (r == lastReact && sinceReact < EyeReactions.Again) return;
+            react = lastReact = r;
+            sinceReact = 0f;
+            reactT = -(float)rng.NextDouble() * (r == EyeReaction.Startle ? 0.1f : EyeReactions.DelayMax);
+            quiet = 0f;
+            if (r == EyeReaction.Startle) Blink();
+        }
+
         public void Update(LidInput i, float dt)
         {
             if (float.IsNaN(dt) || dt <= 0f) return;
-            float tu, tl;
-            Target(i, out tu, out tl);
-            float speed = i.outCold ? 4f : wasOut ? 3f : i.scream != Scream.None ? 25f : 10f;
-            up = Follow(up, tu, dt, speed);
-            low = Follow(low, tl, dt, speed);
-            if (!i.outCold && Math.Abs(up - tu) < 0.05f) wasOut = false;
+            sinceReact += dt;
+            if (react != EyeReaction.None && (reactT += dt) >= EyeReactions.Length(react)) react = EyeReaction.None;
+
+            // nothing to do for minutes: the lids come down. Any news, talk or jolt wakes them up again
+            if (i.busy || i.flinch || i.outCold || i.somber || i.scream != Scream.None || !(i.stress < 0.12f) || i.gStrain > 0.05f)
+            {
+                if (Drowsy > 0.3f) Blink();
+                quiet = 0f;
+            }
+            else quiet = i.drowsy ? Math.Max(quiet, (DrowsyAfter + DrowsyTime) * 1.7f) : quiet + dt;
+
+            LidPose to = Target(i, react, reactT, Drowsy);
+            float speed = i.outCold ? 4f : wasOut ? 3f : i.scream != Scream.None ? 25f : react == EyeReaction.Startle ? 20f : 10f;
+            pose.up = Follow(pose.up, to.up, dt, speed);
+            pose.low = Follow(pose.low, to.low, dt, speed);
+            pose.slant = Follow(pose.slant, to.slant, dt, speed);
             if (i.outCold) wasOut = true;
+            else if (Math.Abs(pose.up - to.up) < 0.05f) wasOut = false;
 
             bool held = i.outCold || (ScreamPose.IsScream(i.scream) && i.screamW > 0.3f);
             sinceBlink += dt;
@@ -79,12 +183,15 @@ namespace Lonapse
                 }
                 if (blinkT >= 0f)
                 {
-                    blinkT += dt;
+                    blinkT += dt / BlinkSlow(i);
                     if (blinkT >= BlinkTime + lag) { blinkT = -1f; nextIn = again ? 0.1f : Gap(i); }
                 }
             }
             last = i.scream;
         }
+
+        /// <summary>A sad or drowsy kerbal blinks slowly.</summary>
+        float BlinkSlow(LidInput i) { return 1f + (i.somber ? 0.6f : 0f) + 2f * Drowsy; }
 
         /// <summary>Seconds to the next blink. Fear makes it faster and sorrow slower.</summary>
         float Gap(LidInput i)
@@ -101,36 +208,52 @@ namespace Lonapse
             return Clamp01((i.stress - i.tenseAt) / span);
         }
 
-        /// <summary>The pose the lids go to. Passing out wins, then the scream. The rest takes the more closed one.</summary>
-        public static void Target(LidInput i, out float up, out float low)
+        /// <summary>
+        /// The pose the lids go to. Passing out wins, then a scream, then high G, then a reaction, and last the mood,
+        /// the sorrow and the character of the kerbal.
+        /// </summary>
+        public static LidPose Target(LidInput i, EyeReaction react, float reactT, float drowsy)
         {
-            if (i.outCold) { up = low = 1f; return; }
-            // fear opens the eyes, so there the resting lids disappear
-            float rest = Clamp01(i.rest) * (i.badass ? 1.4f : 1f) * (1f - Fear(i));
-            up = Math.Min(0.7f, 0.6f * rest);
-            low = 0.25f * Clamp01(rest);
-            if (i.somber) { up = Math.Max(up, 0.45f); low = Math.Max(low, 0.1f); }
-            float g = Clamp01(i.gStrain);
-            up = Math.Max(up, 0.76f * g);
-            low = Math.Max(low, 0.82f * g);
+            if (i.outCold) return Shut;
+            float fear = Fear(i), mood = float.IsNaN(i.mood) ? 0f : Math.Max(-1f, Math.Min(1f, i.mood));
 
-            float w = Clamp01(i.screamW), su, sl;
-            if (i.scream == Scream.None || w <= 0f) return;
+            // calm: a little lid above the eye. Fear takes it away, so wide open eyes can be seen
+            LidPose p = new LidPose(0.6f * Clamp01(i.rest), 0.15f * Clamp01(i.rest), 0f);
+            if (i.badass) p = new LidPose(p.up + 0.16f, p.low + 0.14f, 0.3f);
+            if (mood > 0f) p = p.To(new LidPose(p.up, 0.42f, p.slant), mood * (1f - fear));   // smiling eyes
+            else if (mood < 0f) p.slant += (-0.55f - p.slant) * -mood;                          // worried
+            p.up *= 1f - fear;
+            p.low *= 1f - fear;
+            p = p.To(new LidPose(0.5f, 0.12f, p.slant), Clamp01(drowsy));
+            if (i.somber) p = p.To(new LidPose(Math.Max(p.up, 0.42f), Math.Max(p.low, 0.08f), -0.85f), 0.9f);
+            p = p.To(EyeReactions.Glare, Clamp01(i.glare) * (1f - fear));
+
+            if (react != EyeReaction.None && reactT > 0f)
+            {
+                float rw;
+                LidPose r = EyeReactions.Pose(react, reactT, out rw);
+                p = p.To(r, rw);
+            }
+            p = p.To(new LidPose(0.68f, 0.75f, 0.9f), Clamp01(i.gStrain));
+
+            LidPose s;
             switch (i.scream)
             {
-                case Scream.Impact: su = SqueezeUp; sl = SqueezeLow; break;
-                case Scream.Whimper: su = 0.62f; sl = 0.5f; break;
-                default: su = sl = 0f; break;   // wide open
+                case Scream.None: return p;
+                case Scream.Impact: s = new LidPose(0.8f, 1.25f, 0.5f); break;      // squeezed: the lower lid comes up too
+                case Scream.Whimper: s = new LidPose(0.55f, 0.45f, -0.9f); break;
+                case Scream.Gasp: s = new LidPose(0f, 0f, -0.2f); break;
+                default: s = new LidPose(0f, 0f, -0.35f); break;                    // wide open
             }
-            up += (su - up) * w;
-            low += (sl - low) * w;
+            return p.To(s, Clamp01(i.screamW));
         }
 
-        /// <summary>Closure with the blink on top. eye 1 lags a little behind with a kerbal who is not the brightest.</summary>
-        public float Up(int eye) { return Math.Max(up, Curve(eye)); }
-        public float Low(int eye) { return Math.Max(low, Curve(eye)); }
-
-        float Curve(int eye) { return blinkT < 0f ? 0f : BlinkCurve(blinkT - (eye == 1 ? lag : 0f)); }
+        /// <summary>The pose with the blink on top. eye 1 lags a little behind with a kerbal who is not the brightest.</summary>
+        public LidPose Pose(int eye)
+        {
+            float b = blinkT < 0f ? 0f : BlinkCurve(blinkT - (eye == 1 ? lag : 0f));
+            return new LidPose(Math.Max(pose.up, b), Math.Max(pose.low, b), pose.slant);
+        }
 
         public static float BlinkCurve(float t)
         {
@@ -140,16 +263,13 @@ namespace Lonapse
             return t < HoldTime ? 1f : 1f - Smooth((t - HoldTime) / OpenTime);
         }
 
-        public static float UpAngle(float closed) { return OpenUp + (ShutUp - OpenUp) * closed; }
-        public static float LowAngle(float closed) { return OpenLow + (ShutLow - OpenLow) * closed; }
-
         static float Follow(float v, float to, float dt, float speed)
         {
             v += (to - v) * (1f - (float)Math.Exp(-dt * speed));
             return Math.Abs(v - to) < 0.002f ? to : v;
         }
 
-        static float Smooth(float x) { x = Clamp01(x); return x * x * (3f - 2f * x); }
+        internal static float Smooth(float x) { x = Clamp01(x); return x * x * (3f - 2f * x); }
         static float Clamp01(float x) { return !(x > 0f) ? 0f : x > 1f ? 1f : x; }
     }
 }

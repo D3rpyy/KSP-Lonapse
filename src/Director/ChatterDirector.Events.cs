@@ -259,6 +259,8 @@ namespace Lonapse
         public bool PlayEvent(EventRequest r)
         {
             if (string.IsNullOrEmpty(r.ev)) return false;
+            // the eyes react now, the line may have to wait
+            if (host.face != null) host.face.React(EyeReactions.For(r.ev));
             r.maxAge = EventWatchers.MaxAgeFor(r.ev, r.maxAge, Tu.eventMaxAge); // science 600 s, soi 120 s at most
             // the vessel is gone and the gate closed: only the final call can play it (UpdateClosedGate)
             if (r.ev == EventWatchers.VesselLost) return EventEnabled(r.ev) && AddPending(r, "the vessel is gone");

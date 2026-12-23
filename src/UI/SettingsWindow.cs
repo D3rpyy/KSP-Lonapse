@@ -685,7 +685,8 @@ namespace Lonapse
             s.faceExpressions = Toggle(s.faceExpressions, "Facial expressions");
             s.headTurn = Toggle(s.headTurn, "Turn to the speaker");
             s.armFlail = Toggle(s.armFlail, "Flail the arms while screaming");
-            s.eyelids = Toggle(s.eyelids, "Eyelids");
+            s.eyelids = Toggle(s.eyelids, "Eyelids: blinks and reactions of the eyes");
+            if (s.eyelids) s.eyelashes = Toggle(s.eyelashes, "Eyelashes");
 
             Header("EVA");
             s.evaRadio = Toggle(s.evaRadio, "Suit radio");
@@ -1431,8 +1432,8 @@ namespace Lonapse
             // --- eyelids ---
             Header("Eyelids");
             GUILayout.Label(host.face != null ? host.face.LidStatus : "no face driver");
-            if (GUILayout.Button("Test every pose (20 s)") && host.face != null) host.face.TestLids();
-            tu.lidRest = Mathf.Round(Slider("Resting lids", tu.lidRest, 0f, 1f, "0.00") * 20f) / 20f;
+            if (GUILayout.Button("Test every pose (40 s)") && host.face != null) host.face.TestLids();
+            tu.lidCalm = Mathf.Round(Slider("Resting lids", tu.lidCalm, 0f, 1f, "0.00") * 20f) / 20f;
             if (host.face != null)
             {
                 bool hold = GUILayout.Toggle(host.face.lidForce >= 0f, "Hold the lids at a fixed position");

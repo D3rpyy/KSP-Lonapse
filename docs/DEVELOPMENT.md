@@ -347,12 +347,33 @@ Nearby suit-to-suit and ship-to-ship conversations use only the normal conversat
 
 ## Eyelids
 
-[Eyelids.cs](../src/Kerbals/Eyelids.cs) puts two half shells around each eye, with the skin of the head. The stock eyes are not
-round, so the size and the place are fitted numbers for the two stock heads. A model with other eyes gets no lids, and
-`KSP.log` says so. [LidPose.cs](../src/Kerbals/LidPose.cs) decides the pose and the blinks and has no KSP code. `FaceDriver` feeds it.
+The lids are modelled after the kerbals of KSP2: a soft rim around the eye that flows into the face, an upper and a lower lid
+that come out from under it, edges that can slant, and lashes. Women have a dark line with long lashes at the outer corner. Men
+have a thin line with a few short stubs.
 
-Passing out wins, then a scream, then high G or mourning, whichever closes the eyes more. Fear blinks faster and lifts the resting lids
-(`lidRest`, 0 is the stock look). A probe has no eyes, so nothing changes there. How it looks in the game is not tested yet.
+- [LidMesh.cs](../src/Kerbals/LidMesh.cs) works out the shape for a pose. No KSP code. The numbers of the two stock heads are in it.
+- [LidPose.cs](../src/Kerbals/LidPose.cs) decides what the eyes do. No KSP code either.
+- [Eyelids.cs](../src/Kerbals/Eyelids.cs) makes the meshes on the model. A model with other eyes gets none, and `KSP.log` says so.
+- `FaceDriver.TickLids` feeds it.
+
+| What | Eyes |
+| --- | --- |
+| Passed out | shut, wins from everything |
+| Yelp, spin, fall, gasp | wide open |
+| Impact | squeezed shut |
+| Whimper | half shut and sad, fast blinks |
+| High G | stern squint, more with more G |
+| Mood of the face (lines, stress, stock grin) | a smile lifts the lower lid, fear pulls the outer corners down |
+| Mourning | sad, slow blinks |
+| Sun in the face on EVA, an orbital sunrise | squint |
+| Badass | a little lowered and stern |
+| Three to seven minutes without talk or stress | drowsy, any news or jolt wakes them up |
+
+`EyeReactions.For` gives an event a short reaction: startled, bad news, relief or good news. It is asked twice. `PlayEvent` asks it when
+the event happens, also when the line has to wait or never plays. `FaceDriver.HearLine` asks it when a line starts to play, also
+one from Mission Control. The same reaction does not come twice within 8 seconds.
+
+`lidCalm` is how far the lids hang in a calm face. A probe has no eyes, so nothing changes there. How it looks in the game is not tested yet.
 
 ## Flight log
 

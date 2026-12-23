@@ -1945,6 +1945,7 @@ namespace Lonapse
             wasLit = lit;
             if (!rose || v.situation != Vessel.Situations.ORBITING) return;
             sunrises++;
+            if (host.face != null && !host.warpChatter) host.face.React(EyeReaction.Glare);
             if (!debugForce && (host.warpChatter || clock - lastSunriseLine < SunriseGap || rng.NextDouble() >= SunriseChance)) return;
             QueueSunrise(v);
         }

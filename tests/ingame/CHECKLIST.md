@@ -6,12 +6,17 @@ Tick a box when it works. If it doesn't, write down what you did and keep `KSP.l
 
 Debug tab, Eyelids. Do it with a man and a woman aboard.
 
-- [ ] Test every pose. The portrait shows blinks, a squint, squeezed eyes, wide eyes, a gasp, a whimper, mourning and shut eyes.
+- [ ] A calm face has a soft rim around the eyes. No seam or gap where it meets the face, also while talking and screaming.
+- [ ] Women have winged lashes, men short ones. No painted lash of the stock texture shows next to them.
+- [ ] Test every pose. The name of the pose is in the status line, and the eyes fit it.
 - [ ] Hold the lids at 1. No white or pupil shows, and the green matches the head, in light and in shadow.
 - [ ] Look through the eyes of a kerbal (IVA) with the lids held at 1. Nothing floats in front of the camera, and the other kerbals still have lids.
-- [ ] EVA with the helmet on and off, and a kerbal in a command seat.
-- [ ] Move Resting lids and pick what looks best. At 0 a calm face is the stock face.
-- [ ] A real flight: a squint at high G, wide eyes in a fall, shut eyes after passing out.
+- [ ] EVA with the helmet on and off, a kerbal in a command seat, and another suit.
+- [ ] Turn a kerbal on EVA to the sun without a helmet. They squint.
+- [ ] A real flight: a stern squint at high G, wide eyes in a fall, shut eyes after passing out.
+- [ ] Lose a part, and lose a kerbal. The others blink and stare, or shut their eyes for a moment and look sad.
+- [ ] Land well. The crew gives a long blink of relief.
+- [ ] Turn Eyelashes off and on, then Eyelids. The stock face comes back.
 - [ ] Switch ships, stage and dock a few times. No errors from Eyelids in `KSP.log`.
 
 ## Flight log

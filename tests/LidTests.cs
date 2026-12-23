@@ -1,4 +1,4 @@
-// The eyelid poses and the blinks.
+// The eyelids: the poses, the blinks, the reactions and the shape on the face.
 using System;
 using Lonapse;
 
@@ -27,14 +27,56 @@ static class LidTests
         return n;
     }
 
+    static LidPose At(LidInput i) { return LidState.Target(i, EyeReaction.None, 0f, 0f); }
+    static string Text(LidPose p) { return p.up.ToString("0.00") + " " + p.low.ToString("0.00") + " " + p.slant.ToString("0.00"); }
+    static bool Shut(LidMesh m, LidPose p) { return m.Opening(p.up, p.low, p.slant) <= 0f; }
+
     public static void Run(Action<bool, string, string> check)
     {
         check(LidState.BlinkCurve(0f) == 0f && LidState.BlinkCurve(LidState.CloseTime + 0.01f) == 1f && LidState.BlinkCurve(LidState.BlinkTime) == 0f,
               "lids: a blink starts open, shuts and ends open", null);
-        check(LidState.UpAngle(1f) > LidState.LowAngle(1f), "lids: the lids overlap when they are shut", null);
-        check(LidState.UpAngle(LidState.SqueezeUp) > LidState.LowAngle(LidState.SqueezeLow), "lids: squeezed eyes are shut too",
-              LidState.UpAngle(LidState.SqueezeUp) + " " + LidState.LowAngle(LidState.SqueezeLow));
 
+        // the shape
+        int k = 0;
+        foreach (EyeShape e in new[] { EyeShapes.Male[0], EyeShapes.Male[1], EyeShapes.Female[0], EyeShapes.Female[1] })
+        {
+            string who = (e.female ? "woman" : "man") + " " + k++ % 2;
+            var m = new LidMesh(e);
+            bool shut = true;
+            for (float sl = -1f; sl <= 1f; sl += 0.25f) shut &= m.Opening(1f, 1f, sl) <= 0f;
+            check(shut, "lids: shut lids meet with every slant, " + who, m.Opening(1f, 1f, 1f).ToString("0.0"));
+            LidInput im = Calm; im.scream = Scream.Impact; im.screamW = 1f;
+            check(Shut(m, At(im)), "lids: squeezed eyes are shut too, " + who, m.Opening(0.8f, 1.25f, 0.5f).ToString("0.0"));
+            check(m.Opening(0f, 0f, 0f) > 100f, "lids: open lids are out of the way, " + who, m.Opening(0f, 0f, 0f).ToString("0"));
+
+            // nothing broken in the mesh, the normals are unit length and a shut lid stays outside the pupil
+            bool good = true, clear = true;
+            for (int n = 0; n < 60; n++)
+            {
+                m.Set(n % 5 * 0.25f, n % 4 / 3f, n % 7 / 3f - 1f);
+                foreach (float x in m.skin) good &= Math.Abs(x) < 2.5f;
+                foreach (float x in m.lash) good &= Math.Abs(x) < 2.5f;
+                for (int a = 0; a < m.skinN.Length; a += 3)
+                    good &= Math.Abs(m.skinN[a] * m.skinN[a] + m.skinN[a + 1] * m.skinN[a + 1] + m.skinN[a + 2] * m.skinN[a + 2] - 1) < 0.01;
+            }
+            m.Set(1f, 1f, 0f);
+            float reach = 9f;
+            foreach (int a in m.skinTri)
+            {
+                float x = m.skin[a * 3], y = m.skin[a * 3 + 1], z = m.skin[a * 3 + 2], r = (float)Math.Sqrt(x * x + y * y + z * z);
+                if (z / r > 0.8f && LidMesh.OnLid(a)) reach = Math.Min(reach, r);
+            }
+            clear = reach > e.reach - 0.03f;
+            check(good, "lids: the mesh is whole in every pose, " + who, null);
+            check(clear, "lids: the pupil does not stick through, " + who, reach.ToString("0.000"));
+            foreach (int a in m.skinTri) good &= a >= 0 && a < m.skin.Length / 3;
+            foreach (int a in m.lashTri) good &= a >= 0 && a < m.lash.Length / 3;
+            check(good && m.skin.Length / 3 < 65000, "lids: the triangles fit the points, " + who, null);
+        }
+        check(Longest(EyeShapes.Female[0]) > 2f * Longest(EyeShapes.Male[0]), "lids: women have longer lashes than men",
+              Longest(EyeShapes.Female[0]).ToString("0.00") + " " + Longest(EyeShapes.Male[0]).ToString("0.00"));
+
+        // blinks
         int calm = Blinks(Calm, 120);
         LidInput i = Calm; i.stress = 0.9f;
         int scared = Blinks(i, 120);
@@ -44,43 +86,97 @@ static class LidTests
 
         i = Calm; i.outCold = true;
         LidState s = Settle(i, 4);
-        check(s.Up(0) == 1f && s.Low(1) == 1f && !s.Blinking, "lids: who passed out has shut eyes and does not blink", null);
+        check(s.Pose(0).up == 1f && s.Pose(1).low == 1f && !s.Blinking, "lids: who passed out has shut eyes and does not blink", null);
+        s.React(EyeReaction.Startle);
+        s.Update(i, 0.02f);
+        check(s.Pose(0).up > 0.95f, "lids: a bang does not open the eyes of who passed out", null);
         s.Update(Calm, 0.02f);
-        check(s.Up(0) > 0.8f, "lids: the eyes open slowly after that", s.Up(0).ToString("0.00"));
+        check(s.Pose(0).up > 0.8f, "lids: the eyes open slowly after that", Text(s.Pose(0)));
         i.scream = Scream.Fall; i.screamW = 1f;
-        float up, low;
-        LidState.Target(i, out up, out low);
-        check(up == 1f, "lids: passing out wins from a scream", null);
+        check(At(i).up == 1f, "lids: passing out wins from a scream", null);
 
         i = Calm; i.scream = Scream.Fall; i.screamW = 1f; i.gStrain = 1f; i.rest = 1f; i.cue = i.flinch = true;
         s = Settle(i, 10);
-        check(s.Up(0) == 0f && s.Low(0) == 0f && !s.Blinking, "lids: wide open in a fall, without a blink", s.Up(0) + " " + s.Low(0));
-        i.scream = Scream.Impact;
-        s = Settle(i, 1);
-        check(LidState.UpAngle(s.Up(0)) > LidState.LowAngle(s.Low(0)), "lids: squeezed shut at the impact", null);
+        check(s.Pose(0).up == 0f && s.Pose(0).low == 0f && !s.Blinking, "lids: wide open in a fall, without a blink", Text(s.Pose(0)));
 
+        // poses
         i = Calm; i.gStrain = 1f;
-        LidState.Target(i, out up, out low);
-        check(LidState.UpAngle(up) < LidState.LowAngle(low) - 15f && up > 0.6f, "lids: high G gives a squint and no shut eyes", LidState.UpAngle(up) + " " + LidState.LowAngle(low));
-        LidState.Target(Calm, out up, out low);
-        check(up == 0f && low == 0f, "lids: a calm face is the stock face without resting lids", null);
+        LidPose g = At(i);
+        check(g.up > 0.5f && g.low > 0.5f && g.slant > 0.5f && !Shut(new LidMesh(EyeShapes.Male[0]), g), "lids: high G gives a stern squint and no shut eyes", Text(g));
+        i = Calm; i.somber = true;
+        LidPose m2 = At(i);
+        i = Calm; i.mood = -1f;
+        LidPose worry = At(i);
+        check(m2.slant < -0.5f && worry.slant < -0.3f, "lids: sorrow and worry pull the outer corners down", Text(m2) + ", " + Text(worry));
+        i = Calm; i.mood = 1f;
+        LidPose smile = At(i);
+        i.stress = 0.9f;
+        check(smile.low > 0.3f && At(i).low < 0.05f, "lids: a smile lifts the lower lid, but not in fear", Text(smile) + ", " + Text(At(i)));
+        i = Calm; i.badass = true;
+        check(At(i).up > At(Calm).up && At(i).slant > 0f, "lids: a badass looks cool", Text(At(i)));
         i = Calm; i.rest = 0.5f;
-        LidState.Target(i, out up, out low);
+        float rest = At(i).up;
         i.stress = 1f;
-        float up2, low2;
-        LidState.Target(i, out up2, out low2);
-        check(up > 0.2f && up2 == 0f, "lids: resting lids go up in fear", up + " " + up2);
+        check(rest > 0.2f && At(i).up == 0f, "lids: resting lids go up in fear", rest.ToString("0.00"));
+        i = Calm; i.glare = 1f;
+        check(At(i).low > 0.5f, "lids: the sun gives a squint", Text(At(i)));
+
+        // reactions
+        s = new LidState(2);
+        s.React(EyeReaction.Grief);
+        s.React(EyeReaction.Joy);
+        check(s.Reaction == EyeReaction.Grief, "lids: good news does not cut off bad news", null);
+        bool closed = false;
+        for (int n = 0; n < 250; n++) { s.Update(Calm, 0.02f); closed |= s.Pose(0).up > 0.95f && !s.Blinking; }
+        check(closed && s.Reaction == EyeReaction.None, "lids: bad news shuts the eyes for a moment and passes", null);
+        s.React(EyeReaction.Grief);
+        check(s.Reaction == EyeReaction.None, "lids: the event and its line are one reaction", null);
+        for (int n = 0; n < 500; n++) s.Update(Calm, 0.02f);
+        s.React(EyeReaction.Grief);
+        check(s.Reaction == EyeReaction.Grief, "lids: later it can come again", null);
+        check(EyeReactions.For("crew_lost") == EyeReaction.Grief && EyeReactions.For("land_done") == EyeReaction.Relief && EyeReactions.For("part_lost") == EyeReaction.Startle
+              && EyeReactions.For("chatter") == EyeReaction.None && EyeReactions.For(null) == EyeReaction.None, "lids: events have the right reaction", null);
+
+        s = new LidState(4);
+        for (int n = 0; n < 6000; n++) s.Update(Calm, 0.1f);
+        float drowsy = s.Pose(0).up;
+        i = Calm; i.flinch = true;
+        s.Update(i, 0.02f);
+        for (int n = 0; n < 50; n++) s.Update(Calm, 0.02f);
+        check(drowsy > 0.4f && s.Drowsy == 0f && s.Pose(0).up < 0.1f, "lids: ten quiet minutes make drowsy and a jolt wakes up", drowsy.ToString("0.00") + " " + Text(s.Pose(0)));
 
         s = new LidState(1);
         s.Update(Calm, float.NaN);
         s.Update(Calm, 0f);
-        i = Calm; i.stress = float.NaN; i.gStrain = float.NaN; i.rest = float.NaN; i.screamW = float.NaN;
-        LidState.Target(i, out up, out low);
-        check(up == 0f && low == 0f, "lids: no number is no pose", up + " " + low);
+        i = Calm; i.stress = i.gStrain = i.rest = i.screamW = i.mood = i.glare = float.NaN;
+        LidPose nan = At(i);
+        check(nan.up == 0f && nan.low == 0f && nan.slant == 0f, "lids: no number is no pose", Text(nan));
         i = Calm; i.stupidity = 0.9f;
         s = new LidState(3);
         s.Blink();
-        for (int k = 0; k < 3; k++) s.Update(i, 0.02f);
-        check(s.Up(0) > s.Up(1), "lids: a dim kerbal blinks one eye after the other", s.Up(0) + " " + s.Up(1));
+        for (int n = 0; n < 3; n++) s.Update(i, 0.02f);
+        check(s.Pose(0).up > s.Pose(1).up, "lids: a dim kerbal blinks one eye after the other", Text(s.Pose(0)) + ", " + Text(s.Pose(1)));
+
+        var speed = new LidMesh(EyeShapes.Male[0]);
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        for (int n = 0; n < 2000; n++) speed.Set(n % 10 / 10f, 0.5f, 0.2f);
+        double us = watch.Elapsed.TotalMilliseconds / 2;
+        check(us < 1000, "lids: a new pose is quick to work out", us.ToString("0") + " us per eye");
+    }
+
+    /// <summary>How far the lashes stick out from the eye.</summary>
+    static float Longest(EyeShape e)
+    {
+        var m = new LidMesh(e);
+        m.Set(0.4f, 0f, 0f);
+        float most = 0f;
+        int row = m.lash.Length / 3 / 5;
+        for (int c = 0; c < row; c++)
+        {
+            int a = (2 * row + c) * 3, b = (4 * row + c) * 3;
+            float x = m.lash[a] - m.lash[b], y = m.lash[a + 1] - m.lash[b + 1], z = m.lash[a + 2] - m.lash[b + 2];
+            most = Math.Max(most, (float)Math.Sqrt(x * x + y * y + z * z));
+        }
+        return most;
     }
 }
