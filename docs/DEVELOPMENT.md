@@ -369,7 +369,7 @@ have a thin smooth line with very short lashes.
 | High G | both lids squeeze, the lower one comes up early |
 | Falls over on EVA | half shut, and every bump shuts them further. After getting up three or four quick blinks (`EvaBumps`) |
 | Main menu | only blinks (`MenuEyelids`) |
-| Emotion of a line | see below, for the speaker and softer for who hears it |
+| Emotion of a line | see below, for the speaker. Who hears it has an own reaction or none (`Emotions.Reaction`) |
 | Mood of the face (lines, stress, stock grin) | a smile changes little, fear pulls the outer corners down |
 | Mourning | sad, slow blinks |
 | Sun in the face on EVA, an orbital sunrise | squint |
@@ -397,7 +397,7 @@ once when the line starts, so a line made during the flight has one too.
 | sad | low and sad, slow blinks | sad |
 | angry | inner corners far down, smaller pupils, few blinks | worried |
 
-A listener shows 60 percent and starts a moment later. The emotion comes up in 0.35 s, stays while the line plays and at least 1.2 s,
+A listener who reacts shows it softer and starts 0.4 to 1.8 s later, and at most one of them goes along with the speaker. The emotion comes up in 0.35 s, stays while the line plays and at least 1.2 s,
 and fades in 0.9 s. It is below mourning, a reaction, high G, a scream and passing out. Stress fades the good ones.
 
 `FaceStyle` gives every emotion its own stock mouths. Stock KSP chooses one with the Animator values Expression, Variance and
@@ -412,7 +412,7 @@ sound, only as a subtitle, does not move the face. `emotionStrength` and the tes
 
 ### Moods
 
-The emotion of a line ends with the line. [Moods.cs](../src/Kerbals/Moods.cs) keeps how somebody feels after that, and it needs no line.
+After the voice a speaker holds the emotion for 2.5 to 4 seconds, and then the face glides to the mood in about three seconds. [Moods.cs](../src/Kerbals/Moods.cs) keeps how somebody feels after that, and it needs no line.
 `FaceDriver.Happened("land")` tells it that something happened. The flight log and `GameEventHub` do that, also when the lines about it
 are switched off. `Phrases/moods.tsv` says which feelings an event gives, how strong, for how long, and which later event ends them. Rows
 with a trait replace the ones without. For a new event, add its name to `MoodTable.Events`, call `Happened` and add rows.

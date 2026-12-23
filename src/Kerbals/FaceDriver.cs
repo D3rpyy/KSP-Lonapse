@@ -106,6 +106,12 @@ namespace Lonapse
             public Mood feels;
             public Emotion lastSaid;           // the emotion of the line of last frame, it leaves something behind
             public bool lastHeard, panicked;
+            public Emotion held;               // the emotion of the last line, it stays a few seconds after the voice
+            public bool heldHears;
+            public float heldLeft, easeLeft;   // and then the face takes this long to glide to the mood
+            public PhraseEntry heardLine;      // the line this kerbal hears, what they think of it, and when it shows
+            public Emotion reaction;
+            public float reactIn;
             public FaceStyle style;
             public int mouthNo = -1, mouthTurn; // which mouth of that emotion, and in which turn of a long mood it was picked
             public Emotion showing;            // for how long the face shows this one
@@ -348,9 +354,31 @@ namespace Lonapse
         {
             Persona p = k != null ? PersonaOf(k) : null;
             f.feels = moods.Of(f.name);
+            if (f.speaking || test) f.heardLine = null;
+            bool holds = !test && f.heldLeft > 0f && !f.speaking && f.scream == Scream.None && !f.outCold;
+            // the own line goes before what they think of the answer
+            if (holds && !f.heldHears && f.hearsLine) { f.emotion = Emotion.None; f.hearsLine = false; f.feelLine = null; }
             if (!test && f.lastSaid != Emotion.None && f.lastSaid != f.emotion) f.feels.Line(f.lastSaid, f.lastHeard, p);
             f.lastSaid = test ? Emotion.None : f.emotion;
             f.lastHeard = f.hearsLine;
+            if (f.emotion != Emotion.None && !test)
+            {
+                f.held = f.emotion;
+                f.heldHears = f.hearsLine;
+                f.heldLeft = (f.hearsLine ? 1.5f : 2.5f) + 1.5f * (float)StableHash.Unit(f.name, 74);
+                f.easeLeft = EaseTime;
+            }
+            else if (holds)
+            {
+                f.emotion = f.held;
+                f.hearsLine = f.heldHears;
+                if (!host.paused) f.heldLeft -= dt;
+            }
+            else
+            {
+                f.heldLeft = 0f;
+                f.easeLeft = test ? 0f : f.easeLeft - dt;
+            }
             if (k != null)
             {
                 if (f.outCold && !k.outDueToG) moods.Happened(f.name, "woke_up", p);
@@ -362,6 +390,28 @@ namespace Lonapse
             f.showT = now == f.showing ? f.showT + dt : 0f;
             PickMouth(f, now);
             f.showing = now;
+        }
+
+        private const float EaseTime = 3f;
+
+        /// <summary>On the way from the emotion of a line to the mood after it. News is not slow.</summary>
+        private static bool Eases(Face f) { return f.emotion == Emotion.None && f.easeLeft > 0f && f.feels != null && !f.feels.Burst; }
+
+        /// <summary>What this kerbal thinks of a line of somebody else. It is chosen once per line and comes a moment later.</summary>
+        private Emotion React(Face f, Emotion said, PhraseEntry line, float dt)
+        {
+            if (line == null || said == Emotion.None) return Emotion.None;
+            if (!ReferenceEquals(f.heardLine, line))
+            {
+                bool copied = false;
+                foreach (Face o in faces.Values)
+                    if (!ReferenceEquals(o, f) && ReferenceEquals(o.heardLine, line) && o.reaction == Emotions.Heard(said)) copied = true;
+                f.heardLine = line;
+                f.reaction = Emotions.Reaction(said, UnityEngine.Random.value, copied);
+                f.reactIn = 0.4f + 1.4f * UnityEngine.Random.value;
+            }
+            if (f.reactIn > 0f) { f.reactIn -= dt; return Emotion.None; }
+            return f.reaction;
         }
 
         /// <summary>One mouth for as long as the emotion lasts, and in a long mood another one after a breather. Never the one of
@@ -580,26 +630,36 @@ namespace Lonapse
             foreach (Face f in faces.Values)
             {
                 if (f.speaking) continue;
-                bool heard = false;
-                float mood = 0f;
+                bool heard = false, asked = false;
                 for (int i = 0; i < speakers.Count; i++)
                 {
                     Face sp = speakers[i];
                     if (sp.vessel == null || !ReferenceEquals(sp.vessel, f.vessel)) continue;
-                    mood = heard ? FaceMath.Stronger(mood, speakerMoods[i]) : speakerMoods[i];
                     heard = true;
-                    if (f.emotion == Emotion.None && (f.emotion = Emotions.Heard(speakerEmotions[i])) != Emotion.None) f.feelLine = speakerLines[i];
+                    // one line at a time, or two people talking at once would start the reaction over every frame
+                    if (!asked && speakerEmotions[i] != Emotion.None && speakerLines[i] != null)
+                    {
+                        asked = true;
+                        if ((f.emotion = React(f, speakerEmotions[i], speakerLines[i], dt)) != Emotion.None) f.feelLine = speakerLines[i];
+                    }
                     // head turn: the first speaker in the same part
                     if (f.lookAt == null && SamePart(f, sp)) { f.lookAt = sp; f.lookScale = 1f; }
                 }
                 // a listener reacts to the line, but not with more fear than its own stress gives
-                if (heard) { f.listening = true; f.moodTarget = FaceMath.ListenerMood(mood, f.faceStress, f.tenseAt, f.panicAt); }
-                else if (radio != null && ReferenceEquals(f.vessel, radio) && (f.emotion = Emotions.Heard(news)) != Emotion.None)
+                if (heard)
+                {
+                    f.listening = true;
+                    // their own feeling and not the one of the speaker, or the whole crew smiles along
+                    Emotion own = f.emotion != Emotion.None ? f.emotion : f.feels != null ? f.feels.Shown : Emotion.None;
+                    f.moodTarget = FaceMath.ListenerMood(Emotions.Mood(own, f.badass), f.faceStress, f.tenseAt, f.panicAt);
+                }
+                else if (radio != null && ReferenceEquals(f.vessel, radio) && (f.emotion = React(f, news, mc.line, dt)) != Emotion.None)
                 {
                     f.hearsControl = true;
                     f.feelLine = mc.line;
                     f.moodTarget = FaceMath.ListenerMood(Emotions.Mood(f.emotion, f.badass), f.faceStress, f.tenseAt, f.panicAt);
                 }
+                if (!heard && radio == null) f.heardLine = null;
                 f.hearsLine = f.emotion != Emotion.None;
             }
             Emotion show = TestedEmotion(now);
@@ -650,7 +710,7 @@ namespace Lonapse
                 f.panicAt = kv != null ? kv.panicAt : 0.7f;
                 bool feels = f.emotion != Emotion.None && !test, mooded = f.mood != Emotion.None && !f.feels.Breather;
                 float share = feels ? tu.emotionStrength * LineShare(f) : mooded ? tu.moodStrength * Mathf.Min(1f, f.feels.Level * 1.2f) : 0f;
-                f.mouth.Update(feels || mooded, feels || mooded ? MouthOf(f, show != Emotion.None) : f.mouth.Pose, share, dt);
+                f.mouth.Update(feels || mooded, feels || mooded ? MouthOf(f, show != Emotion.None) : f.mouth.Pose, share, dt, Eases(f));
                 if (f.mouth.Moving && exprOn && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
                 f.moodW = FaceMath.Ramp(f.moodW, engaged || test, dt, MoodRise, MoodFall);
                 if (test) f.moodTarget = testMood; // the fade after the test starts from the last test value
@@ -957,7 +1017,7 @@ namespace Lonapse
                     mood = FaceMath.FaceMood(f.moodTarget, FaceMath.Smooth01(f.moodW), stock, f.faceStress, f.tenseAt, f.panicAt),
                     stress = f.faceStress, tenseAt = f.tenseAt, panicAt = f.panicAt, badass = f.badass, somber = somber, stupidity = f.stupidity,
                     flinch = aboard && jolt, cue = (f.wasTalking && !talking) || Math.Abs(f.yawTarget - f.lidYaw) > 8f, busy = talking,
-                    glare = f.glare, rest = activeTuning.lidCalm, emotion = f.showing, hears = f.hearsLine, lasting = f.mood != Emotion.None, tired = f.mood != Emotion.None ? f.feels.Tired : 0f,
+                    glare = f.glare, rest = activeTuning.lidCalm, emotion = f.showing, hears = f.hearsLine, lasting = f.mood != Emotion.None, slow = Eases(f), tired = f.mood != Emotion.None ? f.feels.Tired : 0f,
                     emotionW = f.mood != Emotion.None ? activeTuning.moodStrength * f.feels.Level : activeTuning.emotionStrength * LineShare(f)
                 };
                 if (f.evaBody != null && f.bumps != null)

@@ -87,6 +87,43 @@ static class EmotionTests
         s = Run(new LidState(3), With(Emotion.Focused), 1f);
         check(Same(s.Pose(0), s.Pose(1)), "emotions: the other looks are the same for both eyes", null);
 
+        // who hears a line
+        string copy = "";
+        foreach (Emotion e in all)
+        {
+            int none = 0, along = 0;
+            for (int n = 0; n < 1000; n++)
+            {
+                Emotion r = Emotions.Reaction(e, n / 1000.0, false);
+                if (r == Emotion.None) none++;
+                else if (r == Emotions.Heard(e)) along++;
+                if (Emotions.Heard(e) != Emotion.None && Emotions.Reaction(e, n / 1000.0, true) == Emotions.Heard(e)) copy += e + " ";
+            }
+            if (along > 500 || none < 300) copy += e + "! ";
+        }
+        check(copy == "", "emotions: a crew does not copy the one who talks", copy);
+
+        // from the line to the mood after it
+        var slowMouth = new MouthState();
+        slowMouth.Update(true, smile, 1f, 1f);
+        MouthPose frown = Mouth(Emotion.Sad, true, false);
+        float half_ = 0f;
+        for (int n = 0; n < 300; n++)
+        {
+            slowMouth.Update(true, frown, 1f, 0.01f, true);
+            if (n == 29) half_ = slowMouth.Pose.expression;
+        }
+        s = Run(new LidState(3), With(Emotion.Excited), 2f);
+        LidInput after = With(Emotion.Bored);
+        after.lasting = after.slow = true;
+        float lid0 = s.Pose(0).up;
+        s.Update(after, 0.01f);
+        bool blinked = s.Blinking;
+        for (int n = 0; n < 20; n++) s.Update(after, 0.01f);
+        float lid1 = s.Pose(0).up;
+        check(half_ > 0f && Math.Abs(slowMouth.Pose.expression - frown.expression) < 0.02f && !blinked && lid1 - lid0 < 0.35f, "emotions: the face glides from a line to the mood after it",
+              half_.ToString("0.00") + ", lids " + lid0.ToString("0.00") + " to " + lid1.ToString("0.00"));
+
         // the time
         s = new LidState(6);
         Run(s, With(Emotion.Happy), 0.6f);

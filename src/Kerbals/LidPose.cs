@@ -40,6 +40,7 @@ namespace Lonapse
         public float emotionW;          // how much of it shows, 1 is all
         public float emotionT;          // s since it started, LidState keeps that time itself
         public bool lasting;            // it is a longer mood and not a line, so it does not start with a long blink
+        public bool slow;               // the way from a line to the mood after it, without a blink
         public bool down;               // fell over and lies or rolls on the ground
         public float hit;               // m/s, the bump of this frame while down
         public bool hears;              // it is the line of somebody else, so the reaction comes a moment later
@@ -201,12 +202,12 @@ namespace Lonapse
                 if (i.down && i.scream == Scream.None) to = to.To(Dazed, 1f);
                 to = to.To(Hurt, hurt);
             }
-            float speed = i.outCold ? 4f : wasOut ? 3f : i.scream != Scream.None || hurt > 0f ? 25f : react == EyeReaction.Startle ? 20f : 10f;
+            float speed = i.outCold ? 4f : wasOut ? 3f : i.scream != Scream.None || hurt > 0f ? 25f : react == EyeReaction.Startle ? 20f : i.slow && react == EyeReaction.None && !(i.gStrain > 0.05f) ? 2f : 10f;
             pose.up = Follow(pose.up, to.up, dt, speed);
             pose.low = Follow(pose.low, to.low, dt, speed);
             pose.slant = Follow(pose.slant, to.slant, dt, speed);
             skew = Follow(skew, SkewOf(i, react != EyeReaction.None && reactT > 0f), dt, speed);
-            pupil = Follow(pupil, PupilOf(i), dt, 6f);
+            pupil = Follow(pupil, PupilOf(i), dt, i.slow ? 2f : 6f);
             if (i.outCold) wasOut = true;
             else if (Math.Abs(pose.up - to.up) < 0.05f) wasOut = false;
 
@@ -266,7 +267,7 @@ namespace Lonapse
             {
                 feel = asked;
                 feelT = i.lasting ? 10f : 0f;
-                if ((i.lasting || feel != Emotion.Relieved) && !i.outCold) Blink();   // a face changes in a blink, and relief is a long blink itself
+                if ((i.lasting || feel != Emotion.Relieved) && !i.outCold && !i.slow) Blink();   // a face changes in a blink, and relief is a long blink itself
             }
             if (feel == Emotion.None) return;
             feelT += dt;

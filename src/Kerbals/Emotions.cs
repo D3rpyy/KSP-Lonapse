@@ -92,6 +92,27 @@ namespace Lonapse
             return Emotion.None;    // a question or a bored voice is no news
         }
 
+        /// <summary>
+        /// How one listener takes a line. Most of them keep their own face, some go along and some think something else of it.
+        /// dice is 0..1. copied is true when somebody else goes along already, because a crew that copies the speaker looks strange.
+        /// </summary>
+        public static Emotion Reaction(Emotion said, double dice, bool copied)
+        {
+            double along = 0, other = 0;
+            Emotion own = Emotion.None;
+            switch (said)
+            {
+                case Emotion.Happy: case Emotion.Excited: along = 0.4; other = 0.15; own = Emotion.Doubtful; break;     // not everybody likes the joke
+                case Emotion.Worried: case Emotion.Scared: along = 0.4; other = 0.25; own = Emotion.Focused; break;
+                case Emotion.Angry: along = 0.3; other = 0.25; own = Emotion.Doubtful; break;
+                case Emotion.Relieved: along = 0.4; other = 0.15; own = Emotion.Happy; break;
+                case Emotion.Sad: along = 0.5; other = 0.2; own = Emotion.Worried; break;
+                case Emotion.Focused: along = 0.2; break;
+            }
+            if (dice < along) return copied ? Emotion.None : Heard(said);
+            return dice < along + other ? own : Emotion.None;
+        }
+
         /// <summary>How good or bad it feels, -1 fear to 1 grin. A badass shows half of the bad side.</summary>
         public static float Mood(Emotion e, bool badass)
         {
@@ -178,7 +199,7 @@ namespace Lonapse
     public sealed class MouthState
     {
         public const float Rise = 0.35f, Fall = 0.9f;
-        const float Glide = 9f;     // 1/s
+        const float Glide = 9f, SlowGlide = 1.6f;     // 1/s
         MouthPose now;
         float w, amount;
 
@@ -188,8 +209,9 @@ namespace Lonapse
         /// <summary>The mouth still changes, so the portrait needs new renders.</summary>
         public bool Moving { get; private set; }
 
-        /// <summary>share is how much shows, 1 is all.</summary>
-        public void Update(bool on, MouthPose to, float share, float dt)
+        /// <summary>share is how much shows, 1 is all.
+        /// slow is for the way from a line to the mood after it.</summary>
+        public void Update(bool on, MouthPose to, float share, float dt, bool slow = false)
         {
             if (float.IsNaN(dt) || dt < 0f) dt = 0f;
             share = share > 0f ? Math.Min(1f, share) : 0f;
@@ -197,7 +219,7 @@ namespace Lonapse
             if (on && w <= 0f) { now = to; amount = share; }
             else if (on)
             {
-                float k = 1f - (float)Math.Exp(-dt * Glide);
+                float k = 1f - (float)Math.Exp(-dt * (slow ? SlowGlide : Glide));
                 Moving |= Math.Abs(to.expression - now.expression) + Math.Abs(to.variance - now.variance) + Math.Abs(to.second - now.second) > 0.01f;
                 now.expression += (to.expression - now.expression) * k;
                 now.variance += (to.variance - now.variance) * k;
