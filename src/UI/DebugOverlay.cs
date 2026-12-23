@@ -133,6 +133,7 @@ namespace Lonapse
             }
             // faces and events
             sb.Append("face: ").Append(host.face != null ? (host.face.Status ?? "-") : "no face driver").Append('\n');
+            if (host.flightLog != null) sb.Append(host.flightLog.Status).Append('\n');
             GameEventHub ev = host.events;
             if (ev != null)
                 sb.Append("events: sent ").Append(ev.sent).Append("  accepted ").Append(ev.accepted)

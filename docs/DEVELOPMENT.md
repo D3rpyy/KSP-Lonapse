@@ -345,6 +345,25 @@ Nearby suit-to-suit and ship-to-ship conversations use only the normal conversat
   `countdownAutoStage` the next stage fires on the liftoff call. Chatter and throttle callouts wait during the count.
 - Source gains above 1 use the final soft limiter, including with `useDsp = False`.
 
+## Eyelids
+
+[Eyelids.cs](../src/Kerbals/Eyelids.cs) puts two half shells around each eye, with the skin of the head. The stock eyes are not
+round, so the size and the place are fitted numbers for the two stock heads. A model with other eyes gets no lids, and
+`KSP.log` says so. [LidPose.cs](../src/Kerbals/LidPose.cs) decides the pose and the blinks and has no KSP code. `FaceDriver` feeds it.
+
+Passing out wins, then a scream, then high G or mourning, whichever closes the eyes more. Fear blinks faster and lifts the resting lids
+(`lidRest`, 0 is the stock look). A probe has no eyes, so nothing changes there. How it looks in the game is not tested yet.
+
+## Flight log
+
+[FlightLog.cs](../src/Flight/FlightLog.cs) keeps one trip per kerbal and one per probe. It is meant for the debriefs at the Space Center.
+`FlightLogWatcher` writes it during a flight and `FlightLogModule` keeps it in the save. It must never live anywhere else: a revert
+or a quickload then takes the log back together with the rest of the game.
+
+Only a recovery or a death finishes a trip for a debrief. Going to the Space Center does not. When KSP clears the launch site for a new
+launch the trip ends without one. From the Space Center itself KSP sends the same event for both, so there it counts as a recovery.
+A probe that docks gets another vessel id sometimes, and then its trip ends as gone.
+
 ## Hotkeys
 
 Alt+Y mutes and unmutes and shows a short message on screen. Alt+C starts the launch countdown on the pad and stops it

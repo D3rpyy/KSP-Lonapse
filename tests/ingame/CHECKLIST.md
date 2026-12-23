@@ -1,3 +1,36 @@
+# Test flights for the flight log and the eyelids
+
+Tick a box when it works. If it doesn't, write down what you did and keep `KSP.log`.
+
+## Eyelids
+
+Debug tab, Eyelids. Do it with a man and a woman aboard.
+
+- [ ] Test every pose. The portrait shows blinks, a squint, squeezed eyes, wide eyes, a gasp, a whimper, mourning and shut eyes.
+- [ ] Hold the lids at 1. No white or pupil shows, and the green matches the head, in light and in shadow.
+- [ ] Look through the eyes of a kerbal (IVA) with the lids held at 1. Nothing floats in front of the camera, and the other kerbals still have lids.
+- [ ] EVA with the helmet on and off, and a kerbal in a command seat.
+- [ ] Move Resting lids and pick what looks best. At 0 a calm face is the stock face.
+- [ ] A real flight: a squint at high G, wide eyes in a fall, shut eyes after passing out.
+- [ ] Switch ships, stage and dock a few times. No errors from Eyelids in `KSP.log`.
+
+## Flight log
+
+Debug tab, Show the flight log window. It stays open at the Space Center and in the Tracking Station.
+`grep "Flight log" KSP.log` shows every start, end and load.
+
+- [ ] On the pad there is no trip. After the launch everybody aboard has one.
+- [ ] Reach orbit, go back to the Space Center. The trip is still going on. Fly the ship again and it continues.
+- [ ] Revert to launch. The trip is gone until you launch again.
+- [ ] Revert to the VAB and leave to the Space Center. The trip is gone.
+- [ ] Quicksave, land, load the quicksave. The landing is gone from the log.
+- [ ] Quicksave, quit the game in the flight, start it again and load the quicksave. The log is as it was in that save.
+- [ ] Recover a ship from the flight, and one from the Tracking Station. Both show up under finished as recovered.
+- [ ] Leave a ship on the runway, launch another one from the SPH and let KSP clear it. No finished trip for the first one.
+- [ ] Kill one of two kerbals. That trip is finished as lost, the other one goes on with mate_lost. Revert, and both are back.
+- [ ] EVA to another ship and board it. The trip goes on with the new ship.
+- [ ] Fly a probe and recover it. The probe has its own trip.
+
 # Test flights for 1.2.0
 
 - Experiments callouts run twice

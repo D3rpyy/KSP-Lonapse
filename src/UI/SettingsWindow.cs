@@ -685,6 +685,7 @@ namespace Lonapse
             s.faceExpressions = Toggle(s.faceExpressions, "Facial expressions");
             s.headTurn = Toggle(s.headTurn, "Turn to the speaker");
             s.armFlail = Toggle(s.armFlail, "Flail the arms while screaming");
+            s.eyelids = Toggle(s.eyelids, "Eyelids");
 
             Header("EVA");
             s.evaRadio = Toggle(s.evaRadio, "Suit radio");
@@ -1426,6 +1427,24 @@ namespace Lonapse
             tu.faceWeight = Mathf.Round(Slider("Face expression weight", tu.faceWeight, 0f, 1f, "0.00") * 20f) / 20f;
             bool flip = Toggle(tu.faceExpressionSign < 0f, "Flip expression sign (grin vs fear)");
             tu.faceExpressionSign = flip ? -1f : 1f;
+
+            // --- eyelids ---
+            Header("Eyelids");
+            GUILayout.Label(host.face != null ? host.face.LidStatus : "no face driver");
+            if (GUILayout.Button("Test every pose (20 s)") && host.face != null) host.face.TestLids();
+            tu.lidRest = Mathf.Round(Slider("Resting lids", tu.lidRest, 0f, 1f, "0.00") * 20f) / 20f;
+            if (host.face != null)
+            {
+                bool hold = GUILayout.Toggle(host.face.lidForce >= 0f, "Hold the lids at a fixed position");
+                float at = Mathf.Max(0f, host.face.lidForce);
+                GUILayout.Label("Closed: " + at.ToString("0.00"));
+                at = GUILayout.HorizontalSlider(at, 0f, 1f);
+                host.face.lidForce = hold ? at : -1f;
+            }
+
+            Header("Flight log");
+            GUILayout.Label(host.flightLog != null ? host.flightLog.Status : "no flight log");
+            s.flightLogWindow = Toggle(s.flightLogWindow, "Show the flight log window (also at the Space Center)");
 
             // --- phrase test ---
             Header("Phrase test");

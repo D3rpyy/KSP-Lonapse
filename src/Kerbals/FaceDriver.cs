@@ -86,6 +86,12 @@ namespace Lonapse
             public Arm leftArm, rightArm;      // null: the bones were not found
             public KerbalEVA evaBody;          // null in IVA
             public bool armsWritten;           // the arms are off their Animator pose
+            // eyelids, made on the first frame that needs them
+            public Eyelids lids;
+            public LidState lid;
+            public bool lidsMissing;           // this model has no stock eyes
+            public bool outCold, wasTalking;
+            public float stupidity, lidYaw;
             // head
             public Face lookAt;                // face to turn toward this frame, null = straight
             public float lookScale;            // 1 listener, GlanceScale speaker
@@ -148,7 +154,11 @@ namespace Lonapse
         private int speakingCount;
         private float testUntil = -1f, testStart;
         private bool wasEnabled;
-        private bool exprOn, headOn, armsOn;
+        private bool exprOn, headOn, armsOn, lidsOn;
+        private float lastImpulse, lidSyncAt, lidTestStart, lidTestUntil = -1f;
+        private string lidTestName = "";
+        /// <summary>Debug tab: holds the lids at this closure, below 0 is off. Not saved.</summary>
+        public float lidForce = -1f;
         private bool active;                    // LateUpdate ran with the head turn on: the pre-cull hook may write
         private bool crewDirty = true;
         private bool portraitMapDirty;
@@ -196,6 +206,24 @@ namespace Lonapse
                 Log.Info(status);
             }
             catch (Exception e) { Log.Exception("FaceDriver.TestFace", e); }
+        }
+
+        /// <summary>Test for the Debug tab: shows every lid pose for a few seconds, one after the other.</summary>
+        public void TestLids()
+        {
+            lidTestStart = Time.unscaledTime;
+            lidTestUntil = lidTestStart + LidTests.Length * LidTestStep;
+        }
+
+        public string LidStatus
+        {
+            get
+            {
+                int n = 0, none = 0;
+                foreach (Face f in faces.Values) { if (f.lids != null) n++; else if (f.lidsMissing) none++; }
+                return "eyelids: " + (lidsOn ? n + " kerbal(s)" : "off") + (none > 0 ? ", " + none + " without stock eyes" : "") +
+                       (Time.unscaledTime < lidTestUntil ? ", test: " + lidTestName : "");
+            }
         }
 
         /// <summary>Vessel or crew membership changed: faces are resolved again, heads that were turned go back.</summary>
@@ -311,10 +339,10 @@ namespace Lonapse
         {
             exprPass = false;   // set again at the end when this frame's weights are ready
             Settings s = host != null ? host.settings : null;
-            bool on = s != null && host.Started && HighLogic.LoadedSceneIsFlight && (s.faceExpressions || s.headTurn || s.armFlail);
+            bool on = s != null && host.Started && HighLogic.LoadedSceneIsFlight && (s.faceExpressions || s.headTurn || s.armFlail || s.eyelids);
             if (!on)
             {
-                exprOn = headOn = armsOn = false;
+                exprOn = headOn = armsOn = lidsOn = false;
                 if (wasEnabled) { Invalidate(); status = "face: off"; }
                 wasEnabled = false;
                 return;
@@ -323,6 +351,7 @@ namespace Lonapse
             exprOn = s.faceExpressions;
             headOn = s.headTurn;
             armsOn = s.armFlail;
+            lidsOn = s.eyelids;
             Tuning tu = s.tuning;
             activeTuning = tu;
             float now = Time.unscaledTime;
@@ -396,6 +425,8 @@ namespace Lonapse
                 // smoothed for the face, so a short stress jump does not make it twitch (about 0.7 s to follow)
                 f.faceStress = FaceMath.Follow(f.faceStress, f.stress, dt, 1.5f);
                 f.badass = kv != null && kv.BadassEffective;
+                f.outCold = kv != null && kv.outDueToG;
+                f.stupidity = kv != null && kv.personaEffects ? kv.stupidity : 0f;
                 f.tenseAt = kv != null ? kv.tenseAt : 0.3f;
                 // the own panicAt, not the escalated one: escalation keeps panic lines from repeating, the face should
                 // not look calmer for it
@@ -547,6 +578,82 @@ namespace Lonapse
         {
             try { TickHead(); }
             catch (Exception e) { active = false; Log.Exception("FaceDriver.LateUpdate", e); }
+            try { TickLids(); }
+            catch (Exception e) { Log.Exception("FaceDriver.TickLids", e); }
+        }
+
+        // ---- eyelids ----
+
+        private const float LidTestStep = 2.5f;   // s per pose
+        private static readonly string[] LidTests = { "blinks", "high G", "impact", "fall", "gasp", "whimper", "mourning", "passed out" };
+
+        private void TickLids()
+        {
+            if (!wasEnabled || activeTuning == null) return;
+            float now = Time.unscaledTime;
+            float dt = host.paused ? 0f : Math.Min(Math.Max(0f, Time.unscaledDeltaTime), 0.1f);
+            float impulse = host.stress != null ? host.stress.impulse : 0f;
+            bool jolt = impulse > lastImpulse + 0.15f;
+            lastImpulse = impulse;
+            bool sync = now >= lidSyncAt;
+            if (sync) lidSyncAt = now + 1f;
+            int test = now < lidTestUntil ? Math.Min((int)((now - lidTestStart) / LidTestStep), LidTests.Length - 1) : -1;
+            if (test >= 0) lidTestName = LidTests[test];
+            bool somber = host.director != null && host.director.Somber;
+            foreach (Face f in faces.Values)
+            {
+                if (f.root == null) continue;
+                if (!lidsOn) { DropLids(f); continue; }
+                if (f.lids != null && !f.lids.Alive) DropLids(f);
+                if (f.lids == null)
+                {
+                    if (f.lidsMissing) continue;
+                    string why;
+                    f.lids = Eyelids.Build(f.root, f.kerbal, out why);
+                    if (f.lids == null) { f.lidsMissing = true; Log.Info("Eyelids: none for " + f.name + ", " + why); continue; }
+                    if (f.lid == null) f.lid = new LidState((int)StableHash.Hash(f.name, 31));
+                }
+                else if (sync) f.lids.Sync();
+
+                bool aboard = !f.eva && ReferenceEquals(f.vessel, FlightGlobals.ActiveVessel);   // the G force is only known there
+                bool talking = f.speaking || f.listening;
+                LidInput i = new LidInput
+                {
+                    outCold = f.outCold, scream = f.scream, screamW = f.screamW, gStrain = aboard && host.stress != null ? host.stress.gStrain : 0f,
+                    stress = f.faceStress, tenseAt = f.tenseAt, panicAt = f.panicAt, badass = f.badass, somber = somber, stupidity = f.stupidity,
+                    flinch = aboard && jolt, cue = (f.wasTalking && !talking) || Math.Abs(f.yawTarget - f.lidYaw) > 8f, rest = activeTuning.lidRest
+                };
+                f.wasTalking = talking;
+                f.lidYaw = f.yawTarget;
+                if (test >= 0) i = LidTest(test, i.rest);
+                f.lid.Update(i, dt);
+                if (f.lids.Apply(f.lid, lidForce) && f.kerbal != null && activeTuning.portraitRefresh > 0.5f && host.portraits != null)
+                    host.portraits.Request(f.kerbal);
+            }
+        }
+
+        private static LidInput LidTest(int n, float rest)
+        {
+            LidInput i = new LidInput { tenseAt = 0.3f, panicAt = 0.7f, rest = rest, screamW = 1f };
+            switch (n)
+            {
+                case 0: i.cue = true; break;
+                case 1: i.gStrain = 1f; break;
+                case 2: i.scream = Scream.Impact; break;
+                case 3: i.scream = Scream.Fall; break;
+                case 4: i.scream = Scream.Gasp; break;
+                case 5: i.scream = Scream.Whimper; break;
+                case 6: i.somber = true; break;
+                case 7: i.outCold = true; break;
+            }
+            return i;
+        }
+
+        private static void DropLids(Face f)
+        {
+            if (f.lids == null) return;
+            f.lids.Destroy();
+            f.lids = null;
         }
 
         private void TickHead()
@@ -808,6 +915,7 @@ namespace Lonapse
 
         private static void Restore(Face f)
         {
+            try { DropLids(f); } catch (Exception) { }
             try
             {
                 if (f.head != null && f.hasWritten && Same(f.head.localRotation, f.lastWritten))

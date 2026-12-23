@@ -219,6 +219,8 @@ namespace Lonapse
         // crew portraits: 1 renders the portrait again at the end of the frame while the jaw or head is driven
         // (PortraitRefresh), 0 leaves only the stock portrait renders
         public float portraitRefresh = 1f;
+        // how far the eyelids hang in a calm face, 0 is the wide open stock look and 1 is half shut
+        public float lidRest = 0f;
 
         /// <summary>TUNING floats that may hold a negative value. The generic Sanitize check skips them.</summary>
         public static readonly string[] SignedFields = { "faceExpressionSign" };
@@ -336,6 +338,7 @@ namespace Lonapse
             mouthInvert = mouthInvert >= 0.5f ? 1f : 0f;
             mouthPortraitAlternate = mouthPortraitAlternate >= 0.5f ? 1f : 0f;
             portraitRefresh = portraitRefresh >= 0.5f ? 1f : 0f;
+            lidRest = DcMath.Clamp01(lidRest);
             mouthGain = DcMath.Clamp(mouthGain, 0f, 50f);
             mouthGate = DcMath.Clamp(mouthGate, 0f, 0.5f);
             mouthAttack = DcMath.Clamp(mouthAttack, 0.005f, 1f);
@@ -528,6 +531,8 @@ namespace Lonapse
         public float screamVolume = 1.0f;           // 0..2
         public bool faceExpressions = true;         // faces match the line
         public bool armFlail = true;                // arms go up and wave in a scream
+        public bool eyelids = true;                 // kerbals blink and close their eyes
+        public bool flightLogWindow = false;        // the readout of the flight log, for testing
         public bool headTurn = true;                // listeners turn their head to the speaker
         public bool subtitleSpeaker = true;         // speaker name above the subtitle
         public bool subtitleAvoidHud = true;
@@ -1004,6 +1009,8 @@ namespace Lonapse
                 n.TryGetValue("faceExpressions", ref s.faceExpressions);
                 n.TryGetValue("headTurn", ref s.headTurn);
                 n.TryGetValue("armFlail", ref s.armFlail);
+                n.TryGetValue("eyelids", ref s.eyelids);
+                n.TryGetValue("flightLogWindow", ref s.flightLogWindow);
                 n.TryGetValue("subtitleSpeaker", ref s.subtitleSpeaker);
                 n.TryGetValue("subtitleAvoidHud", ref s.subtitleAvoidHud);
                 n.TryGetValue("subtitleColors", ref s.subtitleColors);
@@ -1199,6 +1206,8 @@ namespace Lonapse
                 n.AddValue("faceExpressions", faceExpressions);
                 n.AddValue("headTurn", headTurn);
                 n.AddValue("armFlail", armFlail);
+                n.AddValue("eyelids", eyelids);
+                n.AddValue("flightLogWindow", flightLogWindow);
                 n.AddValue("subtitleSpeaker", subtitleSpeaker);
                 n.AddValue("subtitleAvoidHud", subtitleAvoidHud);
                 n.AddValue("subtitleColors", subtitleColors);

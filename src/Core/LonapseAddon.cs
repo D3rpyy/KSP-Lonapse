@@ -38,6 +38,7 @@ namespace Lonapse
         public MouthDriver mouth;         // talking kerbals (jaw follows the playing voice line)
         public FaceDriver face;           // expression follows the line, head turns to the speaker
         public PortraitRefresh portraits; // portraits rendered again at the end of the frame, after the jaw and head writes
+        public FlightLogWatcher flightLog; // writes the trip of the crew into the save
         public GameEventHub events;       // game events to director.PlayEvent
         private DeepFreezeBridge deepFreeze;   // DeepFreeze freeze and thaw as mod events, when it is installed
         /// <summary>A DeepFreeze freeze or thaw is running or its line waits, or a cockpit warning sounds: the director
@@ -321,6 +322,7 @@ namespace Lonapse
                 events = new GameEventHub();
                 events.Init(this);
                 events.play = director.PlayEvent;
+                flightLog = new FlightLogWatcher(this);
                 deepFreeze = new DeepFreezeBridge();
                 deepFreeze.Init(this);
 
@@ -354,6 +356,7 @@ namespace Lonapse
             }
             catch (Exception e) { Log.Exception("OnDestroy.channels", e); }
             try { Unsubscribe(); } catch (Exception e) { Log.Exception("OnDestroy.events", e); }
+            try { if (flightLog != null) flightLog.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.flightLog", e); }
             try { if (events != null) events.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.eventHub", e); }
             try { if (deepFreeze != null) deepFreeze.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.deepFreeze", e); }
             try { if (window != null) { window.ReleaseLock(); window.RemoveButton(); } } catch (Exception e) { Log.Exception("OnDestroy.button", e); }
@@ -1281,6 +1284,7 @@ namespace Lonapse
                 // the whole crew is gone: a pending crew_lost may still play its MC call with the gate closed
                 if (!gateOpen) director.UpdateClosedGate(silenced && FinalCallAllowed(reason));
                 if (probeMode) UpdateProbeMoments(v, dt);
+                flightLog.Tick(dt, v);
                 if (settings.subtitles != lastSubtitles) { lastSubtitles = settings.subtitles; if (!lastSubtitles) subtitles.Clear(); }
 
                 PollStage(v);

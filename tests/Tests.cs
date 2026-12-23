@@ -1955,6 +1955,8 @@ public static class Tests
                   && PacingRules.StagingSceneKind("staging_s1") == StageKind.Separation && PacingRules.StagingSceneKind("staging_01") == StageKind.Separation,
                   "staging: scene ids map to separation, ignition and neutral", null);
             ScreamTests.Run((ok, name, detail) => Check(ok, name, detail));
+            LidTests.Run((ok, name, detail) => Check(ok, name, detail));
+            FlightLogTests.Run((ok, name, detail) => Check(ok, name, detail));
 
             // generated file: lonapse_text column is read as written
             List<string> gen = new List<string> {
