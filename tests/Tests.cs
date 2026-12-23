@@ -1957,6 +1957,7 @@ public static class Tests
             ScreamTests.Run((ok, name, detail) => Check(ok, name, detail));
             LidTests.Run((ok, name, detail) => Check(ok, name, detail));
             EmotionTests.Run((ok, name, detail) => Check(ok, name, detail));
+            MoodTests.Run(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse/Phrases/moods.tsv"), Check);
             FlightLogTests.Run((ok, name, detail) => Check(ok, name, detail));
 
             // generated file: lonapse_text column is read as written

@@ -100,6 +100,12 @@ namespace Lonapse
             public float stupidity, lidYaw, glare;
             public Emotion emotion;            // of the line this kerbal says or hears, this frame
             public bool hearsLine, hearsControl;
+            public Emotion mood;               // the longer mood, only while no line gives an emotion
+            public Mood feels;
+            public Emotion lastSaid;           // the emotion of the line of last frame, it leaves something behind
+            public bool lastHeard, panicked;
+            public Emotion showing;            // for how long the face shows this one
+            public float showT;
             public PhraseEntry feelLine;       // that line, for the Debug tab
             // head
             public Face lookAt;                // face to turn toward this frame, null = straight
@@ -242,6 +248,87 @@ namespace Lonapse
             return n < Emotions.Names.Length ? (Emotion)n : emotionHold;
         }
 
+        // ---- moods: how the crew feels after something happened ----
+
+        private const string MoodsRel = "GameData/Lonapse/Phrases/moods.tsv";
+        private readonly MoodBook moods = new MoodBook();
+        /// <summary>Debug tab: the event for the button. Not saved.</summary>
+        public string moodTest = MoodTable.Events[0];
+
+        public void LoadMoods()
+        {
+            var errors = new List<string>();
+            try
+            {
+                string path = System.IO.Path.Combine(KSPUtil.ApplicationRootPath, MoodsRel);
+                if (System.IO.File.Exists(path)) moods.table = MoodTable.Parse(System.IO.File.ReadAllLines(path, Encoding.UTF8), errors);
+                else errors.Add("no file at " + path);
+            }
+            catch (Exception e) { errors.Add("read failed: " + e.Message); }
+            for (int i = 0; i < errors.Count && i < 10; i++) Log.Warn("moods.tsv: " + errors[i]);
+            Log.Info("Moods: " + moods.table.rows.Count + " rows");
+        }
+
+        private static Persona PersonaOf(KerbalVoice k) { return k.personaEffects ? k.persona : null; }
+
+        private static string ProbeKeyOf(Vessel v) { return FlightLogModule.ProbeKey + v.id; }
+
+        /// <summary>Something happened to the active vessel, or only to one kerbal. Everybody there feels it, see moods.tsv.</summary>
+        public void Happened(string ev, string only = null)
+        {
+            try
+            {
+                if (host == null || host.roster == null) return;
+                foreach (KerbalVoice k in host.roster.voices) if (only == null || k.name == only) moods.Happened(k.name, ev, PersonaOf(k));
+                // a death is felt by everybody near
+                if (ev == EventWatchers.CrewLost) foreach (KerbalVoice k in host.roster.radio) moods.Happened(k.name, ev, PersonaOf(k));
+                Vessel v = FlightGlobals.ActiveVessel;
+                if (host.probeMode && v != null) moods.Happened(ProbeKeyOf(v), ev, null);
+                Log.Debug("Mood: " + ev + (only != null ? " for " + only : ""));
+            }
+            catch (Exception e) { Log.Exception("FaceDriver.Happened", e); }
+        }
+
+        /// <summary>The kind of beep the probe is in the mood for, or null. The stronger the mood, the more often. dice is 0..1.</summary>
+        public string ProbeBeepMood(double dice)
+        {
+            Vessel v = FlightGlobals.ActiveVessel;
+            if (v == null || !host.probeMode) return null;
+            Mood m = moods.Of(ProbeKeyOf(v));
+            return dice < m.Level ? Mood.Beep(m.Shown) : null;
+        }
+
+        private void TickMoods(float dt)
+        {
+            if (host.paused) return;
+            // a long warp is long for them too
+            dt *= Mathf.Clamp(TimeWarp.CurrentRate, 1f, 20f);
+            foreach (KerbalVoice k in host.roster.voices) moods.Update(k.name, dt, k.sk < k.tenseAt * 0.6f, PersonaOf(k));
+            foreach (KerbalVoice k in host.roster.radio) moods.Update(k.name, dt, k.sk < k.tenseAt * 0.6f, PersonaOf(k));
+            Vessel v = FlightGlobals.ActiveVessel;
+            if (host.probeMode && v != null) moods.Update(ProbeKeyOf(v), dt, host.stress == null || host.stress.stress < 0.2f, null);
+        }
+
+        /// <summary>After the emotions of the lines are known: what a line leaves behind, and the mood where no line plays.</summary>
+        private void TickMood(Face f, KerbalVoice k, bool test, float dt)
+        {
+            Persona p = k != null ? PersonaOf(k) : null;
+            f.feels = moods.Of(f.name);
+            if (!test && f.lastSaid != Emotion.None && f.lastSaid != f.emotion) f.feels.Line(f.lastSaid, f.lastHeard, p);
+            f.lastSaid = test ? Emotion.None : f.emotion;
+            f.lastHeard = f.hearsLine;
+            if (k != null)
+            {
+                if (f.outCold && !k.outDueToG) moods.Happened(f.name, "woke_up", p);
+                if (k.band == Band.Panic) f.panicked = true;
+                else if (f.panicked && k.band == Band.Calm) { f.panicked = false; moods.Happened(f.name, "calm_again", p); }
+            }
+            f.mood = f.emotion == Emotion.None && !test && activeTuning.moodStrength > 0f ? f.feels.Shown : Emotion.None;
+            Emotion now = f.emotion != Emotion.None ? f.emotion : f.mood;
+            f.showT = now == f.showing ? f.showT + dt : 0f;
+            f.showing = now;
+        }
+
         /// <summary>Who shows which emotion, and where it came from.</summary>
         public string EmotionStatus
         {
@@ -256,6 +343,8 @@ namespace Lonapse
                     sb.Append('\n').Append(f.name).Append(": ").Append(Emotions.Name(f.lid.Feeling)).Append(' ').Append(f.lid.FeelingW.ToString("0.00"));
                     if (f.feelLine != null)
                         sb.Append(f.hearsLine ? ", hears " : ", says ").Append(f.feelLine.ClipKey).Append(string.IsNullOrEmpty(f.feelLine.Emotion) ? " (automatic)" : " (table)");
+                    if (f.feels != null && f.feels.Shown != Emotion.None)
+                        sb.Append(", mood ").Append(Emotions.Name(f.feels.Shown)).Append(' ').Append(f.feels.Level.ToString("0.00")).Append(" from ").Append(f.feels.From);
                 }
                 return sb.ToString();
             }
@@ -489,6 +578,7 @@ namespace Lonapse
 
             // expression weights. The SetFloat itself runs in ExpressionLoop, after the stock Update.
             float testMood = FaceMath.TestMood(now - testStart);
+            TickMoods(dt);
             foreach (Face f in faces.Values)
             {
                 bool engaged = f.speaking || f.listening || f.hearsControl;
@@ -498,14 +588,16 @@ namespace Lonapse
                 // smoothed for the face, so a short stress jump does not make it twitch (about 0.7 s to follow)
                 f.faceStress = FaceMath.Follow(f.faceStress, f.stress, dt, 1.5f);
                 f.badass = kv != null && kv.BadassEffective;
+                TickMood(f, kv, test || show != Emotion.None, dt);
                 f.outCold = kv != null && kv.outDueToG;
                 f.stupidity = kv != null && kv.personaEffects ? kv.stupidity : 0f;
                 f.tenseAt = kv != null ? kv.tenseAt : 0.3f;
                 // the own panicAt, not the escalated one: escalation keeps panic lines from repeating, the face should
                 // not look calmer for it
                 f.panicAt = kv != null ? kv.panicAt : 0.7f;
-                bool feels = f.emotion != Emotion.None && !test;
-                f.mouth.Update(feels, feels ? MouthOf(f, show != Emotion.None) : f.mouth.Pose, tu.emotionStrength * (f.hearsLine ? Emotions.HeardShare : 1f), dt);
+                bool feels = f.emotion != Emotion.None && !test, mooded = f.mood != Emotion.None && !f.feels.Breather;
+                float share = feels ? tu.emotionStrength * (f.hearsLine ? Emotions.HeardShare : 1f) : mooded ? tu.moodStrength * Mathf.Min(1f, f.feels.Level * 1.2f) : 0f;
+                f.mouth.Update(feels || mooded, feels || mooded ? MouthOf(f, show != Emotion.None) : f.mouth.Pose, share, dt);
                 if (f.mouth.Moving && exprOn && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
                 f.moodW = FaceMath.Ramp(f.moodW, engaged || test, dt, MoodRise, MoodFall);
                 if (test) f.moodTarget = testMood; // the fade after the test starts from the last test value
@@ -518,12 +610,14 @@ namespace Lonapse
         }
 
         /// <summary>
-        /// The mouth of the emotion. Stress still takes the smile away. A calm kerbal can frown, but only real stress gives the
+        /// The mouth of the emotion. The widest mouth is only for the first moment of something big, and never while the kerbal talks.
+        /// Stress still takes the smile away. A calm kerbal can frown, but only real stress gives the
         /// whole scared mouth. The test in the Debug tab shows everything.
         /// </summary>
         private static MouthPose MouthOf(Face f, bool test)
         {
-            MouthPose m = Emotions.Mouth(f.emotion, f.hasIdle, f.badass);
+            bool wide = !f.speaking && f.showT < Mood.BurstTime && (test || (f.mood != Emotion.None && f.feels.Burst));
+            MouthPose m = wide ? Emotions.Mouth(f.showing, f.hasIdle, f.badass) : Emotions.SoftMouth(f.showing, f.hasIdle, f.badass);
             if (test) return m;
             m.expression = Math.Min(m.expression, FaceMath.StressCap(f.faceStress, f.tenseAt, f.panicAt));
             m.expression = Math.Max(m.expression, Math.Min(-0.5f, FaceMath.LimitFear(-1f, f.calmStress)));
@@ -808,8 +902,8 @@ namespace Lonapse
                     mood = FaceMath.FaceMood(f.moodTarget, FaceMath.Smooth01(f.moodW), stock, f.faceStress, f.tenseAt, f.panicAt),
                     stress = f.faceStress, tenseAt = f.tenseAt, panicAt = f.panicAt, badass = f.badass, somber = somber, stupidity = f.stupidity,
                     flinch = aboard && jolt, cue = (f.wasTalking && !talking) || Math.Abs(f.yawTarget - f.lidYaw) > 8f, busy = talking,
-                    glare = f.glare, rest = activeTuning.lidCalm, emotion = f.emotion, hears = f.hearsLine,
-                    emotionW = activeTuning.emotionStrength * (f.hearsLine ? Emotions.HeardShare : 1f)
+                    glare = f.glare, rest = activeTuning.lidCalm, emotion = f.showing, hears = f.hearsLine, lasting = f.mood != Emotion.None,
+                    emotionW = f.mood != Emotion.None ? activeTuning.moodStrength * f.feels.Level : activeTuning.emotionStrength * (f.hearsLine ? Emotions.HeardShare : 1f)
                 };
                 f.wasTalking = talking;
                 f.lidYaw = f.yawTarget;

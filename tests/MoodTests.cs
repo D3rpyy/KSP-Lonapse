@@ -1,0 +1,121 @@
+// The longer moods: moods.tsv, how feelings last, push each other away and fade, and what a probe does with them.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Lonapse;
+
+static class MoodTests
+{
+    static readonly Persona Plain = new Persona(0.5f, 0.3f, false, false, null), Badass = new Persona(0.5f, 0.3f, true, false, null),
+                            Nervous = new Persona(0.1f, 0.3f, false, false, null);
+
+    static void Wait(MoodBook b, string who, float seconds, Persona p, bool calm = true)
+    {
+        for (float t = 0; t < seconds; t += 0.1f) b.Update(who, 0.1f, calm, p);
+    }
+
+    public static void Run(string tableFile, Action<bool, string, string> check)
+    {
+        var errors = new List<string>();
+        var table = MoodTable.Parse(File.ReadAllLines(tableFile), errors);
+        check(errors.Count == 0 && table.rows.Count > 30, "moods: the table loads", table.rows.Count + " rows " + string.Join(" | ", errors.ToArray()));
+        string missing = "";
+        foreach (string ev in MoodTable.Events) if (!table.rows.Exists(r => r.ev == ev && r.trait == "")) missing += ev + " ";
+        check(missing == "", "moods: every event does something to everybody", missing);
+
+        string head = string.Join("\t", MoodTable.Columns);
+        MoodTable.Parse(new[] { head, "lannd\t\thappy\t1\t9\t", "land\tshy\thappy\t1\t9\t", "land\t\thungry\t1\t9\t", "land\t\thappy\t2\t9\t", "land\t\thappy\t1\tlong\t", "land\t\thappy\t1\t9\tlater" }, errors);
+        check(errors.Count == 6, "moods: every mistake in a row is reported", string.Join(" | ", errors.ToArray()));
+        errors.Clear();
+        check(MoodTable.Parse(new[] { "a\tb" }, errors).rows.Count == 0 && errors.Count == 1, "moods: another header is reported", null);
+
+        var b = new MoodBook { table = table };
+        Mood m = b.Of("Bob");
+        b.Happened("Bob", "land", Plain);
+        Wait(b, "Bob", 1f, Plain);
+        Emotion first = m.Shown;
+        Wait(b, "Bob", 60f, Plain);
+        Emotion later = m.Shown;
+        Wait(b, "Bob", 120f, Plain);
+        check(first == Emotion.Relieved && later == Emotion.Happy && m.Shown == Emotion.Happy, "moods: relief after a landing goes over into minutes of happiness", first + " " + later + " " + m.Shown);
+        Wait(b, "Bob", 260f, Plain, false);
+        check(m.Shown == Emotion.None && m.Level == 0f, "moods: it fades in the end", m.Shown + " " + m.Level);
+
+        b.Happened("Jeb", "part_lost", Badass);
+        b.Happened("Bill", "part_lost", Plain);
+        Wait(b, "Jeb", 20f, Badass);
+        Wait(b, "Bill", 20f, Plain);
+        check(b.Of("Jeb").Shown == Emotion.Angry && b.Of("Bill").Shown == Emotion.Worried, "moods: a lost part makes a badass angry and the others worried", b.Of("Jeb").Shown + " " + b.Of("Bill").Shown);
+        b.Happened("Bill", "land", Plain);
+        Wait(b, "Bill", 1f, Plain);
+        check(b.Of("Bill").Shown == Emotion.Relieved, "moods: good news pushes worries away", b.Of("Bill").Shown.ToString());
+
+        b.Happened("Val", "crew_lost", Plain);
+        Wait(b, "Val", 10f, Plain);
+        b.Happened("Val", "experiment", Plain);
+        Wait(b, "Val", 5f, Plain);
+        check(b.Of("Val").Shown == Emotion.Sad, "moods: grief does not go with some good news", b.Of("Val").Shown.ToString());
+
+        b.Happened("Sam", "power_low", Plain);
+        Wait(b, "Sam", 300f, Plain, false);
+        bool still = b.Of("Sam").Shown == Emotion.Worried;
+        b.Happened("Sam", "power_ok", Plain);
+        Wait(b, "Sam", 2f, Plain, false);
+        check(still && b.Of("Sam").Shown == Emotion.Relieved, "moods: worry about the power stays until it is back", b.Of("Sam").Shown.ToString());
+
+        Wait(b, "Joe", 200f, Plain);
+        bool early = b.Of("Joe").Shown == Emotion.None;
+        Wait(b, "Joe", 300f, Plain);
+        bool bored = b.Of("Joe").Shown == Emotion.Bored;
+        b.Happened("Joe", "orbit", Plain);
+        Wait(b, "Joe", 1f, Plain);
+        check(early && bored && b.Of("Joe").Shown == Emotion.Excited, "moods: a quiet flight bores them until something happens", null);
+        Wait(b, "Pat", 600f, Plain, false);
+        check(b.Of("Pat").Shown == Emotion.None, "moods: stress is not boring", null);
+
+        // lines
+        b.Of("Kim").Line(Emotion.Excited, false, Plain);
+        Wait(b, "Kim", 30f, Plain);
+        check(b.Of("Kim").Shown == Emotion.Happy && b.Of("Kim").Level > 0.5f, "moods: a happy line leaves a happy face", b.Of("Kim").Shown.ToString());
+        b.Happened("Lee", "land", Plain);
+        Wait(b, "Lee", 40f, Plain);
+        for (int i = 0; i < 3; i++) b.Of("Lee").Line(Emotion.Doubtful, false, Plain);
+        Wait(b, "Lee", 1f, Plain);
+        check(b.Of("Lee").Shown == Emotion.Happy, "moods: small talk does not end a big moment", b.Of("Lee").Shown.ToString());
+        b.Of("Ann").Line(Emotion.Worried, false, Nervous);
+        b.Of("Dan").Line(Emotion.Worried, false, Badass);
+        Wait(b, "Ann", 1f, Nervous);
+        Wait(b, "Dan", 1f, Badass);
+        check(b.Of("Ann").Level > b.Of("Dan").Level * 1.5f, "moods: a nervous kerbal worries more than a badass", b.Of("Ann").Level + " " + b.Of("Dan").Level);
+
+        // the face must not flicker, and a big moment is short
+        b.Happened("Max", "launch", Plain);
+        int changes = 0, burst = 0, rest = 0;
+        Emotion was = Emotion.None;
+        for (int i = 0; i < 3000; i++)
+        {
+            b.Update("Max", 0.1f, true, Plain);
+            if (b.Of("Max").Shown != was) { was = b.Of("Max").Shown; changes++; }
+            if (b.Of("Max").Burst) burst++;
+            if (b.Of("Max").Breather) rest++;
+        }
+        check(changes <= 4 && burst > 20 && burst < 35, "moods: no flicker and a short burst", changes + " changes, burst " + burst / 10f + " s");
+        check(rest > 300 && rest < 700, "moods: the mouth takes a breather now and then", rest / 10f + " of 300 s");
+        b.Update("Max", float.NaN, true, Plain);
+        check(!float.IsNaN(b.Of("Max").Level), "moods: no number is no time", null);
+
+        // probes
+        string wrong = "";
+        foreach (Emotion e in (Emotion[])Enum.GetValues(typeof(Emotion)))
+            if (Mood.Beep(e) != null && Array.IndexOf(ProbeCores.Moods, Mood.Beep(e)) < 0) wrong += e + " ";
+        b.Happened("probe:1", "crash", null);
+        Wait(b, "probe:1", 1f, null);
+        check(wrong == "" && Mood.Beep(b.Of("probe:1").Shown) == "scared", "moods: a probe beeps like it feels", wrong);
+
+        // room to talk
+        foreach (bool inside in new[] { true, false })
+            foreach (Emotion e in (Emotion[])Enum.GetValues(typeof(Emotion)))
+                if (Math.Abs(Emotions.SoftMouth(e, inside, false).expression) > 0.56f) wrong += e + " ";
+        check(wrong == "", "moods: no wide mouth while they talk", wrong);
+    }
+}

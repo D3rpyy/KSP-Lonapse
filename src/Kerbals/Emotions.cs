@@ -133,6 +133,23 @@ namespace Lonapse
             return new MouthPose(0f, 0f, 0f);
         }
 
+        /// <summary>
+        /// The same feeling with room to talk. The jaw moves with the voice, and on top of a wide laugh that opened the mouth far too
+        /// much. It is also the mouth of a longer mood, nobody laughs out loud for minutes.
+        /// </summary>
+        public static MouthPose SoftMouth(Emotion e, bool inside, bool badass)
+        {
+            switch (e)
+            {
+                case Emotion.Happy: return new MouthPose(0.45f, 0f, 0f);                                                   // smile, lips closed
+                case Emotion.Excited: return new MouthPose(0.5f, 0f, 1f);                                                  // smile, just open
+                case Emotion.Relieved: return new MouthPose(0.25f, 0f, 0f);
+                case Emotion.Scared: return Scale(inside ? new MouthPose(-0.5f, 0f, 1f) : new MouthPose(-0.55f, 0f, 0f), badass);
+                case Emotion.Angry: return inside ? new MouthPose(-0.3f, 1f, 1f) : new MouthPose(-0.5f, 1f, 0f);
+            }
+            return Mouth(e, inside, badass);
+        }
+
         static MouthPose Scale(MouthPose m, bool badass) { if (badass) m.expression *= 0.5f; return m; }
 
         /// <summary>The size of the pupils, 1 is normal. Fear makes them small.</summary>

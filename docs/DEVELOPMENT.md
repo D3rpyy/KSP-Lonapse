@@ -96,6 +96,7 @@ GameData/Lonapse/
   Sounds/...                (from the audio pipeline)
   Sounds/countdown/*.ogg    (twelve fixed launch control clips)
   Fonts/                    (RPM Unicode glyphs and license notices)
+  Phrases/moods.tsv         (how the crew feels after something happens)
   Phrases/choices.tsv       (shared paired Spanish and English fragments)
   Phrases/Crew/*.tsv        (crew and Mission Control dialogue)
   Phrases/Probe/*.tsv       (probe dialogue, linesets and contextual exchanges)
@@ -395,7 +396,7 @@ once when the line starts, so a line made during the flight has one too.
 | angry | inner corners far down, smaller pupils, few blinks | worried |
 
 A listener shows 60 percent and starts a moment later. The emotion comes up in 0.35 s, stays while the line plays and at least 1.2 s,
-and fades in 0.9 s. It is below mourning, a reaction, high G, a scream and passing out. Stress fades the good ones. 
+and fades in 0.9 s. It is below mourning, a reaction, high G, a scream and passing out. Stress fades the good ones.
 
 `Emotions.Mouth` gives every emotion its own stock mouth. Stock KSP chooses one with the Animator values Expression, Variance and
 SecondaryVariance, and lets the last two wander. We hold them while the emotion shows (`MouthState`). Inside a ship KSP also puts the
@@ -406,6 +407,22 @@ real stress. The test in the Debug tab does not have that limit.
 The lower lid stays low in every emotion, because a high one looks like bags under the eyes. The pupils hang on two bones of ours under
 the stock one (`Eyelids.Pupil`), so they can change size while the Animator turns them. A line without
 sound, only as a subtitle, does not move the face. `emotionStrength` and the test buttons are in the Debug tab.
+
+### Moods
+
+The emotion of a line ends with the line. [Moods.cs](../src/Kerbals/Moods.cs) keeps how somebody feels after that, and it needs no line.
+`FaceDriver.Happened("land")` tells it that something happened. The flight log and `GameEventHub` do that, also when the lines about it
+are switched off. `Phrases/moods.tsv` says which feelings an event gives, how strong, for how long, and which later event ends them. Rows
+with a trait replace the ones without. For a new event, add its name to `MoodTable.Events`, call `Happened` and add rows.
+
+Every kerbal keeps one level per emotion and the strongest shows. Good news pushes bad feelings away and the other way round, but sorrow
+goes slowly. A line leaves a weaker feeling behind (`Mood.Line`). After four to seven minutes without news the event `quiet` comes, which
+bores most of them. While a line gives an emotion, that one shows. Stress, screams, G and mourning still win.
+
+The wide mouths of `Emotions.Mouth` only show in the first seconds of something big. The voice moves the jaw on top of the mouth, so
+somebody who talks uses `Emotions.SoftMouth`, and so does a longer mood. Every 26 seconds the mouth lets go for four, and then the
+idle animations of KSP come by. A probe has a mood too. It has no face, but it picks beeps that fit. Nothing is saved, so after a load, a
+revert or a scene change everybody starts plain. `moodStrength` and a button for every event are in the Debug tab.
 
 `lidCalm` is how far the lids hang in a calm face. A probe has no eyes, so nothing changes there. How it looks in the game is not tested yet.
 

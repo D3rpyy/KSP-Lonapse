@@ -38,6 +38,7 @@ namespace Lonapse
         public Emotion emotion;         // of the line this kerbal says or hears
         public float emotionW;          // how much of it shows, 1 is all
         public float emotionT;          // s since it started, LidState keeps that time itself
+        public bool lasting;            // it is a longer mood and not a line, so it does not start with a long blink
         public bool hears;              // it is the line of somebody else, so the reaction comes a moment later
     }
 
@@ -223,12 +224,16 @@ namespace Lonapse
             else if (on && feel != asked)
             {
                 feel = asked;
-                feelT = 0f;
-                if (feel != Emotion.Relieved && !i.outCold) Blink();   // a face changes in a blink, and relief is a long blink itself
+                feelT = i.lasting ? 10f : 0f;
+                if ((i.lasting || feel != Emotion.Relieved) && !i.outCold) Blink();   // a face changes in a blink, and relief is a long blink itself
             }
             if (feel == Emotion.None) return;
             feelT += dt;
-            if (on) feelAmount = float.IsNaN(i.emotionW) ? 0f : Math.Max(0f, Math.Min(1.5f, i.emotionW));
+            if (on)
+            {
+                float to = float.IsNaN(i.emotionW) ? 0f : Math.Max(0f, Math.Min(1.5f, i.emotionW));
+                feelAmount = feelW <= 0f ? to : Follow(feelAmount, to, dt, 4f);     // from a line to the mood after it without a jump
+            }
             feelW = Clamp01(feelW + (on || feelT < FeelMin ? dt / FeelRise : -dt / FeelFall));
             if (feelW <= 0f) feel = Emotion.None;
         }

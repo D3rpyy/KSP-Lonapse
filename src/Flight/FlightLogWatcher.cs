@@ -20,7 +20,7 @@ namespace Lonapse
         readonly HashSet<string> experiments = new HashSet<string>();
         Vessel lastVessel;
         float left;
-        bool subscribed;
+        bool subscribed, onPad;
 
         public FlightLogWatcher(LonapseAddon host)
         {
@@ -73,17 +73,19 @@ namespace Lonapse
             FlightLogBook b = Book;
             FlightSample s = host.sample;
             if (b == null || v == null || !FlightGlobals.ready || !v.loaded || !s.valid) return;
-            if (!ReferenceEquals(v, lastVessel)) { lastVessel = v; watch.Reset(); }
+            if (!ReferenceEquals(v, lastVessel)) { lastVessel = v; watch.Reset(); onPad = false; }
             riders.Clear();
             // on the pad nothing happened yet
             if (v.situation == Vessel.Situations.PRELAUNCH)
             {
                 watch.Reset();
+                onPad = true;
                 // an old ship that KSP cleared from the editor ended its trip where this log does not run
                 foreach (ProtoCrewMember pcm in v.GetVesselCrew()) if (pcm != null) FlightLogModule.Current.End(pcm.name, TripEnd.Home, null);
                 return;
             }
 
+            if (onPad) { onPad = false; Felt("launch"); }
             double ut = Planetarium.GetUniversalTime();
             string ship = Names.Of(v);
             List<ProtoCrewMember> crew = v.GetVesselCrew();
@@ -104,7 +106,7 @@ namespace Lonapse
                 height = s.h,
                 ut = ut
             }, found);
-            foreach (KeyValuePair<string, string> f in found) NoteAll(ut, f.Key, f.Value, true);
+            foreach (KeyValuePair<string, string> f in found) { NoteAll(ut, f.Key, f.Value, true); Felt(f.Key); }
 
             foreach (Trip t in riders)
             {
@@ -145,6 +147,9 @@ namespace Lonapse
             else if (fainted.Add(k.name)) t.Note(ut, "faint", "", true);
         }
 
+        /// <summary>The crew also feels it.</summary>
+        void Felt(string ev, string only = null) { if (host.face != null) host.face.Happened(ev, only); }
+
         void NoteAll(double ut, string kind, string detail, bool again)
         {
             foreach (Trip t in riders) t.Note(ut, kind, detail, again);
@@ -178,6 +183,7 @@ namespace Lonapse
                 bool first = ReferenceEquals(x, lastVessel);
                 if (!first && !ReferenceEquals(y, lastVessel)) return;
                 NoteAll(Planetarium.GetUniversalTime(), "dock", Names.Of(first ? y : x), true);
+                Felt("dock");
             }
             catch (Exception e) { Log.Exception("FlightLogWatcher.OnCouple", e); }
         }
@@ -190,6 +196,7 @@ namespace Lonapse
                 Vessel ship = a.from != null ? a.from.vessel : null;
                 string where = ship == null || ship.mainBody == null ? "" : (ship.LandedOrSplashed ? "ground " : "space ") + Names.OfBody(ship.mainBody);
                 NoteCrewOf(a.to, "eva", where, true);
+                foreach (ProtoCrewMember pcm in a.to.protoModuleCrew) if (pcm != null) Felt("eva", pcm.name);
             }
             catch (Exception e) { Log.Exception("FlightLogWatcher.OnEva", e); }
         }
@@ -200,6 +207,7 @@ namespace Lonapse
             {
                 if (Busy || a.from == null || a.to == null || a.to.vessel == null) return;
                 NoteCrewOf(a.from, "board", Names.Of(a.to.vessel), false);
+                foreach (ProtoCrewMember pcm in a.from.protoModuleCrew) if (pcm != null) Felt("board", pcm.name);
             }
             catch (Exception e) { Log.Exception("FlightLogWatcher.OnBoard", e); }
         }
@@ -221,6 +229,7 @@ namespace Lonapse
                 if (Busy || f == null) return;
                 Vessel v = FlightGlobals.ActiveVessel;
                 NoteAll(Planetarium.GetUniversalTime(), "flag", v != null ? Names.OfBody(v.mainBody) : "", true);
+                Felt("flag");
             }
             catch (Exception e) { Log.Exception("FlightLogWatcher.OnFlag", e); }
         }
@@ -232,6 +241,7 @@ namespace Lonapse
             {
                 if (Busy || d == null || string.IsNullOrEmpty(d.subjectID) || !experiments.Add(d.subjectID)) return;
                 NoteAll(Planetarium.GetUniversalTime(), "experiment", d.title, false);
+                Felt("experiment");
             }
             catch (Exception e) { Log.Exception("FlightLogWatcher.OnExperiment", e); }
         }

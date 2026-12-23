@@ -1,0 +1,57 @@
+event	trait	emotion	strength	seconds	until
+# How long a feeling lasts after something happens. The emotion of a line is in the tables of the lines.					
+# event: a name the mod reports, see MoodTable.Events in Moods.cs. An event can have more rows, and the strongest feeling shows first.					
+# trait: badass, nervous, brave, dim or veteran. A kerbal with that trait uses those rows and not the ones without a trait.					
+# emotion: happy excited relieved doubtful focused bored worried scared sad angry. strength: 0 to 1. From 0.8 the face shows it at its fullest first.					
+# seconds: how long it stays before it fades. until: an event that ends it sooner.					
+					
+launch		excited	0.85	25	
+launch		focused	0.5	90	
+launch	nervous	scared	0.6	20	
+launch	nervous	worried	0.5	90	space
+launch	veteran	focused	0.6	90	
+space		excited	0.8	20	
+space		happy	0.6	120	
+orbit		excited	0.8	15	
+orbit		happy	0.65	180	
+orbit	nervous	relieved	0.8	120	
+arrive		excited	0.85	30	
+arrive		happy	0.6	180	
+land		relieved	0.75	20	
+land		happy	0.7	240	
+land	badass	happy	0.8	240	
+land	nervous	relieved	0.9	120	
+splash		relieved	0.8	30	
+splash		happy	0.65	180	
+dock		happy	0.7	120	
+eva		excited	0.8	30	
+eva		happy	0.5	120	
+eva	nervous	worried	0.6	120	board
+board		relieved	0.5	40	
+flag		happy	0.9	150	
+experiment		happy	0.5	60	
+experiment	dim	doubtful	0.5	40	
+					
+part_lost		scared	0.8	5	
+part_lost		worried	0.7	120	
+part_lost	badass	angry	0.8	90	
+crash		scared	1	8	
+crash		worried	0.85	180	
+crash	badass	angry	0.9	180	
+crew_lost		sad	1	420	
+power_low		worried	0.6	900	power_ok
+power_low	badass	angry	0.5	120	power_ok
+power_ok		relieved	0.6	45	
+signal_lost		worried	0.45	240	signal_back
+signal_lost	badass	bored	0.4	120	signal_back
+signal_back		relieved	0.45	30	
+contract_done		happy	0.8	120	
+contract_failed		sad	0.6	120	
+contract_failed	badass	angry	0.7	120	
+					
+calm_again		relieved	0.8	45	
+calm_again	badass	happy	0.6	60	
+woke_up		doubtful	0.6	15	
+quiet		bored	0.65	240	
+quiet	nervous	worried	0.35	60	
+quiet	dim	happy	0.4	180	

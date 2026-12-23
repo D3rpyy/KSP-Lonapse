@@ -40,6 +40,13 @@ Debug tab, Eyelids. Do it with a man and a woman aboard.
 - [ ] The mouth glides in and out without a snap, and closes again after the line.
 - [ ] The pupils get tiny for scared and big for excited, and stay on the eyeball when the kerbal looks around.
 - [ ] No bags under the eyes in any emotion.
+- [ ] Somebody excited talks. The mouth does not open too wide.
+- [ ] After a happy line the face stays happy for a while, and the same for worried, sad and angry.
+- [ ] Debug tab, pick an event under 'Something happens' and let it happen. The face changes without a line and stays that way.
+- [ ] Launch, reach orbit and land with the radio off. The crew still shows it.
+- [ ] Let the power run low. They stay worried until it is back. A badass gets angry.
+- [ ] Do nothing for about seven minutes. Most of them look bored.
+- [ ] A probe that lost parts beeps scared for a while.
 - [ ] The same test with 'Show the test like a listener'.
 - [ ] Listen to a few chats on the pad and in orbit. The eyes fit the line, and the Debug tab says 'table' or 'automatic' for each.
 - [ ] Plain lines have a small smile, not the big grin of before.

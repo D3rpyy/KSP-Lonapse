@@ -131,6 +131,7 @@ namespace Lonapse
                     bool down = v != null && (v.LandedOrSplashed || FlightSampler.Height(v) < 30);
                     bool wreck = v != null && !v.isEVA && Aftermath.IsWreck(partLoss.lastCount, v.parts.Count, down, host.probeMode);
                     bool after = host.director != null && host.director.AftermathOn && !host.director.OnlyDamaged;
+                    Felt(wreck ? EventWatchers.Crash : EventWatchers.PartLost);
                     bool damage = !wreck && !after && down && v != null && !v.isEVA && host.director != null;
                     if (cfg.eventPartLoss && wreck && !after && host.director != null)
                     {
@@ -143,16 +144,19 @@ namespace Lonapse
                 if (crewLoss.Tick(now, tu.crewLostDelay, tu.eventMaxAge, StillLost, out r))
                 {
                     Log.Info("Event crew_lost: " + string.Join(", ", crewLoss.lastNames.ToArray()));
+                    Felt(r.ev);
                     if (cfg.eventCrewLoss) Send(r);
                 }
                 if (s.valid && power.Update(s.ecFrac, s.ecMax, s.eva, tu.powerLowFrac, tu.powerOkFrac, tu.powerMinMax, out r))
                 {
                     Log.Info("Event " + r.ev + ": EC " + (s.ecFrac * 100.0).ToString("0") + "% of " + s.ecMax.ToString("0"));
+                    Felt(r.ev);
                     if (cfg.eventPower) Send(r);
                 }
                 if (v != null && signalWatch.Update(now, host.signal.connected, lastPlasma, tu.signalHold, tu.signalCooldown, out r))
                 {
                     Log.Info("Event " + r.ev);
+                    Felt(r.ev);
                     if (cfg.eventSignal) Send(r);
                 }
             }
@@ -172,6 +176,9 @@ namespace Lonapse
             signalWatch.Reset();
             // partLoss is kept: the root part blowing up switches the active vessel while the losses still count
         }
+
+        /// <summary>The crew feels it, also when the lines about it are switched off.</summary>
+        private void Felt(string ev) { if (host != null && host.face != null) host.face.Happened(ev); }
 
         private void Send(EventRequest r)
         {
@@ -359,6 +366,7 @@ namespace Lonapse
             try
             {
                 if (!Enabled || c == null || !HighLogic.LoadedSceneIsFlight || host.director == null) return;
+                Felt("contract_done");
                 host.director.RuntimeContract(true, c.FundsCompletion, c.ScienceCompletion, c.ReputationCompletion, ContractIdentity.Keys(c));
                 if (LonapseContractLines.Current != null) LonapseContractLines.Current.Remove(c.ContractGuid);
             }
@@ -370,6 +378,7 @@ namespace Lonapse
             try
             {
                 if (!Enabled || c == null || !HighLogic.LoadedSceneIsFlight || host.director == null) return;
+                Felt("contract_failed");
                 host.director.RuntimeContract(false, Math.Abs(c.FundsFailure), 0, Math.Abs(c.ReputationFailure), ContractIdentity.Keys(c));
                 if (LonapseContractLines.Current != null) LonapseContractLines.Current.Remove(c.ContractGuid);
             }

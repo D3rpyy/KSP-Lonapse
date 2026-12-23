@@ -318,6 +318,7 @@ namespace Lonapse
                 mouth.host = this;
                 face = gameObject.AddComponent<FaceDriver>();
                 face.host = this;
+                face.LoadMoods();
                 portraits = gameObject.AddComponent<PortraitRefresh>();
                 events = new GameEventHub();
                 events.Init(this);
