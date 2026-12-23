@@ -35,7 +35,11 @@ Debug tab, Eyelids. Do it with a man and a woman aboard.
 
 - [ ] Land well. The crew gives a long blink of relief.
 
-- [ ] Debug tab, Test every emotion. All nine look different, also in a small portrait. Doubtful looks clever and not broken.
+- [ ] Debug tab, Test every emotion. All ten look different, also in a small portrait. Doubtful looks clever and not broken. Focused looks calm and angry looks angry.
+- [ ] The same test in a quiet ship on the pad. The mouth moves in the portrait and in IVA too, not only on EVA.
+- [ ] The mouth glides in and out without a snap, and closes again after the line.
+- [ ] The pupils get tiny for scared and big for excited, and stay on the eyeball when the kerbal looks around.
+- [ ] No bags under the eyes in any emotion.
 - [ ] The same test with 'Show the test like a listener'.
 - [ ] Listen to a few chats on the pad and in orbit. The eyes fit the line, and the Debug tab says 'table' or 'automatic' for each.
 - [ ] Plain lines have a small smile, not the big grin of before.

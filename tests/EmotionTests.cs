@@ -29,7 +29,7 @@ static class EmotionTests
 
     public static void Run(Action<bool, string, string> check)
     {
-        check(Emotions.Names.Length == Enum.GetValues(typeof(Emotion)).Length && Emotions.Name(Emotion.Sad) == "sad" && Emotions.Name(Emotion.None) == "none",
+        check(Emotions.Names.Length == Enum.GetValues(typeof(Emotion)).Length && Emotions.Name(Emotion.Sad) == "sad" && Emotions.Name(Emotion.Angry) == "angry" && Emotions.Name(Emotion.None) == "none",
               "emotions: every emotion has a name", null);
 
         // the poses
@@ -39,11 +39,46 @@ static class EmotionTests
         foreach (Emotion a in all)
             foreach (Emotion b in all)
             {
-                float d = a == b ? 9f : Far(At(With(a)), At(With(b)));
+                float d = 9f;
+                if (a != b)
+                    foreach (bool inside in new[] { true, false })
+                    {
+                        MouthPose p = Emotions.Mouth(a, inside, false), q = Emotions.Mouth(b, inside, false);
+                        d = Math.Min(d, Far(At(With(a)), At(With(b))) + Math.Abs(p.expression - q.expression) + Math.Abs(Emotions.Pupil(a) - Emotions.Pupil(b)));
+                    }
                 if (d < least) { least = d; pair = a + " and " + b; }
             }
-        check(least > 0.2f, "emotions: every emotion has its own look", pair + " " + least.ToString("0.00"));
-        LidState s = Run(new LidState(3), With(Emotion.Doubtful), 1f);
+        check(least > 0.4f, "emotions: every emotion has its own look", pair + " " + least.ToString("0.00"));
+        foreach (Emotion e in all)
+            if (e != Emotion.Relieved) check(At(With(e)).low <= 0.2f, "emotions: no bags under the eyes when " + Emotions.Name(e), Text(At(With(e))));
+        check(At(With(Emotion.Focused)).slant < 0.2f && At(With(Emotion.Angry)).slant > 0.6f, "emotions: focused is not angry", null);
+        LidState s = Run(new LidState(3), With(Emotion.Scared), 2f);
+        float tiny = s.Pupil;
+        Run(s, Calm, 4f);
+        check(tiny < 0.55f && s.Pupil == 1f, "emotions: fear makes small pupils and they come back", tiny.ToString("0.00") + " " + s.Pupil.ToString("0.00"));
+
+        // the mouth
+        var m = new MouthState();
+        MouthPose smile = Emotions.Mouth(Emotion.Happy, true, false), scream = Emotions.Mouth(Emotion.Scared, true, false);
+        float before = 0f, jump = 0f, was = 0f;
+        for (int n = 0; n < 400; n++)
+        {
+            bool on = n < 200;
+            m.Update(on, n < 100 ? smile : scream, 1f, 0.01f);
+            float x = m.Pose.expression * m.Weight;
+            jump = Math.Max(jump, Math.Abs(x - was));
+            was = x;
+            if (n == 99) before = x;
+            if (n == 199) check(x < -0.95f && !m.Moving && Math.Abs(before - smile.expression) < 0.01f, "emotions: the mouth reaches every emotion", x.ToString("0.00"));
+        }
+        check(jump < 0.15f, "emotions: the mouth never snaps", jump.ToString("0.000"));
+        check(m.Weight == 0f && !m.Moving, "emotions: after the line the stock mouth is back", null);
+        m.Update(true, smile, float.NaN, 0.1f);
+        check(m.Weight == 0f, "emotions: no number is no mouth", null);
+        check(Emotions.Mouth(Emotion.Scared, true, true).expression == -0.5f && Emotions.Mouth(Emotion.Angry, true, true).expression == Emotions.Mouth(Emotion.Angry, true, false).expression,
+              "emotions: a badass is less scared but just as angry", null);
+
+        s = Run(new LidState(3), With(Emotion.Doubtful), 1f);
         LidPose left = s.Pose(0), right = s.Pose(1);
         check(Math.Abs(left.up - right.up) > 0.3f, "emotions: doubt narrows one eye", Text(left) + ", " + Text(right));
         s = Run(new LidState(3), With(Emotion.Focused), 1f);
@@ -57,17 +92,17 @@ static class EmotionTests
         check(s.FeelingW == 1f, "emotions: it stays as long as the line", null);
         Run(s, Calm, 0.3f);
         float half = s.FeelingW;
-        Run(s, Calm, 0.6f);
+        Run(s, Calm, 0.9f);
         check(half > 0f && half < 1f && s.Feeling == Emotion.None, "emotions: it fades after the line", half.ToString("0.00"));
         s = new LidState(6);
         s.Update(With(Emotion.Sad), 0.02f);
-        for (float t = 0; t < 1f; t += 0.02f) s.Update(Calm, 0.02f);
+        for (float t = 0; t < 1.2f; t += 0.02f) s.Update(Calm, 0.02f);
         check(s.Feeling == Emotion.Sad, "emotions: a very short line shows long enough to see", null);
         bool shut = false;
         s = new LidState(6);
-        for (float t = 0; t < 0.6f; t += 0.02f) { s.Update(With(Emotion.Relieved), 0.02f); shut |= s.Pose(0).up > 0.9f; }
+        for (float t = 0; t < 1f; t += 0.02f) { s.Update(With(Emotion.Relieved), 0.02f); shut |= s.Pose(0).up > 0.9f; }
         Run(s, With(Emotion.Relieved), 1.5f);
-        check(shut && s.Pose(0).up < 0.5f, "emotions: relief starts with a long blink", Text(s.Pose(0)));
+        check(shut && s.Pose(0).up < 0.6f, "emotions: relief starts with a long blink", Text(s.Pose(0)));
         LidInput i = With(Emotion.Happy);
         i.hears = true;
         s = new LidState(6);

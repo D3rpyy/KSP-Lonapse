@@ -136,7 +136,7 @@ static class LidTests
         i = Calm; i.mood = 1f;
         LidPose smile = At(i);
         i.stress = 0.9f;
-        check(smile.low > 0.3f && At(i).low < 0.05f, "lids: a smile lifts the lower lid, but not in fear", Text(smile) + ", " + Text(At(i)));
+        check(smile.low < 0.15f && At(i).low < 0.05f, "lids: a smile gives no bags under the eyes", Text(smile) + ", " + Text(At(i)));
         i = Calm; i.rest = 0.25f;
         LidInput tough = i; tough.badass = true;
         check(Text(At(i)) == Text(At(tough)), "lids: a badass has the same eyes in rest", Text(At(tough)));

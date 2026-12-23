@@ -1444,7 +1444,7 @@ namespace Lonapse
 
                 Header("Emotions");
                 GUILayout.Label(host.face.EmotionStatus);
-                if (GUILayout.Button("Test every emotion (36 s)")) host.face.TestEmotions();
+                if (GUILayout.Button("Test every emotion (40 s)")) host.face.TestEmotions();
                 host.face.emotionHold = (Emotion)Array.IndexOf(Emotions.Names, Cycle("Hold", Emotions.Name(host.face.emotionHold), Emotions.Names));
                 host.face.emotionTestHears = GUILayout.Toggle(host.face.emotionTestHears, "Show the test like a listener");
             }

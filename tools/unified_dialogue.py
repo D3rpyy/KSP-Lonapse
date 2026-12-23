@@ -6,7 +6,7 @@ from pathlib import Path
 
 COLUMNS = ['id','line','scene','seq','speaker','trigger','channel','on','to','when','prefer','spanish','english','band','type','gender','phase','cause','job','trait','topic','core','beep','body','who','cooldown','priority','registration']
 # Optional last column, only in the files that use it. Empty: the mod picks the emotion itself.
-EMOTIONS = ['none', 'happy', 'excited', 'relieved', 'doubtful', 'focused', 'bored', 'worried', 'scared', 'sad']
+EMOTIONS = ['none', 'happy', 'excited', 'relieved', 'doubtful', 'focused', 'bored', 'worried', 'scared', 'sad', 'angry']
 LEGACY_COLUMNS = [dict(speaker='role',type='severity',job='trait',trait='persona').get(k,k) for k in COLUMNS]
 SHARED = ['trigger','channel','on','band','type','phase','cause','job','trait','topic','core','who','cooldown','priority']
 DEFAULTS = dict(channel='auto',band='calm',type='chatter',gender='both',phase='any',cause='any',job='any',trait='any',topic='any',core='any')

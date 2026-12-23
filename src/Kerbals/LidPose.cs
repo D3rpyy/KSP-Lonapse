@@ -87,8 +87,8 @@ namespace Lonapse
             switch (r)
             {
                 case EyeReaction.Startle: return new LidPose(0f, 0f, -0.25f);
-                case EyeReaction.Relief: return t < 1f ? new LidPose(1f, 1f, 0f) : new LidPose(0.2f, 0.3f, -0.1f);    // a long blink
-                case EyeReaction.Joy: return new LidPose(0.15f, 0.45f, 0.05f);
+                case EyeReaction.Relief: return t < 1f ? new LidPose(1f, 1f, 0f) : new LidPose(0.4f, 0.04f, -0.2f);    // a long blink
+                case EyeReaction.Joy: return new LidPose(0.2f, 0f, 0f);
                 case EyeReaction.Grief: return t < 2f ? new LidPose(1f, 1f, -0.4f) : new LidPose(0.5f, 0.15f, -0.9f);
             }
             return Glare;
@@ -119,9 +119,9 @@ namespace Lonapse
         float reactT, sinceReact = 1000f;
         EyeReaction lastReact;
         /// <summary>Seconds for an emotion to come up and to go, and the least time it stays.</summary>
-        public const float FeelRise = 0.2f, FeelFall = 0.6f, FeelMin = 1.2f;
+        public const float FeelRise = 0.35f, FeelFall = 0.9f, FeelMin = 1.2f;
         Emotion feel, asked;
-        float feelW, feelT, feelAmount, feelWait, skew;
+        float feelW, feelT, feelAmount, feelWait, skew, pupil = 1f;
         readonly int openEye;           // the eye that stays open in doubt
 
         public LidState(int seed)
@@ -135,7 +135,9 @@ namespace Lonapse
         public bool Blinking { get { return blinkT >= 0f; } }
         public EyeReaction Reaction { get { return react; } }
         public Emotion Feeling { get { return feel; } }
-        public float FeelingW { get { return feelW * feelAmount; } }
+        public float FeelingW { get { return Smooth(feelW) * feelAmount; } }
+        /// <summary>The size of the pupils, 1 is normal.</summary>
+        public float Pupil { get { return pupil; } }
         public float Drowsy { get { return Smooth((quiet - DrowsyAfter * patience) / DrowsyTime); } }
 
         public void Blink()
@@ -181,6 +183,7 @@ namespace Lonapse
             pose.low = Follow(pose.low, to.low, dt, speed);
             pose.slant = Follow(pose.slant, to.slant, dt, speed);
             skew = Follow(skew, SkewOf(i, react != EyeReaction.None && reactT > 0f), dt, speed);
+            pupil = Follow(pupil, PupilOf(i), dt, 6f);
             if (i.outCold) wasOut = true;
             else if (Math.Abs(pose.up - to.up) < 0.05f) wasOut = false;
 
@@ -237,6 +240,18 @@ namespace Lonapse
             return Clamp01(i.emotionW) * (1f - Fear(i)) * (1f - Clamp01(i.gStrain)) * (1f - Clamp01(i.glare));
         }
 
+        /// <summary>A scream makes the pupils small, and otherwise the emotion decides.</summary>
+        static float PupilOf(LidInput i)
+        {
+            if (i.outCold || i.somber) return 1f;
+            float p = i.emotion == Emotion.None || float.IsNaN(i.emotionW) ? 1f : 1f + (Emotions.Pupil(i.emotion) - 1f) * i.emotionW * Tough(i);
+            if (i.scream != Scream.None) p += (Emotions.Pupil(Emotion.Scared) - p) * Clamp01(i.screamW) * Nerve(i);
+            return Math.Max(0.4f, Math.Min(1.4f, p));
+        }
+
+        /// <summary>A badass shows half of the worry and the fear, but all of the rest.</summary>
+        static float Tough(LidInput i) { return i.emotion == Emotion.Worried || i.emotion == Emotion.Scared ? Nerve(i) : 1f; }
+
         /// <summary>A sad, bored or drowsy kerbal blinks slowly.</summary>
         float BlinkSlow(LidInput i) { return 1f + (i.somber ? 0.6f : 0f) + 2f * Drowsy + (Emotions.BlinkSlow(feel) - 1f) * Clamp01(FeelingW); }
 
@@ -270,7 +285,7 @@ namespace Lonapse
 
             // calm: a little lid above the eye. Fear takes it away, so wide open eyes can be seen
             LidPose p = new LidPose(0.6f * Clamp01(i.rest), 0.15f * Clamp01(i.rest), 0f);
-            if (mood > 0f) p = p.To(new LidPose(p.up, 0.42f, p.slant), mood * (1f - fear));   // smiling eyes
+            if (mood > 0f) p = p.To(new LidPose(p.up, 0.08f, p.slant), mood * (1f - fear));   // a high lower lid looks tired
             else if (mood < 0f) p.slant += (-0.55f - p.slant) * -mood * Nerve(i);                          // worried
             p.up *= 1f - fear;
             p.low *= 1f - fear;
@@ -279,7 +294,7 @@ namespace Lonapse
             {
                 float w = Math.Min(1.5f, i.emotionW);
                 if (!Emotions.Bad(i.emotion)) w *= 1f - fear;
-                else if (i.emotion != Emotion.Sad) w *= Nerve(i);
+                else w *= Tough(i);
                 p = p.To(Emotions.Pose(i.emotion, i.emotionT), w);
                 p = new LidPose(Clamp01(p.up), Clamp01(p.low), Math.Max(-1f, Math.Min(1f, p.slant)));   // above 1 it goes past the pose
             }

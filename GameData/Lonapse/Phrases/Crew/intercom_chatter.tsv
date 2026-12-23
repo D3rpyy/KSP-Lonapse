@@ -1,7 +1,7 @@
 id	line	scene	seq	speaker	trigger	channel	on	to	when	prefer	spanish	english	band	type	gender	phase	cause	job	trait	topic	core	beep	body	who	cooldown	priority	registration	emotion
-pair_checklist_seat_1	pair_checklist_seat_1	pair_checklist_seat	1	kerbal_a	flight.chatter	intercom				0	¿Quién ha movido la lista de comprobación?	Who moved the checklist?	calm	chatter	both	idle	any	any	any	any	any							
+pair_checklist_seat_1	pair_checklist_seat_1	pair_checklist_seat	1	kerbal_a	flight.chatter	intercom				0	¿Quién ha movido la lista de comprobación?	Who moved the checklist?	calm	chatter	both	idle	any	any	any	any	any							angry
 pair_checklist_seat_2	pair_checklist_seat_2	pair_checklist_seat	2	kerbal_b	flight.chatter	intercom				0	La dejaste debajo de tu asiento.	You left it under your seat.	calm	chatter	both	idle	any	any	any	any	any							
-pair_checklist_seat_3	pair_checklist_seat_3	pair_checklist_seat	3	kerbal_a	flight.chatter	intercom				0	Entonces, ¿quién ha movido mi asiento?	Then who moved my seat?	calm	chatter	both	idle	any	any	any	any	any							
+pair_checklist_seat_3	pair_checklist_seat_3	pair_checklist_seat	3	kerbal_a	flight.chatter	intercom				0	Entonces, ¿quién ha movido mi asiento?	Then who moved my seat?	calm	chatter	both	idle	any	any	any	any	any							angry
 pair_humming_1	pair_humming_1	pair_humming	1	kerbal_a	flight.chatter	intercom				0	Si me oyes tararear, avisa.	If you hear me humming, say something.	calm	chatter	both	idle	any	any	any	any	any							
 pair_humming_2	pair_humming_2	pair_humming	2	kerbal_b	flight.chatter	intercom				0	Estás tarareando ahora mismo.	You're humming right now.	calm	chatter	both	idle	any	any	any	any	any							
 pair_humming_3	pair_humming_3	pair_humming	3	kerbal_a	flight.chatter	intercom				0	Avisaste demasiado tarde.	You told me too late.	calm	chatter	both	idle	any	any	any	any	any							happy
@@ -238,7 +238,7 @@ intercom_tense_s1_1	intercom_tense_s1_1	intercom_tense_s1	1	kerbal_a	flight.chat
 intercom_tense_s1_1__v02	intercom_tense_s1_1	intercom_tense_s1	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿tú también notas que giramos?	{other}, do you feel that spin too?	tense	chatter	both	idle	spin	any	any	any	any							
 intercom_tense_s1_2	intercom_tense_s1_2	intercom_tense_s1	2	kerbal_b	flight.chatter	intercom				0	Sí. Finjamos que no.	Yes. Let's pretend we don't.	tense	chatter	both	idle	spin	any	any	any	any							
 intercom_tense_s1_2__v02	intercom_tense_s1_2	intercom_tense_s1	2	kerbal_b	flight.chatter	intercom				0	Sí, {other}. Finjamos que no.	Yes, {other}. Let's pretend we don't.	tense	chatter	both	idle	spin	any	any	any	any							
-intercom_calm_s4_1	intercom_calm_s4_1	intercom_calm_s4	1	kerbal_a	flight.chatter	intercom				0	¿Quién ha pulsado ese botón?	Who pressed that button?	calm	chatter	both	idle	any	any	any	any	any							
+intercom_calm_s4_1	intercom_calm_s4_1	intercom_calm_s4	1	kerbal_a	flight.chatter	intercom				0	¿Quién ha pulsado ese botón?	Who pressed that button?	calm	chatter	both	idle	any	any	any	any	any							angry
 intercom_calm_s4_1__v02	intercom_calm_s4_1	intercom_calm_s4	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿has pulsado tú ese botón?	{other}, did you press that button?	calm	chatter	both	idle	any	any	any	any	any							
 intercom_calm_s4_2	intercom_calm_s4_2	intercom_calm_s4	2	kerbal_b	flight.chatter	intercom				0	Yo no.	Not me.	calm	chatter	both	idle	any	any	any	any	any							
 intercom_calm_s4_2__v02	intercom_calm_s4_2	intercom_calm_s4	2	kerbal_b	flight.chatter	intercom				0	Yo no, {other}.	Not me, {other}.	calm	chatter	both	idle	any	any	any	any	any							
@@ -301,11 +301,11 @@ intercom_tense_s4_1__v02	intercom_tense_s4_1	intercom_tense_s4	1	kerbal_a	flight
 intercom_tense_s4_2	intercom_tense_s4_2	intercom_tense_s4	2	kerbal_b	flight.chatter	intercom				0	¿Por qué?	Why?	tense	chatter	both	idle	fuel	any	any	any	any							
 intercom_tense_s4_3	intercom_tense_s4_3	intercom_tense_s4	3	kerbal_a	flight.chatter	intercom				0	Tú no mires.	Just don't look.	tense	chatter	both	idle	fuel	any	any	any	any							
 intercom_tense_s4_3__v02	intercom_tense_s4_3	intercom_tense_s4	3	kerbal_a	flight.chatter	intercom				0	Tú no mires, {other}.	Just don't look, {other}.	tense	chatter	both	idle	fuel	any	any	any	any							
-ic_cookies_1	ic_cookies_1	ic_cookies	1	kerbal_a	flight.chatter	intercom				0	¿Quién se ha comido mis galletas?	Who ate my cookies?	calm	chatter	both	orbit	any	any	any	any	any							
+ic_cookies_1	ic_cookies_1	ic_cookies	1	kerbal_a	flight.chatter	intercom				0	¿Quién se ha comido mis galletas?	Who ate my cookies?	calm	chatter	both	orbit	any	any	any	any	any							angry
 ic_cookies_1__v02	ic_cookies_1	ic_cookies	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿dónde están mis galletas?	{other}, where are my cookies?	calm	chatter	both	orbit	any	any	any	any	any							
 ic_cookies_2	ic_cookies_2	ic_cookies	2	kerbal_b	flight.chatter	intercom				0	Flotaron solas hasta mi boca.	They floated into my mouth on their own.	calm	chatter	both	orbit	any	any	any	any	any							
 ic_cookies_3	ic_cookies_3	ic_cookies	3	kerbal_a	flight.chatter	intercom				0	Qué gravedad tan curiosa.	What curious gravity.	calm	chatter	both	orbit	any	any	any	any	any							happy
-ic_staging_1	ic_staging_1	ic_staging	1	kerbal_a	flight.chatter	intercom				0	¿Quién ha tocado el botón de etapas?	Who touched the staging button?	calm	chatter	both	idle	any	any	any	any	any							
+ic_staging_1	ic_staging_1	ic_staging	1	kerbal_a	flight.chatter	intercom				0	¿Quién ha tocado el botón de etapas?	Who touched the staging button?	calm	chatter	both	idle	any	any	any	any	any							angry
 ic_staging_1__v02	ic_staging_1	ic_staging	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿has tocado el botón de etapas?	{other}, did you touch the staging button?	calm	chatter	both	idle	any	any	any	any	any							
 ic_staging_2	ic_staging_2	ic_staging	2	kerbal_b	flight.chatter	intercom				0	Solo quería ver si funcionaba.	I just wanted to see if it worked.	calm	chatter	both	idle	any	any	any	any	any							
 ic_staging_2__v02	ic_staging_2	ic_staging	2	kerbal_b	flight.chatter	intercom				0	Solo quería ver si funcionaba, {other}.	I just wanted to see if it worked, {other}.	calm	chatter	both	idle	any	any	any	any	any							
@@ -401,8 +401,8 @@ ic_lunch_1__v02	ic_lunch_1	ic_lunch	1	kerbal_a	flight.chatter	intercom				0	{oth
 ic_lunch_2	ic_lunch_2	ic_lunch	2	kerbal_b	flight.chatter	intercom				0	Pasta en tubo.	Pasta in a tube.	calm	chatter	both	idle	any	any	any	any	any							
 ic_lunch_3	ic_lunch_3	ic_lunch	3	kerbal_a	flight.chatter	intercom				0	¿Y ayer?	And yesterday?	calm	chatter	both	idle	any	any	any	any	any							
 ic_lunch_4	ic_lunch_4	ic_lunch	4	kerbal_b	flight.chatter	intercom				0	Pasta en tubo.	Pasta in a tube.	calm	chatter	both	idle	any	any	any	any	any							bored
-im_001_1	im_001_1	im_001	1	kerbal_a	flight.chatter	intercom				0	¿Quién se ha comido mi bocadillo?	Who ate my sandwich?	calm	chatter	both	orbit	any	any	any	any	any							
-im_001_1__v02	im_001_1	im_001	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿quién se ha comido mi bocadillo?	{other}, who ate my sandwich?	calm	chatter	both	orbit	any	any	any	any	any							
+im_001_1	im_001_1	im_001	1	kerbal_a	flight.chatter	intercom				0	¿Quién se ha comido mi bocadillo?	Who ate my sandwich?	calm	chatter	both	orbit	any	any	any	any	any							angry
+im_001_1__v02	im_001_1	im_001	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿quién se ha comido mi bocadillo?	{other}, who ate my sandwich?	calm	chatter	both	orbit	any	any	any	any	any							angry
 im_001_2	im_001_2	im_001	2	kerbal_b	flight.chatter	intercom				0	La gravedad.	Gravity did.	calm	chatter	both	orbit	any	any	any	any	any							
 im_001_2__v02	im_001_2	im_001	2	kerbal_b	flight.chatter	intercom				0	La gravedad, {other}.	Gravity did, {other}.	calm	chatter	both	orbit	any	any	any	any	any							
 im_001_3	im_001_3	im_001	3	kerbal_a	flight.chatter	intercom				0	Aquí no hay gravedad.	There's no gravity here.	calm	chatter	both	orbit	any	any	any	any	any							
@@ -476,8 +476,8 @@ im_017_2	im_017_2	im_017	2	kerbal_b	flight.chatter	intercom				0	Trato hecho.	De
 im_017_3	im_017_3	im_017	3	kerbal_a	flight.chatter	intercom				0	¡Uy!	Oops!	calm	chatter	both	idle	any	any	any	any	any							
 im_017_4	im_017_4	im_017	4	kerbal_b	flight.chatter	intercom				0	Me debes un postre.	You owe me a dessert.	calm	chatter	both	idle	any	any	any	any	any							sad
 im_017_4__v02	im_017_4	im_017	4	kerbal_b	flight.chatter	intercom				0	Me debes un postre, {other}.	You owe me a dessert, {other}.	calm	chatter	both	idle	any	any	any	any	any							sad
-im_018_1	im_018_1	im_018	1	kerbal_a	flight.chatter	intercom				0	¿Quién apagó la luz?	Who turned off the light?	calm	chatter	both	idle	any	any	any	any	any							
-im_018_1__v02	im_018_1	im_018	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿quién apagó la luz?	{other}, who turned off the light?	calm	chatter	both	idle	any	any	any	any	any							
+im_018_1	im_018_1	im_018	1	kerbal_a	flight.chatter	intercom				0	¿Quién apagó la luz?	Who turned off the light?	calm	chatter	both	idle	any	any	any	any	any							angry
+im_018_1__v02	im_018_1	im_018	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿quién apagó la luz?	{other}, who turned off the light?	calm	chatter	both	idle	any	any	any	any	any							angry
 im_018_2	im_018_2	im_018	2	kerbal_b	flight.chatter	intercom				0	Fui yo. Con el codo.	Me. With my elbow.	calm	chatter	both	idle	any	any	any	any	any							
 im_018_3	im_018_3	im_018	3	kerbal_a	flight.chatter	intercom				0	¿Y dónde está el interruptor?	And where's the switch?	calm	chatter	both	idle	any	any	any	any	any							
 im_018_4	im_018_4	im_018	4	kerbal_b	flight.chatter	intercom				0	Esa es otra pregunta.	That's another question.	calm	chatter	both	idle	any	any	any	any	any							doubtful
@@ -755,7 +755,7 @@ ct_brave_05_3	ct_brave_05_3	ct_brave_05	3	kerbal_a	flight.chatter	intercom				0	
 ct_vet_03_1	ct_vet_03_1	ct_vet_03	1	kerbal_a	flight.chatter	intercom				0	La primera vez yo también lo tocaba todo.	The first time, I touched everything too.	calm	chatter	both	idle	any	any	veteran	any	any							
 ct_vet_03_2	ct_vet_03_2	ct_vet_03	2	kerbal_b	flight.chatter	intercom				0	¿Y qué pasó?	And what happened?	calm	chatter	both	idle	any	any	veteran	any	any							
 ct_vet_03_3	ct_vet_03_3	ct_vet_03	3	kerbal_a	flight.chatter	intercom				0	Que ahora hay más botones de emergencia.	Now there are more emergency buttons.	calm	chatter	both	idle	any	any	veteran	any	any							worried
-ct_pil_03_1	ct_pil_03_1	ct_pil_03	1	kerbal_a	flight.chatter	intercom				0	¿Quién ha tocado mis mandos?	Who touched my controls?	calm	chatter	both	idle	any	pilot	any	any	any							
+ct_pil_03_1	ct_pil_03_1	ct_pil_03	1	kerbal_a	flight.chatter	intercom				0	¿Quién ha tocado mis mandos?	Who touched my controls?	calm	chatter	both	idle	any	pilot	any	any	any							angry
 ct_pil_03_2	ct_pil_03_2	ct_pil_03	2	kerbal_b	flight.chatter	intercom				0	Nadie. Bueno, yo. Un poquito.	Nobody. Well, me. A little.	calm	chatter	both	idle	any	pilot	any	any	any							
 ct_pil_03_3	ct_pil_03_3	ct_pil_03	3	kerbal_a	flight.chatter	intercom				0	Pues no los toques. Aquí piloto yo.	Then don't touch them. I'm the pilot here.	calm	chatter	both	idle	any	pilot	any	any	any							worried
 ct_pil_04_1	ct_pil_04_1	ct_pil_04	1	kerbal_a	flight.chatter	intercom				0	Agarraos, voy a girar la nave.	Hold on, I'm going to turn the ship.	calm	chatter	both	orbit	any	pilot	any	any	any							
@@ -935,8 +935,8 @@ tu_ttt_05_1	tu_ttt_05_1	tu_ttt_05	1	kerbal_a	flight.chatter	intercom				0	Dame l
 tu_ttt_05_2	tu_ttt_05_2	tu_ttt_05	2	kerbal_b	flight.chatter	intercom				0	Ya te la doy. La que tiembla es la mía.	I am. The shaking one is mine.	tense	chatter	both	blackout	any	tourist_pair	any	any	any							
 tu_ttt_06_1	tu_ttt_06_1	tu_ttt_06	1	kerbal_a	flight.chatter	intercom				0	Si salimos de esta, pido que me devuelvan el dinero.	If we get out of this, I want a refund.	tense	chatter	both	idle	any	tourist_pair	any	any	any							
 tu_ttt_06_2	tu_ttt_06_2	tu_ttt_06	2	kerbal_b	flight.chatter	intercom				0	Yo pido el doble.	I want double.	tense	chatter	both	idle	any	tourist_pair	any	any	any							
-tp_lost_1	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	¿Quién se ha llevado mi {personal_keepsake}?	Who took my {personal_keepsake}?	calm	chatter	both	idle	any	any	any	any	any							
-tp_lost_1__v11	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom			goo	1	¿Quién se ha llevado mi bote de Moco Misterioso?	Who took my jar of Mystery Goo?	calm	chatter	both	idle	any	any	any	any	any							
+tp_lost_1	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	¿Quién se ha llevado mi {personal_keepsake}?	Who took my {personal_keepsake}?	calm	chatter	both	idle	any	any	any	any	any							angry
+tp_lost_1__v11	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom			goo	1	¿Quién se ha llevado mi bote de Moco Misterioso?	Who took my jar of Mystery Goo?	calm	chatter	both	idle	any	any	any	any	any							angry
 tp_lost_1__v25	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	¿Alguien ha visto mi {personal_keepsake}?	Has anyone seen my {personal_keepsake}?	calm	chatter	both	idle	any	any	any	any	any							
 tp_lost_1__v35	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom			goo	1	¿Alguien ha visto mi bote de Moco Misterioso?	Has anyone seen my jar of Mystery Goo?	calm	chatter	both	idle	any	any	any	any	any							
 tp_lost_1__v49	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	Mi piedra de la suerte ha desaparecido. Otra vez.	My lucky rock is gone. Again.	calm	chatter	both	idle	any	any	any	any	any							
@@ -963,8 +963,8 @@ tp_lost_1__v69	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	Mi libr
 tp_lost_1__v70	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	Mi yoyó ha desaparecido. Otra vez.	My yo-yo is gone. Again.	calm	chatter	both	idle	any	any	any	any	any							
 tp_lost_1__v71	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	Mi taza de viaje ha desaparecido. Otra vez.	My travel mug is gone. Again.	calm	chatter	both	idle	any	any	any	any	any							
 tp_lost_1__v72	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	Mi espejo de bolsillo ha desaparecido. Otra vez.	My pocket mirror is gone. Again.	calm	chatter	both	idle	any	any	any	any	any							
-tp_lost_1__v73	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	A ver. ¿Quién ha movido mi {personal_keepsake}?	Okay. Who moved my {personal_keepsake}?	calm	chatter	both	idle	any	any	any	any	any							
-tp_lost_1__v83	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom			goo	1	A ver. ¿Quién ha movido mi bote de Moco Misterioso?	Okay. Who moved my jar of Mystery Goo?	calm	chatter	both	idle	any	any	any	any	any							
+tp_lost_1__v73	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	A ver. ¿Quién ha movido mi {personal_keepsake}?	Okay. Who moved my {personal_keepsake}?	calm	chatter	both	idle	any	any	any	any	any							angry
+tp_lost_1__v83	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom			goo	1	A ver. ¿Quién ha movido mi bote de Moco Misterioso?	Okay. Who moved my jar of Mystery Goo?	calm	chatter	both	idle	any	any	any	any	any							angry
 tp_lost_1__v97	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿has cogido tú mi {personal_keepsake}?	{other}, did you take my {personal_keepsake}?	calm	chatter	both	idle	any	any	any	any	any							
 tp_lost_1__v107	tp_lost_1	tp_lost	1	kerbal_a	flight.chatter	intercom			goo	1	{other}, ¿has cogido tú mi bote de Moco Misterioso?	{other}, did you take my jar of Mystery Goo?	calm	chatter	both	idle	any	any	any	any	any							
 tp_lost_2	tp_lost_2	tp_lost	2	kerbal_b	flight.chatter	intercom				0	Yo no. Mira detrás del asiento.	Not me. Look behind the seat.	calm	chatter	both	idle	any	any	any	any	any							

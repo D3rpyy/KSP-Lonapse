@@ -581,7 +581,7 @@ rx_tense_20_1	rx_tense_20_1	rx_tense_20	1	mission_control	flight.chatter	radio		
 rx_tense_20_1__v02	rx_tense_20_1	rx_tense_20	1	mission_control	flight.chatter	radio				0	Ya casi pasa el pico de calor.	The heat peak is almost over.	tense	chatter	m	reentry	any	any	any	any	any							
 rx_tense_20_2	rx_tense_20_2	rx_tense_20	2	kerbal_a	flight.chatter	radio				0	¡Cuenta rápido, por favor!	Count fast, please!	tense	chatter	both	reentry	any	any	any	any	any							
 rx_tense_20_2__v02	rx_tense_20_2	rx_tense_20	2	kerbal_a	flight.chatter	radio				0	¡Esos segundos son muy largos!	Those are very long seconds!	tense	chatter	both	reentry	any	any	any	any	any							
-rx_tense_21_1	rx_tense_21_1	rx_tense_21	1	kerbal_a	flight.chatter	radio				0	¿Quién diseñó este escudo? ¡Quiero hablar con él!	Who designed this shield? I want a word!	tense	chatter	both	reentry	any	any	any	any	any							
+rx_tense_21_1	rx_tense_21_1	rx_tense_21	1	kerbal_a	flight.chatter	radio				0	¿Quién diseñó este escudo? ¡Quiero hablar con él!	Who designed this shield? I want a word!	tense	chatter	both	reentry	any	any	any	any	any							angry
 rx_tense_21_1__v02	rx_tense_21_1	rx_tense_21	1	kerbal_a	flight.chatter	radio				0	¡Quiero conocer al ingeniero del escudo!	I want to meet the shield engineer!	tense	chatter	both	reentry	any	any	any	any	any							
 rx_tense_21_2	rx_tense_21_2	rx_tense_21	2	mission_control	flight.chatter	radio				0	Está aquí al lado. Muy nervioso.	He's right here. Very nervous.	tense	chatter	m	reentry	any	any	any	any	any							
 rx_tense_21_2__v02	rx_tense_21_2	rx_tense_21	2	mission_control	flight.chatter	radio				0	Te está escuchando. Y sudando.	He's listening. And sweating.	tense	chatter	m	reentry	any	any	any	any	any							

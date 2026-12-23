@@ -50,7 +50,7 @@ in_pow_low_d_1__v02	in_pow_low_d_1	in_pow_low_d	1	kerbal_a	flight.power_low	radi
 in_pow_low_d_2	in_pow_low_d_2	in_pow_low_d	2	mission_control	flight.power_low	radio				0	Es la batería. Ahorrad energía.	It's the battery. Save power.	tense	warning	m	any	any	any	any	any	any							
 in_pow_low_e_1	in_pow_low_e_1	in_pow_low_e	1	kerbal_a	flight.power_low	radio				0	La pantalla parpadea. Eso no es buena señal.	The screen is flickering. That's not a good sign.	tense	warning	both	any	any	any	any	any	any							
 in_pow_low_e_2	in_pow_low_e_2	in_pow_low_e	2	mission_control	flight.power_low	radio				0	Carga baja. Apagad lo que no uséis.	Low charge. Shut down what you're not using.	tense	warning	m	any	any	any	any	any	any							
-in_pow_low_f_1	in_pow_low_f_1	in_pow_low_f	1	kerbal_a	flight.power_low	radio				0	¿Quién ha dejado las luces encendidas?	Who left the lights on?	tense	warning	both	any	any	any	any	any	any							
+in_pow_low_f_1	in_pow_low_f_1	in_pow_low_f	1	kerbal_a	flight.power_low	radio				0	¿Quién ha dejado las luces encendidas?	Who left the lights on?	tense	warning	both	any	any	any	any	any	any							angry
 in_pow_low_f_2	in_pow_low_f_2	in_pow_low_f	2	mission_control	flight.power_low	radio				0	Batería baja. Esto ya no es broma.	Battery low. This is no joke now.	tense	warning	m	any	any	any	any	any	any							
 in_pow_low_f_2__v02	in_pow_low_f_2	in_pow_low_f	2	mission_control	flight.power_low	radio				0	Batería al {ec} por ciento. Ya no es broma.	Battery at {ec} percent. This is no joke now.	tense	warning	m	any	any	any	any	any	any							
 in_pow_ok_a_1	in_pow_ok_a_1	in_pow_ok_a	1	kerbal_a	flight.power_ok	radio				0	¡Vuelve la luz!	The lights are back!	calm	chatter	both	any	any	any	any	any	any							
@@ -771,7 +771,7 @@ af_after_wreck_40_2	af_after_wreck_40_2	af_after_wreck_40	2	mission_control	flig
 af_after_wreck_41_1	af_after_wreck_41_1	af_after_wreck_41	1	kerbal_a	flight.after_wreck	radio			landed other	0	¿Cuánto tiempo llevo aquí?	How long have I been here?	calm	chatter	both	any	any	any	any	any	any							
 af_after_wreck_41_2	af_after_wreck_41_2	af_after_wreck_41	2	mission_control	flight.after_wreck	radio			landed other	0	Unos minutos. Parece más, lo sé.	A few minutes. It feels longer, I know.	calm	chatter	m	any	any	any	any	any	any							
 af_after_wreck_42_1	af_after_wreck_42_1	af_after_wreck_42	1	mission_control	flight.after_wreck	radio			landed other	0	Apunto todo lo que dices. Para ayudarte.	I'm writing down all you say. To help you.	calm	chatter	m	any	any	any	any	any	any							
-af_after_wreck_42_2	af_after_wreck_42_2	af_after_wreck_42	2	kerbal_a	flight.after_wreck	radio			landed other	0	Apunta que odio ese ruido.	Write down that I hate that noise.	calm	chatter	both	any	any	any	any	any	any							
+af_after_wreck_42_2	af_after_wreck_42_2	af_after_wreck_42	2	kerbal_a	flight.after_wreck	radio			landed other	0	Apunta que odio ese ruido.	Write down that I hate that noise.	calm	chatter	both	any	any	any	any	any	any							angry
 af_after_wreck_43_1	af_after_wreck_43_1	af_after_wreck_43	1	kerbal_a	flight.after_wreck	radio			landed other	0	¿Intento salir?	Should I try to get out?	calm	chatter	both	any	any	any	any	any	any							
 af_after_wreck_43_2	af_after_wreck_43_2	af_after_wreck_43	2	mission_control	flight.after_wreck	radio			landed other	0	Mira primero a tu alrededor.	Check your surroundings first.	calm	chatter	m	any	any	any	any	any	any							
 af_after_wreck_44_1	af_after_wreck_44_1	af_after_wreck_44	1	kerbal_a	flight.after_wreck	radio			landed other in_air=1	0	Huele a plástico quemado.	It smells like burnt plastic.	calm	chatter	both	any	any	any	any	any	any							
@@ -1118,7 +1118,7 @@ af_after_loss_23_2	af_after_loss_23_2	af_after_loss_23	2	kerbal_a	flight.after_l
 af_after_loss_23_3	af_after_loss_23_3	af_after_loss_23	3	mission_control	flight.after_loss	radio				0	Más tarde entonces.	Later then.	calm	chatter	m	any	any	any	any	any	any							
 af_after_loss_24_1	af_after_loss_24_1	af_after_loss_24	1	kerbal_a	flight.after_loss	radio				0	Encontré una nota en su panel.	I found a note on the empty seat's panel.	calm	chatter	both	any	any	any	any	any	any							
 af_after_loss_24_2	af_after_loss_24_2	af_after_loss_24	2	mission_control	flight.after_loss	radio				0	Guárdala bien.	Keep it safe.	calm	chatter	m	any	any	any	any	any	any							
-af_after_loss_25_1	af_after_loss_25_1	af_after_loss_25	1	kerbal_a	flight.after_loss	radio				0	Estoy enfadándome con todo.	I'm getting angry at everything.	calm	chatter	both	any	any	any	any	any	any							
+af_after_loss_25_1	af_after_loss_25_1	af_after_loss_25	1	kerbal_a	flight.after_loss	radio				0	Estoy enfadándome con todo.	I'm getting angry at everything.	calm	chatter	both	any	any	any	any	any	any							angry
 af_after_loss_25_2	af_after_loss_25_2	af_after_loss_25	2	mission_control	flight.after_loss	radio				0	Enfádate conmigo si ayuda.	Be angry at me if it helps.	calm	chatter	m	any	any	any	any	any	any							
 af_after_loss_26_1	af_after_loss_26_1	af_after_loss_26	1	mission_control	flight.after_loss	radio				0	Pondremos su nombre en el muro.	We'll put the name on the wall.	calm	chatter	m	any	any	any	any	any	any							
 af_after_loss_26_2	af_after_loss_26_2	af_after_loss_26	2	kerbal_a	flight.after_loss	radio				0	Arriba. Le gustaba la altura.	Near the top. Heights were never a problem.	calm	chatter	both	any	any	any	any	any	any							

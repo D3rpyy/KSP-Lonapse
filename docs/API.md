@@ -74,7 +74,7 @@ and a `?` or `!` in the English text.
 
 To choose it yourself, add a column `emotion` at the end of your header. Every alternative can have its own:
 
-- `happy`, `excited`, `relieved`, `doubtful`, `focused`, `bored`, `worried`, `scared` or `sad`
+- `happy`, `excited`, `relieved`, `doubtful`, `focused`, `bored`, `worried`, `scared`, `sad` or `angry`
 - `none` keeps the plain face
 - empty lets Lonapse pick
 

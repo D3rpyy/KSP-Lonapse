@@ -40,8 +40,8 @@ namespace Lonapse
 
         private const float RetryResolve = 2f;     // seconds before a kerbal without a face is searched again
         private const float PrefetchEvery = 2f;    // seconds between resolves of the active crew
-        private const float MoodRise = 0.25f;      // seconds for the mood weight 0 -> 1 when a line starts
-        private const float MoodFall = 0.5f;       // seconds for the mood weight 1 -> 0 after the line
+        private const float MoodRise = 0.35f;      // seconds for the mood weight 0 -> 1 when a line starts
+        private const float MoodFall = 0.9f;       // seconds for the mood weight 1 -> 0 after the line
         private const float YawEps = 0.05f;        // degrees: below this a returning head counts as back at 0
         private const string HeadBone = "bn_headPivot_b01";
         private const float ListenNodTime = 0.5f;  // seconds of a listener's nod
@@ -56,7 +56,12 @@ namespace Lonapse
             public Part part;                  // Kerbal.InPart, IVA only
             public kerbalExpressionSystem kes;
             public Animator anim;
-            public int exprHash;
+            public int exprHash, varHash, secondHash, idleHash;
+            public bool hasVar;                // the Animator has both variances, they choose the kind of mouth
+            public bool hasIdle;               // the Animator of a kerbal inside: its idle state does nothing with the expression
+            public bool awake;                 // we keep it out of that idle state
+            public readonly MouthState mouth = new MouthState();
+            public float stockVar, stockSecond, ourVar = -1f, ourSecond = -1f;
             public bool hasExpr;               // the Animator has the float parameter
             public Transform head;             // bn_headPivot_b01, may be null
             public Transform lookSource;       // Kerbal.headTransform or the head bone: where others look at
@@ -499,6 +504,9 @@ namespace Lonapse
                 // the own panicAt, not the escalated one: escalation keeps panic lines from repeating, the face should
                 // not look calmer for it
                 f.panicAt = kv != null ? kv.panicAt : 0.7f;
+                bool feels = f.emotion != Emotion.None && !test;
+                f.mouth.Update(feels, feels ? MouthOf(f, show != Emotion.None) : f.mouth.Pose, tu.emotionStrength * (f.hearsLine ? Emotions.HeardShare : 1f), dt);
+                if (f.mouth.Moving && exprOn && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
                 f.moodW = FaceMath.Ramp(f.moodW, engaged || test, dt, MoodRise, MoodFall);
                 if (test) f.moodTarget = testMood; // the fade after the test starts from the last test value
             }
@@ -507,6 +515,19 @@ namespace Lonapse
             exprTestMood = testMood;
             exprWeight = FaceMath.Clamp01(tu.faceWeight);
             exprPass = exprOn;
+        }
+
+        /// <summary>
+        /// The mouth of the emotion. Stress still takes the smile away. A calm kerbal can frown, but only real stress gives the
+        /// whole scared mouth. The test in the Debug tab shows everything.
+        /// </summary>
+        private static MouthPose MouthOf(Face f, bool test)
+        {
+            MouthPose m = Emotions.Mouth(f.emotion, f.hasIdle, f.badass);
+            if (test) return m;
+            m.expression = Math.Min(m.expression, FaceMath.StressCap(f.faceStress, f.tenseAt, f.panicAt));
+            m.expression = Math.Max(m.expression, Math.Min(-0.5f, FaceMath.LimitFear(-1f, f.calmStress)));
+            return m;
         }
 
         /// <summary>
@@ -521,27 +542,61 @@ namespace Lonapse
                 if (!f.hasExpr || f.anim == null || f.kes == null) continue;
                 // the face keeps its fear and follows the stress: a calm line never turns a scared face into a grin
                 float stockMood = exprSign < 0f ? -f.kes.expression : f.kes.expression;
-                float mood, w;
+                float mood, w, feel = exprTest ? 0f : f.mouth.Weight * Math.Min(1f, exprWeight * 1.25f);   // all of it at the normal faceWeight
                 if (exprTest) { mood = exprTestMood; w = 1f; }
                 else
                 {
                     // between lines the stress still caps the face, so it does not grin between two scared lines
                     float lw = FaceMath.Smooth01(f.moodW);
                     mood = FaceMath.FaceMood(f.moodTarget, lw, stockMood, f.faceStress, f.tenseAt, f.panicAt);
-                    if (lw <= 0f && Math.Abs(mood - stockMood) < 1e-4f
-                        && stockMood >= FaceMath.LimitFear(-1f, f.calmStress)) continue;
+                    if (lw <= 0f && feel <= 0f && Math.Abs(mood - stockMood) < 1e-4f
+                        && stockMood >= FaceMath.LimitFear(-1f, f.calmStress)) { f.awake = false; continue; }
                     // under stress the stock face (a grin at speed and G) no longer waters the fear down
                     w = FaceMath.StressWeight(exprWeight, f.faceStress, f.tenseAt, f.panicAt);
                 }
                 if (w <= 0f) continue;
                 f.lastExpr = FaceMath.Blend(f.kes.expression, mood, w, exprSign);
                 if (!exprTest) f.lastExpr = exprSign * FaceMath.LimitFear(exprSign * f.lastExpr, f.calmStress);
+                if (feel > 0f) f.lastExpr += (exprSign * f.mouth.Pose.expression - f.lastExpr) * feel;
                 // a scream is always scared, also when the stress is still low
                 if (!exprTest && f.screamW > 0f)
                     f.lastExpr += (exprSign * ScreamPose.Mood(f.scream, f.badass) - f.lastExpr) * FaceMath.Smooth01(f.screamW);
                 f.anim.SetFloat(f.exprHash, f.lastExpr);
+                if (f.hasVar) ApplyVariance(f, feel * (1f - FaceMath.Smooth01(f.screamW)));
+                if (f.hasIdle) Wake(f);
                 f.exprWritten = true;
             }
+        }
+
+        /// <summary>Which mouth it is. Stock writes both numbers every frame, so a value that is not ours is the stock one.</summary>
+        private static void ApplyVariance(Face f, float w)
+        {
+            float v = f.anim.GetFloat(f.varHash), s = f.anim.GetFloat(f.secondHash);
+            if (v != f.ourVar) f.stockVar = v;
+            if (s != f.ourSecond) f.stockSecond = s;
+            if (w <= 0f) { f.ourVar = f.ourSecond = -1f; return; }
+            f.ourVar = f.stockVar + (f.mouth.Pose.variance - f.stockVar) * w;
+            f.ourSecond = f.stockSecond + (f.mouth.Pose.second - f.stockSecond) * w;
+            f.anim.SetFloat(f.varHash, f.ourVar);
+            f.anim.SetFloat(f.secondHash, f.ourSecond);
+        }
+
+        private static readonly int FaceState = Animator.StringToHash("Facial Expressions"), HeadState = Animator.StringToHash("Head Rotation");
+
+        /// <summary>
+        /// After 10 calm seconds the Animator of a kerbal inside goes to an idle state that ignores the expression, so the mouth
+        /// stayed still in a quiet ship. Stock leaves it in a snap of 0.04 s, so we fade ourselves. Stock writes the switch every
+        /// frame and goes back to idle by itself when we stop.
+        /// </summary>
+        private static void Wake(Face f)
+        {
+            if (!f.awake && f.anim.GetBool(f.idleHash))
+            {
+                if (f.anim.HasState(0, FaceState)) f.anim.CrossFadeInFixedTime(FaceState, 0.3f, 0);
+                if (f.anim.layerCount > 1 && f.anim.HasState(1, HeadState)) f.anim.CrossFadeInFixedTime(HeadState, 0.5f, 1);
+            }
+            f.awake = true;
+            f.anim.SetBool(f.idleHash, false);
         }
 
         /// <summary>LateUpdate (after the Animator): the parameter still holds our value, or something wrote over it.</summary>
@@ -1265,7 +1320,12 @@ namespace Lonapse
         {
             if (f.kes == null) return;
             if (f.anim == null) f.anim = f.kes.animator != null ? f.kes.animator : f.root.GetComponentInChildren<Animator>(true);
-            f.hasExpr = HasFloat(f.anim, ExprParam(f.kes));
+            f.hasExpr = HasParam(f.anim, ExprParam(f.kes), AnimatorControllerParameterType.Float);
+            string v = f.kes.varianceParameterName, s = f.kes.secondaryVarianceParameterName, idle = f.kes.idleBoolName;
+            f.hasVar = HasParam(f.anim, v, AnimatorControllerParameterType.Float) && HasParam(f.anim, s, AnimatorControllerParameterType.Float);
+            f.hasIdle = HasParam(f.anim, idle, AnimatorControllerParameterType.Bool);
+            if (f.hasVar) { f.varHash = Animator.StringToHash(v); f.secondHash = Animator.StringToHash(s); }
+            if (f.hasIdle) f.idleHash = Animator.StringToHash(idle);
         }
 
         /// <summary>
@@ -1283,14 +1343,14 @@ namespace Lonapse
             }
         }
 
-        /// <summary>True when the Animator has a float parameter of this name (SetFloat on a missing one logs a warning).</summary>
-        private static bool HasFloat(Animator an, string param)
+        /// <summary>True when the Animator has this parameter (a write to a missing one logs a warning).</summary>
+        private static bool HasParam(Animator an, string param, AnimatorControllerParameterType type)
         {
             // an Animator that is not initialised yet has no parameters: no cached "no" from that (rechecked later)
             if (an == null || an.runtimeAnimatorController == null || !an.isInitialized) return false;
             AnimatorControllerParameter[] ps = an.parameters;
             for (int i = 0; i < ps.Length; i++)
-                if (ps[i].name == param && ps[i].type == AnimatorControllerParameterType.Float) return true;
+                if (ps[i].name == param && ps[i].type == type) return true;
             return false;
         }
 

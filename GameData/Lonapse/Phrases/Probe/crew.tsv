@@ -33,7 +33,7 @@ pc_013_1__v02	pc_013_1	pc_013	1	kerbal_a	flight.probe_crew	intercom				0	¿Tú q
 pc_013_2	pc_013_2	pc_013	2	probe	flight.probe_crew	intercom				0		[beeps cheerfully]	calm	chatter	both	idle	any	any	any	any	any	happy						
 pc_013_3	pc_013_3	pc_013	3	kerbal_a	flight.probe_crew	intercom				0	Claro, tú no la tienes que comer.	Sure, you don't have to eat it.	calm	chatter	both	idle	any	any	any	any	any							doubtful
 pc_014_1	pc_014_1	pc_014	1	probe	flight.probe_crew	intercom				0		[beeps at the snacks]	calm	chatter	both	idle	any	any	any	any	any	curious						
-pc_014_2	pc_014_2	pc_014	2	kerbal_a	flight.probe_crew	intercom				0	No. Esto es mío. Tú comes electricidad.	No. This is mine. You eat electricity.	calm	chatter	both	idle	any	any	any	any	any							focused
+pc_014_2	pc_014_2	pc_014	2	kerbal_a	flight.probe_crew	intercom				0	No. Esto es mío. Tú comes electricidad.	No. This is mine. You eat electricity.	calm	chatter	both	idle	any	any	any	any	any							angry
 pc_015_1	pc_015_1	pc_015	1	kerbal_a	flight.probe_crew	intercom				0	Buenos días, compañero.	Good morning, buddy.	calm	chatter	both	idle	any	any	any	any	any							
 pc_015_2	pc_015_2	pc_015	2	probe	flight.probe_crew	intercom				0		[beeps a yawn]	calm	chatter	both	idle	any	any	any	any	any	sleepy						
 pc_015_3	pc_015_3	pc_015	3	kerbal_a	flight.probe_crew	intercom				0	Igual que yo.	Same here.	calm	chatter	both	idle	any	any	any	any	any							bored

@@ -367,7 +367,7 @@ have a thin smooth line with very short lashes.
 | Whimper | half shut and sad, fast blinks |
 | High G | stern squint, more with more G |
 | Emotion of a line | see below, for the speaker and softer for who hears it |
-| Mood of the face (lines, stress, stock grin) | a smile lifts the lower lid, fear pulls the outer corners down |
+| Mood of the face (lines, stress, stock grin) | a smile changes little, fear pulls the outer corners down |
 | Mourning | sad, slow blinks |
 | Sun in the face on EVA, an orbital sunrise | squint |
 | Badass | normal in rest, but only half as scared |
@@ -383,19 +383,28 @@ once when the line starts, so a line made during the flight has one too.
 
 | Emotion | Eyes | Listeners |
 | --- | --- | --- |
-| happy | the lower lid comes up | happy |
-| excited | wide open, then a smile | happy |
+| happy | open, a little lid from above | happy |
+| excited | wide open, big pupils | happy |
 | relieved | one long blink, then soft | relieved |
 | doubtful | one eye narrow | nothing |
-| focused | light stern squint, few blinks | focused |
+| focused | level lids a third down, few blinks | focused |
 | bored | heavy upper lids, slow blinks | nothing |
-| worried | sad corners, fast blinks | worried |
-| scared | wide open, fast blinks | worried |
+| worried | outer corners far down, smaller pupils, fast blinks | worried |
+| scared | wide open, tiny pupils, fast blinks | worried |
 | sad | low and sad, slow blinks | sad |
+| angry | inner corners far down, smaller pupils, few blinks | worried |
 
-A listener shows 60 percent and starts a moment later. The emotion comes up in 0.2 s, stays while the line plays and at least 1.2 s,
-and fades in 0.6 s. It is below mourning, a reaction, high G, a scream and passing out. Stress fades the good ones. Below 0.2 stress the
-mouth never looks scared (`FaceMath.LimitFear`), so a calm kerbal with a worried line only shows it with the eyes. A line without
+A listener shows 60 percent and starts a moment later. The emotion comes up in 0.35 s, stays while the line plays and at least 1.2 s,
+and fades in 0.9 s. It is below mourning, a reaction, high G, a scream and passing out. Stress fades the good ones. 
+
+`Emotions.Mouth` gives every emotion its own stock mouth. Stock KSP chooses one with the Animator values Expression, Variance and
+SecondaryVariance, and lets the last two wander. We hold them while the emotion shows (`MouthState`). Inside a ship KSP also puts the
+Animator in an idle state after 10 calm seconds, and there the expression does nothing. `FaceDriver.Wake` keeps a face with an emotion
+out of it. After the line the stock face takes over again. Below 0.2 stress a calm kerbal can frown, but the whole scared mouth needs
+real stress. The test in the Debug tab does not have that limit.
+
+The lower lid stays low in every emotion, because a high one looks like bags under the eyes. The pupils hang on two bones of ours under
+the stock one (`Eyelids.Pupil`), so they can change size while the Animator turns them. A line without
 sound, only as a subtitle, does not move the face. `emotionStrength` and the test buttons are in the Debug tab.
 
 `lidCalm` is how far the lids hang in a calm face. A probe has no eyes, so nothing changes there. How it looks in the game is not tested yet.

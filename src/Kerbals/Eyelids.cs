@@ -9,7 +9,8 @@
 // The objects hang under the eyeball and not under the bone. Outside a ship KSP switches the objects of the bones off, except
 // when the kerbal falls over (ragdoll), and everything under them goes along. A skinned mesh still follows such a bone.
 //
-// The eyeballs do not turn, only the pupils do, so the lids do not follow the gaze. The Animator does not know our objects
+// The eyeballs do not turn, only the pupils do, so the lids do not follow the gaze. The pupils also grow and shrink. For that they
+// hang on two bones of ours under the stock one (Pupil), so the Animator can go on turning it. The Animator does not know our objects
 // and never writes them. The lash of the stock women is painted on the face. The rim covers it, because paint can not blink.
 using System;
 using System.Collections.Generic;
@@ -41,7 +42,55 @@ namespace Lonapse
             public LidPose last = new LidPose(-9f, 0f, 0f);
         }
 
+        /// <summary>
+        /// One pupil on a bone of ours. It scales around the middle of its front. It is a round cap on the eyeball, and with the
+        /// square of the size for its depth a smaller one still lies on the eyeball. That takes a turned bone and one that turns back.
+        /// </summary>
+        sealed class Pupil
+        {
+            SkinnedMeshRenderer r;
+            Transform[] stock;
+            Transform turn;
+            float size = 1f;
+
+            public static Pupil Make(SkinnedMeshRenderer r, Vector3 front, Vector3 outward)
+            {
+                Transform[] b = r.bones;
+                if (b.Length != 1 || b[0] == null || !b[0].name.EndsWith("_eye01", StringComparison.Ordinal)) return null;
+                Transform turn = new GameObject("Lonapse_pupil").transform, back = new GameObject("Lonapse_pupil_back").transform;
+                turn.SetParent(b[0], false);
+                turn.localPosition = front;
+                turn.localRotation = Quaternion.LookRotation(outward);
+                back.SetParent(turn, false);
+                back.localRotation = Quaternion.Inverse(turn.localRotation);
+                back.localPosition = back.localRotation * -front;
+                r.bones = new[] { back };
+                return new Pupil { r = r, stock = b, turn = turn };
+            }
+
+            public bool Set(float s)
+            {
+                if (turn == null || Math.Abs(s - size) < 0.004f && (s != 1f || size == 1f)) return false;
+                size = s;
+                turn.localScale = new Vector3(s, s, s * s);
+                return true;
+            }
+
+            public void Destroy()
+            {
+                if (r != null) r.bones = stock;
+                if (turn != null) UnityEngine.Object.Destroy(turn.gameObject);
+            }
+        }
+
+        // the middle of the front of every pupil and the way it faces, in the space of its bone. Left man, right man, left woman, right woman
+        static readonly Vector3[] PupilFront = { new Vector3(-0.0384f, -0.0005f, -0.0340f), new Vector3(0.0581f, -0.0006f, 0.0244f),
+                                                 new Vector3(-0.0487f, 0.0013f, -0.0382f), new Vector3(0.0605f, -0.0047f, 0.0197f) };
+        static readonly Vector3[] PupilOut = { new Vector3(-0.772f, -0.032f, -0.635f), new Vector3(0.876f, 0.007f, 0.482f),
+                                               new Vector3(-0.772f, -0.032f, -0.635f), new Vector3(0.934f, -0.029f, 0.356f) };
+
         readonly Lid[] lids = new Lid[2];
+        readonly Pupil[] pupils = new Pupil[2];
         SkinnedMeshRenderer head;
         Kerbal kerbal;
         bool lashes = true;
@@ -52,13 +101,14 @@ namespace Lonapse
         public static Eyelids Build(Transform root, Kerbal kerbal, out string why)
         {
             var e = new Eyelids();
-            SkinnedMeshRenderer left = null, right = null, pupil = null;
+            SkinnedMeshRenderer left = null, right = null, pupil = null, pupilRight = null;
             foreach (SkinnedMeshRenderer r in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 string n = r.name;
                 if (n.EndsWith("eyeballLeft", StringComparison.Ordinal)) left = r;
                 else if (n.EndsWith("eyeballRight", StringComparison.Ordinal)) right = r;
                 else if (n.EndsWith("pupilLeft", StringComparison.Ordinal)) pupil = r;
+                else if (n.EndsWith("pupilRight", StringComparison.Ordinal)) pupilRight = r;
                 else if (n.StartsWith("headMesh", StringComparison.Ordinal) || n.EndsWith("polySurface51", StringComparison.Ordinal)) e.head = r;
             }
             why = left == null || right == null || pupil == null || pupil.sharedMaterial == null ? "no eyeballs"
@@ -79,6 +129,12 @@ namespace Lonapse
                     return null;
                 }
                 e.lids[i] = MakeLid(bones[0], shapes[i], on, ball, e.head, lash);
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                SkinnedMeshRenderer r = i == 0 ? pupil : pupilRight;
+                int k = i + (female ? 2 : 0);
+                if (r != null) e.pupils[i] = Pupil.Make(r, PupilFront[k], PupilOut[k]);
             }
             e.kerbal = kerbal;
             e.JoinHead();
@@ -274,6 +330,7 @@ namespace Lonapse
                 Write(l);
                 changed = true;
             }
+            foreach (Pupil p in pupils) if (p != null && p.Set(s.Pupil)) changed = true;
             return changed;
         }
 
@@ -318,6 +375,7 @@ namespace Lonapse
         public void Destroy()
         {
             LeaveHead();
+            foreach (Pupil p in pupils) if (p != null) p.Destroy();
             foreach (Lid l in lids)
             {
                 if (l == null) continue;
