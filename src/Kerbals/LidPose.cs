@@ -314,7 +314,9 @@ namespace Lonapse
                 LidPose r = EyeReactions.Pose(react, reactT, out rw);
                 p = p.To(r, rw);
             }
-            p = p.To(new LidPose(0.68f, 0.75f, 0.9f), Clamp01(i.gStrain));
+            // both lids squeeze, the lower one past its normal end. It comes up early, half a squint looks like a hanging lid
+            float g = Clamp01(i.gStrain);
+            p = p.To(new LidPose(0.68f, 1.15f, 0.15f), g * (2f - g));
 
             LidPose s;
             switch (i.scream)

@@ -7,6 +7,7 @@ namespace Lonapse
     public struct PlaneInput
     {
         public bool marked;         // the vessel type is Plane
+        public bool capsule;        // the root part is a capsule or a lander cabin
         public bool mayBePlane;     // a type that says nothing about planes (Ship, Probe). Rover, Station ... never are
         public bool wings;          // a part with lift
         public bool jets;           // an engine that breathes air, running or not
@@ -27,6 +28,8 @@ namespace Lonapse
     /// counts as a rocket whatever its type says, until it flies level in the air after the launch. A gravity turn is
     /// level too, so the launch lasts until the engines stop or the vessel has left the atmosphere. Only a running jet
     /// ends it earlier: that is a plane that took off vertically.
+    /// One cockpit anywhere is enough for that type. A craft that is built from a capsule did not get it from the player, so there
+    /// it says nothing.
     /// Over a body without air a vessel that stands on its engines is a lander, also with a plane cockpit.
     /// </summary>
     public sealed class PlaneWatch
@@ -63,6 +66,7 @@ namespace Lonapse
         public bool Update(PlaneInput i, double dt)
         {
             if (!(dt > 0)) dt = 0;
+            if (i.marked && i.capsule) { i.marked = false; i.mayBePlane = true; }
             bool left = haveGround && wasOnGround && !i.onGround;
             bool first = !haveGround;
             haveGround = true;

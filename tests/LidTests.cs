@@ -127,7 +127,21 @@ static class LidTests
         // poses
         i = Calm; i.gStrain = 1f;
         LidPose g = At(i);
-        check(g.up > 0.5f && g.low > 0.5f && g.slant > 0.5f && !Shut(Make(EyeShapes.Male[0]), g), "lids: high G gives a stern squint and no shut eyes", Text(g));
+        check(g.up > 0.5f && g.low > 1f && g.slant > 0f && !Shut(Make(EyeShapes.Male[0]), g), "lids: high G squeezes both lids and shuts no eyes", Text(g));
+        i.gStrain = 0.5f;
+        check(At(i).low > 0.75f && At(i).low > At(i).up, "lids: the lower lid comes up early in G", Text(At(i)));
+        // the head
+        float at = 0f, headSpeed = 0f, most = 0f, firstStep = 0f, took = 0f;
+        for (int n = 0; n < 300; n++)
+        {
+            float step = FaceMath.HeadStep(60f - at, ref headSpeed, 0.02f);
+            if (n == 0) firstStep = step;
+            most = Math.Max(most, step);
+            at += step;
+            if (at < 57f) took += 0.02f;
+        }
+        check(firstStep < 0.2f && most <= 1.61f && took > 0.8f && took < 2f && at > 59.5f && at <= 60f, "face: the head turns to another pose without a jump",
+              "95% in " + took.ToString("0.00") + " s, ends at " + at.ToString("0.0"));
         i = Calm; i.somber = true;
         LidPose m2 = At(i);
         i = Calm; i.mood = -1f;

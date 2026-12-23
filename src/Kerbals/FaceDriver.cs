@@ -117,6 +117,9 @@ namespace Lonapse
             public float listenNodT = -1f;     // seconds into a listener nod, -1: none
             public bool wasLooking;            // looked at a speaker last frame
             public Quaternion animPose;
+            public Quaternion steady;          // the Animator pose without the jumps, see Steady
+            public bool steadied;
+            public float headSpeed, steadyLeft;
             public Quaternion lastWritten;
             public bool hasWritten;
             public bool needFinal;
@@ -987,6 +990,7 @@ namespace Lonapse
             {
                 if (f.head == null || f.root == null) continue;
                 Observe(f, true);
+                Steady(f, dt);
                 if (!headOn) f.yawTarget = 0f;
                 else if (test) f.yawTarget = testYaw;
                 else if (f.lookAt != null && f.lookAt.lookSource != null) f.yawTarget = AngleTo(f, f.lookAt.lookSource.position, tu);
@@ -1006,10 +1010,11 @@ namespace Lonapse
                 }
                 if (TickArms(f, tu, armsOn && !test) && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null)
                     host.portraits.Request(f.kerbal);
-                if (f.Moved || f.needFinal)
+                if (f.Moved || f.steadied || f.needFinal)
                 {
+                    bool ours = f.Moved || !f.steadied;
                     Write(f, Compose(f, f.Yaw, f.Nod, tu));
-                    if (f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
+                    if (ours && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
                 }
             }
             // the portrait camera and avatarTexture may appear after the face was resolved (same check as MouthDriver)
@@ -1134,7 +1139,8 @@ namespace Lonapse
         /// nod degrees around the side axis (turn axis cross forward) applied on top.</summary>
         private static Quaternion Compose(Face f, float yaw, float nod, Tuning tu)
         {
-            if (yaw == 0f && nod == 0f) return f.animPose;
+            Quaternion from = f.steadied ? f.steady : f.animPose;
+            if (yaw == 0f && nod == 0f) return from;
             Transform p = f.head.parent;
             Vector3 axisW = AxisWorld(f, tu);
             Vector3 axisP = p != null ? p.InverseTransformDirection(axisW) : axisW;
@@ -1148,7 +1154,34 @@ namespace Lonapse
                     q = Quaternion.AngleAxis(nod, sideP) * q;
                 }
             }
-            return q * f.animPose;
+            return q * from;
+        }
+
+        /// <summary>
+        /// Inside a ship KSP picks the turn of the head with the same numbers as the mouth. So every new mouth of ours also
+        /// picked another head pose and the head jumped there. While we steer the mouth the head follows that pose with a normal
+        /// speed. The shaking of a scared head and a scream stay as fast as they are.
+        /// </summary>
+        private void Steady(Face f, float dt)
+        {
+            const float letGo = 2f;
+            if (exprPass && f.hasIdle && f.awake) f.steadyLeft = letGo;
+            else if (f.steadied) f.steadyLeft -= dt;
+            if (f.steadyLeft <= 0f) { f.steadied = false; return; }
+            if (!f.steadied)
+            {
+                f.steadied = true;
+                f.steady = f.animPose;
+                f.headSpeed = 0f;
+                return;
+            }
+            float angle = Quaternion.Angle(f.steady, f.animPose);
+            float step = FaceMath.HeadStep(angle, ref f.headSpeed, dt);
+            // free is how much of the pose comes through at once: with fear, and in the end when we let go of the head
+            float fear = FaceMath.Clamp01((-exprSign * f.lastExpr - 0.6f) / 0.3f);
+            float free = Math.Max(Math.Max(FaceMath.Smooth01(f.screamW), f.awake ? fear : 0f), FaceMath.Smooth01(1f - f.steadyLeft / letGo));
+            step += (angle - step) * free;
+            f.steady = angle > 1e-3f ? Quaternion.Slerp(f.steady, f.animPose, step / angle) : f.animPose;
         }
 
         /// <summary>A bone value different from our last write came from the Animator: it is the new Animator pose.</summary>
@@ -1170,7 +1203,7 @@ namespace Lonapse
             h.localRotation = q;
             f.lastWritten = h.localRotation;
             f.hasWritten = true;
-            f.needFinal = f.Moved;
+            f.needFinal = f.Moved || f.steadied;
         }
 
         /// <summary>Camera.onPreCull: a kerbalCam portrait render (avatar coroutine, before the Animator and LateUpdate).</summary>
@@ -1189,7 +1222,7 @@ namespace Lonapse
                 if (f.head == null || f.root == null) return;
                 if (PortraitRefresh.Rendering) return; // our end-of-frame render: LateUpdate already set the head
                 f.portraitSeen++;
-                if (!f.Moved) return; // not turned: the Animator pose stays untouched
+                if (!f.Moved && !f.steadied) return; // not turned: the Animator pose stays untouched
                 Tuning tu = activeTuning;
                 if (tu == null) return;
                 Observe(f, false);
@@ -1241,6 +1274,8 @@ namespace Lonapse
                 f.shakeYaw = f.shakeNod = f.screamW = 0f;
                 if (f.armsWritten && f.leftArm.Alive && f.rightArm.Alive && (f.evaBody == null || !f.evaBody.isRagdoll)) ResetArms(f);
                 f.listenNodT = -1f;
+                f.steadied = false;
+                f.steadyLeft = 0f;
                 f.needFinal = false;
             }
             catch (Exception) { }

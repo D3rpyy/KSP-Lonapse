@@ -153,6 +153,15 @@ public static class Tests
               "plane: a cockpit on a rocket is a plane only after level flight", null);
         Func<PlaneInput, bool, bool, bool, PlaneInput> with = (i, thrust, jetThrust, inAir) => { i.thrust = thrust; i.jetThrust = jetThrust; i.inAir = inAir; return i; };
         Action<PlaneWatch, PlaneInput, double> run2 = (w, i, time) => { for (double t = 0; t < time; t += 0.1) w.Update(i, 0.1); };
+        // a rocket on a capsule with a cockpit under it: KSP says Plane, but it is none, also not after a short hop
+        PlaneInput podded = cockpitRocket; podded.capsule = podded.wings = true;
+        PlaneWatch hop = new PlaneWatch();
+        run2(hop, podded, 1); run2(hop, with(fly(podded, 100, 95), true, false, true), 20);
+        bool never = !hop.Plane;
+        run2(hop, with(fly(podded, 200, 20), false, false, true), 30); never &= !hop.Plane;
+        run2(hop, with(fly(podded, 190, -150), false, false, true), 30); never &= !hop.Plane && !hop.Craft;
+        PlaneInput podJet = marked; podJet.capsule = podJet.wings = podJet.jets = true;
+        Check(never && new PlaneWatch().Update(podJet, 0.1), "plane: a cockpit on a craft built from a capsule makes no plane, wings and jets on a runway do", null);
         PlaneInput turn = fly(cockpitRocket, 900, 200);   // a gravity turn, well below 30 degrees
         PlaneWatch shuttle = new PlaneWatch();
         run2(shuttle, cockpitRocket, 1); run2(shuttle, with(fly(cockpitRocket, 100, 95), true, false, true), 20);

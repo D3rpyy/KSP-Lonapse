@@ -19,6 +19,17 @@ namespace Lonapse
         public const float MoodCalm = 0.2f;     // other calm lines (plain callouts): a hint of a smile
         public const float ListenerScale = 0.5f; // listeners in the same vessel react at half strength
         public const float GlanceScale = 0.5f;  // the speaker glances at a listener at half the angle
+        /// <summary>
+        /// How far a head turns this frame toward a pose that is angle degrees away. It starts and stops gently. speed is in degrees
+        /// per second and stays with the head.
+        /// </summary>
+        public static float HeadStep(float angle, ref float speed, float dt)
+        {
+            if (!(angle > 0f) || !(dt > 0f)) { speed = 0f; return 0f; }
+            speed = Math.Min(Math.Min(angle * 5f, 80f), speed + 250f * dt);
+            return Math.Min(angle, speed * dt);
+        }
+
         public const float MaxTurnLimit = 90f;  // headTurnMaxDeg is clamped to 0..this
 
         /// <summary>

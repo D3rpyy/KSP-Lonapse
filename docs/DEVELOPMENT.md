@@ -366,7 +366,7 @@ have a thin smooth line with very short lashes.
 | Yelp, spin, fall, gasp | wide open |
 | Impact | squeezed shut |
 | Whimper | half shut and sad, fast blinks |
-| High G | stern squint, more with more G |
+| High G | both lids squeeze, the lower one comes up early |
 | Emotion of a line | see below, for the speaker and softer for who hears it |
 | Mood of the face (lines, stress, stock grin) | a smile changes little, fear pulls the outer corners down |
 | Mourning | sad, slow blinks |
@@ -424,7 +424,8 @@ away (`WorkWatch`). The long one also makes them tired, with heavier lids and sl
 
 The wide mouths of `Emotions.Mouth` only show in the first seconds of something big. The voice moves the jaw on top of the mouth, so
 somebody who talks uses `Emotions.SoftMouth`, and so does a longer mood. Every 26 seconds the mouth lets go for four, and then the
-idle animations of KSP come by. A probe has a mood too. It has no face, but it picks beeps that fit. Nothing is saved, so after a load, a
+idle animations of KSP come by. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
+the head pose with the same numbers as the mouth, so `FaceDriver.Steady` lets the head follow at a normal speed. Nothing is saved, so after a load, a
 revert or a scene change everybody starts plain. `moodStrength` and a button for every event are in the Debug tab.
 
 `lidCalm` is how far the lids hang in a calm face. A probe has no eyes, so nothing changes there. How it looks in the game is not tested yet.
@@ -550,6 +551,8 @@ flies level for 10 s. Rovers, landers, stations and the other types never do.
 A plane with wings or jets can lift off slowly or vertically with its nose level. Moving it straight up from the runway
 also keeps it in plane mode. A nose-up launch from the pad still counts as a rocket launch, even for the Plane type. That ends when it flies level in the air
 for 5 s with the engines off, with a jet running, or after it has been in space. So a rocket with a cockpit on top launches like any other rocket, and a shuttle is a plane on the way back.
+One cockpit is enough for KSP to call the craft a Plane. When the root part is a capsule or a lander cabin the type says nothing, and then
+only wings and jets count. That is also so when you set the type yourself, because Lonapse cannot see the difference.
 
 - Stress works differently, see "How stress works".
 - In the air the phase is `cruise` instead of ascent or descent, except for a fast climb to orbit, a real entry and the

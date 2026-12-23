@@ -351,6 +351,8 @@ namespace Lonapse
                     s.rollRate = Math.Min(s.omega, Math.Abs(DcMath.Finite((double)Vector3.Dot(rb.angularVelocity, nose.up))));
                 PlaneInput i;
                 i.marked = v.vesselType == VesselType.Plane;
+                VesselType root = v.rootPart != null ? v.rootPart.vesselType : VesselType.Unknown;
+                i.capsule = root == VesselType.Ship || root == VesselType.Lander;
                 i.mayBePlane = v.vesselType == VesselType.Ship || v.vesselType == VesselType.Probe;
                 i.wings = hasWings;
                 i.jets = hasJets;
