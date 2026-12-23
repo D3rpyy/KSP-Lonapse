@@ -128,6 +128,7 @@ namespace Lonapse
             }
             // a kerbal outside keeps the ship they came from
             if (!v.isEVA && t.ship != Trip.Clean(ship)) { t.ship = Trip.Clean(ship); t.Note(ut, "ship", ship, false); }
+            if (probe && host.probeVoice != null) t.voice = host.probeVoice.Name ?? "";
             riders.Add(t);
         }
 

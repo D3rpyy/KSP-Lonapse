@@ -18,7 +18,7 @@ def validate():
     reserved = reserved_variables()
     errors, entries, categories, all_ids, line_ids, references = [], {}, 0, set(), set(), []
     paths = []
-    for folder in ('Crew', 'Probe'):
+    for folder in ('Crew', 'Probe', 'SpaceCenter'):
         files = sorted((BASE / folder).glob('*.tsv'))
         if not files: errors.append(f'{folder}: no category tables')
         paths.extend(files)
@@ -26,7 +26,7 @@ def validate():
     alternatives = 0
     for path in paths:
         categories += 1
-        if path.parent.name in ('Crew', 'Probe'):
+        if path.parent.name in ('Crew', 'Probe', 'SpaceCenter'):
             with path.open(encoding='utf-8') as stream:
                 authored = list(csv.DictReader((row for row in stream if row.strip() and not row.lstrip().startswith('#')), delimiter='\t'))
             templates = {(row.get('spanish', ''), row.get('english', '')) for row in authored if row.get('english')}

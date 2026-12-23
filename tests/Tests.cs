@@ -1978,6 +1978,7 @@ public static class Tests
             EmotionTests.Run((ok, name, detail) => Check(ok, name, detail));
             MoodTests.Run(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse/Phrases/moods.tsv"), Check);
             FlightLogTests.Run((ok, name, detail) => Check(ok, name, detail));
+            DebriefTests.Run((ok, name, detail) => Check(ok, name, detail));
 
             // generated file: lonapse_text column is read as written
             List<string> gen = new List<string> {
@@ -2684,7 +2685,7 @@ public static class Tests
         var allErrors = new List<string>(); int lines = 0, alternatives = 0;
         string baseDir = System.IO.Path.GetFullPath(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse"));
         DialogueChoices.Configure(System.IO.File.ReadAllLines(System.IO.Path.Combine(baseDir, "Phrases/choices.tsv")), allErrors);
-        foreach (string directory in new[] { "Phrases/Crew", "Phrases/Probe", "Compat/DeepFreeze" })
+        foreach (string directory in new[] { "Phrases/Crew", "Phrases/Probe", "Phrases/SpaceCenter", "Compat/DeepFreeze" })
             foreach (string path in System.IO.Directory.GetFiles(System.IO.Path.Combine(baseDir,directory), "*.tsv"))
             {
                 var parsed = DialogueTable.Parse(System.IO.File.ReadAllLines(path), path, allErrors);

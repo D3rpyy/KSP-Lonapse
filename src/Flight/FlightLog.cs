@@ -39,6 +39,8 @@ namespace Lonapse
         public double start, end;
         public TripEnd how = TripEnd.Open;
         public string group = "";   // the same for everybody who came home in one recovery
+        public bool told;           // the Space Center talked about it, or let it pass
+        public string voice = "";   // of a probe, the name of its beeps
         public readonly List<TripMoment> moments = new List<TripMoment>();
         public readonly SortedDictionary<string, double> nums = new SortedDictionary<string, double>(StringComparer.Ordinal);
 
@@ -91,6 +93,8 @@ namespace Lonapse
             add("end", end.ToString("R", Inv));
             add("how", how.ToString());
             add("group", Clean(group));
+            if (told) add("told", "True");
+            if (voice.Length > 0) add("voice", Clean(voice));
             foreach (KeyValuePair<string, double> n in nums) add("num", n.Key + "|" + n.Value.ToString("R", Inv));
             foreach (TripMoment m in moments) add("moment", m.ut.ToString("R", Inv) + "|" + m.kind + "|" + m.detail);
             return l;
@@ -115,6 +119,8 @@ namespace Lonapse
                     case "end": if (Read(v, out d)) t.end = d; break;
                     case "how": if (Enum.IsDefined(typeof(TripEnd), v)) t.how = (TripEnd)Enum.Parse(typeof(TripEnd), v); break;
                     case "group": t.group = v; break;
+                    case "told": t.told = v == "True"; break;
+                    case "voice": t.voice = v; break;
                     case "num":
                     {
                         string[] p = v.Split('|');
@@ -145,6 +151,7 @@ namespace Lonapse
             sb.Append(name).Append(probe ? " (probe)" : "").Append(", ").Append(ship).Append(joined ? ", joined in flight" : "");
             sb.Append(", ").Append(Span((how == TripEnd.Open ? now : end) - start));
             if (how != TripEnd.Open) sb.Append(", ").Append(how.ToString().ToLowerInvariant());
+            if (told) sb.Append(", talked about");
             foreach (KeyValuePair<string, double> n in nums)
                 sb.Append(", ").Append(n.Key).Append(' ').Append(n.Value.ToString(n.Value < 100 ? "0.#" : "0", Inv));
             return sb.ToString();
@@ -159,7 +166,7 @@ namespace Lonapse
         }
     }
 
-    /// <summary>The trips that are going on and the finished ones that wait for a debrief.</summary>
+    /// <summary>The trips that are going on and the finished ones for a debrief.</summary>
     public sealed class FlightLogBook
     {
         public const int MaxDone = 12;

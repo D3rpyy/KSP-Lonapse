@@ -100,6 +100,7 @@ GameData/Lonapse/
   Phrases/choices.tsv       (shared paired Spanish and English fragments)
   Phrases/Crew/*.tsv        (crew and Mission Control dialogue)
   Phrases/Probe/*.tsv       (probe dialogue, linesets and contextual exchanges)
+  Phrases/SpaceCenter/*.tsv (debriefs and contract results at the Space Center)
   Patches/*.cfg             (Module Manager patches: ModuleLonapse on the stock cores, optional MM)
   PluginData/Runtime/       (runtime voice: windows/, linux/, voices/, LICENSES/)
   PluginData/settings.cfg   (written by the plugin on first start)
@@ -461,6 +462,24 @@ or a quickload then takes the log back together with the rest of the game.
 Only a recovery or a death finishes a trip for a debrief. Going to the Space Center does not. When KSP clears the launch site for a new
 launch the trip ends without one. From the Space Center itself KSP sends the same event for both, so there it counts as a recovery.
 A probe that docks gets another vessel id sometimes, and then its trip ends as gone.
+
+### Talk at the Space Center
+
+[SpaceCenterTalk.cs](../src/Director/SpaceCenterTalk.cs) plays the debriefs and the contract results. `LonapseAddon` only exists in a
+flight, so this addon has its own voice channels and subtitles. It looks in the flight log once a second and never starts because
+the player arrives at the Space Center. A flight that still goes on has no finished trip, and a trip that was talked about has `told`
+in the save.
+
+[Debrief.cs](../src/Director/Debrief.cs) is pure code. It decides which flight is next, what of it is worth talking about, and picks
+the lines. A talk has at most two topics and ten lines. Everybody who came home in one recovery shares one talk. A probe without a crew
+gets topics of its own (`probe_...`). When somebody of the crew died, the talk is only about them. A loss without a recovery gets two
+lines of Mission Control, and it waits as long as crew mates still fly.
+
+The lines are in `Phrases/SpaceCenter/debrief.tsv`, in the same format as the other tables. The trigger is `center.` and a topic of
+`Debrief.Topics`. A scene only plays when every line in it can be filled in, so a line with `kerbal_b` needs a second kerbal.
+`trip_g`, `trip_min` and `trip_days` only have a value here.
+
+To test it, open the flight log window with its switch in the Debug tab. At the Space Center it has a button that plays the last debrief again.
 
 ## Hotkeys
 

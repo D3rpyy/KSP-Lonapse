@@ -35,6 +35,12 @@ namespace Lonapse
             Switch(ref s.beepsEnabled, "Telemetry beeps");
             EndCard();
 
+            Card("At the Space Center");
+            Switch(ref s.debriefs, "Debriefs", "After a recovery the crew and Mission Control talk about what happened on that flight. A probe gets a talk of its own. "
+                   + "Going back while a flight is still going on starts nothing.");
+            Switch(ref s.centerContracts, "Contract results", "Mission Control says it when a contract is finished or fails while you are at the Space Center, like after a recovery.");
+            EndCard();
+
             Card("How much they talk");
             s.rateMultiplier = Mathf.Round(Row("Radio amount", s.rateMultiplier, 0.25f, 4f, s.rateMultiplier, "0.0#'x'", "How often the crew, the probe and Mission Control talk. 2x is twice as often.") * 20f) / 20f;
             // TUNING/tQuiet, the mean gap at stress 0 before the rate multiplier

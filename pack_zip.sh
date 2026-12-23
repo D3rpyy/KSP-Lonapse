@@ -45,7 +45,7 @@ for f in Icons/button.png Plugins/Lonapse.dll LICENSE-UNICODE.txt Fonts/unicode.
          Sounds/sfx/fuel_light/sfx_fuel_light_000.wav \
          Sounds/sfx/data_saved/sfx_data_saved_000.wav \
          Sounds/sfx/program_alarm/sfx_program_alarm_000.wav \
-         Phrases/Crew/readout.tsv Phrases/Probe/readout.tsv; do
+         Phrases/Crew/readout.tsv Phrases/Probe/readout.tsv Phrases/SpaceCenter/debrief.tsv; do
   grep -qx "GameData/Lonapse/$f" <<<"$LIST" || { echo "ERROR: $f is missing from the zip" >&2; exit 1; }
 done
 for kind in yelp spin fall impact gasp whimper; do

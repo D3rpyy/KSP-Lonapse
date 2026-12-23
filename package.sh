@@ -5,7 +5,7 @@
 #   python3 -I audio/build_clips.py   (beeps, radio static and breathing in sfx)
 #   python3 -I audio/build_sfx.py     (docking effects from audio/sfx_sources, into sfx)
 #   python3 -I audio/build_screams.py (screams of the crew from audio/sfx_sources/screams)
-# Dialogue is authored directly in GameData/Lonapse/Phrases/{Crew,Probe}.
+# Dialogue is authored directly in GameData/Lonapse/Phrases/{Crew,Probe,SpaceCenter}.
 #   ./fetch_runtime.sh                (runtime voice: Piper and the voices, into audio/build/runtime/Runtime)
 # Commit the changed GameData/ afterwards.
 set -euo pipefail

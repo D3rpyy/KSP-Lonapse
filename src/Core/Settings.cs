@@ -541,6 +541,8 @@ namespace Lonapse
         public bool armFlail = true;                // arms go up and wave in a scream
         public bool eyelids = true;                 // kerbals blink and close their eyes
         public bool eyelashes = true;               // only with eyelids
+        public bool debriefs = true;                // the talk at the Space Center after a flight
+        public bool centerContracts = true;         // Mission Control on a contract that ends at the Space Center
         public bool blinking = true;                // only with eyelids. Off: the eyes stay open, but still react
         public bool flightLogWindow = false;        // the readout of the flight log, for testing
         public bool headTurn = true;                // listeners turn their head to the speaker
@@ -1025,6 +1027,8 @@ namespace Lonapse
                 n.TryGetValue("armFlail", ref s.armFlail);
                 n.TryGetValue("eyelids", ref s.eyelids);
                 n.TryGetValue("eyelashes", ref s.eyelashes);
+                n.TryGetValue("debriefs", ref s.debriefs);
+                n.TryGetValue("centerContracts", ref s.centerContracts);
                 n.TryGetValue("blinking", ref s.blinking);
                 n.TryGetValue("flightLogWindow", ref s.flightLogWindow);
                 n.TryGetValue("subtitleSpeaker", ref s.subtitleSpeaker);
@@ -1226,6 +1230,8 @@ namespace Lonapse
                 n.AddValue("armFlail", armFlail);
                 n.AddValue("eyelids", eyelids);
                 n.AddValue("eyelashes", eyelashes);
+                n.AddValue("debriefs", debriefs);
+                n.AddValue("centerContracts", centerContracts);
                 n.AddValue("blinking", blinking);
                 n.AddValue("flightLogWindow", flightLogWindow);
                 n.AddValue("subtitleSpeaker", subtitleSpeaker);

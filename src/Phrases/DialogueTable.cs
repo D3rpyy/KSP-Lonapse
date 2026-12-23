@@ -298,7 +298,7 @@ namespace Lonapse
                 if (values["severity"].Length == 0) values["severity"] = "chatter";
                 if (values["gender"].Length == 0) values["gender"] = "both";
                 string trigger = values["trigger"];
-                if (trigger.Length == 0 || (!trigger.StartsWith("flight.") && trigger != "probe" && Array.IndexOf(RuntimeLines.Kinds, trigger) < 0)
+                if (trigger.Length == 0 || (!trigger.StartsWith("flight.") && trigger != "probe" && !Debrief.Known(trigger) && Array.IndexOf(RuntimeLines.Kinds, trigger) < 0)
                     || (trigger.StartsWith("flight.") && Array.IndexOf(PhraseTable.Events, trigger.Substring(7)) < 0))
                 { errors.Add(at + ": unknown trigger " + trigger); continue; }
                 bool metadata = trigger == "meta" || RuntimeLines.IsRegKind(trigger);

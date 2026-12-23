@@ -1529,25 +1529,29 @@ namespace Lonapse
         /// </summary>
         public void RebuildProbeVoices()
         {
-            if (configVoices == null)
-            {
-                configVoices = new List<ProbeVoiceSpec>();
-                try
-                {
-                    if (GameDatabase.Instance != null)
-                        foreach (ConfigNode n in GameDatabase.Instance.GetConfigNodes("LONAPSE_PROBE_VOICE"))
-                        {
-                            var errs = new List<string>();
-                            ProbeVoiceSpec v = ProbeVoiceNodes.FromNode(n, errs);
-                            foreach (string e in errs) Log.Warn("LONAPSE_PROBE_VOICE: " + e);
-                            if (v != null) configVoices.Add(v);
-                        }
-                    if (configVoices.Count > 0) Log.Info("Probe voices from GameData: " + configVoices.Count);
-                }
-                catch (Exception e) { Log.Exception("LONAPSE_PROBE_VOICE", e); }
-            }
+            if (configVoices == null) configVoices = ReadConfigVoices();
             probeVoices = ProbeVoiceRegistry.Build(configVoices, settings != null ? settings.probeVoices : null);
             probeDirty = true;
+        }
+
+        /// <summary>Reads the LONAPSE_PROBE_VOICE nodes of GameData.</summary>
+        internal static List<ProbeVoiceSpec> ReadConfigVoices()
+        {
+            var voices = new List<ProbeVoiceSpec>();
+            try
+            {
+                if (GameDatabase.Instance != null)
+                    foreach (ConfigNode n in GameDatabase.Instance.GetConfigNodes("LONAPSE_PROBE_VOICE"))
+                    {
+                        var errs = new List<string>();
+                        ProbeVoiceSpec v = ProbeVoiceNodes.FromNode(n, errs);
+                        foreach (string e in errs) Log.Warn("LONAPSE_PROBE_VOICE: " + e);
+                        if (v != null) voices.Add(v);
+                    }
+                if (voices.Count > 0) Log.Info("Probe voices from GameData: " + voices.Count);
+            }
+            catch (Exception e) { Log.Exception("LONAPSE_PROBE_VOICE", e); }
+            return voices;
         }
 
         /// <summary>LONAPSE_PROBE_VOICE voices from GameData (empty before the first RebuildProbeVoices).</summary>
@@ -1768,7 +1772,12 @@ namespace Lonapse
         /// </summary>
         private float ComputeGameGain()
         {
-            float lb = listenerBase >= 0f ? listenerBase : 1f;
+            return GameGain(settings, listenerBase >= 0f ? listenerBase : 1f);
+        }
+
+        /// <summary>The same for a scene without this addon. lb is the volume of the listener.</summary>
+        internal static float GameGain(Settings settings, float lb)
+        {
             try
             {
                 float master = lb > 0.99f ? GameSettings.MASTER_VOLUME : lb;
@@ -2504,7 +2513,7 @@ namespace Lonapse
             else countdown.Start(FlightGlobals.ActiveVessel);
         }
 
-        private static bool ModifierHeld(KeyCode m)
+        internal static bool ModifierHeld(KeyCode m)
         {
             if (Input.GetKey(m)) return true;
             switch (m)
