@@ -75,14 +75,16 @@ namespace Lonapse
             bool fromSpace = home && spaceSeen.Contains(v.id);
             // a plane that comes back from space celebrates that too
             bool celebrates = ours || (fromSpace && s.plane && !s.rover && v.vesselType != VesselType.Debris);
-            bool whole = m == GroundMoment.Landed && !AftermathOn && !InWreck(v) && !tip.Tipped && v.vesselType != VesselType.Debris;
+            if (m == GroundMoment.Landed) Log.Info("Landed: " + v.situation + (home ? ", home" : "") + (fromSpace ? ", from space" : "") + (homeParty >= 0f ? ", again before the party" : ""));
+            // on the pad nobody landed, a height that jumps while the scene loads can look like it
+            bool whole = m == GroundMoment.Landed && v.situation != Vessel.Situations.PRELAUNCH && !AftermathOn && !InWreck(v) && !tip.Tipped && v.vesselType != VesselType.Debris;
             bool first = whole && (celebrates || !home) && partied.Add(ShipAndBody(v));
             // also for planes and rovers
             if (first && !home) bodyTalk.Start(clock, U(1.5f, 3f));
             if (whole && celebrates)
             {
                 partyHome = home;
-                firstHere = first;
+                firstHere = first || homeParty >= 0f;   // the same landing, its party still waits
                 homeParty = -1f;
                 if (fromSpace && !homeSaid.Contains(v.id)) homeParty = clock;   // Mission Control welcomes them first
                 else StartParty();

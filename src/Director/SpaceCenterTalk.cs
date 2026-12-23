@@ -185,6 +185,7 @@ namespace Lonapse
             if (job.Probe && !job.Lost) probe = ProbeVoice(t);
             var voices = new Dictionary<string, KerbalVoice>();
             foreach (CenterLine l in lines) Add(l, voices, job.Probe ? t.name : null);
+            Log.Info("Debrief lines: " + string.Join(" ", lines.ConvertAll(l => l.Id).ToArray()));
             return t.ship + ", " + job.Trips.Count + (job.Probe ? " probe" : " kerbal(s)") + (job.Lost ? " lost" : " recovered") + ", " + lines.Count + " lines";
         }
 

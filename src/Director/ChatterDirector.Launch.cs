@@ -200,6 +200,8 @@ namespace Lonapse
             try { home = FlightGlobals.GetHomeBody(); } catch (Exception) { return; }
             if (body == null || home == null) return;
             bool atHome = ReferenceEquals(body, home);
+            // the altitude can jump while the scene loads, so on the pad it says nothing
+            if (sit == Vessel.Situations.PRELAUNCH) return;
             if (!atHome || sit == Vessel.Situations.ORBITING || sit == Vessel.Situations.ESCAPING
                 || (body.atmosphere && v.altitude > body.atmosphereDepth))
                 spaceSeen.Add(v.id);
