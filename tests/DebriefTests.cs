@@ -44,6 +44,18 @@ static class DebriefTests
         check(job != null && job.Trips.Count == 1 && job.Trips[0].name == "Bob Kerman", "debrief: then the next one", "");
         job.MarkTold();
         check(Debrief.Next(b, 1010) == null, "debrief: and never twice", "");
+        // KSP saved at the recovery and the game was closed after the talk
+        var heard = new SceneMemory();
+        b = Book(T("Bob Kerman", "b", TripEnd.Recovered, 1000.1234567891));
+        List<KeyValuePair<string, string>> saved = b.done[0].ToValues();
+        Debrief.Remember(Debrief.Next(b, 1010), heard);
+        heard = SceneMemory.Parse(heard.Serialize().ToArray());
+        b = Book(Trip.FromValues(saved));
+        Debrief.Recall(b, heard);
+        check(Debrief.Next(b, 1010) == null, "debrief: a save from before the talk does not play it again", "");
+        b = Book(T("Bob Kerman", "b", TripEnd.Recovered, 1000.5));
+        Debrief.Recall(b, heard);
+        check(Debrief.Next(b, 1010) != null, "debrief: flown again from an older save it is a new flight", "");
         b = Book(T("Jebediah Kerman", "a", TripEnd.Recovered, 1000));
         check(Debrief.Next(b, 1000 + Debrief.MaxAge + 1) == null && b.done[0].told, "debrief: an old flight is no news", "");
         b = Book(Enumerable.Range(0, 5).Select(i => T("Kerbal" + i, "g" + i, TripEnd.Recovered, 1000 + i)).ToArray());

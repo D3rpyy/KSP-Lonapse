@@ -473,7 +473,8 @@ A probe that docks gets another vessel id sometimes, and then its trip ends as g
 [SpaceCenterTalk.cs](../src/Director/SpaceCenterTalk.cs) plays the debriefs and the contract results. `LonapseAddon` only exists in a
 flight, so this addon has its own voice channels and subtitles. It looks in the flight log once a second and never starts because
 the player arrives at the Space Center. A flight that still goes on has no finished trip, and a trip that was talked about has `told`
-in the save.
+in the save. KSP saves at the recovery, before the talk, so the heard flights are also in `PluginData/played.txt`. Otherwise a player who
+quits after the talk hears it again.
 
 [Debrief.cs](../src/Director/Debrief.cs) is pure code. It decides which flight is next, what of it is worth talking about, and picks
 the lines. A talk has at most two topics, ten lines and one number. Everybody who came home in one recovery shares one talk. A probe

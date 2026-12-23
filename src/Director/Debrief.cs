@@ -83,6 +83,23 @@ namespace Lonapse
 
         // ---------------- which flight ----------------
 
+        // the flight and the moment it ended. Somebody who loads an older save and lands again gets a new talk
+        static string HeardKey(Trip t) { return SceneMemory.SlotPrefix + "debrief:" + t.key + ":" + t.group + ":" + t.end.ToString("R", System.Globalization.CultureInfo.InvariantCulture); }
+
+        /// <summary>KSP saves right at the recovery, before the talk. A player who quits after the talk has a save that does
+        /// not know about it, so what was heard is also kept outside the save.</summary>
+        public static void Remember(DebriefJob job, SceneMemory heard)
+        {
+            foreach (Trip t in job.Trips) heard.Stamp(HeardKey(t));
+            foreach (Trip t in job.Silent) heard.Stamp(HeardKey(t));
+        }
+
+        /// <summary>Marks the flights in this save that the player already heard about.</summary>
+        public static void Recall(FlightLogBook book, SceneMemory heard)
+        {
+            foreach (Trip t in book.done) if (!t.told && heard.LastSeq(HeardKey(t)) >= 0) t.told = true;
+        }
+
         /// <summary>The next flight to talk about, null when there is none. Flights that are too old, or too many, are
         /// marked as told without a word.</summary>
         public static DebriefJob Next(FlightLogBook book, double now)

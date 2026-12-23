@@ -232,10 +232,13 @@ namespace Lonapse
         {
             FlightLogModule m = FlightLogModule.Current;
             if (m == null || table == null) return;
+            Debrief.Recall(m.book, LonapseAddon.LineMemory);
             DebriefJob job = Debrief.Next(m.book, FlightLogModule.Now());
             if (job == null) return;
-            // told as soon as it starts. The save keeps that, so a talk the player walks out on does not come back
+            // told as soon as it starts, so a talk the player walks out on does not come back
             job.MarkTold();
+            Debrief.Remember(job, LonapseAddon.LineMemory);
+            LonapseAddon.SaveLineMemory();
             if (!On || !settings.debriefs) return;
             string note = Begin(job);
             Log.Info("Debrief: " + note);
