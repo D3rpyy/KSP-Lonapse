@@ -19,7 +19,7 @@ namespace Lonapse
             "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
             "rocket_ready", "rocket_ready_alone", "rocket_poll", "rocket_clear", "rocket_mach", "rocket_maxq", "rocket_space",
             // the crew reads the numbers
-            "land_open", "land_open_alone", "land_done", "land_abort", "land_abort_alone", "land_again", "land_again_alone", "land_party", "land_party_alone", "land_leave", "land_leave_alone", "land_body",
+            "land_open", "land_open_alone", "land_done", "land_abort", "land_abort_alone", "land_again", "land_again_alone", "land_party", "land_party_alone", "land_home", "land_home_alone", "land_leave", "land_leave_alone", "land_body",
             "land_tipped", "land_tipped_alone", "land_late_open", "land_late_open_alone", "land_late_now", "land_late_now_alone", "land_late_done", "land_late_done_alone", "fuel_short", "fuel_short_alone", "fuel_out", "fuel_out_alone", "fuel_out_fall", "fuel_out_last", "fuel_out_last_alone", "stranded_open", "stranded_open_alone", "stranded", "stranded_alone", "stranded_bridge", "stranded_bridge_alone", "fuel_out_fall_alone", "engine_wait", "engine_wait_alone", "low_climb", "low_climb_alone", "low_fall", "low_fall_alone",
             "land_fast",
             "land_fast_alone", "land_legs", "land_legs_alone", "land_slope", "land_slope_alone", "land_slope_done", "land_slope_done_alone", "land_fuel_ten", "land_fuel_out", "land_contact", "land_engine_off", "land_1202",
@@ -29,7 +29,7 @@ namespace Lonapse
             "entry_skip", "entry_chute_safe", "entry_chute_now", "entry_alone", "eva_out", "eva_far", "eva_in", "eva_in_alone",
             "eva_pack", "eva_low", "eva_empty", "eva_slow", "eva_feet", "eva_ladder", "sci_done", "sci_alone",
             "sci_again", "sci_value", "sci_send", "sci_send_alone", "sci_sample", "refuel_open", "refuel_open_alone", "refuel_done", "refuel_done_alone", "tanks_move", "tanks_move_alone",
-            "probe_land_open", "probe_land_far", "probe_land_done", "probe_land_abort", "probe_land_again", "probe_land_party", "probe_land_leave", "probe_land_body",
+            "probe_land_open", "probe_land_far", "probe_land_done", "probe_land_abort", "probe_land_again", "probe_land_party", "probe_land_home", "probe_land_leave", "probe_land_body",
             "probe_land_tipped", "probe_land_late_open", "probe_land_late_now", "probe_land_late_done", "probe_fuel_short", "probe_fuel_out", "probe_fuel_out_fall", "probe_fuel_out_last", "probe_stranded_open", "probe_stranded", "probe_stranded_bridge", "probe_engine_wait", "probe_low_climb", "probe_low_fall",
             "probe_land_fast", "probe_land_legs", "probe_land_slope", "probe_land_slope_done", "probe_land_fuel_ten",
             "probe_land_fuel_out", "probe_land_contact", "probe_land_engine_off", "probe_land_1202", "probe_dock_open", "probe_dock_fast", "probe_dock_away", "probe_dock_crooked",

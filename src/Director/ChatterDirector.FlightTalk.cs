@@ -79,7 +79,7 @@ namespace Lonapse
             }
             float game = Time.deltaTime;
             bool air = s.atmDepth > 0, inAir = air && s.alt < s.atmDepth, flies = s.plane && inAir;
-            bool down = s.landed || v.LandedOrSplashed || v.situation == Vessel.Situations.PRELAUNCH;
+            bool down = s.landed || water.Afloat || v.LandedOrSplashed || v.situation == Vessel.Situations.PRELAUNCH;
             bool holds = OrbitHolds(v);
             if (s.chuteOpen) chuteSeenAt = clock;
 
@@ -196,7 +196,7 @@ namespace Lonapse
                 // a capsule under a parachute lies down however it likes
                 counts = !s.rover && !flies && clock - chuteSeenAt > 5f && v.situation != Vessel.Situations.SPLASHED,
             }, dt);
-            if (tip.Tipped) party.Stop();
+            if (tip.Tipped) StopParty();
             if (!due || hold) return;
             if (tip.Said == 0)
             {
@@ -383,7 +383,7 @@ namespace Lonapse
             // outside there is nobody next to you
             if (s.eva && way == ReadWay.Pair) way = ReadSignal ? ReadWay.Control : ReadWay.Alone;
             else if (way == ReadWay.Pair && ReadSignal && strand.Said % 2 == 0) way = ReadWay.Control;
-            party.Stop();
+            StopParty();
             string ev = call == StrandCall.Open ? "stranded_open" : call == StrandCall.Talk ? "stranded" : "stranded_bridge";
             bool landedReply = strand.LandingReply(v.situation == Vessel.Situations.LANDED, s.eva);
             Predicate<PhraseScene> only = null;

@@ -204,7 +204,7 @@ namespace Lonapse
                 || (body.atmosphere && v.altitude > body.atmosphereDepth))
                 spaceSeen.Add(v.id);
             if (homeSaid.Contains(v.id) || InWreck(v)) return;
-            bool down = sit == Vessel.Situations.LANDED || sit == Vessel.Situations.SPLASHED;
+            bool down = sit == Vessel.Situations.LANDED || sit == Vessel.Situations.SPLASHED || water.Afloat;
             double speed;
             try { speed = v.srfSpeed; } catch (Exception) { speed = double.NaN; }
             if (!PacingRules.HomeRest(spaceSeen.Contains(v.id), atHome, down, speed, HomeRestSpeed)) { homeRest = 0f; return; }

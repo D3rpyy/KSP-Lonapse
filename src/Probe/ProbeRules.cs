@@ -136,7 +136,7 @@ namespace Lonapse
                 case "probe_land_fast": case "probe_land_slope": case "probe_land_fuel_ten": case "probe_land_fuel_out": case "probe_land_1202": case "probe_dock_fast":
                 case "probe_burn_late": case "probe_burn_short": case "probe_orbit_low": case "probe_entry_shield": case "probe_entry_steep":
                 case "probe_entry_chute_now": return ScaredMood;
-                case "probe_low_climb": case "probe_land_contact": case "probe_land_engine_off": case "probe_land_done": case "probe_land_slope_done": case "probe_land_abort": case "probe_land_party": case "probe_land_leave": case "probe_refuel_open": case "probe_refuel_done": case "probe_dock_capture": case "probe_dock_good":
+                case "probe_low_climb": case "probe_land_contact": case "probe_land_engine_off": case "probe_land_done": case "probe_land_slope_done": case "probe_land_abort": case "probe_land_party": case "probe_land_home": case "probe_land_leave": case "probe_refuel_open": case "probe_refuel_done": case "probe_dock_capture": case "probe_dock_good":
                 case "probe_entry_ease": case "probe_entry_back": case "probe_entry_chute_safe": return HappyMood;
                 case "probe_burn_over": return "offended";
                 case "probe_land_body": case "probe_land_late_done": case "probe_burn_ignition": case "probe_burn_done": case "probe_orbit_done": case "probe_sci_done": return "proud";

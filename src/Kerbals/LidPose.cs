@@ -61,7 +61,7 @@ namespace Lonapse
                     return EyeReaction.Startle;
                 case "crew_lost": case "vessel_lost":
                     return EyeReaction.Grief;
-                case "science": case "soi_enter": case "contract_done": case "land_party": case "dock_good":
+                case "science": case "soi_enter": case "contract_done": case "land_party": case "land_home": case "dock_good":
                     return EyeReaction.Joy;
                 case "relief": case "scare_over": case "touchdown": case "land_done": case "land_slope_done": case "land_late_done":
                 case "signal_back": case "power_ok": case "burn_done":

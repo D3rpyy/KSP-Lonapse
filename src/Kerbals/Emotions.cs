@@ -33,7 +33,7 @@ namespace Lonapse
             Add(Emotion.Worried, "after_wreck after_split after_damage stranded stranded_open signal_lost power_low part_lost crash fuel_low fuel_short " +
                                  "fuel_out fuel_out_fall eva_low eva_empty eva_far engine_out");
             Add(Emotion.Relieved, "relief scare_over touchdown land_done land_late_done land_slope_done signal_back power_ok mayday_down entry_ease entry_chute_safe chute_full eva_in eva_fall dock_good");
-            Add(Emotion.Happy, "land_party welcome_home docked burn_done refuel_done sci_done land_body orbit_done rocket_space landing_rating contract_done contract_funds sunrise " +
+            Add(Emotion.Happy, "land_party land_home welcome_home docked burn_done refuel_done sci_done land_body orbit_done rocket_space landing_rating contract_done contract_funds sunrise " +
                                "rocket_clear flag eva_feet science science_pts sci_sample sci_value");
             Add(Emotion.Excited, "liftoff orbit_reached soi_enter splashdown");
             Add(Emotion.Bored, "warp");

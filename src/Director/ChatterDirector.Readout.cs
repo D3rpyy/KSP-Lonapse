@@ -445,7 +445,7 @@ namespace Lonapse
             {
                 // the words would come too late, so there is one before it starts and after that only beeps
                 if (ev == "land_open" || ev == "land_again" || ev == "burn_open") name = "probe_" + ev.Substring(0, 4) + "_far";
-                else if (ev != "land_done" && ev != "land_slope_done" && ev != "land_late_done" && ev != "land_tipped" && ev != "fuel_out" && ev != "fuel_out_last" && !ev.StartsWith("stranded", StringComparison.Ordinal) && ev != "land_party" && ev != "land_leave" && ev != "land_body" && ev != "tanks_move" && !ev.StartsWith("refuel", StringComparison.Ordinal) && ev != "entry_back" && ev != "burn_done") { ProbeMood(ProbeRules.FallbackMood("probe_" + ev)); return true; }
+                else if (ev != "land_done" && ev != "land_slope_done" && ev != "land_late_done" && ev != "land_tipped" && ev != "fuel_out" && ev != "fuel_out_last" && !ev.StartsWith("stranded", StringComparison.Ordinal) && ev != "land_party" && ev != "land_home" && ev != "land_leave" && ev != "land_body" && ev != "tanks_move" && !ev.StartsWith("refuel", StringComparison.Ordinal) && ev != "entry_back" && ev != "burn_done") { ProbeMood(ProbeRules.FallbackMood("probe_" + ev)); return true; }
             }
             if (Array.IndexOf(PhraseTable.Events, name) < 0) { ProbeMood(ProbeRules.FallbackMood(name)); return true; }
             PhraseScene sc = PickProbe(name, x => ProbeRules.SceneFits(ProbeRules.ShapeOf(x), false, true));

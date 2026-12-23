@@ -918,6 +918,7 @@ static class ReadoutTests
             ok(scenes.ContainsKey(k) && scenes[k].Count >= 40, "EVA: 40 departure scenes for " + k, "");
         string[] thirty = { "land_open p", "land_open c", "land_open_alone s", "probe_land_open b", "probe_land_far b", "land_done k", "land_done o", "probe_land_done b",
             "land_again p", "land_again c", "land_again_alone s", "probe_land_again b", "land_party p", "land_party c", "land_party_alone s", "probe_land_party b",
+            "land_home p", "land_home c", "land_home_alone s", "probe_land_home b",
             "land_leave p", "land_leave c", "land_leave_alone s", "probe_land_leave b", "land_body c", "probe_land_body b",
             "land_abort p", "land_abort c", "land_abort_alone s", "probe_land_abort b", "land_1202 p", "land_1202 c", "probe_land_1202 b", "dock_open p", "dock_open c", "probe_dock_open b",
             "dock_abort p", "dock_good p", "dock_good c", "dock_good_alone s", "probe_dock_good b", "burn_open p", "probe_burn_far b", "land_slope_done p", "land_slope_done c", "land_slope_done_alone s", "probe_land_slope_done b", "burn_done p", "burn_done c", "burn_done_alone s", "probe_burn_done b", "entry_open p", "probe_entry_back b", "eva_out p", "eva_out c", "eva_out s", "eva_far p", "eva_far c", "eva_far s",
@@ -1040,6 +1041,40 @@ static class ReadoutTests
             for (double t = 0; t < 300; t += 0.1) if (p.Due(t)) { p.Spoke(t, 0.5); if (n == 0) begin = t; n++; least = Math.Min(least, t - last); last = t; }
             ok(n == (rate < 1 ? 2 : 3) && least >= LandingParty.MinGap - 0.2 && last - begin <= LandingParty.MaxTime + 0.1, "ground: the party at a radio amount of " + rate, n + " " + least + " " + last);
         }
+        var short1 = new LandingParty(); short1.Start(0, 3, 4, true, true); int two = short1.Left; short1.Start(0, 3, 0.25, true, true); int one = short1.Left; short1.Start(0, 3, 4, false, true);
+        ok(two == 2 && one == 1 && short1.Left == 1, "ground: the party at home is shorter, there is a welcome home too", two + " " + one + " " + short1.Left);
+
+        // a capsule in the water: KSP calls it flying every time it bobs up
+        var w = new WaterWatch(); g = new GroundWatch(); said = ""; int splashes = 0; bool was = false;
+        Action<double, bool, double, double> sea = (time, wet, height, vs) =>
+        {
+            for (double t = 0; t < time; t += dt)
+            {
+                if (wet && !was && w.First()) splashes++;
+                was = wet;
+                w.Update(wet, false, height, dt);
+                GroundMoment m = g.Update(w.Afloat, height, vs, w.Afloat ? 0 : Math.Abs(vs), 9.8, dt);
+                if (m != GroundMoment.None) said += m + " ";
+            }
+        };
+        sea(5, false, 400, -7);
+        for (int i = 0; i < 20; i++) { sea(4, true, 0, 0.4); sea(0.4, false, 0.6, 0.8); }
+        ok(splashes == 1 && said == "Landed ", "water: a capsule that bobs splashes down once and has landed once", splashes + " " + said);
+        sea(20, false, 300, 15); sea(8, true, 0, 0);
+        ok(splashes == 2, "water: up in the air and down again is a new splashdown", "" + splashes);
+        w.Switch(true, 0);
+        ok(!w.First() && w.Afloat, "water: a ship that floats there already does not splash down", "");
+        w.Update(false, true, 1, dt);
+        ok(!w.Afloat && w.First(), "water: a ship that drives onto the land is out of the water", "");
+        // what is said at home has to fit home, and home is not always Kerbin
+        string away = "";
+        foreach (string file in new[] { "Crew", "Probe" })
+            foreach (string row in File.ReadAllLines("GameData/Lonapse/Phrases/" + file + "/readout.tsv"))
+            {
+                string[] c = row.Split('\t');
+                if (c.Length > 12 && c[5].Contains("land_home") && System.Text.RegularExpressions.Regex.IsMatch(c[12], @"(?i)\b(kerbin|flag|planet|water(?! them| my)|sea|splash|way back|name this)\b")) away += c[0] + " ";
+            }
+        ok(away == "", "ground: the party at home has no flags, water or planet names", away);
         var name = new BodyTalk(); name.Touched(10); name.Start(15, 2);
         bool early = name.Due(16), due = name.Due(18); name.Spoke(18, false);
         ok(!early && due && !name.Due(20) && name.Due(24), "body: Mission Control names it, and tries again when the line could not start", "");

@@ -358,7 +358,8 @@ Flight actions:
   `Phrases/Crew/readout.tsv`. The numbers themselves are made in the code. On the `intercom`, `kerbal_a` flies and `kerbal_b` reads. A
   scene on the `radio` with `mission_control` is for a kerbal alone, and the events that end in `_alone` are for one without a signal or with a long light delay.
   On EVA the crew uses the `radio` and `kerbal_a` is the one outside. The same names with `probe_` in front are for a probe.
-  `land_again` takes the place of `land_open` when the ship landed on that body before. `land_party` is the celebration after a landing
+  `land_again` takes the place of `land_open` when the ship landed on that body before. `land_party` is the celebration after a landing,
+  `land_home` the one on the home body,
   and `land_leave` the talk after leaving a planet or moon again. Two kerbals talk over the radio with an open microphone while there is
   a signal, so the `intercom` in these rows only says that both are aboard. `from_pad=1` is a flight that began on the pad or a runway.
   `land_body` is Mission Control after the first landing on a body, its first line has to have `{body}` in it.

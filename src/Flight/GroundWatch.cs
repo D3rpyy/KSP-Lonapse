@@ -66,6 +66,41 @@ namespace Lonapse
         }
     }
 
+    /// <summary>A ship in the water bobs. KSP calls it flying every time it comes up a little, and splashed again right after
+    /// that. Here it stays in the water until it really is out of it.</summary>
+    public sealed class WaterWatch
+    {
+        public const double ClearHeight = 25, ClearTime = 10;   // m, s
+        double air;
+        bool said;
+
+        public bool Afloat { get; private set; }
+
+        /// <summary>Another ship. When it is in the water already, that is no splashdown.</summary>
+        public void Switch(bool splashed, double height)
+        {
+            Afloat = said = splashed || (Afloat && height < ClearHeight);
+            air = 0;
+        }
+
+        public void Update(bool splashed, bool landed, double height, double dt)
+        {
+            if (splashed) { Afloat = true; air = 0; return; }
+            if (!Afloat) return;
+            if (dt > 0) air += dt;
+            if (landed || height > ClearHeight || air > ClearTime) Afloat = said = false;
+        }
+
+        /// <summary>The ship touches the water. True once, until it was out of the water again.</summary>
+        public bool First()
+        {
+            if (said) return false;
+            Afloat = said = true;
+            air = 0;
+            return true;
+        }
+    }
+
     /// <summary>After the first landing of a ship on a body Mission Control names that body, whatever else is said.</summary>
     public sealed class BodyTalk
     {
@@ -120,6 +155,8 @@ namespace Lonapse
     public sealed class LandingParty
     {
         public const int FirstTime = 3, LaterTime = 1;
+        /// <summary>At home there is a welcome home too, so the party itself is shorter.</summary>
+        public const int HomeTime = 2;
         /// <summary>s from the first one to the start of the last, so it ends within a minute.</summary>
         public const double MaxTime = 48, Gap = 16, MinGap = 12;
         public const double FirstWait = 30;   // s the first one waits for free air
@@ -129,9 +166,10 @@ namespace Lonapse
         public int Said { get; private set; }
 
         /// <summary>first: the first landing of this ship on this body. rate is the radio amount, a low one gives fewer.</summary>
-        public void Start(double now, double firstIn, double rate, bool first)
+        public void Start(double now, double firstIn, double rate, bool first, bool home = false)
         {
-            Left = first ? (rate < 0.75 ? FirstTime - 1 : FirstTime) : LaterTime;
+            int most = home ? HomeTime : FirstTime;
+            Left = first ? (rate < 0.75 ? most - 1 : most) : LaterTime;
             Said = 0;
             next = now + firstIn;
             until = next + FirstWait;

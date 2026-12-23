@@ -766,12 +766,16 @@ plays it.
 ### After the landing and the next takeoff
 
 [GroundWatch.cs](../src/Flight/GroundWatch.cs) says when a ship has landed (it was above 200 m and stands still for 5 s) and when it left
-(it stood there for 10 s, is 80 m up and its path goes higher than 2 km). Falling again makes it a hop, and a jump in height is a teleport. [ChatterDirector.Ground.cs](../src/Director/ChatterDirector.Ground.cs) plays `land_party` and
-`land_leave`. Both also work with the numbers off.
+(it stood there for 10 s, is 80 m up and its path goes higher than 2 km). Falling again makes it a hop, and a jump in height is a teleport. [ChatterDirector.Ground.cs](../src/Director/ChatterDirector.Ground.cs) plays `land_party`,
+`land_home` and `land_leave`. Both also work with the numbers off.
 
 - A first landing on a body gets three celebrations, or two with a radio amount under 0.75x. A later one gets one. A higher radio amount
   does not add any. They are at least 12 s apart, the last one starts within 48 s of the first, and a takeoff, a crash or a ship that falls
   over ends them. With two aboard every second one is for Mission Control.
+- At home the lines are `land_home`, also in the water and under a parachute. There are two at most. After a trip to space they wait for
+  the welcome home. Home is the home body of the game, so the lines never say Kerbin.
+- A ship that bobs in the water is flying and splashed in turns for KSP. `WaterWatch` keeps it in the water until it is 25 m up or 10 s in
+  the air, so a splashdown is said once. Lines about solid ground have `splashed=0`.
 - After the first landing of a ship on another body Mission Control names it with `land_body`, before the celebrations and in place of
   the first one. That also goes for planes, rovers and a splashdown. It waits up to 10 minutes for a signal, and it is left out when a
   line of Mission Control after the touch had the name in it. A ship that fell over or crashed gets none.
