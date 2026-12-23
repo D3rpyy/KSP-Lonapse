@@ -349,9 +349,12 @@ Nearby suit-to-suit and ship-to-ship conversations use only the normal conversat
 
 The lids are modelled after the kerbals of KSP2: a soft rim around the eye that flows into the face, an upper and a lower lid
 that come out from under it, edges that can slant, and lashes. Women have a dark line with long lashes at the outer corner. Men
-have a thin line with a few short stubs.
+have a thin smooth line with very short lashes.
 
 - [LidMesh.cs](../src/Kerbals/LidMesh.cs) works out the shape for a pose. No KSP code. The numbers of the two stock heads are in it.
+  The rim lies on the real skin of the head, with its light, texture and bones, so there is no visible line and it moves with the cheeks.
+- [HeadSkin.cs](../src/Kerbals/HeadSkin.cs) is that skin. It is read from the head mesh in the game. The slim suits have a mesh a mod
+  can not read, those use the numbers in [HeadSkinData.cs](../src/Kerbals/HeadSkinData.cs). `KSP.log` says which one was used.
 - [LidPose.cs](../src/Kerbals/LidPose.cs) decides what the eyes do. No KSP code either.
 - [Eyelids.cs](../src/Kerbals/Eyelids.cs) makes the meshes on the model. A model with other eyes gets none, and `KSP.log` says so.
 - `FaceDriver.TickLids` feeds it.

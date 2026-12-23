@@ -2,8 +2,9 @@
 // (a soft rim, an upper and a lower lid) and one for the lashes. LidMesh works out the shape for every pose.
 //
 // The stock eyeballs are no balls: they are flat, turned outward and not equally big. All stock suits, IVA and EVA, use one
-// of two heads with the same eyes. The numbers below are ellipsoids fitted to those meshes, in the space of the bone that
-// carries the eyeballs. The meshes themselves can not be read in the game for every suit.
+// of two heads with the same eyes. EyeShapes has ellipsoids fitted to those, in the space of the bone that carries the
+// eyeballs. The rim needs the skin of the head itself. It comes from the head mesh, or from HeadSkinData for the suits where
+// the game does not let us read that mesh. The skin part hangs on the bones of the head, so it goes along with the cheeks.
 //
 // The eyeballs do not turn, only the pupils do, so the lids do not follow the gaze. The Animator does not know our objects
 // and never writes them. The lash of the stock women is painted on the face. The rim covers it, because paint can not blink.
@@ -18,39 +19,20 @@ namespace Lonapse
     {
         const string EyeBone = "bn_upperJaw01";
 
-        struct Eye
-        {
-            public Vector3 centre, forward, size;
-            public Eye(float cx, float cy, float cz, float fx, float fy, float fz, float sx, float sy, float sz)
-            {
-                centre = new Vector3(cx, cy, cz);
-                forward = new Vector3(fx, fy, fz);
-                size = new Vector3(sx, sy, sz);
-            }
-        }
-
-        static readonly Eye[] Male =
-        {
-            new Eye(-0.14932f, 0.09857f, -0.09029f, -0.7696f, -0.1013f, -0.6304f, 0.0471f, 0.0471f, 0.0314f),
-            new Eye(-0.16704f, 0.10044f, 0.07118f, -0.8214f, -0.1082f, 0.5600f, 0.0521f, 0.0549f, 0.0348f)
-        };
-        static readonly Eye[] Female =
-        {
-            new Eye(-0.14130f, 0.08121f, -0.07920f, -0.9053f, -0.1192f, -0.4077f, 0.0500f, 0.0501f, 0.0408f),
-            new Eye(-0.14464f, 0.08626f, 0.06850f, -0.9356f, -0.1232f, 0.3309f, 0.0553f, 0.0595f, 0.0458f)
-        };
         static readonly Vector3 UpAxis = new Vector3(-0.1305f, 0.9914f, 0f);
         static readonly Color LashWomen = new Color(0.07f, 0.05f, 0.03f), LashMen = new Color(0.24f, 0.22f, 0.12f);
 
         static Material lashWomen, lashMen;
         static FieldInfo headField;
         static bool headFieldRead;
+        static readonly Dictionary<int, HeadSkin> skins = new Dictionary<int, HeadSkin>();     // by mesh, a crew shares a few
 
         sealed class Lid
         {
             public SkinnedMeshRenderer ball;
             public GameObject pivot;
-            public MeshRenderer skinR, lashR;
+            public SkinnedMeshRenderer skinR;
+            public MeshRenderer lashR;
             public LidMesh shape;
             public Mesh skin, lash;
             public Vector3[] skinV, skinN, lashV, lashN;    // reused, a blink must not make garbage
@@ -81,8 +63,8 @@ namespace Lonapse
                 : e.head == null || e.head.sharedMaterial == null ? "no head" : null;
             if (why != null) return null;
             bool female = left.name.IndexOf("kerbalGirl", StringComparison.Ordinal) >= 0;
-            Eye[] eyes = female ? Female : Male;
             EyeShape[] shapes = female ? EyeShapes.Female : EyeShapes.Male;
+            HeadSkin on = SkinOf(e.head, female, kerbal != null);
             Material lash = LashMaterial(female, pupil.sharedMaterial);
             for (int i = 0; i < 2; i++)
             {
@@ -94,7 +76,7 @@ namespace Lonapse
                     e.Destroy();
                     return null;
                 }
-                e.lids[i] = MakeLid(bones[0], eyes[i], shapes[i], ball, e.head.sharedMaterial, lash);
+                e.lids[i] = MakeLid(bones[0], shapes[i], on, ball, e.head, lash);
             }
             e.kerbal = kerbal;
             e.JoinHead();
@@ -112,14 +94,60 @@ namespace Lonapse
             return m;
         }
 
-        static Lid MakeLid(Transform bone, Eye eye, EyeShape shape, SkinnedMeshRenderer ball, Material skin, Material lash)
+        /// <summary>The skin of this head out of its mesh, or the baked one.</summary>
+        static HeadSkin SkinOf(SkinnedMeshRenderer head, bool female, bool inside)
         {
-            var l = new Lid { ball = ball, pivot = new GameObject("Lonapse_eyelid"), shape = new LidMesh(shape) };
+            Mesh m = head.sharedMesh;
+            int id = m != null ? m.GetInstanceID() : 0;
+            HeadSkin s;
+            if (skins.TryGetValue(id, out s)) return s;
+            try { s = m != null && m.isReadable ? Read(m, head.bones) : null; }
+            catch (Exception x) { Log.Exception("Eyelids.Read", x); }
+            Log.Info("Eyelids: the skin of " + (m != null ? m.name : "no mesh") + (s != null ? " was read from the game" : " is the baked one"));
+            if (s == null) s = HeadSkin.Stock(female, head.bones.Length > 22, inside);
+            return skins[id] = s;
+        }
+
+        /// <summary>Null when something is missing. Every point goes to the space of the upper jaw bone.</summary>
+        static HeadSkin Read(Mesh m, Transform[] bones)
+        {
+            Vector3[] p = m.vertices, n = m.normals;
+            Vector2[] uv = m.uv;
+            BoneWeight[] w = m.boneWeights;
+            Matrix4x4[] bind = m.bindposes;
+            int jaw = Array.FindIndex(bones, b => b != null && b.name == EyeBone);
+            if (jaw < 0 || p.Length == 0 || n.Length != p.Length || uv.Length != p.Length || w.Length != p.Length || bind.Length != bones.Length) return null;
+            var s = new HeadSkin
+            {
+                p = new float[p.Length * 3], n = new float[p.Length * 3], uv = new float[p.Length * 2], weight = new float[p.Length * 4],
+                bone = new int[p.Length * 4], tri = m.triangles, bones = new string[bones.Length], bind = new float[bones.Length * 12], jaw = jaw
+            };
+            for (int i = 0; i < p.Length; i++)
+            {
+                Vector3 a = bind[jaw].MultiplyPoint3x4(p[i]), b = bind[jaw].MultiplyVector(n[i]).normalized;
+                for (int k = 0; k < 3; k++) { s.p[i * 3 + k] = a[k]; s.n[i * 3 + k] = b[k]; }
+                s.uv[i * 2] = uv[i].x; s.uv[i * 2 + 1] = uv[i].y;
+                s.bone[i * 4] = w[i].boneIndex0; s.bone[i * 4 + 1] = w[i].boneIndex1; s.bone[i * 4 + 2] = w[i].boneIndex2; s.bone[i * 4 + 3] = w[i].boneIndex3;
+                s.weight[i * 4] = w[i].weight0; s.weight[i * 4 + 1] = w[i].weight1; s.weight[i * 4 + 2] = w[i].weight2; s.weight[i * 4 + 3] = w[i].weight3;
+            }
+            Matrix4x4 back = bind[jaw].inverse;
+            for (int i = 0; i < bones.Length; i++)
+            {
+                s.bones[i] = bones[i] != null ? bones[i].name : "";
+                Matrix4x4 rel = bind[i] * back;
+                for (int k = 0; k < 12; k++) s.bind[i * 12 + k] = rel[k / 4, k % 4];
+            }
+            return s;
+        }
+
+        static Lid MakeLid(Transform bone, EyeShape eye, HeadSkin on, SkinnedMeshRenderer ball, SkinnedMeshRenderer head, Material lash)
+        {
+            var l = new Lid { ball = ball, pivot = new GameObject("Lonapse_eyelid"), shape = new LidMesh(eye, on) };
             Transform t = l.pivot.transform;
             t.SetParent(bone, false);
-            t.localPosition = eye.centre;
-            t.localRotation = Quaternion.LookRotation(eye.forward, UpAxis);
-            t.localScale = eye.size;
+            t.localPosition = new Vector3(eye.cx, eye.cy, eye.cz);
+            t.localRotation = Quaternion.LookRotation(new Vector3(eye.fx, eye.fy, eye.fz), UpAxis);
+            t.localScale = new Vector3(eye.sx, eye.sy, eye.sz);
             l.pivot.layer = ball.gameObject.layer;
             l.skinV = new Vector3[l.shape.skin.Length / 3];
             l.skinN = new Vector3[l.skinV.Length];
@@ -140,30 +168,77 @@ namespace Lonapse
             l.skin.triangles = l.shape.skinTri;
             l.lash.uv = new Vector2[l.lashV.Length];
             l.lash.triangles = l.shape.lashTri;
+            Transform[] bones = BonesFor(on, head, bone);
+            HangOn(l.skin, l.shape, on, bones);
             // no pose reaches outside this, so the bounds never need a new look
-            l.skin.bounds = l.lash.bounds = new Bounds(Vector3.zero, Vector3.one * 4f);
-            l.skinR = MakePart("Lonapse_lid_skin", t, l.skin, skin, ball);
-            l.lashR = MakePart("Lonapse_lid_lash", t, l.lash, lash, ball);
+            l.lash.bounds = new Bounds(Vector3.zero, Vector3.one * 4f);
+            l.lashR = MakePart("Lonapse_lid_lash", t, ball).AddComponent<MeshRenderer>();
+            l.lashR.gameObject.AddComponent<MeshFilter>().sharedMesh = l.lash;
+            l.skinR = MakePart("Lonapse_lid_skin", t, ball).AddComponent<SkinnedMeshRenderer>();
+            l.skinR.bones = bones;
+            l.skinR.rootBone = bone;
+            l.skinR.sharedMesh = l.skin;
+            l.skinR.localBounds = new Bounds(t.localPosition, Vector3.one * 0.3f);
+            l.skinR.quality = head.quality;
+            Dress(l.skinR, head.sharedMaterial, ball);
+            Dress(l.lashR, lash, ball);
             return l;
         }
 
-        static MeshRenderer MakePart(string name, Transform pivot, Mesh mesh, Material mat, SkinnedMeshRenderer ball)
+        static GameObject MakePart(string name, Transform pivot, SkinnedMeshRenderer ball)
         {
             var go = new GameObject(name);
             go.layer = ball.gameObject.layer;
             go.transform.SetParent(pivot, false);
-            go.AddComponent<MeshFilter>().sharedMesh = mesh;
-            MeshRenderer r = go.AddComponent<MeshRenderer>();
+            return go;
+        }
+
+        static void Dress(Renderer r, Material mat, SkinnedMeshRenderer ball)
+        {
             r.sharedMaterial = mat;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             r.enabled = ball.enabled;
+        }
+
+        static void HangOn(Mesh mesh, LidMesh shape, HeadSkin on, Transform[] bones)
+        {
+            var w = new BoneWeight[shape.boneIndex.Length / 4];
+            int[] b = shape.boneIndex;
+            float[] f = shape.boneWeight;
+            for (int i = 0, k = 0; i < w.Length; i++, k += 4)
+                w[i] = new BoneWeight
+                {
+                    boneIndex0 = b[k], boneIndex1 = b[k + 1], boneIndex2 = b[k + 2], boneIndex3 = b[k + 3],
+                    weight0 = f[k], weight1 = f[k + 1], weight2 = f[k + 2], weight3 = f[k + 3]
+                };
+            mesh.boneWeights = w;
+            var bind = new Matrix4x4[on.bones.Length];
+            for (int i = 0; i < bind.Length; i++)
+            {
+                Matrix4x4 m = Matrix4x4.identity;
+                if (bones[i].name == on.bones[i]) for (int k = 0; k < 12; k++) m[k / 4, k % 4] = on.bind[i * 12 + k];
+                bind[i] = m;
+            }
+            mesh.bindposes = bind;
+        }
+
+        /// <summary>The bones of this head by name. A bone it does not have becomes the upper jaw.</summary>
+        static Transform[] BonesFor(HeadSkin on, SkinnedMeshRenderer head, Transform jaw)
+        {
+            Transform[] all = head.bones;
+            var r = new Transform[on.bones.Length];
+            for (int i = 0; i < r.Length; i++)
+            {
+                r[i] = Array.Find(all, b => b != null && b.name == on.bones[i]);
+                if (r[i] == null) r[i] = jaw;
+            }
             return r;
         }
 
         static void Write(Lid l)
         {
-            Copy(l.shape.skin, l.skinV);
-            Copy(l.shape.skinN, l.skinN);
+            Copy(l.shape.bonePos, l.skinV);
+            Copy(l.shape.boneNormal, l.skinN);
             Copy(l.shape.lash, l.lashV);
             Copy(l.shape.lashN, l.lashN);
             l.skin.vertices = l.skinV;

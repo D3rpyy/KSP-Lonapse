@@ -6,8 +6,10 @@ Tick a box when it works. If it doesn't, write down what you did and keep `KSP.l
 
 Debug tab, Eyelids. Do it with a man and a woman aboard.
 
-- [ ] A calm face has a soft rim around the eyes. No seam or gap where it meets the face, also while talking and screaming.
-- [ ] Women have winged lashes, men short ones. No painted lash of the stock texture shows next to them.
+- [ ] A calm face has a soft rim around the eyes. No seam, jagged edge or gap where it meets the face, also from the side.
+- [ ] The rim goes along with the cheeks in a big grin and a scream. The rim and lids are not stretched to another place.
+- [ ] The same with a slim suit, in the ship and on EVA. `KSP.log` says "is the baked one" for that suit.
+- [ ] Women have winged lashes, men a thin smooth line. No painted lash of the stock texture shows next to them.
 - [ ] Test every pose. The name of the pose is in the status line, and the eyes fit it.
 - [ ] Hold the lids at 1. No white or pupil shows, and the green matches the head, in light and in shadow.
 - [ ] Look through the eyes of a kerbal (IVA) with the lids held at 1. Nothing floats in front of the camera, and the other kerbals still have lids.

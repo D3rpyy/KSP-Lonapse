@@ -27,6 +27,7 @@ static class LidTests
         return n;
     }
 
+    static LidMesh Make(EyeShape e) { return new LidMesh(e, HeadSkin.Stock(e.female, false, true)); }
     static LidPose At(LidInput i) { return LidState.Target(i, EyeReaction.None, 0f, 0f); }
     static string Text(LidPose p) { return p.up.ToString("0.00") + " " + p.low.ToString("0.00") + " " + p.slant.ToString("0.00"); }
     static bool Shut(LidMesh m, LidPose p) { return m.Opening(p.up, p.low, p.slant) <= 0f; }
@@ -41,7 +42,7 @@ static class LidTests
         foreach (EyeShape e in new[] { EyeShapes.Male[0], EyeShapes.Male[1], EyeShapes.Female[0], EyeShapes.Female[1] })
         {
             string who = (e.female ? "woman" : "man") + " " + k++ % 2;
-            var m = new LidMesh(e);
+            var m = Make(e);
             bool shut = true;
             for (float sl = -1f; sl <= 1f; sl += 0.25f) shut &= m.Opening(1f, 1f, sl) <= 0f;
             check(shut, "lids: shut lids meet with every slant, " + who, m.Opening(1f, 1f, 1f).ToString("0.0"));
@@ -73,6 +74,30 @@ static class LidTests
             foreach (int a in m.lashTri) good &= a >= 0 && a < m.lash.Length / 3;
             check(good && m.skin.Length / 3 < 65000, "lids: the triangles fit the points, " + who, null);
         }
+        // the rim on every head: whole bones, and the outside on the skin
+        for (int n = 0; n < 8; n++)
+        {
+            bool woman = n > 3;
+            EyeShape e = (woman ? EyeShapes.Female : EyeShapes.Male)[n % 2];
+            HeadSkin on = HeadSkin.Stock(woman, n == 2 || n == 3, n > 5);
+            var m = new LidMesh(e, on);
+            bool whole = true;
+            for (int a = 0; a < m.boneWeight.Length; a += 4)
+            {
+                float sum = 0f;
+                for (int b = 0; b < 4; b++)
+                {
+                    sum += m.boneWeight[a + b];
+                    whole &= m.boneWeight[a + b] >= 0f && m.boneIndex[a + b] >= 0 && m.boneIndex[a + b] < on.bones.Length;
+                }
+                whole &= Math.Abs(sum - 1f) < 0.001f && (a / 4 < LidMesh.LidStart || m.boneIndex[a] == on.jaw);
+            }
+            foreach (float x in m.bonePos) whole &= Math.Abs(x) < 0.5f;
+            foreach (float x in m.boneNormal) whole &= Math.Abs(x) < 1.001f;
+            foreach (float x in m.skinUv) whole &= x > 0f && x < 1f;
+            check(whole, "lids: every point hangs on real bones, head " + n, null);
+        }
+
         check(Longest(EyeShapes.Female[0]) > 2f * Longest(EyeShapes.Male[0]), "lids: women have longer lashes than men",
               Longest(EyeShapes.Female[0]).ToString("0.00") + " " + Longest(EyeShapes.Male[0]).ToString("0.00"));
 
@@ -102,7 +127,7 @@ static class LidTests
         // poses
         i = Calm; i.gStrain = 1f;
         LidPose g = At(i);
-        check(g.up > 0.5f && g.low > 0.5f && g.slant > 0.5f && !Shut(new LidMesh(EyeShapes.Male[0]), g), "lids: high G gives a stern squint and no shut eyes", Text(g));
+        check(g.up > 0.5f && g.low > 0.5f && g.slant > 0.5f && !Shut(Make(EyeShapes.Male[0]), g), "lids: high G gives a stern squint and no shut eyes", Text(g));
         i = Calm; i.somber = true;
         LidPose m2 = At(i);
         i = Calm; i.mood = -1f;
@@ -157,7 +182,7 @@ static class LidTests
         for (int n = 0; n < 3; n++) s.Update(i, 0.02f);
         check(s.Pose(0).up > s.Pose(1).up, "lids: a dim kerbal blinks one eye after the other", Text(s.Pose(0)) + ", " + Text(s.Pose(1)));
 
-        var speed = new LidMesh(EyeShapes.Male[0]);
+        var speed = Make(EyeShapes.Male[0]);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         for (int n = 0; n < 2000; n++) speed.Set(n % 10 / 10f, 0.5f, 0.2f);
         double us = watch.Elapsed.TotalMilliseconds / 2;
@@ -167,7 +192,7 @@ static class LidTests
     /// <summary>How far the lashes stick out from the eye.</summary>
     static float Longest(EyeShape e)
     {
-        var m = new LidMesh(e);
+        var m = Make(e);
         m.Set(0.4f, 0f, 0f);
         float most = 0f;
         int row = m.lash.Length / 3 / 5;
