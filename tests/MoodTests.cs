@@ -161,6 +161,14 @@ static class MoodTests
         }
         check(lost == "", "moods: a stranded crew does not keep the cheer of the landing, and help makes them glad", lost);
 
+        // somebody stays asleep after the freezer failed
+        b.Happened("Lou", "comatose", Plain);
+        Wait(b, "Lou", 240f, Plain);
+        Emotion asleep = b.Of("Lou").Shown;
+        b.Happened("Lou", "revived", Plain);
+        Wait(b, "Lou", 3f, Plain);
+        check((asleep == Emotion.Worried || asleep == Emotion.Focused) && b.Of("Lou").Shown == Emotion.Relieved, "moods: they worry about a comatose friend until they wake up", asleep + " " + b.Of("Lou").Shown);
+
         // work on the ship
         var w = new WorkWatch();
         var got = new List<string>();

@@ -159,7 +159,31 @@ namespace Lonapse
             }
         }
 
-        private void OnAwake(Part p, ProtoCrewMember k) { if (k != null) CrewRoster.comatose.Remove(k.name); }
+        private void OnAwake(Part p, ProtoCrewMember k)
+        {
+            if (k == null) return;
+            CrewRoster.comatose.Remove(k.name);
+            awakeAt = clock;
+        }
+
+        private Vessel comaShip;
+        private bool coma;               // somebody aboard is comatose
+        private double awakeAt = -100;
+
+        /// <summary>Once a second: the crew worries while somebody aboard does not wake up, also without a line about it.</summary>
+        private void Worry()
+        {
+            Vessel av = FlightGlobals.ActiveVessel;
+            if (!ReferenceEquals(av, comaShip)) { comaShip = av; coma = false; }
+            if (av == null || host == null || host.face == null) return;
+            bool now = false;
+            if (CrewRoster.comatose.Count > 0)
+                foreach (ProtoCrewMember k in av.GetVesselCrew()) if (k != null && CrewRoster.comatose.Contains(k.name)) { now = true; break; }
+            if (now && !coma) host.face.Happened("comatose");
+            // one who died or went back into the freezer is off the list too, and that is no reason to be glad
+            else if (!now && coma && clock - awakeAt < 5) host.face.Happened("revived");
+            coma = now;
+        }
 
         // ---- the moments, grouped: DeepFreeze freezes and thaws one kerbal at a time ----
         private double clock;
@@ -242,7 +266,7 @@ namespace Lonapse
         {
             clock += dt;
             listLeft -= dt;
-            if (listLeft <= 0f) { listLeft = 1f; ReadList(); }
+            if (listLeft <= 0f) { listLeft = 1f; ReadList(); Worry(); }
             // with the starts known: Grace s after the last end while none runs. Else Quiet s after the last end.
             double wait = startsKnown ? NameBatch.Grace : NameBatch.Quiet;
             bool fz = startsKnown && Running(freezing), th = startsKnown && Running(thawing);

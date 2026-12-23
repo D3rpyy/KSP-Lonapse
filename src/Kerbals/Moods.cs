@@ -29,7 +29,7 @@ namespace Lonapse
         public static readonly string[] Columns = { "event", "trait", "emotion", "strength", "seconds", "until" };
         /// <summary>Everything the mod reports. A row for another name would never do anything.</summary>
         public static readonly string[] Events = { "launch", "space", "orbit", "arrive", "land", "splash", "dock", "eva", "board", "flag", "experiment",
-            "engine_start", "staging", "node_plan", "node_close", "descent", "tipped", "entry", "chute", "stranded", "rescued",
+            "engine_start", "staging", "node_plan", "node_close", "descent", "tipped", "entry", "chute", "stranded", "rescued", "comatose", "revived",
             "start_pad", "start_ground", "start_air", "start_space",
             "part_lost", "crash", "crew_lost", "power_low", "power_ok", "signal_lost", "signal_back", "contract_done", "contract_failed",
             "calm_again", "woke_up", "quiet", "long_quiet" };

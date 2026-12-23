@@ -5,6 +5,7 @@ event	trait	emotion	strength	seconds	until
 # emotion: happy excited relieved doubtful focused bored worried scared sad angry. strength: 0 to 1. From 0.8 the face shows it at its fullest first.					
 # seconds: how long it stays before it fades. until: an event that ends it sooner.					
 # descent and entry come again every few seconds until they are over. tipped is a ship that falls over after the landing, and then land does not come.					
+# comatose and revived come with the mod DeepFreeze, when its freezer lost power.					
 # start_: the feeling after a load or a revert, on the pad, on the ground, in the air or in space.					
 # quiet and long_quiet come when nothing happened for minutes. There seconds is how long the feeling takes to come up. It stays until something happens.					
 					
@@ -93,6 +94,13 @@ stranded	nervous	worried	0.8	300	rescued
 rescued		relieved	0.95	8	
 rescued		excited	0.8	30	
 rescued		happy	0.7	180	
+comatose		scared	0.9	4	
+comatose		worried	0.8	600	revived
+comatose	badass	focused	0.7	300	revived
+comatose	nervous	scared	1	10	
+comatose	nervous	worried	0.8	900	revived
+revived		relieved	0.95	10	
+revived		happy	0.65	150	
 contract_done		happy	0.8	120	
 contract_failed		sad	0.6	120	
 contract_failed	badass	angry	0.7	120	
