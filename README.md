@@ -147,8 +147,8 @@ Every probe beep is made from a few values: a pitch, a wave (`sine triangle squa
 seven moods (happy, offended, curious, scared, sleepy, proud, bored) has its own note pattern, and a voice can bring
 its own patterns too. The stock cores use prebuilt clips. Any other voice is made in the game when it first beeps.
 
-**In the game.** Fly a probe and open the Probes tab. Under Voice you can pick another voice for that core part,
-change its sound with the sliders and buttons, and press Play to hear a mood. A change to a stock voice changes every
+**In the game.** Fly a probe and open the Probes tab. Open "Voice of this probe" to pick another voice for that core part,
+change its sound with the sliders and arrows, or press Play to hear a mood. A change to a stock voice changes every
 probe with that voice. New voice makes a copy that only that part uses. Reset voice brings back the original. All
 of it is saved in `settings.cfg` and wins over what a mod sets. Own mood patterns can only be written in a config
 file, but a voice you change in the window keeps them.

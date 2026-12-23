@@ -194,7 +194,7 @@ namespace Lonapse
             }
             else
             {
-                if (!debugTalkSpecial) fit = Mem.Freshest(fit, t => t[0].Id);
+                fit = Mem.Freshest(fit, t => t[0].Id);
                 // mostly a talk about this experiment, sometimes one about any experiment
                 var own = fit.FindAll(t => t[0].On.Contains(topic ?? ""));
                 var rest = fit.FindAll(t => !t[0].On.Contains(topic ?? ""));
@@ -203,7 +203,7 @@ namespace Lonapse
                 // a talk that only fits now (landed, far from home ...) gets a fair turn. For a batch: a check besides
                 // the experiment count.
                 special = fit.FindAll(t => RuntimeLines.SpecialChecks(t[0]) > 0 || t[0].Situations.Count > 0);
-                if (special.Count > 0 && (debugTalkSpecial || rng.NextDouble() < TalkSpecialChance)) fit = special;
+                if (special.Count > 0 && rng.NextDouble() < TalkSpecialChance) fit = special;
             }
             if (fit.Count == 0) return false;
             List<RuntimeTemplate> talk = fit[rng.Next(fit.Count)];
@@ -608,9 +608,6 @@ namespace Lonapse
 
         // ---------------- Debug tab ----------------
 
-        /// <summary>Debug tab: a science talk picks a talk that only fits now (first data, landed ...) whenever one
-        /// fits. Not saved.</summary>
-        public bool debugTalkSpecial;
         /// <summary>The talk picked last and whether it was one that only fits now, for the Debug tab.</summary>
         string lastTalkId;
         bool lastTalkSpecial;

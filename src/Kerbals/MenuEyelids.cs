@@ -45,7 +45,7 @@ namespace Lonapse
                     One o = all[i];
                     if (o.root == null || !o.lids.Alive) { o.lids.Destroy(); all.RemoveAt(i); continue; }
                     o.lids.Follow();
-                    o.state.Update(new LidInput { tenseAt = 0.3f, panicAt = 0.7f, rest = settings.tuning.lidCalm }, dt);
+                    o.state.Update(new LidInput { tenseAt = 0.3f, panicAt = 0.7f, rest = settings.tuning.lidCalm, still = !settings.blinking }, dt);
                     o.lids.Apply(o.state, -1f, settings.eyelashes);
                 }
             }

@@ -106,7 +106,7 @@ namespace Lonapse
             sb.Append('\n');
             // flight phase and context
             sb.Append("phase ").Append(cd.CurrentPhase ?? "-").Append(" (classifier ").Append(cd.ClassifiedPhase ?? "-")
-              .Append(", force ").Append(cd.forcePhase ?? "auto").Append(")  cause ").Append(cd.DominantCause ?? "-")
+              .Append(")  cause ").Append(cd.DominantCause ?? "-")
               .Append("  body ").Append(s.body ?? "-").Append('\n');
 
             // probe mode

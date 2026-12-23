@@ -111,8 +111,8 @@ everything the mod logs in `KSP.log` on lines starting with `[Lonapse]`.
 
 ## Audio folders
 
-The sounds live in `GameData/Lonapse/Sounds/<folder>/`. The plugin finds them by folder. The Debug tab shows how many
-clips each folder has against its target, in red when it has too few.
+The sounds live in `GameData/Lonapse/Sounds/<folder>/`. The plugin finds them by folder. "What Lonapse is
+doing now" in the Debug tab names the folders with fewer clips than their target.
 
 | Folder | Target | Used for |
 |---|---|---|
@@ -206,25 +206,33 @@ cause a burst of calls.
 
 ## Settings
 
-Click the antenna button on the toolbar in flight or map view. The window has eight tabs.
+Click the antenna button on the toolbar in flight or map view. The tabs are at the left, and the options of a tab are
+grouped in cards. The bar at the bottom explains the option under the mouse. A card with a `+` starts closed and holds
+the fine tuning.
 
-- **General**: on or off, mute (with its hotkey), the radio, the intercom and the beeps, how much radio chatter you
-  want (0.25x to 4x, for crews and probes alike) and the gap between intercom chats. Also the launch countdown with its
-  hotkey and "Stage on liftoff".
-- **Sound** controls volumes for voices, probe beeps, radio static, EVA radio and sound effects, plus the roger beep
-  and master alarm. Game audio keeps its normal volume during speech.
-- **Crew**: throttle callouts, maneuver node talk, the answer delay far from Kerbin, which events Mission Control
-  reacts to, personality, facial expressions, turning to the speaker and the EVA suit radio.
-- **Probes**: probe mode, pet talk, the probe calling on its own and sleepy on low power. Under Reactions every probe
-  reaction has its own toggle.
-- **Subtitles**: on or off, speaker name, colour per speaker, position, text size, background, number of lines and a
-  preview.
+- **General**: on or off, mute, English or loñapsE, who talks (radio, intercom, beeps, nearby kerbals), how much they
+  talk, time warp, the launch countdown with its hotkey, which lines they pick, and a button that puts the fine tuning
+  back to normal.
+- **Sound**: the volumes, the radio (static, roger beep, master alarm, tones), the sounds in the cabin and on EVA, each
+  with its switch and volume in one row, and how the crew sounds.
+- **Crew**: what they talk about, reading out numbers, what Mission Control reacts to and the lines for action groups.
+- **Kerbals**: personality, screams, and the faces: mouths, expressions, eyelids, blinking, eyelashes, the head turn and
+  the arms.
+- **Planes**: the airfield towers and the cockpit computer.
+- **Probes**: probe mode, what a probe reacts to, sleepy on low power, chats with the crew and the voice of the probe.
+- **Signal**: the signal mode, noise and dropouts on a weak signal, the answer delay far from Kerbin and the suit radio.
+- **Subtitles**: on or off, speaker name, colour per speaker, an example, position, size, background and time on screen.
+- **Contracts**: your own lines for contracts.
 - **Mods** lists mods that supply dialogue, with a toggle for each one and tools to reload and test lines.
-- **Advanced**: landing and stage tones, voice boost, weak signal noise and dropouts, the signal mode (auto, off,
-  fixed), the calm radio gap, the probe talk gap, how much a line should fit the speaker's job and character, the probe
-  charge levels and beep pitch, and "Reset timing to defaults".
-- **Debug**: the debug overlay, a test exchange, mouth and head turn calibration, a phrase test and the clip count per
-  folder.
+- **Debug**: the log, the readouts, buttons to hear a line or see a face, and what Lonapse is doing now.
+
+"No Lonapse lines in KSP.log" in the Debug tab (`quietLog`) is for developers who want a clean log. It is saved, and
+`LogStart` reads it while KSP is still loading. Warnings and errors still come through (`Log.Warn`, `Log.Error`,
+`Log.Exception`), and so does what a button writes on purpose (`Log.Always`).
+
+The axes and speeds of the mouth and the head turn (`mouthAxis`, `headTurnAxis`, `headTurnSpeed` and so on) have no
+slider. They are still read from the `TUNING` node in `settings.cfg`. The windows share one look, `Look` in
+`src/UI/Look.cs`, which draws its own textures.
 
 While your mouse is over the window, clicks and scrolling don't reach the game, so you won't move the camera or drag a
 maneuver node by accident.
@@ -329,7 +337,7 @@ Nearby suit-to-suit and ship-to-ship conversations use only the normal conversat
   When the ship is saved it fades out a second later. Who passes out stops too. A probe strings its trills together.
 - **They show it.** `ScreamPose` gives every scream, gasp and whimper its own face, jaw and head movement. It uses the same
   switches as the normal faces, jaw and head turn. In a scream the arms flail too (`armFlail`), but not on a ladder or in
-  ragdoll. The arms are aimed by direction, so the local axes of the bones do not matter. The Debug tab has a button for each one.
+  ragdoll. The arms are aimed by direction, so the local axes of the bones do not matter. You can try each one in the Debug tab.
 - **It went well after all.** When they screamed and nothing crashed, `ReliefWatch` waits for 3 calm seconds and then
   somebody talks about it (`scare_over`, for a probe `probe_scare_over`). At most once a minute.
 - **Gasps and whimpers are for the cabin.** `GaspRules` picks the moments: a dead engine, a stall, a close call, a hard landing or a
@@ -412,7 +420,7 @@ real stress. The test in the Debug tab does not have that limit.
 
 The lower lid stays low in every emotion, because a high one looks like bags under the eyes. The pupils hang on two bones of ours under
 the stock one (`Eyelids.Pupil`), so they can change size while the Animator turns them. A line without
-sound, only as a subtitle, does not move the face. `emotionStrength` and the test buttons are in the Debug tab.
+sound, only as a subtitle, does not move the face. `emotionStrength` is in the Kerbals tab and the test buttons are in the Debug tab.
 
 ### Moods
 
@@ -434,7 +442,7 @@ The `Wide` mouths of `FaceStyle` only show in the first seconds of something big
 somebody who talks gets a `Talk` mouth. A longer mood has the `Quiet` ones. Every 26 seconds the mouth lets go for four, and then the
 idle animations of KSP come by, but not with a bad feeling. While the crew mourns every mouth is sad, whatever the mood was. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
 the head pose with the same numbers as the mouth, so `FaceDriver.Steady` lets the head follow at a normal speed. Nothing is saved. After a load, a
-revert or a scene change a `start_` event gives everybody a feeling that fits the place of the ship. `moodStrength` and a button for every event are in the Debug tab.
+revert or a scene change a `start_` event gives everybody a feeling that fits the place of the ship. `moodStrength` is in the Kerbals tab, and you can try every event in the Debug tab.
 
 A crew must not look like copies. Every emotion has three to five mouths, everybody has a favourite, and nobody takes the one somebody
 else with that emotion wears while there is another. A long mood takes another mouth after each breather. Kerbals also differ in how much
@@ -840,7 +848,7 @@ When you set a vessel's type to Station or Base (in the rename dialog, this work
 
 - The crew talks half as often (`stationRateFactor`).
 - The crew is more relaxed: below high stress, a line is one band calmer 60% of the time (`stationCalmBias`).
-- Mission Control checks in on its own every 120 s by default. The General tab's "MC check-in gap" slider sets 15 to 180 s (`stationMcMin`, `stationMcMax`), and the crew answers.
+- Mission Control checks in on its own every 120 s by default. The General tab's "Station and base check-ins" slider sets 15 to 180 s (`stationMcMin`, `stationMcMax`), and the crew answers.
 - Telemetry pings come half as often (`stationPingFactor`).
 
 The debug overlay shows when station mode is on.

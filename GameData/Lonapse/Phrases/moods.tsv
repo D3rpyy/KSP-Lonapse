@@ -95,10 +95,10 @@ rescued		relieved	0.95	8
 rescued		excited	0.8	30	
 rescued		happy	0.7	180	
 comatose		scared	0.9	4	
-comatose		worried	0.8	600	revived
-comatose	badass	focused	0.7	300	revived
+comatose		worried	0.8	300	revived
+comatose	badass	focused	0.7	150	revived
 comatose	nervous	scared	1	10	
-comatose	nervous	worried	0.8	900	revived
+comatose	nervous	worried	0.8	450	revived
 revived		relieved	0.95	10	
 revived		happy	0.65	150	
 contract_done		happy	0.8	120	

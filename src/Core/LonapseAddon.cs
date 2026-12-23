@@ -2532,6 +2532,7 @@ namespace Lonapse
         {
             settings.Clamp();
             Log.verbose = settings.verboseLog;
+            Log.quiet = settings.quietLog;
             if (settings.Save()) settingsDirty = false;
             SaveLineMemory();   // also when the window closes, so a crash loses little
         }

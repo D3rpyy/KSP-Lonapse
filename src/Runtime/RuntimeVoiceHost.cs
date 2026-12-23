@@ -40,7 +40,7 @@ namespace Lonapse
         {
             ProbeLinesetNodes.Load();   // before the settings, as in a flight
             Settings s = Settings.Load();
-            if (s.loadFailed) return Settings.ReadEnglishVoice();
+            if (s.loadFailed) return Settings.ReadFlag("englishVoice");
             if (NoticeEnglishPack(s)) Invoke("ShowEnglishNote", EnglishNoteDelay);
             return s.englishVoice;
         }

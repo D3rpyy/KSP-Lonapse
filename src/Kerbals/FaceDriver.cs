@@ -1081,6 +1081,7 @@ namespace Lonapse
                     i = LidTest(test, i.rest);
                     if (newTest && test >= 8 && test < 8 + LidTestReactions.Length) f.lid.React(LidTestReactions[test - 8]);
                 }
+                i.still = !host.settings.blinking;
                 f.lid.Update(i, dt);
                 if (f.lids.Apply(f.lid, lidForce, host.settings.eyelashes) && f.kerbal != null && activeTuning.portraitRefresh > 0.5f && host.portraits != null)
                     host.portraits.Request(f.kerbal);

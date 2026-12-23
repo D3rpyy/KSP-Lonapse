@@ -237,6 +237,19 @@ static class LidTests
         i = Calm; i.stress = i.gStrain = i.rest = i.screamW = i.mood = i.glare = float.NaN;
         LidPose nan = At(i);
         check(nan.up == 0f && nan.low == 0f && nan.slant == 0f, "lids: no number is no pose", Text(nan));
+        i = Calm; i.still = true;
+        int off = Blinks(i, 120);
+        i.stress = 0.9f; i.cue = i.flinch = true;
+        off += Blinks(i, 30);
+        s = new LidState(7);
+        i = Calm; i.still = true; i.emotion = Emotion.Relieved; i.emotionW = 1f;
+        float shutMost = 0f;
+        s.React(EyeReaction.Relief);
+        for (int n = 0; n < 150; n++) { s.Update(i, 0.02f); shutMost = Math.Max(shutMost, s.Pose(0).up); }
+        check(off == 0 && shutMost < 0.7f, "lids: with blinking off nobody blinks, also not in fear or relief", off + " blinks, " + shutMost.ToString("0.00"));
+        i = Calm; i.still = i.outCold = true;
+        for (int n = 0; n < 100; n++) s.Update(i, 0.02f);
+        check(s.Pose(0).up > 0.98f, "lids: with blinking off the eyes still shut after passing out", Text(s.Pose(0)));
         i = Calm; i.stupidity = 0.9f;
         s = new LidState(3);
         s.Blink();

@@ -99,8 +99,6 @@ namespace Lonapse
 
         // flight phase and context
         private readonly FlightPhaseClassifier classifier = new FlightPhaseClassifier();
-        /// <summary>Debug override of the flight phase. Null = automatic.</summary>
-        public string forcePhase;
         /// <summary>Stress cause with the largest weighted component, or NoCause. Updated every frame.</summary>
         public string DominantCause { get; private set; }
         public const string NoCause = "none"; // never a row cause: CauseMatches lets only "any" rows through
@@ -127,14 +125,13 @@ namespace Lonapse
         private Action<string> pcOnDrop;       // told why when the waiting callout is dropped (stage tone fallback)
 
         /// <summary>
-        /// Effective flight phase: forcePhase, else "blackout" while the BlackoutMachine is in Blackout,
+        /// Effective flight phase: "blackout" while the BlackoutMachine is in Blackout,
         /// else the classifier result (null before the first valid sample).
         /// </summary>
         public string CurrentPhase
         {
             get
             {
-                if (!string.IsNullOrEmpty(forcePhase)) return forcePhase;
                 if (host.blackout != null && host.blackout.state == BlackoutState.Blackout) return FlightPhase.Blackout;
                 return classifier.Current;
             }
@@ -452,8 +449,6 @@ namespace Lonapse
         {
             return PhraseClips.LinesFor(sc, Body);
         }
-        /// <summary>Debug tab (experimental, procedural talk): the phrase test only picks scenes with subtitle slots.</summary>
-        public bool debugSlotsOnly;
         /// <summary>Debug tab: the test phase while a test scene is filled, so [landed] versions can be tried in orbit.</summary>
         private string debugSlotPhase;
 
@@ -2644,7 +2639,6 @@ namespace Lonapse
             {
                 if (!string.IsNullOrEmpty(evt) && sc.Event != evt) continue;
                 if (sc.IsProbe) continue; // crew mode never plays a probe scene
-                if (debugSlotsOnly && !sc.HasSlots) continue;
                 if (!string.IsNullOrEmpty(phase) && !PhraseTable.PhaseMatches(sc.Phase, phase)) continue;
                 // a concrete test phase must not pull in blackout rows (PhaseMatches already handles that)
                 if (!string.IsNullOrEmpty(cause) && !PhraseTable.CauseMatches(sc.Cause, cause)) continue;

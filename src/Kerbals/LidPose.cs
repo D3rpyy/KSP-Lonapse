@@ -43,6 +43,7 @@ namespace Lonapse
         public bool slow;               // the way from a line to the mood after it, without a blink
         public bool down;               // fell over and lies or rolls on the ground
         public float hit;               // m/s, the bump of this frame while down
+        public bool still;              // the player switched blinking off
         public bool hears;              // it is the line of somebody else, so the reaction comes a moment later
     }
 
@@ -129,6 +130,7 @@ namespace Lonapse
         float feelW, feelT, feelAmount, feelWait, skew, pupil = 1f;
         float hurt, hurtHold;           // 0..1, how far the last bump still shuts the eyes
         bool wasDown;
+        bool still;                     // no blinks at all, the lids still go along with everything else
         int wakeBlinks;                 // blinks to go after getting up
         readonly int openEye;           // the eye that stays open in doubt
         readonly float ownUp, ownSlant; // everybody has slightly other lids in an emotion. A calm face is the same for all
@@ -154,7 +156,7 @@ namespace Lonapse
 
         public void Blink()
         {
-            if (blinkT >= 0f) return;
+            if (still || blinkT >= 0f) return;
             blinkT = 0f;
             sinceBlink = 0f;
         }
@@ -174,6 +176,8 @@ namespace Lonapse
         public void Update(LidInput i, float dt)
         {
             if (float.IsNaN(dt) || dt <= 0f) return;
+            still = i.still;
+            if (still) { blinkT = -1f; again = false; }
             sinceReact += dt;
             if (react != EyeReaction.None && (reactT += dt) >= EyeReactions.Length(react)) react = EyeReaction.None;
 
@@ -189,8 +193,9 @@ namespace Lonapse
             Feel(i, dt);
             i.emotion = feel;
             i.emotionW = FeelingW;
-            i.emotionT = feelT;
-            LidPose to = Target(i, react, reactT, Drowsy);
+            // relief starts with a long blink, so without blinks it starts right after that
+            i.emotionT = still && feel == Emotion.Relieved ? Math.Max(feelT, 1f) : feelT;
+            LidPose to = Target(i, react, still && react == EyeReaction.Relief && reactT > 0f ? Math.Max(reactT, 1f) : reactT, Drowsy);
             if (feel != Emotion.None && react == EyeReaction.None && !i.outCold && !i.somber && i.scream == Scream.None && to.up < 0.9f)
             {
                 float w = Clamp01(FeelingW) * (1f - Clamp01(i.gStrain));

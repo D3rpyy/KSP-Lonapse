@@ -60,8 +60,9 @@ namespace Lonapse
                 try { text = Build(); }
                 catch (Exception e) { text = "error: " + e.Message; Log.Exception("FlightLogWindow.Build", e); }
             }
-            GUI.skin = HighLogic.Skin;
-            rect = GUILayout.Window(Id, rect, Draw, "Lonapse flight log");
+            Look.Begin();
+            try { rect = GUILayout.Window(Id, rect, Draw, "Lonapse flight log"); }
+            finally { Look.End(); }
             rect.x = Mathf.Clamp(rect.x, 0f, Mathf.Max(0f, Screen.width - rect.width));
             rect.y = Mathf.Clamp(rect.y, 0f, Mathf.Max(0f, Screen.height - rect.height));
             blocker.Cover(rect);
@@ -73,7 +74,7 @@ namespace Lonapse
             GUILayout.Label(text);
             GUILayout.EndScrollView();
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Write to KSP.log")) Log.Info("Flight log readout\n" + text);
+            if (GUILayout.Button("Write to KSP.log")) Log.Always("Flight log readout\n" + text);
             if (GUILayout.Button("Clear finished") && FlightLogModule.Current != null) { FlightLogModule.Current.book.done.Clear(); refreshAt = 0f; }
             if (GUILayout.Button("Close"))
             {
