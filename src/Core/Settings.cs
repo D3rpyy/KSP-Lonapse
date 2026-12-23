@@ -512,7 +512,8 @@ namespace Lonapse
         public bool thudSfx = true;                 // a dull thud when an EVA kerbal lands hard or falls
         public float thudVolume = SfxVolumeDefault;      // ground thuds
         public bool towerRadio = true;              // the tower of the space center talks to planes, off: Mission Control does
-        public bool takeoffCalls = true;              // speed calls for crew and probes
+        public bool takeoffCalls = true;              // the speed calls of a plane (V1, rotate) for crew and probes
+        public bool launchCalls = true;               // the checklist on the pad and the calls of a rocket (Mach 1, max Q)
         public bool cockpitWarnings = true;         // the cockpit computer of a plane: pull up, stall, wheels ...
         public bool heightCallouts = true;          // it reads out the height on the way down to land
         public bool readNumbers = true;             // the crew reads the numbers, with a switch for each part
@@ -923,6 +924,8 @@ namespace Lonapse
                 n.TryGetValue("footstepVolume", ref s.footstepVolume);
                 n.TryGetValue("towerRadio", ref s.towerRadio);
                 n.TryGetValue("takeoffCalls", ref s.takeoffCalls);
+                s.launchCalls = s.takeoffCalls;   // one switch did both before, so without its own value it follows that one
+                n.TryGetValue("launchCalls", ref s.launchCalls);
                 n.TryGetValue("cockpitWarnings", ref s.cockpitWarnings);
                 n.TryGetValue("heightCallouts", ref s.heightCallouts);
                 n.TryGetValue("heightsInFeet", ref s.heightsInFeet);
@@ -1127,6 +1130,7 @@ namespace Lonapse
                 n.AddValue("footstepVolume", F(footstepVolume));
                 n.AddValue("towerRadio", towerRadio);
                 n.AddValue("takeoffCalls", takeoffCalls);
+                n.AddValue("launchCalls", launchCalls);
                 n.AddValue("cockpitWarnings", cockpitWarnings);
                 n.AddValue("heightCallouts", heightCallouts);
                 n.AddValue("heightsInFeet", heightsInFeet);

@@ -214,14 +214,14 @@ the fine tuning.
   talk, time warp, the launch countdown with its hotkey, which lines they pick, and a button that puts the fine tuning
   back to normal.
 - **Sound**: the volumes, the radio (static, roger beep, master alarm, tones), the sounds in the cabin and on EVA, each
-  with its switch and volume in one row, and how the crew sounds.
-- **Crew**: what they talk about, reading out numbers, what Mission Control reacts to and the lines for action groups.
+  with its switch and volume in one row, and the crew voice modifier.
+- **Crew**: the topics, the callouts, what Mission Control reacts to and the lines for action groups.
 - **Kerbals**: personality, screams, and the faces: mouths, expressions, eyelids, blinking, eyelashes, the head turn and
   the arms.
-- **Planes**: the airfield towers and the cockpit computer.
+- **Planes**: the V1 and rotate callouts, the airfield towers and the cockpit computer.
 - **Probes**: probe mode, what a probe reacts to, sleepy on low power, chats with the crew and the voice of the probe.
-- **Signal**: the signal mode, noise and dropouts on a weak signal, the answer delay far from Kerbin and the suit radio.
-- **Subtitles**: on or off, speaker name, colour per speaker, an example, position, size, background and time on screen.
+- **Signal**: the signal mode, noise and dropouts on a weak signal, the light delay and the suit radio.
+- **Subtitles**: on or off, speaker name, colour per speaker, a preview, position, size, background and time on screen.
 - **Contracts**: your own lines for contracts.
 - **Mods** lists mods that supply dialogue, with a toggle for each one and tools to reload and test lines.
 - **Debug**: the log, the readouts, buttons to hear a line or see a face, and what Lonapse is doing now.
@@ -232,7 +232,7 @@ the fine tuning.
 
 The axes and speeds of the mouth and the head turn (`mouthAxis`, `headTurnAxis`, `headTurnSpeed` and so on) have no
 slider. They are still read from the `TUNING` node in `settings.cfg`. The windows share one look, `Look` in
-`src/UI/Look.cs`, which draws its own textures.
+`src/UI/Look.cs`, which is the window skin of KSP with dark cards and calmer text.
 
 While your mouse is over the window, clicks and scrolling don't reach the game, so you won't move the camera or drag a
 maneuver node by accident.
@@ -823,7 +823,7 @@ callouts and warnings go on.
 
 [LaunchCalls.cs](../src/Flight/LaunchCalls.cs) decides the calls of a rocket from the pad: clear of the tower, Mach 1, past max Q and out of
 the atmosphere. Before that comes the pad exchange, then `rocket_ready`, then `rocket_poll`. A countdown pauses it, and
-a liftoff ends it. `takeoffCalls` off turns all of it off.
+a liftoff ends it. `launchCalls` off turns all of it off.
 
 ### The crew during a takeoff
 
@@ -840,7 +840,7 @@ most. There is no small talk while a checklist waits for free air. A takeoff rol
 - After that the rotation speed is known per craft name, until KSP closes. Then V1 comes at 85% of it and rotate just before it.
 - A nose that comes up early skips V1. A takeoff that is broken off resets everything. A touch and go has no calls.
 - The calls are rendered at the start of the roll, so they play at once. V1 and rotate cut off other talk.
-- `takeoffCalls` switches the speed calls off.
+- `takeoffCalls` switches the speed calls off. Without a saved `launchCalls` that one follows `takeoffCalls`.
 
 ## Stations and bases
 

@@ -25,7 +25,7 @@ namespace Lonapse
 
         public bool CapturingKey { get { return capturing; } }
 
-        private const float WindowWidth = 680f, ListWidth = 112f, HelpHeight = 58f;
+        private const float WindowWidth = 680f, ListWidth = 112f, HelpHeight = 62f;
         private const float NameWidth = 200f;     // name column of a row
         private const float ValueWidth = 56f;
         private bool pendingSave; // a toggle flipped this frame: save once after the window is drawn
@@ -355,7 +355,7 @@ namespace Lonapse
         private float Slide(string name, float v, float min, float max, float shown, string fmt)
         {
             GUILayout.BeginVertical();
-            GUILayout.Space(5f);
+            GUILayout.Space(4f);
             float nv = GUILayout.HorizontalSlider(v, min, max);
             GUILayout.EndVertical();
             GUILayout.Label(Label(name, shown, fmt), Look.Value, GUILayout.Width(ValueWidth));
@@ -372,7 +372,7 @@ namespace Lonapse
         /// <summary>Toggle that saves the settings right after this window pass when it flips.</summary>
         private bool Toggle(bool v, string text, params GUILayoutOption[] options)
         {
-            bool nv = GUILayout.Toggle(v, text, options);
+            bool nv = Look.Toggle(v, text, options);
             if (nv != v) { host.settingsDirty = true; pendingSave = true; }
             return nv;
         }

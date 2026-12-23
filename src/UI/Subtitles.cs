@@ -251,7 +251,7 @@ namespace Lonapse
             float widthScale = s != null ? s.subtitleWidth : 1f;
             SubColumn col = SubtitleLayout.Column(pos, Screen.width, Screen.height, ReadScales(), cx, cy, widthScale);
 #if !DC_OFFLINE_TEST
-            bool avoidHud = s != null && s.subtitleAvoidHud && ReadPanels();
+            bool avoidHud = s != null && s.subtitleAvoidHud && pos != SubtitleLayout.Custom && ReadPanels();
             if (avoidHud && pos == SubtitleLayout.AboveNavball)
                 col = SubtitleLayout.Column(SubtitleLayout.Custom, Screen.width, Screen.height, ReadScales(), 0.5f, 1f, widthScale);
 #endif

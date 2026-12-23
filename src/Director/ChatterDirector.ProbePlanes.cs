@@ -67,7 +67,7 @@ namespace Lonapse
                 return;
             }
             probePadFor = pad && !s.plane ? probePadFor + Time.deltaTime : 0f;
-            if (probePadFor > ProbePadWait && host.settings.takeoffCalls && padSaid.Add(v.id) && IsRocket(v)) probeListAt = clock;
+            if (probePadFor > ProbePadWait && host.settings.launchCalls && padSaid.Add(v.id) && IsRocket(v)) probeListAt = clock;
             if (planeEvent != null) return;
             bool first = probeListAt >= 0f && clock >= probeListAt, again = !first && listAgainAt >= 0f && clock >= listAgainAt;
             if (probeListAt >= 0f) holdoff = Math.Max(holdoff, 0.5f);

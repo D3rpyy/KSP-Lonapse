@@ -163,7 +163,7 @@ namespace Lonapse
             EndCard();
             Hint("For the sounds in the cabin and on EVA 80% is the normal loudness. Above that, loud hits can distort a little.");
 
-            if (Folded("How the crew sounds", "mixer"))
+            if (Folded("Crew voice modifier", "mixer"))
             {
                 tu.genderPitchMale = Mathf.Round(Row("Pitch of the men", tu.genderPitchMale, 0.8f, 1.3f, tu.genderPitchMale, "0.00'x'", "Every kerbal keeps a voice of their own, this moves all the men.") * 100f) / 100f;
                 tu.genderPitchFemale = Mathf.Round(Row("Pitch of the women", tu.genderPitchFemale, 0.8f, 1.3f, tu.genderPitchFemale, "0.00'x'", "Every kerbal keeps a voice of their own, this moves all the women.") * 100f) / 100f;
@@ -185,16 +185,16 @@ namespace Lonapse
             string why = RuntimeVoice.Missing("mc");
             if (If("novoice", why != null)) GUILayout.Label("The voices don't work: " + why, Look.Problem);
 
-            Card("What they talk about");
+            Card("Topics");
             Switch(ref s.planChatter, "Maneuver nodes");
             Switch(ref s.throttleCallouts, "Full throttle and engine cut-off");
-            Switch(ref s.takeoffCalls, "Launch and takeoff calls", "The checklist, Mach 1 and max Q in a rocket. V1 and rotate in a plane.");
+            Switch(ref s.launchCalls, "Launch calls", "The checklist on the pad, Mach 1 and max Q in a rocket. The calls of a plane are in the Planes tab.");
             Switch(ref s.groundTalk, "Landing on and leaving a planet or moon");
             Switch(ref s.fuelTalk, "Refueling and moving fuel");
             EndCard();
 
-            Card("Reading out numbers");
-            Switch(ref s.readNumbers, "The crew reads out the numbers", "With two kerbals aboard one flies and the other reads. A kerbal alone or a probe hears it from Mission Control.");
+            Card("Callouts");
+            Switch(ref s.readNumbers, "Crew callouts", "The crew reads out the numbers. With two kerbals aboard one flies and the other reads. A kerbal alone or a probe hears it from Mission Control.");
             GUI.enabled = s.readNumbers;
             GUILayout.BeginHorizontal();
             GUILayout.Space(24f);
@@ -256,7 +256,7 @@ namespace Lonapse
             Switch(ref s.armFlail, "Flail the arms while screaming");
             EndCard();
 
-            if (Folded("How strong", "faces"))
+            if (Folded("Modifiers", "faces"))
             {
                 tu.emotionStrength = Mathf.Round(Row("Feelings from a line", tu.emotionStrength, 0f, 1.5f, Mathf.Round(tu.emotionStrength * 100f), "0'%'", "How strongly a face shows the feeling of a line.") * 20f) / 20f;
                 tu.moodStrength = Mathf.Round(Row("Moods from the flight", tu.moodStrength, 0f, 1f, Mathf.Round(tu.moodStrength * 100f), "0'%'", "How strongly a face shows the longer feelings, like the worry after a crash.") * 20f) / 20f;
@@ -269,18 +269,21 @@ namespace Lonapse
 
         private void DrawPlanes(Settings s)
         {
+            Card("Takeoff");
+            Switch(ref s.takeoffCalls, "V1 and rotate callouts", "The crew calls the speeds during the takeoff roll. A probe hears them from Mission Control.");
+            EndCard();
+
             Card("Airfields");
             Switch(ref s.towerRadio, "The tower talks to planes", "Off: Mission Control does it.");
             EndCard();
 
             Card("Cockpit computer");
             SwitchVolume(ref s.cockpitWarnings, ref s.warningVolume, "Cockpit warnings", "Pull up, stall, terrain, sinking, wheels, bank angle and traffic. The volume is also for the heights.");
-            Switch(ref s.heightCallouts, "Read out the height while landing", "Feet or metres is in the Crew tab, under Reading out numbers.");
+            Switch(ref s.heightCallouts, "Read out the height while landing", "Feet or metres is in the Crew tab, under Callouts.");
             Switch(ref s.warningsIvaOnly, "Only heard in IVA");
             if (GUILayout.Button("Open the folder for your own warning sounds")) CockpitWarnings.OpenCustomFolder();
             Tip("Your own sounds replace ours after a restart of KSP.");
             EndCard();
-            Hint("Takeoff calls like V1 and rotate are in the Crew tab.");
         }
 
         private void DrawSignal(Settings s)
@@ -298,7 +301,7 @@ namespace Lonapse
             EndCard();
 
             Card("Distance");
-            Switch(ref s.lightDelay, "Mission Control answers later far from Kerbin", "You hear a faint hiss while the call travels, and far out the talk keeps to shorter exchanges.");
+            Switch(ref s.lightDelay, "Light delay mode", "Mission Control answers later when you are far from Kerbin. You hear a faint hiss while the call travels, and far out the talk keeps to shorter exchanges.");
             GUI.enabled = s.lightDelay;
             tu.lightDelayMax = Row("Longest wait", tu.lightDelayMax, 1f, DcMath.LightDelayCeiling, tu.lightDelayMax, "0' s'", "The wait near the outer planets. Duna gets about 80% of it and the Mun under 10%.");
             GUI.enabled = true;
@@ -317,7 +320,7 @@ namespace Lonapse
             GUI.enabled = s.subtitles;
             Switch(ref s.subtitleSpeaker, "Name of the speaker");
             Switch(ref s.subtitleColors, "A colour per speaker");
-            if (GUILayout.Button("Show an example") && host.subtitles != null)
+            if (GUILayout.Button("Preview") && host.subtitles != null)
             {
                 host.subtitles.settings = s;
                 host.subtitles.ShowTest(FirstCrewName());
@@ -331,7 +334,14 @@ namespace Lonapse
             s.subtitleX = Mathf.Round(Row("Horizontal", s.subtitleX, 0f, 1f, Mathf.Round(s.subtitleX * 100f), "0'%'", "Only for the custom position.") * 100f) / 100f;
             s.subtitleY = Mathf.Round(Row("Vertical", s.subtitleY, 0f, 1f, Mathf.Round(s.subtitleY * 100f), "0'%'", "Only for the custom position.") * 100f) / 100f;
             GUI.enabled = s.subtitles;
-            Switch(ref s.subtitleAvoidHud, "Keep clear of the flight UI");
+            // a custom position is exactly where the player put it. The saved choice stays for the other positions
+            bool custom = s.subtitlePos == SubtitleLayout.Custom;
+            GUI.enabled = s.subtitles && !custom;
+            bool clear = Toggle(s.subtitleAvoidHud && !custom, "Keep clear of the flight UI");
+            if (!custom) s.subtitleAvoidHud = clear;
+            Tip(custom ? "Off with a custom position, so the subtitles stay exactly where you put them."
+                       : "Moves the subtitles out of the way of the navball, the portraits, the staging list and other parts of the flight UI.");
+            GUI.enabled = s.subtitles;
             EndCard();
 
             Card("Look");

@@ -502,7 +502,7 @@ namespace Lonapse
             ProbeBeepLine b = row.beep;
             GUILayout.BeginHorizontal();
             GUI.enabled = canStore;
-            bool on = GUILayout.Toggle(b.Enabled, "", GUILayout.Width(24f));
+            bool on = Look.Toggle(b.Enabled, "", GUILayout.Width(24f));
             GUI.enabled = true;
             if (on != b.Enabled) pending = () => { b.Enabled = on; Commit(on ? "Beep switched on." : "Beep switched off."); };
             GUILayout.BeginVertical();
@@ -607,7 +607,7 @@ namespace Lonapse
                 if (nst != st) d.State = nst == 0 ? ActionVoiceLine.StateOn : nst == 1 ? ActionVoiceLine.StateOff : ActionVoiceLine.StateAny;
             }
 
-            bool ron = GUILayout.Toggle(d.ReplyOn, "Mission Control replies");
+            bool ron = Look.Toggle(d.ReplyOn, "Mission Control replies");
             if (ron != d.ReplyOn) d.ReplyOn = ron;
             GUI.enabled = d.ReplyOn;
             GUI.SetNextControlName(ReplyField);
@@ -696,7 +696,7 @@ namespace Lonapse
             ActionVoiceLine l = row.line;
             GUILayout.BeginHorizontal();
             GUI.enabled = canStore;
-            bool on = GUILayout.Toggle(l.Enabled, "", GUILayout.Width(24f));
+            bool on = Look.Toggle(l.Enabled, "", GUILayout.Width(24f));
             GUI.enabled = true;
             if (on != l.Enabled) pending = () => { l.Enabled = on; Commit(on ? "Line switched on." : "Line switched off."); };
             GUILayout.BeginVertical();
@@ -828,7 +828,7 @@ namespace Lonapse
             if (replyShape == 1) Hint("Mission Control always replies to a built-in line. Change the text and the line is a custom one, with a reply you set.");
             else if (replyShape == 2)
             {
-                bool ron = GUILayout.Toggle(d.ReplyOn, "Mission Control replies");
+                bool ron = Look.Toggle(d.ReplyOn, "Mission Control replies");
                 if (ron != d.ReplyOn) d.ReplyOn = ron;
                 GUI.enabled = d.ReplyOn;
                 GUI.SetNextControlName(ReplyField);

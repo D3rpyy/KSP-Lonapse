@@ -125,9 +125,9 @@ namespace Lonapse
                 face.moodTest = Cycle("Something happens", face.moodTest, MoodTable.Events, "An event from the mood table. The faces react as if it happened, without a line.");
                 if (GUILayout.Button("Let it happen")) face.Happened(face.moodTest);
                 face.emotionHold = (Emotion)Array.IndexOf(Emotions.Names, Cycle("Hold an emotion", Emotions.Name(face.emotionHold), Emotions.Names, "Everybody keeps this face until you pick none."));
-                face.emotionTestHears = GUILayout.Toggle(face.emotionTestHears, "Show it like somebody who listens");
+                face.emotionTestHears = Look.Toggle(face.emotionTestHears, "Show it like somebody who listens");
                 GUILayout.BeginHorizontal();
-                bool hold = GUILayout.Toggle(face.lidForce >= 0f, "Hold the eyelids", GUILayout.Width(NameWidth));
+                bool hold = Look.Toggle(face.lidForce >= 0f, "Hold the eyelids", GUILayout.Width(NameWidth));
                 float at = Mathf.Max(0f, face.lidForce);
                 at = GUILayout.HorizontalSlider(at, 0f, 1f);
                 GUILayout.Label(Label("held lids", Mathf.Round(at * 100f), "0'%'"), Look.Value, GUILayout.Width(ValueWidth));

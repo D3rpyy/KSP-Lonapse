@@ -29,7 +29,7 @@ namespace Lonapse
 
         void RocketChecklistSoon(Vessel v)
         {
-            if (!host.settings.takeoffCalls || !IsRocket(v)) return;
+            if (!host.settings.launchCalls || !IsRocket(v)) return;
             padStep = 1;
             padStepAt = clock + U(1f, 2.5f);
         }
@@ -58,7 +58,7 @@ namespace Lonapse
         void RocketTick(bool onPad, float dt)
         {
             FlightSample s = host.sample;
-            if (!s.valid || !host.settings.takeoffCalls || AftermathOn) { padStep = 0; if (!s.plane) listAgainAt = -1f; waitingLaunch = LaunchCall.None; return; }
+            if (!s.valid || !host.settings.launchCalls || AftermathOn) { padStep = 0; if (!s.plane) listAgainAt = -1f; waitingLaunch = LaunchCall.None; return; }
             if (onPad && s.plane) { launchCalls.Reset(); return; }
             LaunchCall call = launchCalls.Update(new LaunchInput
             {

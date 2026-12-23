@@ -1,5 +1,5 @@
-// The look of the Lonapse windows: one skin for all of them, with solid panels so the text stays readable over a bright
-// planet, and the few styles the skin has no place for. The textures are drawn here, so there are no image files to ship.
+// The look of the Lonapse windows: the window skin of KSP itself, like most mods have, with calmer text and dark cards so it
+// stays readable over a bright planet. The pictures come from KSP, only the flat cards are drawn here.
 using System;
 using UnityEngine;
 
@@ -7,18 +7,21 @@ namespace Lonapse
 {
     internal static class Look
     {
-        public static readonly Color Text = new Color(0.91f, 0.93f, 0.95f);
-        public static readonly Color Soft = new Color(0.68f, 0.73f, 0.79f);
-        public static readonly Color Accent = new Color(0.95f, 0.78f, 0.35f);
-        public static readonly Color Bad = new Color(1f, 0.54f, 0.48f);
-        private static readonly Color Dark = new Color(0.08f, 0.09f, 0.11f);
-        private static readonly Color Edge = new Color(0.33f, 0.38f, 0.45f);
+        public static readonly Color Text = new Color(0.94f, 0.95f, 0.96f);
+        public static readonly Color Orange = new Color(0.95f, 0.64f, 0.23f);   // the orange of the Lonapse icon
+        public static readonly Color Light = new Color(1f, 0.85f, 0.62f);       // a lighter one for values and text fields
+        public static readonly Color Bad = new Color(1f, 0.62f, 0.5f);
+        private static readonly Color Dim = new Color(0.62f, 0.65f, 0.69f);
 
         private static GUISkin skin, before;
         private static Texture2D probe;   // gone when Unity threw our textures away, then everything is made again
+        private static Texture2D ledOff, ledOn;
+        private static GUIStyle switchStyle;
+        private static readonly GUIContent content = new GUIContent();
 
-        /// <summary>A group of options, the title of one, the title of a page, the small grey text, a warning, a value at
-        /// the right of a row, a value between two arrows, a button of the page list, and the bar with the explanation.</summary>
+        /// <summary>A group of options, the title of one, the title of a page, the smaller text, a warning, a value at
+        /// the right of a row, a value between two arrows, a button of the page list, the bar with the explanation, the
+        /// title of a card that opens and closes, and a line that is switched off.</summary>
         public static GUIStyle Card, Header, Title, Hint, Problem, Value, Picked, Page, Help, Fold, Off;
 
         /// <summary>Our skin from here on. Call it at the start of OnGUI, and End when the windows are drawn.</summary>
@@ -31,152 +34,105 @@ namespace Lonapse
 
         public static void End() { GUI.skin = before; }
 
+        /// <summary>A toggle with the LED of KSP. The one in the skin only reacts to a click on the LED itself and takes a
+        /// row twice as high, here the whole row works.</summary>
+        public static bool Toggle(bool on, string text, params GUILayoutOption[] options)
+        {
+            if (ledOff == null || ledOn == null) return GUILayout.Toggle(on, text, options);
+            content.text = text;
+            Rect r = GUILayoutUtility.GetRect(content, switchStyle, options);
+            bool now = GUI.Toggle(r, on, content, switchStyle);
+            if (Event.current.type == EventType.Repaint)
+            {
+                // the lamp is a third of its picture, the rest is the glow
+                const float size = 44f;
+                Color was = GUI.color;
+                if (!GUI.enabled) GUI.color = new Color(was.r, was.g, was.b, was.a * 0.4f);
+                GUI.DrawTexture(new Rect(r.x + 11f - size * 0.48f, r.y + 11f - size * 0.5f, size, size), on ? ledOn : ledOff);
+                GUI.color = was;
+            }
+            return now;
+        }
+
         private static void Build()
         {
-            skin = UnityEngine.Object.Instantiate(GUI.skin);
+            GUISkin ksp = HighLogic.Skin;
+            skin = UnityEngine.Object.Instantiate(ksp != null ? ksp : GUI.skin);
             skin.hideFlags = HideFlags.HideAndDontSave;
-
-            Texture2D button = Panel(new Color(0.23f, 0.27f, 0.32f), Edge), buttonOver = Panel(new Color(0.30f, 0.35f, 0.42f), Edge),
-                      buttonDown = Panel(new Color(0.17f, 0.20f, 0.24f), Edge), chosen = Panel(Accent, Accent),
-                      field = Panel(new Color(0.07f, 0.08f, 0.10f), Edge), fieldOn = Panel(new Color(0.07f, 0.08f, 0.10f), Accent),
-                      window = Panel(new Color(0.10f, 0.115f, 0.14f, 0.98f), Edge), card = Panel(new Color(0.155f, 0.18f, 0.215f), new Color(0.155f, 0.18f, 0.215f)),
-                      over = Panel(new Color(0.19f, 0.22f, 0.265f), new Color(0.19f, 0.22f, 0.265f)), thumb = Panel(new Color(0.40f, 0.46f, 0.54f), new Color(0.40f, 0.46f, 0.54f));
-            probe = button;
+            ledOff = ksp != null ? ksp.toggle.normal.background : null;
+            ledOn = ksp != null ? ksp.toggle.hover.background : null;     // KSP shows its orange LED under the mouse, here it means on
+            Texture2D card = Panel(new Color(0.07f, 0.08f, 0.10f, 0.72f)), help = Panel(new Color(0.04f, 0.045f, 0.055f, 0.95f)),
+                      over = Panel(new Color(1f, 1f, 1f, 0.10f));
+            probe = card;
 
             GUIStyle s = skin.window;
-            Paint(s, window, window, window, window, Accent, Accent);
-            s.border = Even(7); s.padding = new RectOffset(12, 12, 32, 12); s.overflow = Even(0);
-            s.fontSize = 14; s.fontStyle = FontStyle.Bold; s.alignment = TextAnchor.UpperLeft; s.contentOffset = new Vector2(2f, -24f);
+            s.padding = new RectOffset(10, 10, 30, 10);
+            s.normal.textColor = s.active.textColor = s.focused.textColor = s.hover.textColor = Orange;
+            s.onNormal.textColor = s.onActive.textColor = s.onFocused.textColor = s.onHover.textColor = Orange;
 
             s = skin.label;
             s.fontSize = 13; s.normal.textColor = Text; s.wordWrap = true;
 
             s = skin.button;
-            Paint(s, button, buttonOver, buttonDown, chosen, Text, Dark);
-            s.border = Even(7); s.padding = new RectOffset(6, 6, 4, 4); s.overflow = Even(0); s.fontSize = 13;
-
-            s = skin.toggle;
-            Texture2D box = Box(false, Edge), boxOver = Box(false, Soft), tick = Box(true, Accent);
-            Paint(s, box, boxOver, boxOver, tick, Text, Text);
-            // the picture is a box with an empty column and row behind it. Only those stretch.
-            s.border = new RectOffset(BoxSize, 0, BoxSize, 0); s.padding = new RectOffset(BoxSize + 7, 4, 2, 3); s.overflow = Even(0);
-            s.contentOffset = Vector2.zero; s.fontSize = 13; s.wordWrap = true;
+            // with the borders of KSP a small button like an arrow is all border
+            s.border = Even(8); s.padding = new RectOffset(6, 6, 4, 5); s.margin = new RectOffset(4, 4, 3, 3);
+            s.fontSize = 13; s.fontStyle = FontStyle.Normal;
+            s.normal.textColor = s.hover.textColor = s.active.textColor = Color.white;
+            s.onNormal.textColor = s.onHover.textColor = s.onActive.textColor = Orange;
 
             s = skin.textField;
-            Paint(s, field, field, field, field, Text, Text);
-            s.focused.background = s.onFocused.background = fieldOn;
-            s.focused.textColor = s.onFocused.textColor = Text;
-            s.border = Even(7); s.padding = new RectOffset(6, 6, 4, 4); s.overflow = Even(0); s.fontSize = 13;
+            s.fontSize = 13; s.fontStyle = FontStyle.Normal; s.padding = new RectOffset(7, 5, 4, 4); s.overflow = Even(0);
+            s.normal.textColor = s.hover.textColor = s.focused.textColor = s.onNormal.textColor = Light;
 
+            // the box of KSP has green text
             s = skin.box;
-            Paint(s, card, card, card, card, Text, Text);
-            s.border = Even(7);
+            s.fontSize = 13; s.normal.textColor = Text;
 
-            Texture2D line = Draw(8, 14, (x, y) => Mix(new Color(0.36f, 0.42f, 0.49f), 2.5f - Math.Abs(y - 7f)));
-            s = skin.horizontalSlider;
-            Paint(s, line, line, line, line, Text, Text);
-            s.border = new RectOffset(2, 2, 0, 0); s.padding = Even(0); s.overflow = Even(0); s.fixedHeight = 14f;
-            s = skin.horizontalSliderThumb;
-            Texture2D knob = Knob(Accent), knobOver = Knob(new Color(1f, 0.88f, 0.55f));
-            Paint(s, knob, knobOver, knobOver, knob, Text, Text);
-            s.border = Even(0); s.padding = Even(0); s.overflow = Even(0); s.fixedWidth = 14f; s.fixedHeight = 14f;
+            switchStyle = new GUIStyle(skin.label) { padding = new RectOffset(26, 4, 3, 3), margin = new RectOffset(0, 4, 2, 2), alignment = TextAnchor.UpperLeft, stretchWidth = true };
+            switchStyle.hover.textColor = switchStyle.onHover.textColor = switchStyle.active.textColor = switchStyle.onActive.textColor = Color.white;
+            switchStyle.onNormal.textColor = switchStyle.focused.textColor = switchStyle.onFocused.textColor = Text;
 
-            s = skin.verticalScrollbar;
-            Paint(s, null, null, null, null, Text, Text);
-            s.fixedWidth = 10f;
-            s = skin.verticalScrollbarThumb;
-            Paint(s, thumb, thumb, thumb, thumb, Text, Text);
-            s.border = Even(7); s.overflow = Even(0); s.fixedWidth = 10f;
-
-            Card = new GUIStyle(skin.box) { padding = new RectOffset(10, 10, 7, 9), margin = new RectOffset(0, 4, 0, 8), alignment = TextAnchor.UpperLeft };
+            Card = new GUIStyle { padding = new RectOffset(10, 10, 6, 8), margin = new RectOffset(0, 4, 0, 7), border = Even(6), stretchWidth = true };
+            Card.normal.background = card;
             Header = new GUIStyle(skin.label) { fontSize = 14, fontStyle = FontStyle.Bold };
-            Header.normal.textColor = Accent;
-            Title = new GUIStyle(skin.label) { fontSize = 18, fontStyle = FontStyle.Bold, wordWrap = false };
+            Header.normal.textColor = Orange;
+            Title = new GUIStyle(skin.label) { fontSize = 17, fontStyle = FontStyle.Bold, wordWrap = false };
+            Title.normal.textColor = Color.white;
             Hint = new GUIStyle(skin.label) { fontSize = 12, margin = new RectOffset(4, 4, 0, 4) };
-            Hint.normal.textColor = Soft;
             Problem = new GUIStyle(Hint) { richText = false };
             Problem.normal.textColor = Bad;
             Value = new GUIStyle(skin.label) { alignment = TextAnchor.MiddleRight, wordWrap = false };
+            Value.normal.textColor = Light;
             Picked = new GUIStyle(skin.textField) { alignment = TextAnchor.MiddleCenter, wordWrap = false, clipping = TextClipping.Clip };
             Off = new GUIStyle(skin.label);
-            Off.normal.textColor = new Color(0.55f, 0.58f, 0.62f);
-            Help = new GUIStyle(skin.box) { fontSize = 12, wordWrap = true, alignment = TextAnchor.UpperLeft, padding = new RectOffset(10, 10, 6, 6), clipping = TextClipping.Clip };
-            Help.normal.textColor = Soft;
-            Page = new GUIStyle(skin.button) { alignment = TextAnchor.MiddleLeft, padding = new RectOffset(12, 6, 6, 6), margin = new RectOffset(0, 0, 0, 3), wordWrap = false };
-            Paint(Page, null, over, over, chosen, Text, Dark);
-            Fold = new GUIStyle(Header) { alignment = TextAnchor.MiddleLeft };
-            Fold.hover.textColor = Fold.active.textColor = Text;
+            Off.normal.textColor = Dim;
+            Help = new GUIStyle(skin.label) { fontSize = 13, alignment = TextAnchor.UpperLeft, padding = new RectOffset(10, 10, 6, 6), border = Even(6), clipping = TextClipping.Clip };
+            Help.normal.background = help;
+            Help.normal.textColor = Color.white;
+            Page = new GUIStyle(skin.button) { alignment = TextAnchor.MiddleLeft, padding = new RectOffset(10, 6, 5, 6), margin = new RectOffset(0, 0, 0, 3), wordWrap = false };
+            Fold = new GUIStyle(Header) { alignment = TextAnchor.MiddleLeft, border = Even(6), stretchWidth = true };
+            Fold.hover.textColor = Fold.active.textColor = Color.white;
             Fold.hover.background = Fold.active.background = over;
-            Fold.border = Even(7);
         }
-
-        // ------------------------------------------------ drawing
-
-        private const int BoxSize = 18;
 
         private static RectOffset Even(int n) { return new RectOffset(n, n, n, n); }
 
-        private static void Paint(GUIStyle s, Texture2D normal, Texture2D hover, Texture2D active, Texture2D on, Color text, Color onText)
+        /// <summary>A flat panel with round corners, made to stretch.</summary>
+        private static Texture2D Panel(Color fill)
         {
-            State(s.normal, normal, text); State(s.hover, hover, text); State(s.active, active, text); State(s.focused, normal, text);
-            State(s.onNormal, on, onText); State(s.onHover, on, onText); State(s.onActive, on, onText); State(s.onFocused, on, onText);
-        }
-
-        private static void State(GUIStyleState st, Texture2D t, Color text) { st.background = t; st.textColor = text; }
-
-        private static Color Mix(Color c, float cover) { c.a *= Mathf.Clamp01(cover); return c; }
-
-        private static Texture2D Draw(int w, int h, Func<float, float, Color> at)
-        {
-            var t = new Texture2D(w, h, TextureFormat.ARGB32, false) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++) t.SetPixel(x, y, at(x + 0.5f, y + 0.5f));
+            const int size = 16;
+            const float round = 4f, half = size / 2f;
+            var t = new Texture2D(size, size, TextureFormat.ARGB32, false) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = Math.Max(Math.Abs(x + 0.5f - half) - half + round, 0f), dy = Math.Max(Math.Abs(y + 0.5f - half) - half + round, 0f);
+                    Color c = fill;
+                    c.a *= Mathf.Clamp01(round + 0.5f - Mathf.Sqrt(dx * dx + dy * dy));
+                    t.SetPixel(x, y, c);
+                }
             t.Apply();
             return t;
-        }
-
-        /// <summary>How far a point is outside a square with round corners around (cx, cy), negative inside.</summary>
-        private static float Outside(float x, float y, float cx, float cy, float half, float round)
-        {
-            float dx = Math.Abs(x - cx) - half + round, dy = Math.Abs(y - cy) - half + round;
-            float ox = Math.Max(dx, 0f), oy = Math.Max(dy, 0f);
-            return Mathf.Sqrt(ox * ox + oy * oy) + Math.Min(Math.Max(dx, dy), 0f) - round;
-        }
-
-        /// <summary>A panel with round corners and a thin edge, made to stretch.</summary>
-        private static Texture2D Panel(Color fill, Color edge)
-        {
-            return Draw(16, 16, (x, y) =>
-            {
-                float d = Outside(x, y, 8f, 8f, 8f, 5f);
-                return Mix(d > -1f ? edge : fill, 0.5f - d);
-            });
-        }
-
-        private static Texture2D Knob(Color c)
-        {
-            return Draw(14, 14, (x, y) => Mix(c, 7f - Mathf.Sqrt((x - 7f) * (x - 7f) + (y - 7f) * (y - 7f))));
-        }
-
-        /// <summary>The box of a toggle, filled with a tick when it is on. The two lowest rows and the last
-        /// two columns stay empty, or the edge would show in the part that stretches.</summary>
-        private static Texture2D Box(bool on, Color c)
-        {
-            return Draw(BoxSize + 1, BoxSize + 1, (x, y) =>
-            {
-                float d = Outside(x, y, 9f, 10f, 8f, 4f);
-                if (!on) return Mix(d > -1.5f ? c : new Color(0.07f, 0.08f, 0.10f), 0.5f - d);
-                float tick = Math.Min(Along(x, y, 5f, 10f, 8f, 7f), Along(x, y, 8f, 7f, 13.2f, 13.5f));
-                return Color.Lerp(Mix(c, 0.5f - d), Dark, Mathf.Clamp01(1.6f - tick));
-            });
-        }
-
-        /// <summary>The distance from a point to a line from a to b.</summary>
-        private static float Along(float x, float y, float ax, float ay, float bx, float by)
-        {
-            float dx = bx - ax, dy = by - ay, t = Mathf.Clamp01(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy));
-            float ex = x - ax - t * dx, ey = y - ay - t * dy;
-            return Mathf.Sqrt(ex * ex + ey * ey);
         }
     }
 }

@@ -10,13 +10,16 @@ namespace Lonapse
         private void DrawProbes(Settings s)
         {
             Tuning tu = s.tuning;
-            Card("Probes talk too");
+            Card("General");
             Switch(ref s.probeMode, "Probe mode", "A vessel without crew beeps, has moods and talks with Mission Control. Off: a probe stays silent.");
             Switch(ref s.probePetTalk, "Mission Control talks to the probe", "Mission Control calls the probe now and then on a calm flight.");
             Switch(ref s.probeHail, "The probe calls Mission Control");
             float h = Row("Time between its calls", tu.hailInterval, 60f, 600f, tu.hailInterval / 60f, "0.#' min'", "Average time between two calls from the probe to Mission Control.");
             tu.hailInterval = Mathf.Round(h / 10f) * 10f;
-            tu.probeRateFactor = Mathf.Round(Row("Quieter than a crew", tu.probeRateFactor, 0.5f, 4f, tu.probeRateFactor, "0.0#'x'", "How many times longer it's quiet on the radio with a probe. 2x means half as much talk as with a crew.") * 20f) / 20f;
+// saved as how many times longer the radio is quiet, shown as how much they talk. Only a moved slider writes
+            float amount = 1f / Mathf.Clamp(tu.probeRateFactor, 0.5f, 4f);
+            float na = Row("Talk amount with crew", amount, 0.25f, 2f, Mathf.Round(amount * 100f), "0'%'", "How much is said on the radio with a probe, compared with a crew. 50% is half as much.");
+            if (Math.Abs(na - amount) > 1e-4f) tu.probeRateFactor = 1f / (Mathf.Round(na * 20f) / 20f);
             EndCard();
 
             Card("The probe reacts to");
