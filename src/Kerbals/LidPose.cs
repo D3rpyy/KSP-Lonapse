@@ -219,7 +219,7 @@ namespace Lonapse
 
             // calm: a little lid above the eye. Fear takes it away, so wide open eyes can be seen
             LidPose p = new LidPose(0.6f * Clamp01(i.rest), 0.15f * Clamp01(i.rest), 0f);
-            if (i.badass) p = new LidPose(p.up + 0.16f, p.low + 0.14f, 0.3f);
+            if (i.badass) p = new LidPose(p.up + 0.1f, p.low + 0.08f, 0.04f);   // cool. More slant looks angry
             if (mood > 0f) p = p.To(new LidPose(p.up, 0.42f, p.slant), mood * (1f - fear));   // smiling eyes
             else if (mood < 0f) p.slant += (-0.55f - p.slant) * -mood;                          // worried
             p.up *= 1f - fear;

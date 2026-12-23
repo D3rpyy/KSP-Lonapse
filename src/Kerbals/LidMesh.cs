@@ -31,9 +31,9 @@ namespace Lonapse
         public const float ShutUp = 15f, ShutLow = 11f;
         const float Skirt = 0.08f;              // the edge of the rim goes on this far into the head
         const float Lift = 0.012f;              // the rim lies this far above the skin, so the two do not flicker
-        const float Show = 6f;                  // degrees of the lid that stay in sight when it is open, with the lash line on it
+        const float Show = 3.5f;                  // degrees of the lid that stay in sight when it is open, with the lash line on it
         const float Tilt = 20f;                 // degrees at a slant of 1
-        const float Ball = 1.045f;              // radius of the lid at the side, where no pupil comes
+        const float Ball = 1.03f;              // radius of the lid at the side, where no pupil comes
 
         public readonly EyeShape eye;
         /// <summary>x, y, z after each other. The rim is first and never changes.</summary>
@@ -123,7 +123,7 @@ namespace Lonapse
             for (int c = 0; c <= RimCols; c++)
             {
                 float th = c * 2f * (float)Math.PI / RimCols, cx = (float)Math.Cos(th), cy = (float)Math.Sin(th);
-                float R = Radius(cx * sa, cy * sa, ca) + 0.02f, r0 = sa * R, z0 = ca * R;
+                float R = Radius(cx * sa, cy * sa, ca) + 0.012f, r0 = sa * R, z0 = ca * R;
                 Hit h = Skin(cx * r0, cy * r0);
                 z0 = Math.Max(z0, h.z + 0.03f);
                 // where the eye stands further out of the face the slope is longer
@@ -314,7 +314,7 @@ namespace Lonapse
                     float a = edge + (back - edge) * t;
                     float y = -(float)Math.Sin(a) * cx, z = (float)Math.Cos(a) * cx;
                     // the first row lies against the eyeball, or the face behind it shows through
-                    float R = r == 0 ? 1f : Radius(x, y, z) + (r == 2 ? 0.018f : r == 3 ? 0.012f : 0f);
+                    float R = r == 0 ? 1f : Radius(x, y, z) + (r == 2 ? 0.01f : r == 3 ? 0.007f : 0f);
                     Put(skin, start + r * (LidCols + 1) + c, x * R, y * R, z * R);
                 }
             }
@@ -340,7 +340,7 @@ namespace Lonapse
                 {
                     float b = r == 0 ? Math.Max(top, a - line * Deg) : r == 1 ? Math.Max(top, a - line * 0.5f * Deg) : a;
                     float y = -(float)Math.Sin(b) * cx, z = (float)Math.Cos(b) * cx;
-                    float R = Radius(x, y, z) + 0.03f;
+                    float R = Radius(x, y, z) + 0.018f;
                     float px = x * R, py = y * R, pz = z * R;
                     if (r > 2)
                     {
@@ -374,11 +374,12 @@ namespace Lonapse
             v = eye.vx * x + eye.vy * y + eye.v0;
         }
 
-        /// <summary>Radius of the lid for a direction in face axes. In front it leaves room for the pupil.</summary>
+        /// <summary>Radius of the lid for a direction in face axes. In front it leaves room for the pupil. The rest lies close to
+        /// the eyeball, or the edge of the lid looks like a thick wall from nearby.</summary>
         float Radius(float x, float y, float z)
         {
             float front = x * xz + y * yz + z * eye.nz;
-            return Ball + (eye.reach - Ball) * Smooth((front - 0.1f) / 0.5f);
+            return Ball + (eye.reach - Ball) * Smooth((front - 0.6f) / 0.3f);
         }
 
         /// <summary>From face axes to the axes of the eye.</summary>

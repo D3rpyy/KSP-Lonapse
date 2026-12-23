@@ -88,6 +88,7 @@ namespace Lonapse
             public bool armsWritten;           // the arms are off their Animator pose
             // eyelids, made on the first frame that needs them
             public Eyelids lids;
+            public float lidsLogAt;            // time to write the state of the lids to the log once, only outside a ship
             public LidState lid;
             public bool lidsMissing;           // this model has no stock eyes
             public bool outCold, wasTalking;
@@ -654,8 +655,16 @@ namespace Lonapse
                     if (f.lids == null) { f.lidsMissing = true; Log.Info("Eyelids: none for " + f.name + ", " + why); continue; }
                     if (f.lid == null) f.lid = new LidState((int)StableHash.Hash(f.name, 31));
                     f.glare = 0f;
+                    f.lidsLogAt = f.eva ? now + 3f : 0f;
                 }
                 else if (sync) { f.lids.Sync(); f.glare = SunGlare(f); }
+
+                f.lids.Follow();
+                if (f.lidsLogAt > 0f && now > f.lidsLogAt)
+                {
+                    f.lidsLogAt = 0f;
+                    Log.Info("Eyelids: outside, " + f.name + ", " + f.lids.Describe());
+                }
 
                 bool aboard = !f.eva && ReferenceEquals(f.vessel, FlightGlobals.ActiveVessel);   // the G force is only known there
                 bool talking = f.speaking || f.listening;
@@ -1039,6 +1048,15 @@ namespace Lonapse
             List<ProtoCrewMember> crew = av.GetVesselCrew();
             for (int i = 0; i < crew.Count; i++)
                 if (crew[i] != null) GetFace(crew[i].name, now);
+            // everybody outside nearby has a face too, or they lose their eyelids when you switch away
+            List<Vessel> loaded = FlightGlobals.VesselsLoaded;
+            for (int i = 0; i < loaded.Count; i++)
+            {
+                Vessel v = loaded[i];
+                if (v == null || !v.isEVA || ReferenceEquals(v, av)) continue;
+                List<ProtoCrewMember> outside = v.GetVesselCrew();
+                if (outside.Count > 0 && outside[0] != null) GetFace(outside[0].name, now);
+            }
         }
 
         private Face GetFace(string name, float now)

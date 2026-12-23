@@ -65,7 +65,7 @@ static class LidTests
             foreach (int a in m.skinTri)
             {
                 float x = m.skin[a * 3], y = m.skin[a * 3 + 1], z = m.skin[a * 3 + 2], r = (float)Math.Sqrt(x * x + y * y + z * z);
-                if (z / r > 0.8f && LidMesh.OnLid(a)) reach = Math.Min(reach, r);
+                if (z / r > 0.92f && LidMesh.OnLid(a)) reach = Math.Min(reach, r);
             }
             clear = reach > e.reach - 0.03f;
             check(good, "lids: the mesh is whole in every pose, " + who, null);
@@ -138,7 +138,7 @@ static class LidTests
         i.stress = 0.9f;
         check(smile.low > 0.3f && At(i).low < 0.05f, "lids: a smile lifts the lower lid, but not in fear", Text(smile) + ", " + Text(At(i)));
         i = Calm; i.badass = true;
-        check(At(i).up > At(Calm).up && At(i).slant > 0f, "lids: a badass looks cool", Text(At(i)));
+        check(At(i).up > At(Calm).up && Math.Abs(At(i).slant) < 0.1f, "lids: a badass looks cool and not angry", Text(At(i)));
         i = Calm; i.rest = 0.5f;
         float rest = At(i).up;
         i.stress = 1f;

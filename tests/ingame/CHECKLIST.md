@@ -14,6 +14,8 @@ Debug tab, Eyelids. Do it with a man and a woman aboard.
 - [ ] Hold the lids at 1. No white or pupil shows, and the green matches the head, in light and in shadow.
 - [ ] Look through the eyes of a kerbal (IVA) with the lids held at 1. Nothing floats in front of the camera, and the other kerbals still have lids.
 - [ ] EVA with the helmet on and off, a kerbal in a command seat, and another suit.
+- [ ] Two kerbals on EVA. Both have lids, also after switching between them. `grep "Eyelids: outside" KSP.log` says what is shown.
+- [ ] A badass looks cool in rest and not angry.
 - [ ] Turn a kerbal on EVA to the sun without a helmet. They squint.
 - [ ] A real flight: a stern squint at high G, wide eyes in a fall, shut eyes after passing out.
 - [ ] Lose a part, and lose a kerbal. The others blink and stare, or shut their eyes for a moment and look sad.

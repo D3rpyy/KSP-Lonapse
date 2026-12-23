@@ -278,6 +278,33 @@ namespace Lonapse
             return changed;
         }
 
+        /// <summary>
+        /// Every frame, outside a ship: the lids show whenever the eyeballs do. A kerbal that just left the hatch can still be
+        /// hidden when the lids are made. Inside a ship stock does this itself, see JoinHead.
+        /// </summary>
+        public void Follow()
+        {
+            if (kerbal != null) return;
+            foreach (Lid l in lids)
+                if (l.ball != null && l.skinR.enabled != l.ball.enabled) l.skinR.enabled = l.lashR.enabled = l.ball.enabled;
+        }
+
+        /// <summary>For the log: everything that can keep the lids out of sight.</summary>
+        public string Describe()
+        {
+            Lid l = lids[0];
+            if (l.ball == null || !Alive) return "gone";
+            Transform t = l.pivot.transform;
+            return "eyeball " + Show(l.ball) + ", lid " + Show(l.skinR) + ", lash " + Show(l.lashR) + ", " +
+                   (t.position - l.ball.bounds.center).magnitude.ToString("0.000") + " m from the eyeball, scale " + t.lossyScale.x.ToString("0.0000") +
+                   ", shader " + (l.skinR.sharedMaterial != null ? l.skinR.sharedMaterial.shader.name : "none");
+        }
+
+        static string Show(Renderer r)
+        {
+            return (r.enabled ? "on" : "off") + (r.gameObject.activeInHierarchy ? "" : " inactive") + (r.isVisible ? " seen" : " not seen") + " layer " + r.gameObject.layer;
+        }
+
         /// <summary>Once a second: another skin (a texture mod) or another layer on the head goes to the lids too.</summary>
         public void Sync()
         {
