@@ -326,12 +326,11 @@ namespace Lonapse
             void Plan()
             {
                 TripGoal best = null;
-                Trip of = null;
                 foreach (Trip t in job.Trips)
                     foreach (TripGoal g in t.goals)
                     {
                         if (g.state.Length == 0 && g.done < 1) continue;
-                        if (best == null || Rank(g) > Rank(best)) { best = g; of = t; }
+                        if (best == null || Rank(g) > Rank(best)) best = g;
                     }
                 if (best != null)
                     Add(Sort.Plan, best.state == "failed" ? 36 : best.state == "done" ? 32 : 27, null, job.Trips.FindAll(t => t.goals.Exists(g => g.id == best.id)),
