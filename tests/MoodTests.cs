@@ -262,6 +262,18 @@ static class MoodTests
                         }
                     }
                 }
+        string stern = "";
+        int grins = 0, straights = 0;
+        foreach (bool inside in new[] { true, false })
+            foreach (MouthKind kind in new[] { MouthKind.Quiet, MouthKind.Talk })
+                for (int i = 0; i < FaceStyle.Count(Emotion.Focused); i++)
+                {
+                    float x = new FaceStyle("Bill Kerman").Mouth(Emotion.Focused, kind, i, inside, false).expression;
+                    if (x < -0.01f || x > 0.4f) stern += x + " ";
+                    if (x > 0.15f) grins++;
+                    else straights++;
+                }
+        check(stern == "" && grins == 8 && straights == 8, "faces: somebody focused has a straight mouth or a slight grin", stern);
         check(same == "", "faces: every emotion has at least three different mouths", same);
         // Inside, the smiles at 0.26 to 0.57 turn into crooked smirks from variance 0.5 to 1. A mouth on the way from a frown at -0.3
         // to there gets a part of that
