@@ -99,8 +99,6 @@ namespace Lonapse
 
         // flight phase and context
         private readonly FlightPhaseClassifier classifier = new FlightPhaseClassifier();
-        /// <summary>Debug override of the flight phase. Null = automatic.</summary>
-        public string forcePhase;
         /// <summary>Stress cause with the largest weighted component, or NoCause. Updated every frame.</summary>
         public string DominantCause { get; private set; }
         public const string NoCause = "none"; // never a row cause: CauseMatches lets only "any" rows through
@@ -127,14 +125,13 @@ namespace Lonapse
         private Action<string> pcOnDrop;       // told why when the waiting callout is dropped (stage tone fallback)
 
         /// <summary>
-        /// Effective flight phase: forcePhase, else "blackout" while the BlackoutMachine is in Blackout,
+        /// Effective flight phase: "blackout" while the BlackoutMachine is in Blackout,
         /// else the classifier result (null before the first valid sample).
         /// </summary>
         public string CurrentPhase
         {
             get
             {
-                if (!string.IsNullOrEmpty(forcePhase)) return forcePhase;
                 if (host.blackout != null && host.blackout.state == BlackoutState.Blackout) return FlightPhase.Blackout;
                 return classifier.Current;
             }
@@ -306,15 +303,11 @@ namespace Lonapse
         private bool SlotsOk(PhraseScene sc)
         {
             if (sc == null) return false;
-            Vessel crewVessel = ActiveVessel;
-            bool singleCrew = false;
-            try { singleCrew = crewVessel != null && !crewVessel.isEVA && crewVessel.GetCrewCount() == 1; }
-            catch (Exception) { }
-            // the lines of the number reader for one kerbal are written for that, "we" is the ship or Mission Control there
-            if (singleCrew && !ReadWords.ForOne(sc.Id))
+            DialogueTable.Lone = LoneKerbal;    // the lines from the tables choose their wording with this
+            if (DialogueTable.Lone && sc.Lines.Exists(l => l.Dialogue == null) && !ReadWords.ForOne(sc.Id))
             {
                 bool one;
-                if (!oneCrewOk.TryGetValue(sc, out one)) oneCrewOk[sc] = one = FitsOneKerbal(sc);
+                if (!oneCrewOk.TryGetValue(sc, out one)) oneCrewOk[sc] = one = sc.Lines.TrueForAll(l => l.Dialogue != null || LoneWords.Fits(l.Role, l.English));
                 if (!one) return false;
             }
             bool praise;
@@ -360,22 +353,18 @@ namespace Lonapse
         private SubtitleSlots.Moment radioMoment, cabinMoment;
         private readonly System.Collections.Generic.Dictionary<PhraseScene, bool> oneCrewOk = new System.Collections.Generic.Dictionary<PhraseScene, bool>();
 
-        /// <summary>No line talks about or to more than one kerbal. The words never change, so each scene is checked once.</summary>
-        private static bool FitsOneKerbal(PhraseScene sc)
+        /// <summary>One kerbal in the ship, or one outside with no ship with a crew near.</summary>
+        private bool LoneKerbal
         {
-            foreach (PhraseEntry line in sc.Lines)
+            get
             {
-                if (line.Role == "crew" && System.Text.RegularExpressions.Regex.IsMatch(line.English ?? "",
-                    @"\b(we|us|our|ours|they|them|their|theirs|themselves|everyone|both of us|each other|one another)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return false;
-                if (line.Role == "crew" && System.Text.RegularExpressions.Regex.IsMatch(line.Spanish ?? "",
-                    @"\b(todos|todas|nosotros|nosotras|nos|nuestro|nuestra|nuestros|nuestras|ellos|ellas|ustedes|ambos|ambas|juntos|juntas|estamos|seguimos|tenemos|podemos|vamos|somos|hemos)\b",
-                    System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return false;
-                if (line.Role == "mc" && System.Text.RegularExpressions.Regex.IsMatch(line.Spanish ?? "",
-                    @"\b(os|vosotros|vosotras|vuestro|vuestra|vuestros|vuestras|preparad|seguid|comprobad|apagad|frenad|mantened|mirad|guardad|intentad|revisad|esperad|avisad|bajad|subid|abrid|cerrad|haced|tened|poned|continuad|orientad|activad|soltad|agarrad|respirad|usad|escuchad|vigilad|recordad|pensad)\b",
-                    System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return false;
+                Vessel v = ActiveVessel;
+                if (v == null || host.probeMode) return false;
+                try { return v.isEVA ? host.roster.voices.Count == 1 && host.roster.radio.Count == 0 : v.GetCrewCount() == 1; }
+                catch (Exception) { return false; }
             }
-            return true;
         }
+
         private System.Collections.Generic.Dictionary<string, double> whenNums;
         private System.Collections.Generic.Dictionary<string, string[]> whenNames;
         private float whenClock = -1f;
@@ -452,8 +441,6 @@ namespace Lonapse
         {
             return PhraseClips.LinesFor(sc, Body);
         }
-        /// <summary>Debug tab (experimental, procedural talk): the phrase test only picks scenes with subtitle slots.</summary>
-        public bool debugSlotsOnly;
         /// <summary>Debug tab: the test phase while a test scene is filled, so [landed] versions can be tried in orbit.</summary>
         private string debugSlotPhase;
 
@@ -1126,7 +1113,7 @@ namespace Lonapse
                     c.boost = VoiceBoost;
                     if (IsYelp(u.entry)) { c.scream = Scream.Yelp; c.boost *= cfg.screamVolume; }
                     c.compressor = cfg.voiceCompressor;
-                    c.phraseKey = u.entry != null ? u.entry.ClipKey : null;
+                    c.SetLine(u.entry, shown);
                     c.tremRate = sp.tremRate;
                     c.SetCrewFilters(sk, sp.timbre, gs, tu);
                     ApplyProfile(c);
@@ -1176,7 +1163,7 @@ namespace Lonapse
                     c.boost = VoiceBoost;
                     if (IsYelp(u.entry)) { c.scream = Scream.Yelp; c.boost *= cfg.screamVolume; }
                     c.compressor = cfg.voiceCompressor;
-                    c.phraseKey = u.entry != null ? u.entry.ClipKey : null;
+                    c.SetLine(u.entry, shown);
                     c.tremRate = sp.tremRate;
                     // radio sound on the intercom: the crew radio band, the radio profile band and grit, and the static
                     // bed. No signal dropouts: the crew is in the same cabin, not on CommNet.
@@ -1285,7 +1272,7 @@ namespace Lonapse
                     else c.SetRadioVoice(RadioVoice.Control, ReceiverWeakness, true);
                     c.boost = VoiceBoost;
                     c.compressor = cfg.voiceCompressor;
-                    c.phraseKey = u.entry != null ? u.entry.ClipKey : null; // the table row (FaceDriver), also for a named line
+                    c.SetLine(u.entry, shown); // the table row (FaceDriver), also for a named line
                     c.baseDistortion = Math.Max(tu.controlDistortion, p.Distortion) + 0.3f * host.StaticLevel * host.settings.weakSignalVolume;
                     c.dropout = host.Dropout;
                     if (staticChop) c.TruncateAt(U(tu.chopMin, tu.chopMax) * pitch);
@@ -2262,7 +2249,7 @@ namespace Lonapse
             c.speaker = sp;
             c.boost = VoiceBoost * host.settings.calloutVolume; // own gain on top of the voice boost
             c.compressor = host.settings.voiceCompressor;
-            c.phraseKey = sc != null ? scLines[0].ClipKey : null;
+            c.SetLine(sc != null ? scLines[0] : null, null);
             c.tremRate = sp.tremRate;
             c.SetCrewFilters(sk, sp.timbre, gs, tu);
             ApplyProfile(c);
@@ -2403,6 +2390,7 @@ namespace Lonapse
         public void Update(float dt)
         {
             clock += dt;
+            DialogueTable.Lone = LoneKerbal;
             TickUndock();
             Tuning tu = Tu;
             float s = host.stress.stress;
@@ -2644,7 +2632,6 @@ namespace Lonapse
             {
                 if (!string.IsNullOrEmpty(evt) && sc.Event != evt) continue;
                 if (sc.IsProbe) continue; // crew mode never plays a probe scene
-                if (debugSlotsOnly && !sc.HasSlots) continue;
                 if (!string.IsNullOrEmpty(phase) && !PhraseTable.PhaseMatches(sc.Phase, phase)) continue;
                 // a concrete test phase must not pull in blackout rows (PhaseMatches already handles that)
                 if (!string.IsNullOrEmpty(cause) && !PhraseTable.CauseMatches(sc.Cause, cause)) continue;

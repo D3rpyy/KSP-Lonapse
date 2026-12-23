@@ -106,7 +106,7 @@ namespace Lonapse
             sb.Append('\n');
             // flight phase and context
             sb.Append("phase ").Append(cd.CurrentPhase ?? "-").Append(" (classifier ").Append(cd.ClassifiedPhase ?? "-")
-              .Append(", force ").Append(cd.forcePhase ?? "auto").Append(")  cause ").Append(cd.DominantCause ?? "-")
+              .Append(")  cause ").Append(cd.DominantCause ?? "-")
               .Append("  body ").Append(s.body ?? "-").Append('\n');
 
             // probe mode
@@ -133,6 +133,7 @@ namespace Lonapse
             }
             // faces and events
             sb.Append("face: ").Append(host.face != null ? (host.face.Status ?? "-") : "no face driver").Append('\n');
+            if (host.flightLog != null) sb.Append(host.flightLog.Status).Append('\n');
             GameEventHub ev = host.events;
             if (ev != null)
                 sb.Append("events: sent ").Append(ev.sent).Append("  accepted ").Append(ev.accepted)

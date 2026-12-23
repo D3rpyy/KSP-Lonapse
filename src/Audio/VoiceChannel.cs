@@ -27,6 +27,8 @@ namespace Lonapse
         public float boost = 1f;          // linear voice gain (voiceBoostDb, calloutVolume), applied in VoiceDsp
         public bool compressor = true;
         public string phraseKey;          // Lonapse clip key of the playing line, null for other clips
+        public PhraseEntry line;          // the line as it is said now, also for a line made during the flight
+        public Emotion emotion;           // what the line feels like, worked out once when it starts
         public float dropout;             // weak-signal dropouts in VoiceDsp, 0..1
         private RadioVoice radioVoice;
         public float radioWeakness;
@@ -204,6 +206,14 @@ namespace Lonapse
         /// <summary>True while a clip is playing or paused mid-play.</summary>
         public bool Busy { get { return hasClip && src != null && (src.isPlaying || paused); } }
 
+        /// <summary>The line this channel says. key is the row in the table, shown is the wording with the names and numbers in it.</summary>
+        public void SetLine(PhraseEntry key, PhraseEntry shown)
+        {
+            phraseKey = key != null ? key.ClipKey : null;
+            line = shown ?? key;
+            emotion = Emotions.Of(line);
+        }
+
         public void Play(AudioClip clip, float volScale, float pitch, bool loop, float fadeIn)
         {
             if (src == null || clip == null) return;
@@ -240,7 +250,7 @@ namespace Lonapse
             followRadioSignal = false;
             probeBeep = false;
             keySound = false;
-            phraseKey = null;
+            SetLine(null, null);
             dropout = 0f;
             duration = clip.length / Math.Max(0.05f, Math.Abs(src.pitch));
             paused = false;
@@ -313,7 +323,7 @@ namespace Lonapse
             stopAt = -1f;
             speaker = null;
             clipName = "";
-            phraseKey = null;
+            SetLine(null, null);
             tremDepth = 0f;
             recordedPanic = false;
             extraDistortion = 0f;

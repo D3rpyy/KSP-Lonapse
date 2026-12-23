@@ -323,7 +323,7 @@ namespace Lonapse
                     var alt = e.Dialogue.Alternatives[selected];
                     if (!RuntimeLines.FillText(alt.Spanish, alt.English, nums, names, out spokenEs, out shownEn)) return new List<PhraseEntry>();
                     if (NamesSomeone(alt.English)) { named = true; fewNames = true; }
-                    r.Add(CopyWithEnglish(e, shownEn, spokenEs)); continue;
+                    PhraseEntry filled = CopyWithEnglish(e, shownEn, spokenEs); filled.Emotion = alt.Emotion; r.Add(filled); continue;
                 }
                 if (!NeedsFill(e.English)) { r.Add(st.spoken && e.SpanishRt != null ? CopyWithEnglish(e, e.English, e.SpanishRtVersion(0)) : e); continue; }
                 st.per = lineValues != null ? lineValues(i) : null;
@@ -803,7 +803,7 @@ namespace Lonapse
                 Seq = e.Seq, Gender = e.Gender, Phase = e.Phase, Cause = e.Cause, Trait = e.Trait, Persona = e.Persona,
                 Topic = e.Topic, Core = e.Core, Beep = e.Beep, Body = e.Body, Spanish = e.Spanish,
                 LonapseText = e.LonapseText, English = english, Folder = e.Folder, RuntimeSpanish = runtimeSpanish,
-                SpanishRt = e.SpanishRt
+                SpanishRt = e.SpanishRt, Emotion = e.Emotion, Cue = e.Cue
             };
         }
     }

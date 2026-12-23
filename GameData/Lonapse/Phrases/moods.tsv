@@ -1,0 +1,114 @@
+event	trait	emotion	strength	seconds	until
+# How long a feeling lasts after something happens. The emotion of a line is in the tables of the lines.					
+# event: a name the mod reports, see MoodTable.Events in Moods.cs. An event can have more rows, and the strongest feeling shows first.					
+# trait: badass, nervous, brave, dim or veteran. A kerbal with that trait uses those rows and not the ones without a trait.					
+# emotion: happy excited relieved doubtful focused bored worried scared sad angry. strength: 0 to 1. From 0.8 the face shows it at its fullest first.					
+# seconds: how long it stays before it fades. until: an event that ends it sooner.					
+# descent and entry come again every few seconds until they are over. tipped is a ship that falls over after the landing, and then land does not come.					
+# comatose and revived come with the mod DeepFreeze, when its freezer lost power.					
+# start_: the feeling after a load or a revert, on the pad, on the ground, in the air or in space.					
+# quiet and long_quiet come when nothing happened for minutes. There seconds is how long the feeling takes to come up. It stays until something happens.					
+					
+start_pad		excited	0.6	40	
+start_pad		focused	0.5	120	
+start_pad	nervous	worried	0.5	90	launch
+start_ground		happy	0.55	150	
+start_air		focused	0.55	60	
+start_space		happy	0.5	120	
+launch		excited	0.85	25	
+launch		focused	0.5	90	
+launch	nervous	scared	0.6	20	
+launch	nervous	worried	0.5	90	space
+launch	veteran	focused	0.6	90	
+space		excited	0.8	20	
+space		happy	0.6	120	
+orbit		excited	0.8	15	
+orbit		happy	0.65	180	
+orbit	nervous	relieved	0.8	120	
+arrive		excited	0.85	30	
+arrive		happy	0.6	180	
+entry		focused	0.7	15	
+entry	badass	excited	0.7	15	
+entry	nervous	worried	0.7	15	
+chute		relieved	0.85	12	
+chute		happy	0.55	90	
+descent		focused	0.75	15	
+land		relieved	0.95	5	
+land		excited	0.85	45	
+land		happy	0.7	240	
+land	badass	excited	0.85	45	
+land	badass	happy	0.75	240	
+land	nervous	relieved	1	10	
+land	nervous	excited	0.8	35	
+land	nervous	happy	0.7	240	
+tipped		scared	1	4	
+tipped		worried	0.9	40	
+tipped		excited	0.65	130	
+tipped		happy	0.55	300	
+tipped	badass	doubtful	0.75	20	
+tipped	badass	excited	0.65	130	
+tipped	badass	happy	0.55	300	
+splash		relieved	0.95	5	
+splash		excited	0.85	35	
+splash		happy	0.65	180	
+dock		happy	0.7	120	
+eva		excited	0.8	30	
+eva		happy	0.5	120	
+eva	nervous	worried	0.6	120	board
+board		relieved	0.5	40	
+flag		happy	0.9	150	
+experiment		happy	0.5	60	
+experiment	dim	doubtful	0.5	40	
+					
+engine_start		focused	0.6	60	
+engine_start	badass	excited	0.6	25	
+engine_start	nervous	worried	0.45	30	
+staging		excited	0.6	10	
+staging		focused	0.5	45	
+staging	nervous	scared	0.55	6	
+staging	nervous	focused	0.45	45	
+node_plan		focused	0.5	40	
+node_plan	dim	doubtful	0.5	30	
+node_close		focused	0.65	90	
+node_close	nervous	worried	0.5	60	engine_start
+					
+part_lost		scared	0.8	5	
+part_lost		worried	0.7	120	
+part_lost	badass	angry	0.8	90	
+crash		scared	1	8	
+crash		worried	0.85	180	
+crash	badass	angry	0.9	180	
+crew_lost		sad	1	420	
+power_low		worried	0.6	900	power_ok
+power_low	badass	focused	0.5	120	power_ok
+power_ok		relieved	0.6	45	
+signal_lost		worried	0.45	240	signal_back
+signal_lost	badass	bored	0.4	120	signal_back
+signal_back		relieved	0.45	30	
+stranded		worried	0.8	150	rescued
+stranded		focused	0.5	300	rescued
+stranded	badass	doubtful	0.7	40	rescued
+stranded	badass	focused	0.6	240	rescued
+stranded	nervous	scared	0.9	8	
+stranded	nervous	worried	0.8	300	rescued
+rescued		relieved	0.95	8	
+rescued		excited	0.8	30	
+rescued		happy	0.7	180	
+comatose		scared	0.9	4	
+comatose		worried	0.8	300	revived
+comatose	badass	focused	0.7	150	revived
+comatose	nervous	scared	1	10	
+comatose	nervous	worried	0.8	450	revived
+revived		relieved	0.95	10	
+revived		happy	0.65	150	
+contract_done		happy	0.8	120	
+contract_failed		sad	0.6	120	
+contract_failed	badass	angry	0.7	120	
+					
+calm_again		relieved	0.8	45	
+calm_again	badass	happy	0.6	60	
+woke_up		doubtful	0.6	15	
+quiet		bored	0.65	90	
+quiet	nervous	worried	0.4	90	
+quiet	dim	happy	0.4	90	
+long_quiet		bored	0.85	120	

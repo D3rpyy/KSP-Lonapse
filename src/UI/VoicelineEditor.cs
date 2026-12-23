@@ -17,7 +17,7 @@ namespace Lonapse
         private const string LockId = "Lonapse_voicelines", TypeLockId = "Lonapse_voicelines_typing";
         private const string TextField = "lonapse_voiceline_text", ReplyField = "lonapse_voiceline_reply";
         private const string BeepField = "lonapse_probe_beep";
-        private const float WindowWidth = 560f;
+        private const float WindowWidth = 600f;
 
         private Settings settings;
         private ApplicationLauncherButton button;
@@ -26,7 +26,6 @@ namespace Lonapse
         private Rect rect = new Rect(320f, 90f, WindowWidth, 10f);
         private readonly UiClickBlocker uiBlocker = new UiClickBlocker("Lonapse_voicelines_blocker");
         private Vector2 listScroll, pickScroll;
-        private GUIStyle headerStyle, hintStyle, lineStyle, offStyle, warnStyle, toggleStyle;
 
         // the craft
         private ActionVoiceConfig config = new ActionVoiceConfig();   // what the window shows
@@ -348,24 +347,13 @@ namespace Lonapse
             if (!started || !visible) { uiBlocker.Hide(); if (locked || typingLock) ReleaseLocks(); return; }
             try
             {
-                if (headerStyle == null)
-                {
-                    headerStyle = new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold };
-                    headerStyle.normal.textColor = new Color(0.95f, 0.78f, 0.35f);
-                    hintStyle = new GUIStyle(GUI.skin.label) { wordWrap = true, fontSize = 11 };
-                    hintStyle.normal.textColor = new Color(0.68f, 0.72f, 0.78f);
-                    hintStyle.margin = new RectOffset(4, 4, 0, 4);
-                    lineStyle = new GUIStyle(GUI.skin.label) { wordWrap = true };
-                    offStyle = new GUIStyle(lineStyle);
-                    offStyle.normal.textColor = new Color(0.55f, 0.55f, 0.55f);
-                    warnStyle = new GUIStyle(GUI.skin.label) { wordWrap = true };
-                    warnStyle.normal.textColor = new Color(1f, 0.6f, 0.3f);
-                    toggleStyle = new GUIStyle(GUI.skin.toggle);
-                }
                 // a click outside the window ends the typing, so the editor gets its keys back
                 Event ev = Event.current;
                 if (typingLock && ev.type == EventType.MouseDown && !rect.Contains(ev.mousePosition)) GUIUtility.keyboardControl = 0;
-                Rect r = GUILayout.Window(WindowId, rect, DrawWindow, "Lonapse: Action Group Voicelines", GUILayout.Width(WindowWidth));
+                Look.Begin();
+                Rect r;
+                try { r = GUILayout.Window(WindowId, rect, DrawWindow, "Lonapse: Action Group Voicelines", GUILayout.Width(WindowWidth)); }
+                finally { Look.End(); }
                 r.x = Mathf.Clamp(r.x, 0f, Math.Max(0f, Screen.width - 60f));
                 r.y = Mathf.Clamp(r.y, 0f, Math.Max(0f, Screen.height - 40f));
                 rect = r;
@@ -416,12 +404,12 @@ namespace Lonapse
             typingLock = false;
         }
 
-        private void Hint(string text) { GUILayout.Label(text, hintStyle); }
+        private void Hint(string text) { GUILayout.Label(text, Look.Hint); }
 
         private void Header(string text)
         {
             GUILayout.Space(6f);
-            GUILayout.Label(text, headerStyle);
+            GUILayout.Label(text, Look.Header);
         }
 
         /// <summary>Row of buttons that act as radio buttons. Returns the chosen index.</summary>
@@ -444,9 +432,9 @@ namespace Lonapse
             {
                 if (rowsDirty && Event.current.type == EventType.Layout) BuildRows();
                 bool canStore = carriers > 0;
-                if (!canStore) GUILayout.Label("This craft has no command pod or probe core yet. The voicelines are stored in those parts, so add one first.", warnStyle);
+                if (!canStore) GUILayout.Label("This craft has no command pod or probe core yet. The voicelines are stored in those parts, so add one first.", Look.Problem);
                 else if (!own) Hint("This craft uses the built-in lines. Change anything here and it gets lines of its own.");
-                else if (unsaved) GUILayout.Label("Changed. The lines are in the craft now, save the craft to keep them.", warnStyle);
+                else if (unsaved) GUILayout.Label("Changed. The lines are in the craft now, save the craft to keep them.", Look.Problem);
                 else Hint("This craft has its own voicelines. Nothing changed since it was loaded or saved.");
 
                 int nt = Choice(tab, TabOptions);
@@ -463,7 +451,7 @@ namespace Lonapse
                 GUILayout.Space(4f);
                 if (!string.IsNullOrEmpty(status)) Hint(status);
                 GUILayout.BeginHorizontal();
-                GUILayout.Label(string.IsNullOrEmpty(previewStatus) ? "Preview: nothing playing" : "Preview: " + previewStatus, hintStyle);
+                GUILayout.Label(string.IsNullOrEmpty(previewStatus) ? "Preview: nothing playing" : "Preview: " + previewStatus, Look.Hint);
                 if (GUILayout.Button("Stop preview", GUILayout.Width(100f))) pending = StopPreviewQuiet;
                 if (GUILayout.Button("Close", GUILayout.Width(70f)))
                 {
@@ -514,12 +502,12 @@ namespace Lonapse
             ProbeBeepLine b = row.beep;
             GUILayout.BeginHorizontal();
             GUI.enabled = canStore;
-            bool on = GUILayout.Toggle(b.Enabled, "", toggleStyle, GUILayout.Width(20f));
+            bool on = Look.Toggle(b.Enabled, "", GUILayout.Width(24f));
             GUI.enabled = true;
             if (on != b.Enabled) pending = () => { b.Enabled = on; Commit(on ? "Beep switched on." : "Beep switched off."); };
             GUILayout.BeginVertical();
-            GUILayout.Label(b.Subtitle, b.Enabled ? lineStyle : offStyle);
-            GUILayout.Label(row.detail, hintStyle);
+            GUILayout.Label(b.Subtitle, b.Enabled ? GUI.skin.label : Look.Off);
+            GUILayout.Label(row.detail, Look.Hint);
             GUILayout.EndVertical();
             if (GUILayout.Button("Preview", GUILayout.Width(64f))) pending = () => PreviewBeep(b);
             GUI.enabled = canStore;
@@ -528,7 +516,7 @@ namespace Lonapse
                 int index = row.index;
                 pending = () => { beepDraft = b.Clone(); beepDraftIndex = index; pickingBeepPreset = false; status = ""; };
             }
-            if (GUILayout.Button("Delete", GUILayout.Width(54f)))
+            if (GUILayout.Button("Delete", GUILayout.Width(60f)))
                 pending = () => { config.Beeps.Remove(b); config.HasBeeps = true; beepDraft = null; Commit("Beep deleted."); };
             GUI.enabled = true;
             GUILayout.EndHorizontal();
@@ -575,7 +563,7 @@ namespace Lonapse
             {
                 ProbeBeepLine p = beepPresets[i];
                 GUILayout.BeginHorizontal();
-                GUILayout.Label(p.Subtitle + "  (" + MoodLabel(p.Mood).ToLowerInvariant() + ")", lineStyle);
+                GUILayout.Label(p.Subtitle + "  (" + MoodLabel(p.Mood).ToLowerInvariant() + ")", GUI.skin.label);
                 if (GUILayout.Button("Preview", GUILayout.Width(64f))) pending = () => PreviewBeep(p);
                 GUI.enabled = canStore;
                 if (GUILayout.Button("Add", GUILayout.Width(44f)))
@@ -619,7 +607,7 @@ namespace Lonapse
                 if (nst != st) d.State = nst == 0 ? ActionVoiceLine.StateOn : nst == 1 ? ActionVoiceLine.StateOff : ActionVoiceLine.StateAny;
             }
 
-            bool ron = GUILayout.Toggle(d.ReplyOn, " Mission Control replies");
+            bool ron = Look.Toggle(d.ReplyOn, "Mission Control replies");
             if (ron != d.ReplyOn) d.ReplyOn = ron;
             GUI.enabled = d.ReplyOn;
             GUI.SetNextControlName(ReplyField);
@@ -708,12 +696,12 @@ namespace Lonapse
             ActionVoiceLine l = row.line;
             GUILayout.BeginHorizontal();
             GUI.enabled = canStore;
-            bool on = GUILayout.Toggle(l.Enabled, "", toggleStyle, GUILayout.Width(20f));
+            bool on = Look.Toggle(l.Enabled, "", GUILayout.Width(24f));
             GUI.enabled = true;
             if (on != l.Enabled) pending = () => { l.Enabled = on; Commit(on ? "Line switched on." : "Line switched off."); };
             GUILayout.BeginVertical();
-            GUILayout.Label(l.Text, l.Enabled ? lineStyle : offStyle);
-            GUILayout.Label(row.detail, hintStyle);
+            GUILayout.Label(l.Text, l.Enabled ? GUI.skin.label : Look.Off);
+            GUILayout.Label(row.detail, Look.Hint);
             GUILayout.EndVertical();
             if (GUILayout.Button("Preview", GUILayout.Width(64f))) pending = () => Preview(l);
             GUI.enabled = canStore;
@@ -722,7 +710,7 @@ namespace Lonapse
                 int index = row.index;
                 pending = () => { draft = l.Clone(); draftIndex = index; pickingPreset = false; BuildCrew(); status = ""; };
             }
-            if (GUILayout.Button("Delete", GUILayout.Width(54f)))
+            if (GUILayout.Button("Delete", GUILayout.Width(60f)))
                 pending = () => { config.Lines.Remove(l); draft = null; Commit("Line deleted."); };
             GUI.enabled = true;
             GUILayout.EndHorizontal();
@@ -768,7 +756,7 @@ namespace Lonapse
             {
                 ActionVoiceLine p = presets[i];
                 GUILayout.BeginHorizontal();
-                GUILayout.Label(p.Text, lineStyle);
+                GUILayout.Label(p.Text, GUI.skin.label);
                 if (GUILayout.Button("Preview", GUILayout.Width(64f))) pending = () => Preview(p);
                 GUI.enabled = canStore;
                 if (GUILayout.Button("Add", GUILayout.Width(44f)))
@@ -840,7 +828,7 @@ namespace Lonapse
             if (replyShape == 1) Hint("Mission Control always replies to a built-in line. Change the text and the line is a custom one, with a reply you set.");
             else if (replyShape == 2)
             {
-                bool ron = GUILayout.Toggle(d.ReplyOn, " Mission Control replies");
+                bool ron = Look.Toggle(d.ReplyOn, "Mission Control replies");
                 if (ron != d.ReplyOn) d.ReplyOn = ron;
                 GUI.enabled = d.ReplyOn;
                 GUI.SetNextControlName(ReplyField);

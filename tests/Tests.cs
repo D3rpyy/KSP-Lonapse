@@ -153,6 +153,15 @@ public static class Tests
               "plane: a cockpit on a rocket is a plane only after level flight", null);
         Func<PlaneInput, bool, bool, bool, PlaneInput> with = (i, thrust, jetThrust, inAir) => { i.thrust = thrust; i.jetThrust = jetThrust; i.inAir = inAir; return i; };
         Action<PlaneWatch, PlaneInput, double> run2 = (w, i, time) => { for (double t = 0; t < time; t += 0.1) w.Update(i, 0.1); };
+        // a rocket on a capsule with a cockpit under it: KSP says Plane, but it is none, also not after a short hop
+        PlaneInput podded = cockpitRocket; podded.capsule = podded.wings = true;
+        PlaneWatch hop = new PlaneWatch();
+        run2(hop, podded, 1); run2(hop, with(fly(podded, 100, 95), true, false, true), 20);
+        bool never = !hop.Plane;
+        run2(hop, with(fly(podded, 200, 20), false, false, true), 30); never &= !hop.Plane;
+        run2(hop, with(fly(podded, 190, -150), false, false, true), 30); never &= !hop.Plane && !hop.Craft;
+        PlaneInput podJet = marked; podJet.capsule = podJet.wings = podJet.jets = true;
+        Check(never && new PlaneWatch().Update(podJet, 0.1), "plane: a cockpit on a craft built from a capsule makes no plane, wings and jets on a runway do", null);
         PlaneInput turn = fly(cockpitRocket, 900, 200);   // a gravity turn, well below 30 degrees
         PlaneWatch shuttle = new PlaneWatch();
         run2(shuttle, cockpitRocket, 1); run2(shuttle, with(fly(cockpitRocket, 100, 95), true, false, true), 20);
@@ -1619,15 +1628,25 @@ public static class Tests
             Check(PacingRules.FuelLow(8, 1, 10) && PacingRules.FuelLow(10, 0.5, 10) && !PacingRules.FuelLow(12, 1, 10)
                   && !PacingRules.FuelLow(8, 0, 10) && !PacingRules.FuelLow(0.2, 1, 10) && !PacingRules.FuelLow(double.NaN, 1, 10),
                   "fuel: low fuel calls with the throttle open and some fuel left, never without a burning engine", null);
-            // Kerbin: atmosphere 70 km, circular speed near 2290 m/s at 69 km
-            Check(PacingRules.EntryInterface(69000, 70000, -300, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(71000, 70000, -300, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(30000, 70000, -300, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(60000, 70000, 50, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(60000, 70000, -100, 800, 2290, 0.6)
-                  && !PacingRules.EntryInterface(60000, 0, -300, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(double.NaN, 70000, -300, 2250, 2290, 0.6),
-                  "entry heat: starts at the entry interface, not for a climb, a slow hop, low down or without air", null);
+            // air pressure times speed in a normal entry on Kerbin from a rough simulation: 163 at 62 km, 903 at 55 km. KSP
+            // starts the plasma at 500 and has it full at 2500, the radio goes at 0.35
+            Check(!PacingRules.AirHot(DcMath.Ramp(0, 500, 2500)) && !PacingRules.AirHot(DcMath.Ramp(163, 500, 2500)) && PacingRules.AirHot(DcMath.Ramp(903, 500, 2500))
+                  && PacingRules.HotPlasma < 0.3f, "entry heat: nothing at the top of the atmosphere, but before the radio blackout", null);
+            var hotWords = new System.Text.RegularExpressions.Regex(@"\b(glow\w*|fire|flames? out|oven|cooking|hot in here|little hot|temperature('s| is)? rising|heating up|heat is|heat numbers)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            var early = new List<string>();
+            foreach (string file in new[] { "landing", "stress", "radio_chatter", "readout" })
+            {
+                string[] rows = System.IO.File.ReadAllLines("GameData/Lonapse/Phrases/Crew/" + file + ".tsv"), head = rows[0].Split('\t');
+                int cPhase = Array.IndexOf(head, "phase"), cCause = Array.IndexOf(head, "cause"), cWhen = Array.IndexOf(head, "when"), cEn = Array.IndexOf(head, "english"), cSeq = Array.IndexOf(head, "seq"), cOn = Array.IndexOf(head, "trigger");
+                foreach (string row in rows)
+                {
+                    string[] cell = row.Split('\t');
+                    if (row.StartsWith("#") || cell.Length < head.Length || cell[cSeq] == "2") continue;
+                    if (!(cell[cPhase] == "reentry" && cell[cCause] == "any") && !cell[cOn].EndsWith("entry_open")) continue;
+                    if (hotWords.IsMatch(cell[cEn]) && !cell[cWhen].Contains("air_hot=1") && !cell[cEn].Contains("part with fire")) early.Add(cell[0]);
+                }
+            }
+            Check(early.Count == 0, "entry heat: a line that opens about heat waits for hot air", string.Join(" ", early.ToArray()));
             Check(PacingRules.HomeRest(true, true, true, 0.3, 1) && !PacingRules.HomeRest(false, true, true, 0.3, 1)
                   && !PacingRules.HomeRest(true, false, true, 0.3, 1) && !PacingRules.HomeRest(true, true, false, 0.3, 1)
                   && !PacingRules.HomeRest(true, true, true, 3, 1),
@@ -1955,6 +1974,10 @@ public static class Tests
                   && PacingRules.StagingSceneKind("staging_s1") == StageKind.Separation && PacingRules.StagingSceneKind("staging_01") == StageKind.Separation,
                   "staging: scene ids map to separation, ignition and neutral", null);
             ScreamTests.Run((ok, name, detail) => Check(ok, name, detail));
+            LidTests.Run((ok, name, detail) => Check(ok, name, detail));
+            EmotionTests.Run((ok, name, detail) => Check(ok, name, detail));
+            MoodTests.Run(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse/Phrases/moods.tsv"), Check);
+            FlightLogTests.Run((ok, name, detail) => Check(ok, name, detail));
 
             // generated file: lonapse_text column is read as written
             List<string> gen = new List<string> {
@@ -3960,7 +3983,7 @@ public static class Tests
             var worldErr = new List<string>(); var worldBad = new List<string>(); int worldLines = 0;
             var airIds = new List<string> { "la_lau_s6_1", "la_lau_s7_1", "lx_calm_06_1", "lx_tense_02_1", "lx_tense_12_1", "re_des_s1_1", "re_des_s2_1", "re_des_s3_1", "re_dten_s3_1", "re_dten_s4_1", "sr_012", "sr_013_1", "im_011_1" };
             var homeIds = new List<string> { "re_des_s5_1", "re_des_08", "cm_007_1", "sr_032_2", "sr_033", "sr_023_2", "sr_024", "re_sd_s1_2", "re_sd_s3_2", "em_079_2", "em_081_2", "rx_calm_07_1", "rx_calm_19_1", "im_068_1" };
-            var worldVals = new Dictionary<string, string> { { "vessel", "Kerbal X" } };
+            var worldVals = new Dictionary<string, string> { { "vessel", "Kerbal X" }, { "air_hot", "1" } };
             var worldPer = new Dictionary<string, string> { { "other", "Bob" }, { "self", "Bill" } };
             foreach (string path in System.IO.Directory.GetFiles(rtDir, "*.tsv"))
                 foreach (DialogueLine line in DialogueTable.Parse(System.IO.File.ReadAllLines(path), path, worldErr).Lines)
@@ -7308,6 +7331,10 @@ public static class Tests
                       && FaceMath.ListenerNod(-0.1f, 0.5f) == 0f,
                       "head nod: on a louder syllable, not on a steady voice. A listener nods once", peak + " / " + steady);
             }
+            Func<double, bool> jawAt = deg => MouthMath.StockJaw(0f, 0f, (float)Math.Sin(deg * Math.PI / 360), (float)Math.Cos(deg * Math.PI / 360));
+            Check(jawAt(71.6) && jawAt(82) && jawAt(73 + 40) && MouthMath.StockJaw(0f, 0f, -0.59447f, -0.80411f) && !jawAt(0) && !jawAt(180)
+                  && !MouthMath.StockJaw(0f, 0f, 0f, 0f) && !MouthMath.StockJaw(0.6f, 0f, 0f, 0.8f),
+                  "mouth: the jaw of KSP is known, also while it screams, and another one is not", null);
             Near(MouthMath.Rms(new float[] { 1f, -1f, 1f, -1f }), 1.0, 1e-6, "mouth: Rms of a full-scale square is 1");
             Near(MouthMath.Rms(new float[] { 3f, 4f }), Math.Sqrt(12.5), 1e-5, "mouth: Rms of 3, 4");
             Check(MouthMath.Rms(null) == 0f && MouthMath.Rms(new float[0]) == 0f && MouthMath.Rms(new float[] { 1f }, 0) == 0f,

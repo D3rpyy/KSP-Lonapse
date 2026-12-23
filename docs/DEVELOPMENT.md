@@ -96,6 +96,7 @@ GameData/Lonapse/
   Sounds/...                (from the audio pipeline)
   Sounds/countdown/*.ogg    (twelve fixed launch control clips)
   Fonts/                    (RPM Unicode glyphs and license notices)
+  Phrases/moods.tsv         (how the crew feels after something happens)
   Phrases/choices.tsv       (shared paired Spanish and English fragments)
   Phrases/Crew/*.tsv        (crew and Mission Control dialogue)
   Phrases/Probe/*.tsv       (probe dialogue, linesets and contextual exchanges)
@@ -110,8 +111,8 @@ everything the mod logs in `KSP.log` on lines starting with `[Lonapse]`.
 
 ## Audio folders
 
-The sounds live in `GameData/Lonapse/Sounds/<folder>/`. The plugin finds them by folder. The Debug tab shows how many
-clips each folder has against its target, in red when it has too few.
+The sounds live in `GameData/Lonapse/Sounds/<folder>/`. The plugin finds them by folder. "What Lonapse is
+doing now" in the Debug tab names the folders with fewer clips than their target.
 
 | Folder | Target | Used for |
 |---|---|---|
@@ -205,25 +206,33 @@ cause a burst of calls.
 
 ## Settings
 
-Click the antenna button on the toolbar in flight or map view. The window has eight tabs.
+Click the antenna button on the toolbar in flight or map view. The tabs are at the left, and the options of a tab are
+grouped in cards. The bar at the bottom explains the option under the mouse. A card with a `+` starts closed and holds
+the fine tuning.
 
-- **General**: on or off, mute (with its hotkey), the radio, the intercom and the beeps, how much radio chatter you
-  want (0.25x to 4x, for crews and probes alike) and the gap between intercom chats. Also the launch countdown with its
-  hotkey and "Stage on liftoff".
-- **Sound** controls volumes for voices, probe beeps, radio static, EVA radio and sound effects, plus the roger beep
-  and master alarm. Game audio keeps its normal volume during speech.
-- **Crew**: throttle callouts, maneuver node talk, the answer delay far from Kerbin, which events Mission Control
-  reacts to, personality, facial expressions, turning to the speaker and the EVA suit radio.
-- **Probes**: probe mode, pet talk, the probe calling on its own and sleepy on low power. Under Reactions every probe
-  reaction has its own toggle.
-- **Subtitles**: on or off, speaker name, colour per speaker, position, text size, background, number of lines and a
-  preview.
+- **General**: on or off, mute, English or loñapsE, who talks (radio, intercom, beeps, nearby kerbals), how much they
+  talk, time warp, the launch countdown with its hotkey, which lines they pick, and a button that puts the fine tuning
+  back to normal.
+- **Sound**: the volumes, the radio (static, roger beep, master alarm, tones), the sounds in the cabin and on EVA, each
+  with its switch and volume in one row, and the crew voice modifier.
+- **Crew**: the topics, the callouts, what Mission Control reacts to and the lines for action groups.
+- **Kerbals**: personality, screams, and the faces: mouths, expressions, eyelids, blinking, eyelashes, the head turn and
+  the arms.
+- **Planes**: the V1 and rotate callouts, the airfield towers and the cockpit computer.
+- **Probes**: probe mode, what a probe reacts to, sleepy on low power, chats with the crew and the voice of the probe.
+- **Signal**: the signal mode, noise and dropouts on a weak signal, the light delay and the suit radio.
+- **Subtitles**: on or off, speaker name, colour per speaker, a preview, position, size, background and time on screen.
+- **Contracts**: your own lines for contracts.
 - **Mods** lists mods that supply dialogue, with a toggle for each one and tools to reload and test lines.
-- **Advanced**: landing and stage tones, voice boost, weak signal noise and dropouts, the signal mode (auto, off,
-  fixed), the calm radio gap, the probe talk gap, how much a line should fit the speaker's job and character, the probe
-  charge levels and beep pitch, and "Reset timing to defaults".
-- **Debug**: the debug overlay, a test exchange, mouth and head turn calibration, a phrase test and the clip count per
-  folder.
+- **Debug**: the log, the readouts, buttons to hear a line or see a face, and what Lonapse is doing now.
+
+"No Lonapse lines in KSP.log" in the Debug tab (`quietLog`) is for developers who want a clean log. It is saved, and
+`LogStart` reads it while KSP is still loading. Warnings and errors still come through (`Log.Warn`, `Log.Error`,
+`Log.Exception`), and so does what a button writes on purpose (`Log.Always`).
+
+The axes and speeds of the mouth and the head turn (`mouthAxis`, `headTurnAxis`, `headTurnSpeed` and so on) have no
+slider. They are still read from the `TUNING` node in `settings.cfg`. The windows share one look, `Look` in
+`src/UI/Look.cs`, which is the window skin of KSP with dark cards and calmer text.
 
 While your mouse is over the window, clicks and scrolling don't reach the game, so you won't move the camera or drag a
 maneuver node by accident.
@@ -328,7 +337,7 @@ Nearby suit-to-suit and ship-to-ship conversations use only the normal conversat
   When the ship is saved it fades out a second later. Who passes out stops too. A probe strings its trills together.
 - **They show it.** `ScreamPose` gives every scream, gasp and whimper its own face, jaw and head movement. It uses the same
   switches as the normal faces, jaw and head turn. In a scream the arms flail too (`armFlail`), but not on a ladder or in
-  ragdoll. The arms are aimed by direction, so the local axes of the bones do not matter. The Debug tab has a button for each one.
+  ragdoll. The arms are aimed by direction, so the local axes of the bones do not matter. You can try each one in the Debug tab.
 - **It went well after all.** When they screamed and nothing crashed, `ReliefWatch` waits for 3 calm seconds and then
   somebody talks about it (`scare_over`, for a probe `probe_scare_over`). At most once a minute.
 - **Gasps and whimpers are for the cabin.** `GaspRules` picks the moments: a dead engine, a stall, a close call, a hard landing or a
@@ -344,6 +353,114 @@ Nearby suit-to-suit and ship-to-ship conversations use only the normal conversat
   The ten numbers, liftoff and cancellation use fixed clips without waiting for Piper. With
   `countdownAutoStage` the next stage fires on the liftoff call. Chatter and throttle callouts wait during the count.
 - Source gains above 1 use the final soft limiter, including with `useDsp = False`.
+
+## Eyelids
+
+The lids are modelled after the kerbals of KSP2: a soft rim around the eye that flows into the face, an upper and a lower lid
+that come out from under it, edges that can slant, and lashes. Women have a dark line with long lashes at the outer corner. Men
+have a thin smooth line with very short lashes.
+
+- [LidMesh.cs](../src/Kerbals/LidMesh.cs) works out the shape for a pose. No KSP code. The numbers of the two stock heads are in it.
+  The rim lies on the real skin of the head, with its light, texture and bones, so there is no visible line and it moves with the cheeks.
+- [HeadSkin.cs](../src/Kerbals/HeadSkin.cs) is that skin. It is read from the head mesh in the game. The slim suits have a mesh a mod
+  can not read, those use the numbers in [HeadSkinData.cs](../src/Kerbals/HeadSkinData.cs). `KSP.log` says which one was used.
+- [LidPose.cs](../src/Kerbals/LidPose.cs) decides what the eyes do. No KSP code either.
+- [Eyelids.cs](../src/Kerbals/Eyelids.cs) makes the meshes on the model. A model with other eyes gets none, and `KSP.log` says so.
+- `FaceDriver.TickLids` feeds it.
+
+| What | Eyes |
+| --- | --- |
+| Passed out | shut, wins from everything |
+| Yelp, spin, fall, gasp | wide open |
+| Impact | squeezed shut |
+| Whimper | half shut and sad, fast blinks |
+| High G | both lids squeeze, the lower one comes up early |
+| Falls over on EVA | half shut, and every bump shuts them further. After getting up three or four quick blinks (`EvaBumps`) |
+| Main menu | only blinks (`MenuEyelids`) |
+| Emotion of a line | see below, for the speaker. Who hears it has an own reaction or none (`Emotions.Reaction`) |
+| Mood of the face (lines, stress, stock grin) | a smile changes little, fear pulls the outer corners down |
+| Mourning | sad, slow blinks |
+| Sun in the face on EVA, an orbital sunrise | squint with both lids, not behind a lowered visor |
+| Badass | normal in rest, but only half as scared |
+| Three to seven minutes without talk or stress | drowsy, any news or jolt wakes them up |
+
+`EyeReactions.For` gives an event a short reaction: startled, bad news, relief or good news. It is asked twice. `PlayEvent` asks it when
+the event happens, also when the line has to wait or never plays. `FaceDriver.HearLine` asks it when the first line of a scene starts
+to play, also one from Mission Control, but only for a shock or bad news. The same reaction does not come twice within 8 seconds.
+
+[Emotions.cs](../src/Kerbals/Emotions.cs) gives every line an emotion for the eyes and the mouth. The optional column `emotion` at the
+end of a table names it per wording. Empty means automatic, and `Emotions.Auto` has the rules. `VoiceChannel.SetLine` works it out
+once when the line starts, so a line made during the flight has one too.
+
+Tense talk looks worried, with three exceptions that look focused. The ground comes closer, Mission Control speaks (the crew reacts to
+what it hears), or the line belongs to a badass, brave or veteran kerbal. A plain answer like "Copy, saving every drop." has `focused` in the
+column. The jokes while the crew is stranded have `none`, so the worry of the mood stays visible.
+
+| Emotion | Eyes | Listeners |
+| --- | --- | --- |
+| happy | open, a little lid from above | happy |
+| excited | wide open, big pupils | happy |
+| relieved | one long blink, then soft | relieved |
+| doubtful | both eyes narrow, one more than the other, the inner corners go up a bit, and the head leans to one side when they do not talk | nothing |
+| focused | level lids a third down, few blinks | focused |
+| bored | heavy upper lids, slow blinks | nothing |
+| worried | outer corners far down, smaller pupils, fast blinks | worried |
+| scared | wide open, tiny pupils, fast blinks | worried |
+| sad | low and sad, slow blinks | sad |
+| angry | inner corners far down, smaller pupils, few blinks | worried |
+
+A listener who reacts shows it softer and starts 0.4 to 1.8 s later, and at most one of them goes along with the speaker. The emotion comes up in 0.35 s, stays while the line plays and at least 1.2 s,
+and fades in 0.9 s. It is below mourning, a reaction, high G, a scream and passing out. Stress fades the good ones.
+
+`FaceStyle` gives every emotion its own stock mouths. Stock KSP chooses one with the Animator values Expression, Variance and
+SecondaryVariance, and lets the last two wander. We hold them while the emotion shows (`MouthState`). Inside a ship KSP also puts the
+Animator in an idle state after 10 calm seconds, and there the expression does nothing. `FaceDriver.Wake` keeps a face with an emotion
+out of it. After the line the stock face takes over again. Below 0.2 stress a calm kerbal can frown, but the whole scared mouth needs
+real stress. The test in the Debug tab does not have that limit.
+
+The lower lid stays low in every emotion, because a high one looks like bags under the eyes. The pupils hang on two bones of ours under
+the stock one (`Eyelids.Pupil`), so they can change size while the Animator turns them. A line without
+sound, only as a subtitle, does not move the face. `emotionStrength` is in the Kerbals tab and the test buttons are in the Debug tab.
+
+### Moods
+
+After the voice a speaker holds the emotion for 2.5 to 4 seconds, and then the face glides to the mood in about three seconds. [Moods.cs](../src/Kerbals/Moods.cs) keeps how somebody feels after that, and it needs no line.
+`FaceDriver.Happened("land")` tells it that something happened. The flight log and `GameEventHub` do that, also when the lines about it
+are switched off. `Phrases/moods.tsv` says which feelings an event gives, how strong, for how long, and which later event ends them. Rows
+with a trait replace the ones without. For a new event, add its name to `MoodTable.Events`, call `Happened` and add rows.
+
+Every kerbal keeps one level per emotion and the strongest shows. Good news pushes bad feelings away and the other way round, but sorrow
+goes slowly. A line leaves a weaker feeling behind (`Mood.Line`). A coast works
+differently. After 3.5 to 7.5 minutes without news the event `quiet` comes, and after 11 to 25 minutes `long_quiet`. That feeling comes up
+slowly, lies under the others and stays until something happens or stress comes. Talk does not end it, a line only breaks it for less than
+a minute. Work on the ship does end it: an engine that starts after 10 seconds of rest, staging, a new maneuver, or one that is a minute
+away (`WorkWatch`). `descent` and `entry` come again every 3 seconds, so they hold until the ground and stop soon after it. `tipped` is
+a ship that falls over after the landing: worried for about 40 seconds and then excited. `land` stays away then.
+With the mod DeepFreeze `comatose` holds the worry until `revived` (`DeepFreezeBridge.Worry`). The long one also makes them tired, with heavier lids and slower blinks. Time warp counts up to 20 times. While a line gives an emotion, that one shows. Stress, screams, G and mourning still win.
+
+The `Wide` mouths of `FaceStyle` only show in the first seconds of something big. The voice moves the jaw on top of the mouth, so
+somebody who talks gets a `Talk` mouth. A longer mood has the `Quiet` ones. Every 26 seconds the mouth lets go for four, and then the
+idle animations of KSP come by, but only with a good feeling. A mood shows for a part and the stock face fills the rest, so under a
+feeling that is not good `FaceMath.NoGrin` takes the stock grin away. While the crew mourns every mouth is sad, whatever the mood was. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
+the head pose with the same numbers as the mouth, so `FaceDriver.Steady` lets the head follow at a normal speed. Nothing is saved. After a load, a
+revert or a scene change a `start_` event gives everybody a feeling that fits the place of the ship. `moodStrength` is in the Kerbals tab, and you can try every event in the Debug tab.
+
+A crew must not look like copies. Every emotion has three to five mouths, everybody has a favourite, and nobody takes the one somebody
+else with that emotion wears while there is another. A long mood takes another mouth after each breather. Kerbals also differ in how much
+they show, how soon they react, how long it lasts and a little in their lids. One in four events gets a neighbouring feeling, like happy where
+the table says excited (`Mood.OwnTake`). It all comes from the name, so a kerbal stays the same kerbal.
+
+`lidCalm` is how far the lids hang in a calm face. A probe has no eyes, so nothing changes there. How it looks in the game is not tested yet.
+
+## Flight log
+
+[FlightLog.cs](../src/Flight/FlightLog.cs) keeps one trip per kerbal and one per probe. It is meant for the debriefs at the Space Center.
+`FlightLogWatcher` writes it during a flight and `FlightLogModule` keeps it in the save. It must never live anywhere else: a revert
+or a quickload then takes the log back together with the rest of the game.
+
+Only a recovery or a death finishes a trip for a debrief. Going to the Space Center does not. When KSP clears the launch site for a new
+launch the trip ends without one. From the Space Center itself KSP sends the same event for both, so there it counts as a recovery.
+A probe that docks gets another vessel id sometimes, and then its trip ends as gone.
 
 ## Hotkeys
 
@@ -456,6 +573,8 @@ flies level for 10 s. Rovers, landers, stations and the other types never do.
 A plane with wings or jets can lift off slowly or vertically with its nose level. Moving it straight up from the runway
 also keeps it in plane mode. A nose-up launch from the pad still counts as a rocket launch, even for the Plane type. That ends when it flies level in the air
 for 5 s with the engines off, with a jet running, or after it has been in space. So a rocket with a cockpit on top launches like any other rocket, and a shuttle is a plane on the way back.
+One cockpit is enough for KSP to call the craft a Plane. When the root part is a capsule or a lander cabin the type says nothing, and then
+only wings and jets count. That is also so when you set the type yourself, because Lonapse cannot see the difference.
 
 - Stress works differently, see "How stress works".
 - In the air the phase is `cruise` instead of ascent or descent, except for a fast climb to orbit, a real entry and the
@@ -682,6 +801,8 @@ tuned in the game.
 - A line about the time warp needs 25 real seconds of warp, and 90 s since the one before (`WarpTalk`).
 - One kerbal aboard talks on an open radio microphone (`SoloOnAir`), also without a signal. The `_alone` rows keep the channel `intercom`,
   that only says that Mission Control has no line in them. With the radio off in the settings the cabin voice is used.
+- With one kerbal there, in a ship or outside with no crew near, no wording says "we" (`LoneWords`). It looks at the English of each
+  wording. Scenes with `crew=1`, an `_alone` trigger or a number reader for one are written for that and may say it.
 
 ### Slow frames
 
@@ -705,7 +826,7 @@ callouts and warnings go on.
 
 [LaunchCalls.cs](../src/Flight/LaunchCalls.cs) decides the calls of a rocket from the pad: clear of the tower, Mach 1, past max Q and out of
 the atmosphere. Before that comes the pad exchange, then `rocket_ready`, then `rocket_poll`. A countdown pauses it, and
-a liftoff ends it. `takeoffCalls` off turns all of it off.
+a liftoff ends it. `launchCalls` off turns all of it off.
 
 ### The crew during a takeoff
 
@@ -722,7 +843,7 @@ most. There is no small talk while a checklist waits for free air. A takeoff rol
 - After that the rotation speed is known per craft name, until KSP closes. Then V1 comes at 85% of it and rotate just before it.
 - A nose that comes up early skips V1. A takeoff that is broken off resets everything. A touch and go has no calls.
 - The calls are rendered at the start of the roll, so they play at once. V1 and rotate cut off other talk.
-- `takeoffCalls` switches the speed calls off.
+- `takeoffCalls` switches the speed calls off. Without a saved `launchCalls` that one follows `takeoffCalls`.
 
 ## Stations and bases
 
@@ -730,7 +851,7 @@ When you set a vessel's type to Station or Base (in the rename dialog, this work
 
 - The crew talks half as often (`stationRateFactor`).
 - The crew is more relaxed: below high stress, a line is one band calmer 60% of the time (`stationCalmBias`).
-- Mission Control checks in on its own every 120 s by default. The General tab's "MC check-in gap" slider sets 15 to 180 s (`stationMcMin`, `stationMcMax`), and the crew answers.
+- Mission Control checks in on its own every 120 s by default. The General tab's "Station and base check-ins" slider sets 15 to 180 s (`stationMcMin`, `stationMcMax`), and the crew answers.
 - Telemetry pings come half as often (`stationPingFactor`).
 
 The debug overlay shows when station mode is on.
@@ -780,8 +901,8 @@ warp, the intercom, the phrase table, probe mode, the subtitles and more.
 
 `tests/ShipTests.cs` runs the code that reads a real ship (parachutes, stages, joints, nodes and docking ports) against a
 small stand-in for KSP, RealChute and FAR. It also reads our own source, for example to check that everything that cuts off
-talk looks for a mayday first. It can't show that KSP behaves like the stand-in, so `tests/ingame/CHECKLIST.md` has what is
-left to fly.
+talk looks for a mayday first. It can't show that KSP behaves like the stand-in, only a test flight
+does that.
 
 ## What is untested
 

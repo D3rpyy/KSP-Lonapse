@@ -123,8 +123,9 @@ namespace Lonapse
 
     public sealed class DialogueAlternative
     {
-        public string Id, Spanish, English, When;
+        public string Id, Spanish, English, When, Emotion = "";
         public int Prefer;
+        internal int lone = -1;         // 1 when it fits with only one kerbal there, worked out once
     }
 
     /// <summary>One line in an ordered exchange; all authored alternatives use the same condition engine.</summary>
@@ -155,16 +156,22 @@ namespace Lonapse
         {
             if (always < 0)
                 always = Alternatives.Exists(a => string.IsNullOrEmpty((a.When ?? "").Trim()) && (a.Spanish + a.English).IndexOf('{') < 0) ? 1 : 0;
-            return always == 1 || Matching(nums, names).Count > 0;
+            return always == 1 && !DialogueTable.Lone || Matching(nums, names).Count > 0;
         }
         int always = -1;
+
+        bool FitsLone(DialogueAlternative a)
+        {
+            if (a.lone < 0) a.lone = LoneWords.ForOne(Get("scene"), Get("trigger"), a.When + " " + string.Join(" ", Common)) || LoneWords.Fits(Get("role"), a.English) ? 1 : 0;
+            return a.lone == 1;
+        }
 
         public List<int> Matching(Dictionary<string, double> nums, Dictionary<string, string[]> names)
         {
             var matches = new List<int>(); int best = int.MinValue;
             for (int i = 0; i < Alternatives.Count; i++)
             {
-                var a = Alternatives[i]; bool eligible = true;
+                var a = Alternatives[i]; bool eligible = !DialogueTable.Lone || FitsLone(a);
                 var situations = new List<string>();
                 foreach (string token in DialogueTable.Tokens(a.When))
                 {
@@ -185,7 +192,7 @@ namespace Lonapse
     /// <summary>Canonical Crew/Probe authoring: one alternative per row, independent of the event scheduler.</summary>
     public sealed class DialogueTable
     {
-        public static readonly string[] Columns = { "id", "line", "scene", "seq", "speaker", "trigger", "channel", "on", "to", "when", "prefer", "spanish", "english", "band", "type", "gender", "phase", "cause", "job", "trait", "topic", "core", "beep", "body", "who", "cooldown", "priority", "registration" };
+        public static readonly string[] Columns = { "id", "line", "scene", "seq", "speaker", "trigger", "channel", "on", "to", "when", "prefer", "spanish", "english", "band", "type", "gender", "phase", "cause", "job", "trait", "topic", "core", "beep", "body", "who", "cooldown", "priority", "registration", "emotion" };
         // Keep the scheduler's field names private to the adapter; old mod tables remain readable.
         public static string FieldKey(string key) { return key == "speaker" ? "role" : key == "type" ? "severity" : key == "job" ? "trait" : key == "trait" ? "persona" : key; }
         public static string SpeakerRole(string speaker) { return speaker == "kerbal_a" ? "crew" : speaker == "kerbal_b" ? "partner" : speaker == "mission_control" ? "mc" : speaker; }
@@ -200,6 +207,8 @@ namespace Lonapse
         static readonly Dictionary<string, DialogueLine> registry = new Dictionary<string, DialogueLine>();
         public readonly List<DialogueLine> Lines = new List<DialogueLine>();
         public static DialogueLine Find(string id) { DialogueLine line; return id != null && registry.TryGetValue(id, out line) ? line : null; }
+        /// <summary>Only one kerbal is there, so no wording about "we" is chosen. The director keeps this up to date.</summary>
+        public static bool Lone;
         public static void Clear() { registry.Clear(); }
         public static string[] Tokens(string text) { return (text ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); }
         public static bool IsUnified(IList<string> rows)
@@ -324,6 +333,10 @@ namespace Lonapse
                 { errors.Add(at + ": missing spoken text or subtitle"); continue; }
                 if (values["role"] == "probe" && (get("spanish").Length > 0 || Array.IndexOf(ProbeCores.Moods, values["beep"]) < 0))
                 { errors.Add(at + ": invalid beep row"); continue; }
+                string emotion = get("emotion");
+                // a wrong name costs only the emotion, the line can still be said
+                if (!Emotions.Known(emotion)) { errors.Add(at + ": unknown emotion " + emotion); emotion = ""; }
+                else if (emotion.Length > 0 && values["role"] == "probe") { errors.Add(at + ": a probe has no face for an emotion"); emotion = ""; }
                 DialogueLine line;
                 if (!lines.TryGetValue(lineId, out line))
                 {
@@ -336,7 +349,7 @@ namespace Lonapse
                         if (line.Get(key) != values[key]) { errors.Add(at + ": alternatives disagree on " + key); valid = false; }
                     if (!valid) continue;
                 }
-                line.Alternatives.Add(new DialogueAlternative { Id = id, Spanish = get("spanish"), English = get("english"), When = get("when"), Prefer = prefer });
+                line.Alternatives.Add(new DialogueAlternative { Id = id, Spanish = get("spanish"), English = get("english"), When = get("when"), Prefer = prefer, Emotion = emotion });
                 if (!heads.ContainsKey(group)) heads[group] = values;
             }
             var positions = new HashSet<string>(); var sequences = new Dictionary<string, List<int>>();

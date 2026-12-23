@@ -93,9 +93,9 @@ namespace Lonapse
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 File.WriteAllText(path, sb.ToString(), Encoding.UTF8);
                 string msg = "Kerbal dump: " + models + " model(s), " + faceHits.Count + " face related names, written to " + path;
-                Log.Info(msg);
-                foreach (string h in faceHits) Log.Info("Kerbal dump face: " + h);
-                foreach (string line in summary) Log.Info("Kerbal dump: " + line);
+                Log.Always(msg);
+                foreach (string h in faceHits) Log.Always("Kerbal dump face: " + h);
+                foreach (string line in summary) Log.Always("Kerbal dump: " + line);
                 if (probes.Count > 0)
                 {
                     JawProbe.Launch(probes, path);
@@ -290,7 +290,7 @@ namespace Lonapse
                     : "marker overwritten: the Animator (or another script) writes the jaw each frame";
                 sb.AppendLine("  " + t.label + ": frame1 " + Eul(t.r0) + ", frame2 " + Eul(t.r1) + ", frame3 " + Eul(t.r2) +
                               ", moved by itself frame2 to 3 " + Quaternion.Angle(t.r1, t.r2).ToString("0.000") + " deg. " + verdict);
-                Log.Info("Jaw probe: " + t.label + ": " + verdict + " (frame1 " + Eul(t.r0) + ", frame2 " + Eul(t.r1) + ", frame3 " + Eul(t.r2) + ")");
+                Log.Always("Jaw probe: " + t.label + ": " + verdict + " (frame1 " + Eul(t.r0) + ", frame2 " + Eul(t.r1) + ", frame3 " + Eul(t.r2) + ")");
             }
             try { File.AppendAllText(path, sb.ToString(), Encoding.UTF8); }
             catch (Exception e) { Log.Exception("JawProbe.write", e); }

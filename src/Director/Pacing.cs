@@ -197,19 +197,11 @@ namespace Lonapse
             return percent > 0.5 && percent <= lowPercent && throttle > 0.05;
         }
 
-        /// <summary>
-        /// Entry interface: in the top half of the atmosphere, falling, and fast enough for a real entry (at least
-        /// minShare of the circular orbit speed at this height, so a suborbital hop or a plane does not count). The
-        /// heat exchange starts here, well before the plasma blackout: waiting for the plasma left it no time.
-        /// </summary>
-        public static bool EntryInterface(double altitude, double atmosphereDepth, double verticalSpeed, double speed,
-                                          double circularSpeed, double minShare)
-        {
-            if (double.IsNaN(altitude) || double.IsNaN(verticalSpeed) || double.IsNaN(speed) || double.IsNaN(circularSpeed)) return false;
-            if (!(atmosphereDepth > 0)) return false;
-            return altitude < atmosphereDepth && altitude > atmosphereDepth * 0.5 && verticalSpeed < -20
-                   && speed >= minShare * circularSpeed;
-        }
+        /// <summary>The air around the ship glows, so the crew may talk about heat and fire. plasma is the index of the
+        /// StressModel (0 to 1). On Kerbin a normal entry gets here near 56 km and the radio blackout, at 0.35 by default,
+        /// comes some seconds later. That leaves time for one short exchange, but not in a very steep entry.</summary>
+        public const float HotPlasma = 0.12f;
+        public static bool AirHot(float plasma) { return plasma >= HotPlasma; }
 
         /// <summary>Welcome home: the vessel was in space or at another body, it rests on the home body (landed or
         /// splashed, slower than restSpeed) and it has rested restTime s.</summary>

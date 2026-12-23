@@ -367,6 +367,12 @@ namespace Lonapse
             {
                 rtNumbersAt = -100f;
                 Log.Info(strand.Stranded ? "Stranded: no way to come back from " + v.mainBody.bodyName + (wreck ? ", in a wreck" : s.eva ? ", outside" : "") : "Not stranded anymore");
+                // coming back to a ship that had its talk is no news
+                if (host.face != null && (!strand.Stranded || !strandDone.Contains(key)))
+                {
+                    if (strand.Stranded) host.face.Happened("stranded");
+                    else if (i.canMove || i.helpNear) host.face.Happened("rescued");
+                }
             }
             if (strand.Done) strandDone.Add(key);
             if (call == StrandCall.None || hold) return;

@@ -201,7 +201,7 @@ namespace Lonapse
                         Event = stressTalk ? ProbeRules.StressEvent : "probe_chat", Scene = scene, Seq = i + 1, Core = core,
                         Band = band, Severity = "chatter", Phase = "any", Beep = line.Mood,
                         Spanish = RuntimeSpeech.Unmarked(line.Spanish), LonapseText = RuntimeSpeech.Spoken(line.Spanish),
-                        English = line.English, Gender = cabin || beep ? "both" : "m" };
+                        English = line.English, Emotion = line.Emotion, Gender = cabin || beep ? "both" : "m" };
                     entry.Folder = PhraseTable.FolderFor(entry.Role, entry.Severity, entry.Band, entry.Event);
                     if (!beep) PhraseClips.SetRuntimeClip(entry, clips[spokenIndex++]);
                     lines.Add(entry);

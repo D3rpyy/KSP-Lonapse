@@ -318,6 +318,9 @@ namespace Lonapse
             // Under stress Mission Control calms the probe about the main cause (heat, spin, g, ...)
             if (ProbeTense && cfg.probeStressTalk) sc = PickProbeCause(ProbeRules.StressEvent, DominantCause, fits);
             if (sc == null && ProbeTense) sc = PickProbe(ev, x => fits(x) && HasProbeMood(x, ProbeRules.ScaredMood));
+            // what happened to the probe a while ago still colours its beeps
+            string wish = sc == null && ev == "probe_chat" && host.face != null ? host.face.ProbeBeepMood(rng.NextDouble()) : null;
+            if (wish != null) sc = PickProbe(ev, x => fits(x) && HasProbeMood(x, wish));
             if (sc == null) sc = PickProbe(ev, fits);
             if (sc == null && ProbeDrowsy) sc = PickProbe("probe_chat", fits);
             if (sc != null && EnqueueProbeScene(sc, U(0f, 0.3f)))
@@ -592,7 +595,6 @@ namespace Lonapse
             {
                 if (!sc.IsProbe) continue;
                 if (PhraseTable.IsProbeCrewEvent(sc.Event)) continue; // needs crew aboard
-                if (debugSlotsOnly && !sc.HasSlots) continue;
                 if (!string.IsNullOrEmpty(evt) && sc.Event != evt) continue;
                 if (!string.IsNullOrEmpty(phase) && !PhraseTable.PhaseMatches(sc.Phase, phase)) continue;
                 if (!string.IsNullOrEmpty(topic) && !PhraseTable.TopicMatches(sc.Topic, topic)) continue;

@@ -5,7 +5,7 @@ namespace Lonapse
 {
     public sealed class ProbeRuntimeLine
     {
-        public string Role, Mood, Spanish, English;
+        public string Role, Mood, Spanish, English, Emotion = "";
         public RuntimeTemplate Speech;
     }
 
@@ -30,7 +30,7 @@ namespace Lonapse
             for (int i = 0; i < template.ProbeLines.Count; i++)
             {
                 var line = template.ProbeLines[i];
-                string es = "", en = line.English;
+                string es = "", en = line.English, emotion = "";
                 if (line.Role != "probe" || line.Speech != null && line.Speech.Dialogue != null)
                 {
                     var options = new List<string>();
@@ -42,8 +42,9 @@ namespace Lonapse
                         if (!RuntimeLines.FillText(alternative.Spanish, alternative.English, nums, names, out es, out en)) return null;
                     }
                     else if (!RuntimeLines.Fill(line.Speech, selected, nums, names, out es, out en)) return null;
+                    else emotion = line.Speech.Emotion(selected);
                 }
-                result.Add(new ProbeRuntimeLine { Role = line.Role, Mood = line.Mood, Spanish = es, English = en });
+                result.Add(new ProbeRuntimeLine { Role = line.Role, Mood = line.Mood, Spanish = es, English = en, Emotion = emotion });
             }
             return result;
         }

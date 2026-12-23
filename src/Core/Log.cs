@@ -5,10 +5,30 @@ using UnityEngine;
 
 namespace Lonapse
 {
+    /// <summary>Reads the log switch while KSP is still loading, so it also counts for the lines before the first real
+    /// load of the settings.</summary>
+    [KSPAddon(KSPAddon.Startup.Instantly, true)]
+    public sealed class LogStart : MonoBehaviour
+    {
+        void Awake()
+        {
+            Log.SetMainThread();
+            try
+            {
+                Log.quiet = Settings.ReadFlag("quietLog");
+                if (Log.quiet) Log.Always("Lonapse " + LonapseAddon.Version + ". Its log lines are switched off in the Debug tab, only warnings and errors show");
+            }
+            catch (Exception e) { Log.Exception("LogStart", e); }
+        }
+    }
+
     public static class Log
     {
         public const string Prefix = "[Lonapse] ";
         public static bool verbose;
+        /// <summary>The player switched the log lines off (Settings.quietLog). Warnings and errors still come through, or
+        /// a real problem would be invisible.</summary>
+        public static volatile bool quiet;
 
         private static readonly Dictionary<string, float> lastBySite = new Dictionary<string, float>();
         private static readonly Dictionary<string, int> suppressedBySite = new Dictionary<string, int>();
@@ -43,19 +63,21 @@ namespace Lonapse
             }
         }
 
-        public static void Info(string msg) { if (!Defer(() => Info(msg))) UnityEngine.Debug.Log(Prefix + msg); }
+        public static void Info(string msg) { if (!quiet) Always(msg); }
+        /// <summary>A line somebody asked for with a button. It is written with the log lines off too.</summary>
+        public static void Always(string msg) { if (!Defer(() => Always(msg))) UnityEngine.Debug.Log(Prefix + msg); }
         public static void Warn(string msg) { if (!Defer(() => Warn(msg))) UnityEngine.Debug.LogWarning(Prefix + msg); }
         public static void Error(string msg) { if (!Defer(() => Error(msg))) UnityEngine.Debug.LogError(Prefix + msg); }
 
         public static void Debug(string msg)
         {
-            if (verbose && !Defer(() => Debug(msg))) UnityEngine.Debug.Log(Prefix + "[debug] " + msg);
+            if (verbose && !quiet && !Defer(() => Debug(msg))) UnityEngine.Debug.Log(Prefix + "[debug] " + msg);
         }
 
         /// <summary>Logs an info line only the first time the key is seen in this game session.</summary>
         public static void InfoOnce(string key, string msg)
         {
-            if (!Defer(() => InfoOnce(key, msg)) && onceKeys.Add(key)) Info(msg);
+            if (!quiet && !Defer(() => InfoOnce(key, msg)) && onceKeys.Add(key)) Info(msg);
         }
 
         public static void WarnOnce(string key, string msg)

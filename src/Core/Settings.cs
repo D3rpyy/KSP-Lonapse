@@ -219,6 +219,12 @@ namespace Lonapse
         // crew portraits: 1 renders the portrait again at the end of the frame while the jaw or head is driven
         // (PortraitRefresh), 0 leaves only the stock portrait renders
         public float portraitRefresh = 1f;
+        // how far the eyelids hang in a calm face, 0 is wide open and 1 is half shut
+        public float lidCalm = 0.25f;
+        // how strong the emotion of a line shows in the eyes, 0 is off and above 1 is more than normal
+        public float emotionStrength = 1f;
+        // how strong a longer mood shows after something happened (moods.tsv), 0 is off
+        public float moodStrength = 0.8f;
 
         /// <summary>TUNING floats that may hold a negative value. The generic Sanitize check skips them.</summary>
         public static readonly string[] SignedFields = { "faceExpressionSign" };
@@ -336,6 +342,9 @@ namespace Lonapse
             mouthInvert = mouthInvert >= 0.5f ? 1f : 0f;
             mouthPortraitAlternate = mouthPortraitAlternate >= 0.5f ? 1f : 0f;
             portraitRefresh = portraitRefresh >= 0.5f ? 1f : 0f;
+            lidCalm = DcMath.Clamp01(lidCalm);
+            emotionStrength = DcMath.Clamp(emotionStrength, 0f, 1.5f);
+            moodStrength = DcMath.Clamp01(moodStrength);
             mouthGain = DcMath.Clamp(mouthGain, 0f, 50f);
             mouthGate = DcMath.Clamp(mouthGate, 0f, 0.5f);
             mouthAttack = DcMath.Clamp(mouthAttack, 0.005f, 1f);
@@ -434,6 +443,7 @@ namespace Lonapse
         public bool useDsp = true;
         public int maxCrewVoices = 2;
         public bool verboseLog = false;
+        public bool quietLog = false;               // no [Lonapse] lines in KSP.log, only warnings and errors
         public float windowX = 200f;
         public float windowY = 120f;
 
@@ -502,7 +512,8 @@ namespace Lonapse
         public bool thudSfx = true;                 // a dull thud when an EVA kerbal lands hard or falls
         public float thudVolume = SfxVolumeDefault;      // ground thuds
         public bool towerRadio = true;              // the tower of the space center talks to planes, off: Mission Control does
-        public bool takeoffCalls = true;              // speed calls for crew and probes
+        public bool takeoffCalls = true;              // the speed calls of a plane (V1, rotate) for crew and probes
+        public bool launchCalls = true;               // the checklist on the pad and the calls of a rocket (Mach 1, max Q)
         public bool cockpitWarnings = true;         // the cockpit computer of a plane: pull up, stall, wheels ...
         public bool heightCallouts = true;          // it reads out the height on the way down to land
         public bool readNumbers = true;             // the crew reads the numbers, with a switch for each part
@@ -528,6 +539,10 @@ namespace Lonapse
         public float screamVolume = 1.0f;           // 0..2
         public bool faceExpressions = true;         // faces match the line
         public bool armFlail = true;                // arms go up and wave in a scream
+        public bool eyelids = true;                 // kerbals blink and close their eyes
+        public bool eyelashes = true;               // only with eyelids
+        public bool blinking = true;                // only with eyelids. Off: the eyes stay open, but still react
+        public bool flightLogWindow = false;        // the readout of the flight log, for testing
         public bool headTurn = true;                // listeners turn their head to the speaker
         public bool subtitleSpeaker = true;         // speaker name above the subtitle
         public bool subtitleAvoidHud = true;
@@ -860,16 +875,16 @@ namespace Lonapse
             catch (Exception e) { Log.Warn("Rename to Lonapse: could not copy the old settings (" + e.Message + ")"); }
         }
 
-        /// <summary>Only the englishVoice value from the settings file, without a full Load (that wants the probe
+        /// <summary>Only one on or off value from the settings file, without a full Load (that wants the probe
         /// linesets loaded first). False when the file or the value is missing.</summary>
-        public static bool ReadEnglishVoice()
+        public static bool ReadFlag(string name)
         {
             bool v = false;
             string path = FilePath;
             if (!File.Exists(path)) return false;
             ConfigNode root = ConfigNode.Load(path);
             ConfigNode n = root != null ? (root.GetNode(NodeName) ?? root.GetNode(LegacyNodeName)) : null;
-            if (n != null) n.TryGetValue("englishVoice", ref v);
+            if (n != null) n.TryGetValue(name, ref v);
             return v;
         }
 
@@ -909,6 +924,8 @@ namespace Lonapse
                 n.TryGetValue("footstepVolume", ref s.footstepVolume);
                 n.TryGetValue("towerRadio", ref s.towerRadio);
                 n.TryGetValue("takeoffCalls", ref s.takeoffCalls);
+                s.launchCalls = s.takeoffCalls;   // one switch did both before, so without its own value it follows that one
+                n.TryGetValue("launchCalls", ref s.launchCalls);
                 n.TryGetValue("cockpitWarnings", ref s.cockpitWarnings);
                 n.TryGetValue("heightCallouts", ref s.heightCallouts);
                 n.TryGetValue("heightsInFeet", ref s.heightsInFeet);
@@ -950,6 +967,8 @@ namespace Lonapse
                 n.TryGetValue("useDsp", ref s.useDsp);
                 n.TryGetValue("maxCrewVoices", ref s.maxCrewVoices);
                 n.TryGetValue("verboseLog", ref s.verboseLog);
+                n.TryGetValue("quietLog", ref s.quietLog);
+                Log.quiet = s.quietLog;
                 n.TryGetValue("windowX", ref s.windowX);
                 n.TryGetValue("windowY", ref s.windowY);
                 n.TryGetValue("calloutVolume", ref s.calloutVolume);
@@ -1004,6 +1023,10 @@ namespace Lonapse
                 n.TryGetValue("faceExpressions", ref s.faceExpressions);
                 n.TryGetValue("headTurn", ref s.headTurn);
                 n.TryGetValue("armFlail", ref s.armFlail);
+                n.TryGetValue("eyelids", ref s.eyelids);
+                n.TryGetValue("eyelashes", ref s.eyelashes);
+                n.TryGetValue("blinking", ref s.blinking);
+                n.TryGetValue("flightLogWindow", ref s.flightLogWindow);
                 n.TryGetValue("subtitleSpeaker", ref s.subtitleSpeaker);
                 n.TryGetValue("subtitleAvoidHud", ref s.subtitleAvoidHud);
                 n.TryGetValue("subtitleColors", ref s.subtitleColors);
@@ -1107,6 +1130,7 @@ namespace Lonapse
                 n.AddValue("footstepVolume", F(footstepVolume));
                 n.AddValue("towerRadio", towerRadio);
                 n.AddValue("takeoffCalls", takeoffCalls);
+                n.AddValue("launchCalls", launchCalls);
                 n.AddValue("cockpitWarnings", cockpitWarnings);
                 n.AddValue("heightCallouts", heightCallouts);
                 n.AddValue("heightsInFeet", heightsInFeet);
@@ -1146,6 +1170,7 @@ namespace Lonapse
                 n.AddValue("useDsp", useDsp);
                 n.AddValue("maxCrewVoices", maxCrewVoices);
                 n.AddValue("verboseLog", verboseLog);
+                n.AddValue("quietLog", quietLog);
                 n.AddValue("windowX", F(windowX));
                 n.AddValue("windowY", F(windowY));
                 n.AddValue("calloutVolume", F(calloutVolume));
@@ -1199,6 +1224,10 @@ namespace Lonapse
                 n.AddValue("faceExpressions", faceExpressions);
                 n.AddValue("headTurn", headTurn);
                 n.AddValue("armFlail", armFlail);
+                n.AddValue("eyelids", eyelids);
+                n.AddValue("eyelashes", eyelashes);
+                n.AddValue("blinking", blinking);
+                n.AddValue("flightLogWindow", flightLogWindow);
                 n.AddValue("subtitleSpeaker", subtitleSpeaker);
                 n.AddValue("subtitleAvoidHud", subtitleAvoidHud);
                 n.AddValue("subtitleColors", subtitleColors);
