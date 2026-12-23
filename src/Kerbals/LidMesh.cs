@@ -22,10 +22,12 @@ namespace Lonapse
 
     public sealed class LidMesh
     {
-        const int RimCols = 32, RimRows = 8, LidCols = 20, LidRows = 8, LashCols = 48, LashRows = 5;
+        const int RimCols = 32, RimRows = 9, LidCols = 20, LidRows = 8, LashCols = 48, LashRows = 5;
         const float Deg = (float)(Math.PI / 180);
         /// <summary>How far under and over the middle the lids meet, in degrees. They overlap a little.</summary>
         public const float ShutUp = 15f, ShutLow = 11f;
+        /// <summary>The edge of the rim goes on this far into the head. In a big grin the cheek drops up to 0.28 away from it.</summary>
+        public const float Skirt = 0.32f;
         const float Tilt = 20f;                 // degrees at a slant of 1
         const float Ball = 1.045f;              // radius of the lid at the side, where no pupil comes
 
@@ -60,7 +62,10 @@ namespace Lonapse
             float u, v;
             FaceUv(0f, 1.5f, out u, out v);
             for (int i = LidStart; i < n; i++) { skinUv[i * 2] = u; skinUv[i * 2 + 1] = v; }
-            Normals(skin, skinN, 0, RimCols, RimRows, false);
+            // the skirt has the light of the skin next to it, so it does not show as a dark wall
+            Normals(skin, skinN, 0, RimCols, RimRows - 1, false);
+            int row = (RimCols + 1) * 3;
+            Array.Copy(skinN, (RimRows - 2) * row, skinN, (RimRows - 1) * row, row);
             Set(0f, 0f, 0f);
         }
 
@@ -105,7 +110,7 @@ namespace Lonapse
                     else
                     {
                         // a curve from the edge over the bulge down to the face, where it lies flat on the skin
-                        float t = (r - 1f) / (RimRows - 2f), t2 = t * t, t3 = t2 * t;
+                        float t = Math.Min(1f, (r - 1f) / (RimRows - 3f)), t2 = t * t, t3 = t2 * t;
                         float a0 = sa * R, a1 = ca * R, b0 = ro, b1 = Height(cx * ro, cy * ro) - 0.03f;
                         float len = b0 - a0;
                         float slope = (Height(cx * ro * 1.02f, cy * ro * 1.02f) - Height(cx * ro, cy * ro)) / (ro * 0.02f);
@@ -114,6 +119,7 @@ namespace Lonapse
                         rho = h00 * a0 + h10 * ma0 + h01 * b0 + h11 * mb0;
                         z = h00 * a1 + h10 * ma1 + h01 * b1 + h11 * mb1;
                     }
+                    if (r == RimRows - 1) { rho -= 0.05f; z -= Skirt; }
                     int i = r * (RimCols + 1) + c;
                     Put(skin, i, cx * rho, cy * rho, z);
                     // the texture near the eye has a shadow and, with women, a painted lash. Take the skin outside it
