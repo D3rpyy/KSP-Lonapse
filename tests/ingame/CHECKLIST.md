@@ -46,7 +46,8 @@ Debug tab, Eyelids. Do it with a man and a woman aboard.
 - [ ] Launch, reach orbit and land with the radio off. The crew still shows it.
 - [ ] Let the power run low. They stay worried until it is back. A badass gets angry.
 - [ ] Coast for about eight minutes, or warp. Most of them look bored. A chat cheers them up for a moment and then they look bored again.
-- [ ] Coast much longer. Their eyes almost fall shut. An experiment or a burn into another orbit wakes them up.
+- [ ] Coast much longer. Their eyes almost fall shut. Start the engine, stage, or plan a maneuver, and they wake up.
+- [ ] Warp to a maneuver. They look focused about a minute before it.
 - [ ] A probe that lost parts beeps scared for a while.
 - [ ] The same test with 'Show the test like a listener'.
 - [ ] Listen to a few chats on the pad and in orbit. The eyes fit the line, and the Debug tab says 'table' or 'automatic' for each.

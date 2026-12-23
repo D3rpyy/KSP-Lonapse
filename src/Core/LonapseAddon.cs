@@ -973,6 +973,7 @@ namespace Lonapse
                 stress.AddImpulse(settings.tuning.impulseStage);
                 stagePoll.Activated(Time.unscaledTime);
                 PlayCabinSeparation(stage);
+                if (face != null) face.Happened("staging");
                 beeps.OnStage(stage, null); // checks the gate itself and logs every outcome
             }
             catch (Exception e) { Log.Exception("OnStageActivate", e); }
@@ -2422,6 +2423,7 @@ namespace Lonapse
                 Log.Info("Staging detected by currentStage poll (" + stagePoll.From + " -> " + stagePoll.To + "), no onStageActivate seen");
                 stress.AddImpulse(settings.tuning.impulseStage);
                 PlayCabinSeparation(stagePoll.To);
+                if (face != null) face.Happened("staging");
                 beeps.OnStage(stagePoll.To, "poll");
             }
             else if (result == StagePollResult.Reordered)

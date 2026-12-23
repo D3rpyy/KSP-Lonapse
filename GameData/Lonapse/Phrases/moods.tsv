@@ -33,6 +33,18 @@ flag		happy	0.9	150
 experiment		happy	0.5	60	
 experiment	dim	doubtful	0.5	40	
 					
+engine_start		focused	0.6	60	
+engine_start	badass	excited	0.6	25	
+engine_start	nervous	worried	0.45	30	
+staging		excited	0.6	10	
+staging		focused	0.5	45	
+staging	nervous	scared	0.55	6	
+staging	nervous	focused	0.45	45	
+node_plan		focused	0.5	40	
+node_plan	dim	doubtful	0.5	30	
+node_close		focused	0.65	90	
+node_close	nervous	worried	0.5	60	engine_start
+					
 part_lost		scared	0.8	5	
 part_lost		worried	0.7	120	
 part_lost	badass	angry	0.8	90	

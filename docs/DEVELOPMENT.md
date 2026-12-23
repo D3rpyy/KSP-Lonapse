@@ -419,7 +419,8 @@ Every kerbal keeps one level per emotion and the strongest shows. Good news push
 goes slowly. A line leaves a weaker feeling behind (`Mood.Line`). A coast works
 differently. After 3.5 to 7.5 minutes without news the event `quiet` comes, and after 11 to 25 minutes `long_quiet`. That feeling comes up
 slowly, lies under the others and stays until something happens or stress comes. Talk does not end it, a line only breaks it for less than
-a minute. The long one also makes them tired, with heavier lids and slower blinks. Time warp counts up to 20 times. While a line gives an emotion, that one shows. Stress, screams, G and mourning still win.
+a minute. Work on the ship does end it: an engine that starts after 10 seconds of rest, staging, a new maneuver, or one that is a minute
+away (`WorkWatch`). The long one also makes them tired, with heavier lids and slower blinks. Time warp counts up to 20 times. While a line gives an emotion, that one shows. Stress, screams, G and mourning still win.
 
 The wide mouths of `Emotions.Mouth` only show in the first seconds of something big. The voice moves the jaw on top of the mouth, so
 somebody who talks uses `Emotions.SoftMouth`, and so does a longer mood. Every 26 seconds the mouth lets go for four, and then the

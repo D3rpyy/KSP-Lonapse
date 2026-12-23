@@ -96,6 +96,25 @@ static class MoodTests
         Wait(b, "Pat", 600f, Plain, false);
         check(b.Of("Pat").Shown == Emotion.None, "moods: stress is not boring", null);
 
+        // work on the ship
+        var w = new WorkWatch();
+        var got = new List<string>();
+        Action<float, bool, int, double> look = (sec, thrust, count, next) => { for (float t = 0; t < sec; t += 0.5f) w.Update(0.5f, thrust, count, next, got); };
+        look(1f, true, 1, 30);
+        check(got.Count == 0, "moods: a ship that is already busy is no news", string.Join(" ", got.ToArray()));
+        look(2f, false, 1, -1); look(1f, true, 1, -1);
+        check(got.Count == 0, "moods: tapping the throttle is no news", string.Join(" ", got.ToArray()));
+        look(30f, false, 1, -1); look(5f, true, 1, -1); look(1f, false, 2, 500); look(1f, false, 2, 400); look(5f, false, 2, 50); look(1f, false, 1, 900);
+        check(string.Join(" ", got.ToArray()) == "engine_start node_plan node_close", "moods: an engine start, a new maneuver and one that comes close count once", string.Join(" ", got.ToArray()));
+        foreach (string ev in new[] { "engine_start", "staging", "node_plan", "node_close" })
+        {
+            Wait(b, ev, 1500f, Plain);
+            bool slept = b.Of(ev).Tired > 0.5f;
+            b.Happened(ev, ev, Plain);
+            Wait(b, ev, 3f, Plain);
+            check(slept && b.Of(ev).Tired == 0f && b.Of(ev).Shown != Emotion.Bored, "moods: " + ev + " wakes them up", b.Of(ev).Shown.ToString());
+        }
+
         // lines
         b.Of("Kim").Line(Emotion.Excited, false, Plain);
         Wait(b, "Kim", 30f, Plain);

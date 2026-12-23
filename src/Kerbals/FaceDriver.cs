@@ -298,9 +298,36 @@ namespace Lonapse
             return dice < m.Level ? Mood.Beep(m.Shown) : null;
         }
 
+        private readonly WorkWatch work = new WorkWatch();
+        private readonly List<string> worked = new List<string>();
+        private Vessel workVessel;
+        private float workLeft;
+
+        /// <summary>Twice a second: an engine that starts, a new maneuver or one that is close.</summary>
+        private void TickWork(float dt)
+        {
+            if ((workLeft -= dt) > 0f) return;
+            workLeft = 0.5f;
+            Vessel v = FlightGlobals.ActiveVessel;
+            if (!ReferenceEquals(v, workVessel)) { workVessel = v; work.Reset(); }
+            if (v == null || v.isEVA || !host.sample.valid) return;
+            List<ManeuverNode> nodes = v.patchedConicSolver != null ? v.patchedConicSolver.maneuverNodes : null;
+            double ut = Planetarium.GetUniversalTime(), next = -1;
+            int count = nodes != null ? nodes.Count : 0;
+            for (int i = 0; i < count; i++)
+            {
+                double left = nodes[i].UT - ut;
+                if (left >= 0 && (next < 0 || left < next)) next = left;
+            }
+            worked.Clear();
+            work.Update(0.5f, host.sample.thrust, count, next, worked);
+            foreach (string ev in worked) Happened(ev);
+        }
+
         private void TickMoods(float dt)
         {
             if (host.paused) return;
+            TickWork(dt);
             // a long warp is long for them too
             dt *= Mathf.Clamp(TimeWarp.CurrentRate, 1f, 20f);
             foreach (KerbalVoice k in host.roster.voices) moods.Update(k.name, dt, k.sk < k.tenseAt * 0.6f, PersonaOf(k));

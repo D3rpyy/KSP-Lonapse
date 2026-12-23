@@ -29,6 +29,7 @@ namespace Lonapse
         public static readonly string[] Columns = { "event", "trait", "emotion", "strength", "seconds", "until" };
         /// <summary>Everything the mod reports. A row for another name would never do anything.</summary>
         public static readonly string[] Events = { "launch", "space", "orbit", "arrive", "land", "splash", "dock", "eva", "board", "flag", "experiment",
+            "engine_start", "staging", "node_plan", "node_close",
             "part_lost", "crash", "crew_lost", "power_low", "power_ok", "signal_lost", "signal_back", "contract_done", "contract_failed",
             "calm_again", "woke_up", "quiet", "long_quiet" };
         /// <summary>The traits, and which one counts first for somebody with more than one.</summary>
@@ -298,6 +299,40 @@ namespace Lonapse
                 case Emotion.Sad: case Emotion.Angry: return "offended";
             }
             return null;
+        }
+    }
+
+    /// <summary>
+    /// Sees work on a coast: the engine starts, a maneuver is planned or comes close. The radio has its own watchers for this, but
+    /// those stand still when nobody can talk.
+    /// </summary>
+    public sealed class WorkWatch
+    {
+        /// <summary>Seconds without thrust before a start is news. Tapping the throttle is not.</summary>
+        public const float EngineRest = 10f;
+        /// <summary>Seconds before a maneuver when it is close.</summary>
+        public const double Close = 60;
+        float off;
+        int nodes = -1;
+        double last = -1;
+
+        public void Reset() { off = 0f; nodes = -1; last = -1; }
+
+        /// <summary>count is how many maneuvers there are and next the seconds to the first one, below 0 without one.</summary>
+        public void Update(float dt, bool thrust, int count, double next, List<string> into)
+        {
+            // the first look at a ship is only the start
+            bool first = nodes < 0;
+            if (thrust)
+            {
+                if (!first && off >= EngineRest) into.Add("engine_start");
+                off = 0f;
+            }
+            else off = first ? EngineRest : off + Math.Max(0f, dt);
+            if (!first && count > nodes) into.Add("node_plan");
+            if (!first && next >= 0 && next <= Close && last > Close) into.Add("node_close");
+            nodes = count;
+            last = next;
         }
     }
 
