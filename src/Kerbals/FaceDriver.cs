@@ -381,10 +381,10 @@ namespace Lonapse
             TickWork(dt);
             // a long warp is long for them too
             dt *= Mathf.Clamp(TimeWarp.CurrentRate, 1f, 20f);
-            foreach (KerbalVoice k in host.roster.voices) moods.Update(k.name, dt, k.sk < k.tenseAt * 0.6f, PersonaOf(k));
-            foreach (KerbalVoice k in host.roster.radio) moods.Update(k.name, dt, k.sk < k.tenseAt * 0.6f, PersonaOf(k));
+            foreach (KerbalVoice k in host.roster.voices) moods.Update(k.name, dt, k.sk < k.tenseAt * 0.6f, PersonaOf(k), host.railsWarp);
+            foreach (KerbalVoice k in host.roster.radio) moods.Update(k.name, dt, k.sk < k.tenseAt * 0.6f, PersonaOf(k), host.railsWarp);
             Vessel v = FlightGlobals.ActiveVessel;
-            if (host.probeMode && v != null) moods.Update(ProbeKeyOf(v), dt, host.stress == null || host.stress.stress < 0.2f, null);
+            if (host.probeMode && v != null) moods.Update(ProbeKeyOf(v), dt, host.stress == null || host.stress.stress < 0.2f, null, host.railsWarp);
         }
 
         /// <summary>After the emotions of the lines are known: what a line leaves behind, and the mood where no line plays.</summary>
@@ -393,7 +393,7 @@ namespace Lonapse
             Persona p = k != null ? PersonaOf(k) : null;
             f.feels = moods.Of(f.name);
             // somebody behind the window of another ship is not on the radio, but what they felt has to fade too
-            if (k == null && !host.paused) moods.Update(f.name, dt, false, null);
+            if (k == null && !host.paused) moods.Update(f.name, dt, false, null, host.railsWarp);
             if (f.speaking || test) f.heardLine = null;
             bool somber = !test && host.director != null && host.director.Somber;
             if (!somber) f.mourns = false;

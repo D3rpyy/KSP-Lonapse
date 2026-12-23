@@ -93,6 +93,22 @@ static class MoodTests
         bool uneasy = b.Of("Nan").Shown == Emotion.Worried;
         Wait(b, "Nan", 1400f, Nervous);
         check(uneasy && b.Of("Nan").Shown == Emotion.Bored, "moods: a nervous kerbal worries on a coast and gets bored in the end", b.Of("Nan").Shown.ToString());
+        // 20 times warp at 50 frames per second, right after a load and again after a maneuver was planned. Also with some stress
+        // left from before the warp
+        foreach (string who in new[] { "Wes", "Wendy", "Walt", "Wilma" })
+        {
+            Persona p = who == "Walt" ? Nervous : Plain;
+            float gap = 0f, longest = 0f;
+            b.Happened(who, "start_space", p);
+            for (int i = 0; i < 3000; i++)
+            {
+                if (i == 1500) b.Happened(who, "node_plan", p);
+                b.Update(who, 0.4f, who != "Wendy", p, true);
+                gap = b.Of(who).Shown == Emotion.None ? gap + 0.02f : 0f;
+                longest = Math.Max(longest, gap);
+            }
+            check(longest < 0.1f && b.Of(who).Shown == Emotion.Bored, "moods: in a time warp " + who + " always has a feeling", longest.ToString("0.00") + " s none, " + b.Of(who).Shown);
+        }
         Wait(b, "Pat", 600f, Plain, false);
         check(b.Of("Pat").Shown == Emotion.None, "moods: stress is not boring", null);
 

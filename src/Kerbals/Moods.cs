@@ -112,6 +112,7 @@ namespace Lonapse
         public const float BurstTime = 2.5f;
         /// <summary>How often somebody takes an event in their own way.</summary>
         public const float OwnShare = 0.25f;
+        const float AlmostGone = 0.3f;
         const float Switch = 0.08f;     // another feeling must be this much stronger to take over, or the face would flicker
 
         struct Feeling
@@ -294,11 +295,13 @@ namespace Lonapse
 
         /// <summary>
         /// dt in seconds of play. calm is false with stress, that is not boring. Returns the event that comes now because nothing
-        /// happened for so long, or null.
+        /// happened for so long, or null. In a time warp the feelings fade much faster, so the coast starts as soon as the last
+        /// one is almost gone. Else the face stays empty for the rest of a short warp. Nothing shakes the ship there either.
         /// </summary>
-        public string Update(float dt, bool calm)
+        public string Update(float dt, bool calm, bool warp = false)
         {
             if (!(dt > 0f)) return null;
+            calm |= warp;
             clock += dt;
             burst = Math.Max(0f, burst - dt);
             if (!calm) Awake();
@@ -320,7 +323,7 @@ namespace Lonapse
                 if (LevelOf(i) > LevelOf((int)best) && (all[i].wait <= 0f || shown == (Emotion)i)) best = (Emotion)i;
             if (Level <= 0f || LevelOf((int)best) > Level + Switch) shown = best;
             if (calm) quiet += dt;
-            return stage < 1 && quiet >= After(1) ? "quiet" : stage < 2 && quiet >= After(2) ? "long_quiet" : null;
+            return stage < 1 && (quiet >= After(1) || warp && Level < AlmostGone) ? "quiet" : stage < 2 && quiet >= After(2) ? "long_quiet" : null;
         }
 
         /// <summary>The beep mood that fits, or null for no wish.</summary>
@@ -416,10 +419,10 @@ namespace Lonapse
         public void Happened(string key, string ev, Persona p) { Of(key).Happened(ev, table, p); }
 
         /// <summary>Call once per frame for everybody who is there.</summary>
-        public void Update(string key, float dt, bool calm, Persona p)
+        public void Update(string key, float dt, bool calm, Persona p, bool warp = false)
         {
             Mood m = Of(key);
-            string ev = m.Update(dt, calm);
+            string ev = m.Update(dt, calm, warp);
             if (ev != null) m.Happened(ev, table, p);
         }
     }
