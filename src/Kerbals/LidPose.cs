@@ -100,8 +100,7 @@ namespace Lonapse
             return Glare;
         }
 
-        /// <summary>Mostly the upper lid. A lower lid that comes further up has to go around the pupil, and then its edge looks thick.</summary>
-        public static readonly LidPose Glare = new LidPose(0.55f, 0.34f, 0.2f);
+        public static readonly LidPose Glare = new LidPose(0.5f, 0.65f, 0.2f);
     }
 
     /// <summary>The lids of one kerbal.</summary>
@@ -193,7 +192,8 @@ namespace Lonapse
 
             Feel(i, dt);
             i.emotion = feel;
-            i.emotionW = FeelingW;
+            // half of a doubtful look seems like one lazy eye, so that one shows more of itself in a mood
+            i.emotionW = feel == Emotion.Doubtful ? Math.Max(FeelingW, Math.Min(1f, FeelingW * 1.5f)) : FeelingW;
             // relief starts with a long blink, so without blinks it starts right after that
             i.emotionT = still && feel == Emotion.Relieved ? Math.Max(feelT, 1f) : feelT;
             LidPose to = Target(i, react, still && react == EyeReaction.Relief && reactT > 0f ? Math.Max(reactT, 1f) : reactT, Drowsy);

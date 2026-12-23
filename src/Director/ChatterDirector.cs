@@ -303,15 +303,11 @@ namespace Lonapse
         private bool SlotsOk(PhraseScene sc)
         {
             if (sc == null) return false;
-            Vessel crewVessel = ActiveVessel;
-            bool singleCrew = false;
-            try { singleCrew = crewVessel != null && !crewVessel.isEVA && crewVessel.GetCrewCount() == 1; }
-            catch (Exception) { }
-            // the lines of the number reader for one kerbal are written for that, "we" is the ship or Mission Control there
-            if (singleCrew && !ReadWords.ForOne(sc.Id))
+            DialogueTable.Lone = LoneKerbal;    // the lines from the tables choose their wording with this
+            if (DialogueTable.Lone && sc.Lines.Exists(l => l.Dialogue == null) && !ReadWords.ForOne(sc.Id))
             {
                 bool one;
-                if (!oneCrewOk.TryGetValue(sc, out one)) oneCrewOk[sc] = one = FitsOneKerbal(sc);
+                if (!oneCrewOk.TryGetValue(sc, out one)) oneCrewOk[sc] = one = sc.Lines.TrueForAll(l => l.Dialogue != null || LoneWords.Fits(l.Role, l.English));
                 if (!one) return false;
             }
             bool praise;
@@ -357,22 +353,18 @@ namespace Lonapse
         private SubtitleSlots.Moment radioMoment, cabinMoment;
         private readonly System.Collections.Generic.Dictionary<PhraseScene, bool> oneCrewOk = new System.Collections.Generic.Dictionary<PhraseScene, bool>();
 
-        /// <summary>No line talks about or to more than one kerbal. The words never change, so each scene is checked once.</summary>
-        private static bool FitsOneKerbal(PhraseScene sc)
+        /// <summary>One kerbal in the ship, or one outside with no ship with a crew near.</summary>
+        private bool LoneKerbal
         {
-            foreach (PhraseEntry line in sc.Lines)
+            get
             {
-                if (line.Role == "crew" && System.Text.RegularExpressions.Regex.IsMatch(line.English ?? "",
-                    @"\b(we|us|our|ours|they|them|their|theirs|themselves|everyone|both of us|each other|one another)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return false;
-                if (line.Role == "crew" && System.Text.RegularExpressions.Regex.IsMatch(line.Spanish ?? "",
-                    @"\b(todos|todas|nosotros|nosotras|nos|nuestro|nuestra|nuestros|nuestras|ellos|ellas|ustedes|ambos|ambas|juntos|juntas|estamos|seguimos|tenemos|podemos|vamos|somos|hemos)\b",
-                    System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return false;
-                if (line.Role == "mc" && System.Text.RegularExpressions.Regex.IsMatch(line.Spanish ?? "",
-                    @"\b(os|vosotros|vosotras|vuestro|vuestra|vuestros|vuestras|preparad|seguid|comprobad|apagad|frenad|mantened|mirad|guardad|intentad|revisad|esperad|avisad|bajad|subid|abrid|cerrad|haced|tened|poned|continuad|orientad|activad|soltad|agarrad|respirad|usad|escuchad|vigilad|recordad|pensad)\b",
-                    System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return false;
+                Vessel v = ActiveVessel;
+                if (v == null || host.probeMode) return false;
+                try { return v.isEVA ? host.roster.voices.Count == 1 && host.roster.radio.Count == 0 : v.GetCrewCount() == 1; }
+                catch (Exception) { return false; }
             }
-            return true;
         }
+
         private System.Collections.Generic.Dictionary<string, double> whenNums;
         private System.Collections.Generic.Dictionary<string, string[]> whenNames;
         private float whenClock = -1f;
@@ -2398,6 +2390,7 @@ namespace Lonapse
         public void Update(float dt)
         {
             clock += dt;
+            DialogueTable.Lone = LoneKerbal;
             TickUndock();
             Tuning tu = Tu;
             float s = host.stress.stress;

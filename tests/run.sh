@@ -15,7 +15,7 @@ mcs -sdk:4.x -define:DC_OFFLINE_TEST -warn:4 -out:"$OUT/DcTests.exe" \
     "$REPO/src/Flight/EventWatchers.cs" "$REPO/src/Director/Aftermath.cs" "$REPO/src/UI/SubtitleLayout.cs" "$REPO/src/Compat/RpmPageText.cs" "$REPO/src/Audio/CabinAmbience.cs" "$REPO/src/Kerbals/FaceMath.cs" "$REPO/src/Probe/ProbeCore.cs" "$REPO/src/Probe/ProbeSynth.cs" "$REPO/src/Probe/ProbeVoices.cs" "$REPO/src/Director/SceneMemory.cs" "$REPO/src/Runtime/RuntimeSpeech.cs" "$REPO/src/Phrases/DialogueIds.cs" "$REPO/src/Runtime/RuntimeLines.cs" "$REPO/src/Director/ModEvents.cs" "$REPO/src/Probe/ProbeRules.cs" "$REPO/src/Probe/ProbeMoments.cs" \
     "$REPO/src/Phrases/ChinesePronunciation.cs" "$REPO/src/Phrases/ChinesePronunciation.Data.cs" \
     "$REPO/src/Compat/RpmUnicodeText.cs" "$REPO/src/Compat/RpmUnicodeFontData.cs" "$REPO/src/Compat/RpmShaderLoader.cs" \
-    "$REPO/src/Phrases/DialogueTable.cs" "$REPO/src/Runtime/RuntimeSceneTable.cs" "$REPO/src/Probe/ProbeRuntimeTable.cs" "$REPO/src/Probe/ProbeContext.cs" "$REPO/src/Audio/RadioDsp.cs" "$REPO/src/Audio/RadioNoise.cs" "$REPO/tests/RadioDspTests.cs" \
+    "$REPO/src/Phrases/DialogueTable.cs" "$REPO/src/Phrases/LoneWords.cs" "$REPO/src/Runtime/RuntimeSceneTable.cs" "$REPO/src/Probe/ProbeRuntimeTable.cs" "$REPO/src/Probe/ProbeContext.cs" "$REPO/src/Audio/RadioDsp.cs" "$REPO/src/Audio/RadioNoise.cs" "$REPO/tests/RadioDspTests.cs" \
     "$REPO/src/Director/ActionVoicelines.cs" "$REPO/src/Phrases/EnglishSpanish.cs" "$REPO/src/Director/ContractLines.cs" "$REPO/tests/ActionVoicelineTests.cs" "$REPO/tests/Tests.cs"
 mono "$OUT/DcTests.exe"
 

@@ -178,7 +178,7 @@ namespace Lonapse
 
         /// <summary>What the other eye of a doubtful kerbal has more than the narrow one. It is lowered too, or it looks like one lid
         /// got stuck.</summary>
-        public static readonly LidPose Skew = new LidPose(-0.45f, -0.1f, -0.25f);
+        public static readonly LidPose Skew = new LidPose(-0.15f, -0.05f, -0.2f);
 
         /// <summary>Degrees that a doubtful head leans to one side.</summary>
         public const float DoubtTilt = 8f;

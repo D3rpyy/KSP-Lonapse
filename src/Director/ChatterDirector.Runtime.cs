@@ -1371,6 +1371,16 @@ namespace Lonapse
         bool StartRuntimeChat(KerbalVoice a, KerbalVoice b, string ev, Dictionary<string, string[]> extra, Action after,
                               Dictionary<string, double> extraNums = null, bool textOnly = false)
         {
+            // two kerbals on the radio may say "we", also when each of them is alone in a ship
+            bool lone = DialogueTable.Lone;
+            DialogueTable.Lone = b == null && lone;
+            try { return PickRuntimeChat(a, b, ev, extra, after, extraNums, textOnly); }
+            finally { DialogueTable.Lone = lone; }
+        }
+
+        bool PickRuntimeChat(KerbalVoice a, KerbalVoice b, string ev, Dictionary<string, string[]> extra, Action after,
+                             Dictionary<string, double> extraNums, bool textOnly)
+        {
             bool solo = b == null;
             if (solo) b = a;
             if (!textOnly && (RuntimeVoice.Missing(KindFor(a)) != null || RuntimeVoice.Missing(KindFor(b)) != null)) return false;

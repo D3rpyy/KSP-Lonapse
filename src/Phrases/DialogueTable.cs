@@ -125,6 +125,7 @@ namespace Lonapse
     {
         public string Id, Spanish, English, When, Emotion = "";
         public int Prefer;
+        internal int lone = -1;         // 1 when it fits with only one kerbal there, worked out once
     }
 
     /// <summary>One line in an ordered exchange; all authored alternatives use the same condition engine.</summary>
@@ -155,16 +156,22 @@ namespace Lonapse
         {
             if (always < 0)
                 always = Alternatives.Exists(a => string.IsNullOrEmpty((a.When ?? "").Trim()) && (a.Spanish + a.English).IndexOf('{') < 0) ? 1 : 0;
-            return always == 1 || Matching(nums, names).Count > 0;
+            return always == 1 && !DialogueTable.Lone || Matching(nums, names).Count > 0;
         }
         int always = -1;
+
+        bool FitsLone(DialogueAlternative a)
+        {
+            if (a.lone < 0) a.lone = LoneWords.ForOne(Get("scene"), Get("trigger"), a.When + " " + string.Join(" ", Common)) || LoneWords.Fits(Get("role"), a.English) ? 1 : 0;
+            return a.lone == 1;
+        }
 
         public List<int> Matching(Dictionary<string, double> nums, Dictionary<string, string[]> names)
         {
             var matches = new List<int>(); int best = int.MinValue;
             for (int i = 0; i < Alternatives.Count; i++)
             {
-                var a = Alternatives[i]; bool eligible = true;
+                var a = Alternatives[i]; bool eligible = !DialogueTable.Lone || FitsLone(a);
                 var situations = new List<string>();
                 foreach (string token in DialogueTable.Tokens(a.When))
                 {
@@ -200,6 +207,8 @@ namespace Lonapse
         static readonly Dictionary<string, DialogueLine> registry = new Dictionary<string, DialogueLine>();
         public readonly List<DialogueLine> Lines = new List<DialogueLine>();
         public static DialogueLine Find(string id) { DialogueLine line; return id != null && registry.TryGetValue(id, out line) ? line : null; }
+        /// <summary>Only one kerbal is there, so no wording about "we" is chosen. The director keeps this up to date.</summary>
+        public static bool Lone;
         public static void Clear() { registry.Clear(); }
         public static string[] Tokens(string text) { return (text ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); }
         public static bool IsUnified(IList<string> rows)

@@ -205,7 +205,7 @@ static class LidTests
         i.stress = 1f;
         check(rest > 0.2f && At(i).up == 0f, "lids: resting lids go up in fear", rest.ToString("0.00"));
         i = Calm; i.glare = 1f;
-        check(At(i).up > 0.45f && At(i).low > 0.25f && At(i).low < 0.4f, "lids: the sun gives a squint without a thick lower lid", Text(At(i)));
+        check(At(i).up > 0.45f && At(i).low > 0.55f && At(i).low < 0.72f, "lids: the sun gives a squint with both lids", Text(At(i)));
 
         // reactions
         s = new LidState(2);

@@ -380,7 +380,7 @@ have a thin smooth line with very short lashes.
 | Emotion of a line | see below, for the speaker. Who hears it has an own reaction or none (`Emotions.Reaction`) |
 | Mood of the face (lines, stress, stock grin) | a smile changes little, fear pulls the outer corners down |
 | Mourning | sad, slow blinks |
-| Sun in the face on EVA, an orbital sunrise | squint |
+| Sun in the face on EVA, an orbital sunrise | squint with both lids, not behind a lowered visor |
 | Badass | normal in rest, but only half as scared |
 | Three to seven minutes without talk or stress | drowsy, any news or jolt wakes them up |
 
@@ -401,7 +401,7 @@ column. The jokes while the crew is stranded have `none`, so the worry of the mo
 | happy | open, a little lid from above | happy |
 | excited | wide open, big pupils | happy |
 | relieved | one long blink, then soft | relieved |
-| doubtful | both eyes narrow, one more than the other, the inner corners go up a bit, and the head leans to one side | nothing |
+| doubtful | both eyes narrow, one more than the other, the inner corners go up a bit, and the head leans to one side when they do not talk | nothing |
 | focused | level lids a third down, few blinks | focused |
 | bored | heavy upper lids, slow blinks | nothing |
 | worried | outer corners far down, smaller pupils, fast blinks | worried |
@@ -801,6 +801,8 @@ tuned in the game.
 - A line about the time warp needs 25 real seconds of warp, and 90 s since the one before (`WarpTalk`).
 - One kerbal aboard talks on an open radio microphone (`SoloOnAir`), also without a signal. The `_alone` rows keep the channel `intercom`,
   that only says that Mission Control has no line in them. With the radio off in the settings the cabin voice is used.
+- With one kerbal there, in a ship or outside with no crew near, no wording says "we" (`LoneWords`). It looks at the English of each
+  wording. Scenes with `crew=1`, an `_alone` trigger or a number reader for one are written for that and may say it.
 
 ### Slow frames
 

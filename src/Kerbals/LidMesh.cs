@@ -317,10 +317,19 @@ namespace Lonapse
                     float a = edge + (back - edge) * t;
                     float y = -(float)Math.Sin(a) * cx, z = (float)Math.Cos(a) * cx;
                     // the first row lies against the eyeball, or the face behind it shows through
-                    float R = r == 0 ? 1f : Radius(x, y, z, closed) + (r == 2 ? 0.01f : r == 3 ? 0.007f : 0f);
+                    float R = r == 0 ? 1f : Thin(Radius(x, y, z, closed), Math.Abs(a - edge), closed, upper) + (r == 2 ? 0.01f : r == 3 ? 0.007f : 0f);
                     Put(skin, start + r * (LidCols + 1) + c, x * R, y * R, z * R);
                 }
             }
+        }
+
+        /// <summary>The lower lid starts thin at its edge and gets its room for the pupil further down, or a squint shows a thick ledge.
+        /// Almost shut the pupil is behind that edge, so then it has all the room.</summary>
+        static float Thin(float R, float down, float closed, bool upper)
+        {
+            if (upper || R <= Ball) return R;
+            float room = Math.Max(0.3f + 0.7f * Smooth(down / (22f * Deg)), Smooth((closed - 0.72f) / 0.2f));
+            return Ball + (R - Ball) * room;
         }
 
         /// <summary>Women have a line that gets thicker to the outside, and long lashes at the outer corner that curl up.

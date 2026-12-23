@@ -81,9 +81,12 @@ static class EmotionTests
         check(Math.Abs(Mouth(Emotion.Scared, true, true).expression - 0.5f * scream.expression) < 0.001f && Mouth(Emotion.Angry, true, true).expression == Mouth(Emotion.Angry, true, false).expression,
               "emotions: a badass is less scared but just as angry", null);
 
+        LidInput small = With(Emotion.Doubtful); small.emotionW = 0.55f;
+        s = Run(new LidState(3), small, 1f);
+        check(Math.Min(s.Pose(0).up, s.Pose(1).up) > 0.3f, "emotions: a small doubt lowers both eyes too", null);
         s = Run(new LidState(3), With(Emotion.Doubtful), 1f);
         LidPose left = s.Pose(0), right = s.Pose(1);
-        check(Math.Abs(left.up - right.up) > 0.12f && Math.Min(left.up, right.up) > 0.15f && Math.Max(left.slant, right.slant) < 0f, "emotions: doubt narrows both eyes and one of them more", Text(left) + ", " + Text(right));
+        check(Math.Abs(left.up - right.up) > 0.08f && Math.Min(left.up, right.up) > 0.15f && Math.Max(left.slant, right.slant) < 0f, "emotions: doubt narrows both eyes and one of them more", Text(left) + ", " + Text(right));
         s = Run(new LidState(3), With(Emotion.Focused), 1f);
         check(Same(s.Pose(0), s.Pose(1)), "emotions: the other looks are the same for both eyes", null);
 
@@ -252,6 +255,18 @@ static class EmotionTests
         check(errors.Count == 1 && doc.Lines.Count == 1 && doc.Lines[0].Alternatives[0].Emotion == "", "emotions: a wrong name is reported and the line stays", null);
         string[] beep = { "id", "p_1", "line", "p_1", "scene", "p", "seq", "1", "speaker", "probe", "trigger", "flight.probe_chat", "prefer", "0", "english", "Beep.", "beep", "happy", "emotion", "happy" };
         errors.Clear();
+        // one kerbal alone
+        check(!LoneWords.Fits("crew", "We're spinning more than I'd like.") && LoneWords.Fits("crew", "This is getting ugly.") && LoneWords.Fits("mc", "Good angle. Hold it.")
+              && !LoneWords.Fits("mc", "Good work, you two.") && LoneWords.ForOne("x", "flight.crew_ready_alone", "") && LoneWords.ForOne("x", "", "a crew=1") && !LoneWords.ForOne("x", "", "crew>=2"),
+              "lone: no \"we\" from a kerbal without a crew", null);
+        var stress = DialogueTable.Parse(new List<string>(System.IO.File.ReadAllLines("GameData/Lonapse/Phrases/Crew/stress.tsv")), "stress.tsv", errors);
+        DialogueLine spin = stress.Lines.Find(l => l.Id == "tn_spin_01"), calm = stress.Lines.Find(l => l.Id == "tn_any_01");
+        var noNums = new Dictionary<string, double>();
+        var noNames = new Dictionary<string, string[]>();
+        DialogueTable.Lone = true;
+        bool lone = !spin.Fits(noNums, noNames) && calm.Fits(noNums, noNames);
+        DialogueTable.Lone = false;
+        check(lone && spin.Fits(noNums, noNames), "lone: the tables follow that rule, and a crew still says it", null);
         doc = DialogueTable.Parse(new List<string> { header, Row(beep) }, "emotion.tsv", errors);
         check(errors.Count == 1 && doc.Lines.Count == 1, "emotions: not for a probe row", string.Join(" | ", errors.ToArray()));
         errors.Clear();

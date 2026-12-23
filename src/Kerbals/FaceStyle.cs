@@ -97,6 +97,7 @@ namespace Lonapse
             quietIn[i] = new[] { P(.4f, 1, .1f), P(.4f, 1, .9f), P(-.15f, 0, 0) };
             talkIn[i] = new[] { P(.12f, 0, 0), P(-.05f, 0, .4f), P(-.15f, 0, 0) };
             quietOut[i] = new[] { P(.2f, 0, 0), P(-.2f, 1, 1), P(-.15f, 0, 0) };
+            talkOut[i] = new[] { P(.12f, 0, 0), P(-.05f, 0, 0), P(-.15f, 0, 0) };
 
             i = (int)Emotion.Focused;       // straight
             quietIn[i] = new[] { P(0, 0, 0), P(.02f, .5f, 1), P(-.08f, 0, 0), P(.07f, 0, 0) };
