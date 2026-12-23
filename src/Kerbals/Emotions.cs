@@ -36,7 +36,7 @@ namespace Lonapse
             Add(Emotion.Happy, "land_party welcome_home docked burn_done refuel_done sci_done land_body orbit_done rocket_space landing_rating contract_done contract_funds sunrise " +
                                "rocket_clear flag eva_feet science science_pts sci_sample sci_value");
             Add(Emotion.Excited, "liftoff orbit_reached soi_enter splashdown");
-            Add(Emotion.Bored, "engine_wait warp");
+            Add(Emotion.Bored, "warp");
             // jokes about a ship on its side or about the wait for a rescue. The mood shows how they really feel (tipped and stranded in moods.tsv)
             Add(Emotion.None, "land_tipped stranded_bridge");
             Add(Emotion.Doubtful, "land_1202 sci_again burn_over entry_skip");
@@ -45,7 +45,7 @@ namespace Lonapse
                                  "rocket_mach rocket_maxq low_climb low_fall mayday orbit_apoapsis plan_node burn_open burn_soon burn_point burn_late burn_ignition " +
                                  "land land_open land_again land_abort land_leave land_legs land_slope land_late_open land_late_now land_fast land_contact land_engine_off " +
                                  "dock dock_callout dock_open dock_abort dock_approach dock_close dock_fast dock_crooked dock_away dock_capture " +
-                                 "dock_left dock_right dock_up dock_down dock_forward dock_back undock " +
+                                 "scream_mc dock_left dock_right dock_up dock_down dock_forward dock_back undock " +
                                  "entry_open entry_shield entry_chute_now chute_drogue chute_semi refuel_open tanks_move eva_check eva_out eva_slow eva_pack eva_ladder");
         }
 
@@ -63,8 +63,12 @@ namespace Lonapse
             int named = string.IsNullOrEmpty(e.Emotion) ? -1 : Array.IndexOf(Names, e.Emotion);
             // the ground comes closer, and they are busy with it
             if (named < 0 && e.Band == "tense" && (e.Cue ?? e.Event) == "chatter" && (e.Cause == "ground" || e.Phase == "descent" && e.Cause == "any")) return Emotion.Focused;
+            if (named < 0 && e.Band == "tense" && (e.Cue ?? e.Event) == "chatter" && Calm(e)) return Emotion.Focused;
             return named >= 0 ? (Emotion)named : Auto(e.Cue ?? e.Event, e.Band, e.SubtitleText);
         }
+
+        /// <summary>Who keeps calm in tense talk. Mission Control gives advice, and those kerbals say that they can handle it.</summary>
+        static bool Calm(PhraseEntry e) { return e.Role == "mc" || e.Persona == "badass" || e.Persona == "brave" || e.Persona == "veteran"; }
 
         /// <summary>The emotion of a line that names none. trigger is the event, with or without "flight.".</summary>
         public static Emotion Auto(string trigger, string band, string english)

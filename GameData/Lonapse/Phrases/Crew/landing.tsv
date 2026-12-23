@@ -32,8 +32,8 @@ solo_splashdown_14	solo_splashdown_14	solo_splashdown_14	1	kerbal_a	flight.splas
 solo_splashdown_15	solo_splashdown_15	solo_splashdown_15	1	kerbal_a	flight.splashdown	radio				0	Esto flota. Era una duda importante.	It floats. That was an important question.	none	chatter	both	any	any	any	any	any	any							
 solo_splashdown_16	solo_splashdown_16	solo_splashdown_16	1	kerbal_a	flight.splashdown	radio				0	Agua debajo. Cielo arriba. Todo en orden.	Water below. Sky above. Good enough.	none	chatter	both	any	any	any	any	any	any							
 bl_pair_window_check_1	bl_pair_window_check_1	bl_pair_window_check	1	kerbal_a	flight.chatter	intercom				0	La ventana vuelve a brillar.	The window's glowing again.	tense	chatter	both	blackout	plasma	any	any	any	any							
-bl_pair_window_check_2	bl_pair_window_check_2	bl_pair_window_check	2	kerbal_b	flight.chatter	intercom				0	Yo miro los instrumentos. Tú mira el rumbo.	I'll watch the instruments. You watch our course.	tense	chatter	both	blackout	plasma	any	any	any	any							
-bl_pair_window_check_3	bl_pair_window_check_3	bl_pair_window_check	3	kerbal_a	flight.chatter	intercom				0	Trato hecho. Y ninguno mira hacia abajo.	Deal. And neither of us looks down.	tense	chatter	both	blackout	plasma	any	any	any	any							
+bl_pair_window_check_2	bl_pair_window_check_2	bl_pair_window_check	2	kerbal_b	flight.chatter	intercom				0	Yo miro los instrumentos. Tú mira el rumbo.	I'll watch the instruments. You watch our course.	tense	chatter	both	blackout	plasma	any	any	any	any							focused
+bl_pair_window_check_3	bl_pair_window_check_3	bl_pair_window_check	3	kerbal_a	flight.chatter	intercom				0	Trato hecho. Y ninguno mira hacia abajo.	Deal. And neither of us looks down.	tense	chatter	both	blackout	plasma	any	any	any	any							focused
 bl_pair_silent_count_1	bl_pair_silent_count_1	bl_pair_silent_count	1	kerbal_a	flight.chatter	intercom				0	Contaré hasta que vuelva la señal.	I'll count until the signal comes back.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_pair_silent_count_2	bl_pair_silent_count_2	bl_pair_silent_count	2	kerbal_b	flight.chatter	intercom				0	Hazlo en voz baja.	Do it quietly.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_pair_silent_count_3	bl_pair_silent_count_3	bl_pair_silent_count	3	kerbal_a	flight.chatter	intercom				0	Uno. Dos. Tres. ¿Así?	One. Two. Three. Like this?	calm	chatter	both	blackout	any	any	any	any	any							
@@ -116,7 +116,7 @@ bl_confess_2	bl_confess_2	bl_confess	2	kerbal_b	flight.chatter	intercom				0	Val
 bl_confess_3	bl_confess_3	bl_confess	3	kerbal_a	flight.chatter	intercom				0	Lo sabía.	I knew it.	calm	chatter	both	blackout	any	any	any	any	any							doubtful
 bl_pink_window_1	bl_pink_window_1	bl_pink_window	1	kerbal_a	flight.chatter	intercom				0	La ventana se ha puesto rosa.	The window turned pink.	tense	chatter	both	blackout	plasma	any	any	any	any							
 bl_pink_window_1__v02	bl_pink_window_1	bl_pink_window	1	kerbal_a	flight.chatter	intercom				0	{other}, ¿por qué está rosa la ventana?	{other}, why is the window pink?	tense	chatter	both	blackout	plasma	any	any	any	any							
-bl_pink_window_2	bl_pink_window_2	bl_pink_window	2	kerbal_b	flight.chatter	intercom				0	Es plasma. Es normal.	It's plasma. It's normal.	tense	chatter	both	blackout	plasma	any	any	any	any							
+bl_pink_window_2	bl_pink_window_2	bl_pink_window	2	kerbal_b	flight.chatter	intercom				0	Es plasma. Es normal.	It's plasma. It's normal.	tense	chatter	both	blackout	plasma	any	any	any	any							focused
 bl_pink_window_3	bl_pink_window_3	bl_pink_window	3	kerbal_a	flight.chatter	intercom				0	Es precioso y me da miedo.	It's beautiful and it scares me.	tense	chatter	both	blackout	plasma	any	any	any	any							
 bl_shield_sale_1	bl_shield_sale_1	bl_shield_sale	1	kerbal_a	flight.chatter	intercom				0	¿Confías en el escudo térmico?	Do you trust the heat shield?	calm	chatter	both	blackout	any	any	any	heatshield	any							
 bl_shield_sale_1__v02	bl_shield_sale_1	bl_shield_sale	1	kerbal_a	flight.chatter	intercom				0	¿Confías en el escudo térmico, {other}?	Do you trust the heat shield, {other}?	calm	chatter	both	blackout	any	any	any	heatshield	any							
@@ -142,13 +142,13 @@ bl_manual_1	bl_manual_1	bl_manual	1	kerbal_a	flight.chatter	intercom				0	Ya que
 bl_manual_1__v02	bl_manual_1	bl_manual	1	kerbal_a	flight.chatter	intercom				0	{other}, ya que Control no nos oye...	{other}, since Control can't hear us...	calm	chatter	both	blackout	any	any	any	any	any							
 bl_manual_2	bl_manual_2	bl_manual	2	kerbal_b	flight.chatter	intercom				0	¿Sí?	Yes?	calm	chatter	both	blackout	any	any	any	any	any							
 bl_manual_3	bl_manual_3	bl_manual	3	kerbal_a	flight.chatter	intercom				0	Nunca leí el manual.	I never read the manual.	calm	chatter	both	blackout	any	any	any	any	any							
-bl_manual_4	bl_manual_4	bl_manual	4	kerbal_b	flight.chatter	intercom				0	Nadie lo leyó.	Nobody did.	calm	chatter	both	blackout	any	any	any	any	any							worried
+bl_manual_4	bl_manual_4	bl_manual	4	kerbal_b	flight.chatter	intercom				0	Nadie lo leyó.	Nobody did.	calm	chatter	both	blackout	any	any	any	any	any							doubtful
 bl_washer_1	bl_washer_1	bl_washer	1	kerbal_a	flight.chatter	intercom				0	Esto vibra como una lavadora.	This shakes like a washing machine.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_washer_2	bl_washer_2	bl_washer	2	kerbal_b	flight.chatter	intercom				0	Una lavadora muy cara.	A very expensive washing machine.	calm	chatter	both	blackout	any	any	any	any	any							worried
 bl_wave_1	bl_wave_1	bl_wave	1	kerbal_a	flight.chatter	intercom				0	Saluda al plasma.	Wave at the plasma.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_wave_1__v02	bl_wave_1	bl_wave	1	kerbal_a	flight.chatter	intercom				0	{other}, saluda al plasma.	{other}, say hi to the plasma.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_wave_2	bl_wave_2	bl_wave	2	kerbal_b	flight.chatter	intercom				0	Hola, plasma.	Hello, plasma.	calm	chatter	both	blackout	any	any	any	any	any							
-bl_wave_3	bl_wave_3	bl_wave	3	kerbal_a	flight.chatter	intercom				0	No te devuelve el saludo.	It's not waving back.	calm	chatter	both	blackout	any	any	any	any	any							sad
+bl_wave_3	bl_wave_3	bl_wave	3	kerbal_a	flight.chatter	intercom				0	No te devuelve el saludo.	It's not waving back.	calm	chatter	both	blackout	any	any	any	any	any							doubtful
 bl_song_1	bl_song_1	bl_song	1	kerbal_a	flight.chatter	intercom				0	Canta algo para calmarnos.	Sing something to calm us down.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_song_1__v02	bl_song_1	bl_song	1	kerbal_a	flight.chatter	intercom				0	{other}, canta. Tranquilízanos.	{other}, sing. Calm us down.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_song_2	bl_song_2	bl_song	2	kerbal_b	flight.chatter	intercom				0	La la la, no nos vamos a derretir...	La la la, we're not going to melt...	calm	chatter	both	blackout	any	any	any	any	any							
@@ -165,17 +165,17 @@ bl_intercom_check_1	bl_intercom_check_1	bl_intercom_check	1	kerbal_a	flight.chat
 bl_intercom_check_2	bl_intercom_check_2	bl_intercom_check	2	kerbal_b	flight.chatter	intercom				0	Bien. No quiero pensar en voz alta a solas.	Good. I don't want to think out loud alone.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_intercom_check_3	bl_intercom_check_3	bl_intercom_check	3	kerbal_a	flight.chatter	intercom				0	Ya es tarde para eso.	Too late for that.	calm	chatter	both	blackout	any	any	any	any	any							happy
 bl_glow_spread_1	bl_glow_spread_1	bl_glow_spread	1	kerbal_a	flight.chatter	intercom				0	El resplandor cubre toda la ventana.	The glow covers the whole window.	tense	chatter	both	blackout	plasma	any	any	any	any							
-bl_glow_spread_2	bl_glow_spread_2	bl_glow_spread	2	kerbal_b	flight.chatter	intercom				0	Mantén el morro estable.	Keep the nose steady.	tense	chatter	both	blackout	plasma	any	any	any	any							
-bl_glow_spread_3	bl_glow_spread_3	bl_glow_spread	3	kerbal_a	flight.chatter	intercom				0	Eso hago. La ventana no ayuda.	I am. The window isn't helping.	tense	chatter	both	blackout	plasma	any	any	any	any							
+bl_glow_spread_2	bl_glow_spread_2	bl_glow_spread	2	kerbal_b	flight.chatter	intercom				0	Mantén el morro estable.	Keep the nose steady.	tense	chatter	both	blackout	plasma	any	any	any	any							focused
+bl_glow_spread_3	bl_glow_spread_3	bl_glow_spread	3	kerbal_a	flight.chatter	intercom				0	Eso hago. La ventana no ayuda.	I am. The window isn't helping.	tense	chatter	both	blackout	plasma	any	any	any	any							focused
 bl_missing_stars_1	bl_missing_stars_1	bl_missing_stars	1	kerbal_a	flight.chatter	intercom				0	Ya no veo las estrellas.	I can't see the stars anymore.	calm	chatter	both	blackout	plasma	any	any	any	any							
 bl_missing_stars_2	bl_missing_stars_2	bl_missing_stars	2	kerbal_b	flight.chatter	intercom				0	El plasma las tapa.	The plasma's hiding them.	calm	chatter	both	blackout	plasma	any	any	any	any							
 bl_missing_stars_3	bl_missing_stars_3	bl_missing_stars	3	kerbal_a	flight.chatter	intercom				0	Dile que se aparte.	Tell it to move.	calm	chatter	both	blackout	plasma	any	any	any	any							focused
 bl_other_noise_1	bl_other_noise_1	bl_other_noise	1	kerbal_a	flight.chatter	intercom				0	¿Oyes ese ruido?	Do you hear that noise?	calm	chatter	both	blackout	any	any	any	any	any							
 bl_other_noise_2	bl_other_noise_2	bl_other_noise	2	kerbal_b	flight.chatter	intercom				0	Es el aire pasando por fuera.	That's the air rushing past.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_other_noise_3	bl_other_noise_3	bl_other_noise	3	kerbal_a	flight.chatter	intercom				0	Preguntaba por el otro ruido.	I meant the other noise.	calm	chatter	both	blackout	any	any	any	any	any							worried
-bl_window_hand_1	bl_window_hand_1	bl_window_hand	1	kerbal_a	flight.chatter	intercom				0	No toques la ventana.	Don't touch the window.	tense	chatter	both	blackout	heat	any	any	any	any							
+bl_window_hand_1	bl_window_hand_1	bl_window_hand	1	kerbal_a	flight.chatter	intercom				0	No toques la ventana.	Don't touch the window.	tense	chatter	both	blackout	heat	any	any	any	any							focused
 bl_window_hand_2	bl_window_hand_2	bl_window_hand	2	kerbal_b	flight.chatter	intercom				0	No pensaba hacerlo.	I wasn't going to.	tense	chatter	both	blackout	heat	any	any	any	any							
-bl_window_hand_3	bl_window_hand_3	bl_window_hand	3	kerbal_a	flight.chatter	intercom				0	Pues aleja la mano.	Then move your hand away.	tense	chatter	both	blackout	heat	any	any	any	any							
+bl_window_hand_3	bl_window_hand_3	bl_window_hand	3	kerbal_a	flight.chatter	intercom				0	Pues aleja la mano.	Then move your hand away.	tense	chatter	both	blackout	heat	any	any	any	any							focused
 bl_checklist_wait_1	bl_checklist_wait_1	bl_checklist_wait	1	kerbal_a	flight.chatter	intercom				0	Repasemos la lista mientras vuelve la señal.	Let's run through the checklist while the signal comes back.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_checklist_wait_2	bl_checklist_wait_2	bl_checklist_wait	2	kerbal_b	flight.chatter	intercom				0	Cinturones puestos. Tripulación despierta.	Belts fastened. Crew awake.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_checklist_wait_3	bl_checklist_wait_3	bl_checklist_wait	3	kerbal_a	flight.chatter	intercom				0	Define despierta.	Define awake.	calm	chatter	both	blackout	any	any	any	any	any							doubtful
@@ -222,7 +222,7 @@ re_ten_s3_2	re_ten_s3_2	re_ten_s3	2	mission_control	flight.chatter	radio				0	Re
 re_ten_s4_1	re_ten_s4_1	re_ten_s4	1	kerbal_a	flight.chatter	radio				0	Estamos girando.	We're spinning.	tense	chatter	both	reentry	spin	any	any	any	any							
 re_ten_s4_2	re_ten_s4_2	re_ten_s4	2	mission_control	flight.chatter	radio				0	Recibido. Estabilizad con los mandos.	Copy. Stabilize with the controls.	tense	chatter	m	reentry	spin	any	any	any	any							
 re_ten_s5_1	re_ten_s5_1	re_ten_s5	1	mission_control	flight.chatter	radio				0	Temperatura del escudo alta.	Shield temperature high.	tense	chatter	m	reentry	heat	any	any	heatshield	any							
-re_ten_s5_2	re_ten_s5_2	re_ten_s5	2	kerbal_a	flight.chatter	radio				0	La vemos. Seguimos el perfil.	We see it. Staying on profile.	tense	chatter	both	reentry	heat	any	any	heatshield	any							
+re_ten_s5_2	re_ten_s5_2	re_ten_s5	2	kerbal_a	flight.chatter	radio				0	La vemos. Seguimos el perfil.	We see it. Staying on profile.	tense	chatter	both	reentry	heat	any	any	heatshield	any							focused
 re_ten_01	re_ten_01	re_ten_01	1	kerbal_a	flight.chatter	radio				0	La temperatura no para de subir.	The temperature keeps rising.	tense	chatter	both	reentry	heat	any	any	any	any							
 re_ten_02	re_ten_02	re_ten_02	1	kerbal_a	flight.chatter	radio				0	La aceleración aplasta.	The g-load is crushing.	tense	chatter	both	reentry	gforce	any	any	any	any							
 re_ten_04	re_ten_04	re_ten_04	1	mission_control	flight.chatter	radio				0	Señal entrecortada por el plasma.	Signal breaking up in the plasma.	tense	chatter	m	reentry	plasma	any	any	any	any							

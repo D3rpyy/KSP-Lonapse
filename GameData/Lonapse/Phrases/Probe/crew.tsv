@@ -33,7 +33,7 @@ pc_013_1__v02	pc_013_1	pc_013	1	kerbal_a	flight.probe_crew	intercom				0	¿Tú q
 pc_013_2	pc_013_2	pc_013	2	probe	flight.probe_crew	intercom				0		[beeps cheerfully]	calm	chatter	both	idle	any	any	any	any	any	happy						
 pc_013_3	pc_013_3	pc_013	3	kerbal_a	flight.probe_crew	intercom				0	Claro, tú no la tienes que comer.	Sure, you don't have to eat it.	calm	chatter	both	idle	any	any	any	any	any							doubtful
 pc_014_1	pc_014_1	pc_014	1	probe	flight.probe_crew	intercom				0		[beeps at the snacks]	calm	chatter	both	idle	any	any	any	any	any	curious						
-pc_014_2	pc_014_2	pc_014	2	kerbal_a	flight.probe_crew	intercom				0	No. Esto es mío. Tú comes electricidad.	No. This is mine. You eat electricity.	calm	chatter	both	idle	any	any	any	any	any							angry
+pc_014_2	pc_014_2	pc_014	2	kerbal_a	flight.probe_crew	intercom				0	No. Esto es mío. Tú comes electricidad.	No. This is mine. You eat electricity.	calm	chatter	both	idle	any	any	any	any	any							happy
 pc_015_1	pc_015_1	pc_015	1	kerbal_a	flight.probe_crew	intercom				0	Buenos días, compañero.	Good morning, buddy.	calm	chatter	both	idle	any	any	any	any	any							
 pc_015_2	pc_015_2	pc_015	2	probe	flight.probe_crew	intercom				0		[beeps a yawn]	calm	chatter	both	idle	any	any	any	any	any	sleepy						
 pc_015_3	pc_015_3	pc_015	3	kerbal_a	flight.probe_crew	intercom				0	Igual que yo.	Same here.	calm	chatter	both	idle	any	any	any	any	any							bored
@@ -44,7 +44,7 @@ pc_017_1	pc_017_1	pc_017	1	kerbal_a	flight.probe_crew	intercom				0	¿Me ayudas 
 pc_017_2	pc_017_2	pc_017	2	probe	flight.probe_crew	intercom				0		[beeps very helpfully]	calm	chatter	both	idle	any	any	any	any	any	proud						
 pc_017_3	pc_017_3	pc_017	3	kerbal_a	flight.probe_crew	intercom				0	Gracias. No he entendido nada, pero gracias.	Thanks. I understood nothing, but thanks.	calm	chatter	both	idle	any	any	any	any	any							doubtful
 pc_018_1	pc_018_1	pc_018	1	probe	flight.probe_crew	intercom				0		[beeps at the crew]	calm	chatter	both	idle	any	any	any	any	any	offended						
-pc_018_2	pc_018_2	pc_018	2	kerbal_a	flight.probe_crew	intercom				0	¡Fue sin querer! Solo toqué un cable.	It was an accident! I only touched a cable.	calm	chatter	both	idle	any	any	any	any	any							
+pc_018_2	pc_018_2	pc_018	2	kerbal_a	flight.probe_crew	intercom				0	¡Fue sin querer! Solo toqué un cable.	It was an accident! I only touched a cable.	calm	chatter	both	idle	any	any	any	any	any							doubtful
 pc_019_1	pc_019_1	pc_019	1	kerbal_a	flight.probe_crew	intercom				0	A veces creo que eres el más listo de aquí.	Sometimes I think you're the smartest one here.	calm	chatter	both	idle	any	any	any	any	any							
 pc_019_2	pc_019_2	pc_019	2	probe	flight.probe_crew	intercom				0		[beeps smugly]	calm	chatter	both	idle	any	any	any	any	any	proud						
 pc_019_3	pc_019_3	pc_019	3	kerbal_a	flight.probe_crew	intercom				0	No hacía falta estar de acuerdo.	You didn't have to agree.	calm	chatter	both	idle	any	any	any	any	any							doubtful
@@ -62,7 +62,7 @@ pc_024_1	pc_024_1	pc_024	1	probe	flight.probe_crew	intercom				0		[beeps a warni
 pc_024_2	pc_024_2	pc_024	2	kerbal_a	flight.probe_crew	intercom				0	Lo sé, lo sé. Lo estoy mirando.	I know, I know. I'm looking at it.	calm	chatter	both	idle	any	any	any	any	any							focused
 pc_025_1	pc_025_1	pc_025	1	kerbal_a	flight.probe_crew	intercom				0	Eres un buen compañero de viaje. Callado, pero bueno.	You're a good travel buddy. Quiet, but good.	calm	chatter	both	idle	any	any	any	any	any							
 pc_025_2	pc_025_2	pc_025	2	probe	flight.probe_crew	intercom				0		[beeps loudly]	calm	chatter	both	idle	any	any	any	any	any	offended						
-pc_025_3	pc_025_3	pc_025	3	kerbal_a	flight.probe_crew	intercom				0	Bueno. No tan callado.	Well. Not that quiet.	calm	chatter	both	idle	any	any	any	any	any							worried
+pc_025_3	pc_025_3	pc_025	3	kerbal_a	flight.probe_crew	intercom				0	Bueno. No tan callado.	Well. Not that quiet.	calm	chatter	both	idle	any	any	any	any	any							doubtful
 pc_026_1	pc_026_1	pc_026	1	probe	flight.probe_crew	intercom				0		[beeps at the planet]	calm	chatter	both	orbit	any	any	any	any	any	curious						
 pc_026_2	pc_026_2	pc_026	2	kerbal_a	flight.probe_crew	intercom				0	Sí, es enorme. Y damos vueltas a su alrededor.	Yes, it's huge. And we go round and round it.	calm	chatter	both	orbit	any	any	any	any	any							happy
 pc_026_2__v02	pc_026_2	pc_026	2	kerbal_a	flight.probe_crew	intercom				0	Sí, {here} es enorme. Y damos vueltas y vueltas.	Yes, {here} is huge. Round and round we go.	calm	chatter	both	orbit	any	any	any	any	any							happy
@@ -104,7 +104,7 @@ pc_041_2	pc_041_2	pc_041	2	kerbal_a	flight.probe_crew	intercom				0	No te entien
 pc_042_1	pc_042_1	pc_042	1	kerbal_a	flight.probe_crew	intercom				0	¿Tú también eres un kerbal?	Are you a kerbal too?	calm	chatter	both	idle	any	any	dim	any	any							
 pc_042_2	pc_042_2	pc_042	2	probe	flight.probe_crew	intercom				0		[beeps very firmly]	calm	chatter	both	idle	any	any	dim	any	any	offended						
 pc_043_1	pc_043_1	pc_043	1	probe	flight.probe_crew	intercom				0		[beeps nervously]	calm	chatter	both	idle	any	any	nervous	any	any	scared						
-pc_043_2	pc_043_2	pc_043	2	kerbal_a	flight.probe_crew	intercom				0	¿Por qué estás nervioso? ¡Ahora yo estoy nervioso!	Why are you nervous? Now I'm nervous!	calm	chatter	both	idle	any	any	nervous	any	any							
+pc_043_2	pc_043_2	pc_043	2	kerbal_a	flight.probe_crew	intercom				0	¿Por qué estás nervioso? ¡Ahora yo estoy nervioso!	Why are you nervous? Now I'm nervous!	calm	chatter	both	idle	any	any	nervous	any	any							worried
 pc_044_1	pc_044_1	pc_044	1	probe	flight.probe_crew	intercom				0		[beeps a warning]	calm	chatter	both	idle	any	any	badass	any	any	scared						
 pc_044_2	pc_044_2	pc_044	2	kerbal_a	flight.probe_crew	intercom				0	Tranquilo, pequeño. Lo tengo todo controlado.	Relax, little one. I've got it all under control.	calm	chatter	both	idle	any	any	badass	any	any							happy
 pc_045_1	pc_045_1	pc_045	1	probe	flight.probe_crew	intercom				0		[beeps with a report]	calm	chatter	both	idle	any	any	veteran	any	any	proud						
@@ -208,7 +208,7 @@ pc_084_1	pc_084_1	pc_084	1	kerbal_a	flight.probe_crew	intercom				0	Si algo va m
 pc_084_2	pc_084_2	pc_084	2	probe	flight.probe_crew	intercom				0		[beeps reassuringly]	calm	chatter	both	idle	any	any	nervous	any	any	happy						
 pc_084_3	pc_084_3	pc_084	3	kerbal_a	flight.probe_crew	intercom				0	Gracias. Te creo. Casi.	Thanks. I believe you. Almost.	calm	chatter	both	idle	any	any	nervous	any	any							doubtful
 pc_085_1	pc_085_1	pc_085	1	probe	flight.probe_crew	intercom				0		[beeps quietly]	calm	chatter	both	idle	any	any	nervous	any	any	curious						
-pc_085_2	pc_085_2	pc_085	2	kerbal_a	flight.probe_crew	intercom				0	¡Ah! ¡No me asustes así!	Ah! Don't scare me like that!	calm	chatter	both	idle	any	any	nervous	any	any							
+pc_085_2	pc_085_2	pc_085	2	kerbal_a	flight.probe_crew	intercom				0	¡Ah! ¡No me asustes así!	Ah! Don't scare me like that!	calm	chatter	both	idle	any	any	nervous	any	any							worried
 pc_086_1	pc_086_1	pc_086	1	probe	flight.probe_crew	intercom				0		[beeps nervously]	calm	chatter	both	idle	any	any	badass	any	any	scared						
 pc_086_2	pc_086_2	pc_086	2	kerbal_a	flight.probe_crew	intercom				0	Tranquilo, pequeño. He pasado por cosas peores.	Easy, little one. I've been through worse.	calm	chatter	both	idle	any	any	badass	any	any							happy
 pc_087_1	pc_087_1	pc_087	1	kerbal_a	flight.probe_crew	intercom				0	Tú y yo contra el universo, compañero.	You and me against the universe, buddy.	calm	chatter	both	idle	any	any	badass	any	any							
@@ -254,7 +254,7 @@ tu_pc_04_1	tu_pc_04_1	tu_pc_04	1	kerbal_a	flight.probe_crew	intercom				0	¿Pued
 tu_pc_04_2	tu_pc_04_2	tu_pc_04	2	probe	flight.probe_crew	intercom				0		[beeps a firm no]	calm	chatter	both	idle	any	tourist	any	any	any	offended						
 tu_pc_05_1	tu_pc_05_1	tu_pc_05	1	kerbal_a	flight.probe_crew	intercom				0	Oye, ¿tú comes?	Hey, do you eat?	calm	chatter	both	idle	any	tourist	any	any	any							
 tu_pc_05_2	tu_pc_05_2	tu_pc_05	2	probe	flight.probe_crew	intercom				0		[beeps in confusion]	calm	chatter	both	idle	any	tourist	any	any	any	curious						
-tu_pc_05_3	tu_pc_05_3	tu_pc_05	3	kerbal_a	flight.probe_crew	intercom				0	Yo tampoco he comido. Somos iguales.	I haven't eaten either. We're the same.	calm	chatter	both	idle	any	tourist	any	any	any							sad
+tu_pc_05_3	tu_pc_05_3	tu_pc_05	3	kerbal_a	flight.probe_crew	intercom				0	Yo tampoco he comido. Somos iguales.	I haven't eaten either. We're the same.	calm	chatter	both	idle	any	tourist	any	any	any							happy
 tu_pc_06_1	tu_pc_06_1	tu_pc_06	1	probe	flight.probe_crew	intercom				0		[beeps nervously]	calm	chatter	both	idle	any	tourist	any	any	any	scared						
 tu_pc_06_2	tu_pc_06_2	tu_pc_06	2	kerbal_a	flight.probe_crew	intercom				0	Calma. Yo tampoco sé lo que hago.	Easy. I don't know what I'm doing either.	calm	chatter	both	idle	any	tourist	any	any	any							worried
 tu_pc_07_1	tu_pc_07_1	tu_pc_07	1	kerbal_a	flight.probe_crew	intercom				0	Voy a contar a todos que me llevó un robot.	I'm telling everyone a robot flew me here.	calm	chatter	both	idle	any	tourist	any	any	any							
@@ -284,7 +284,7 @@ tu_pstg_04_3	tu_pstg_04_3	tu_pstg_04	3	kerbal_a	flight.probe_crew	intercom				0	
 tu_pstg_05_1	tu_pstg_05_1	tu_pstg_05	1	kerbal_a	flight.probe_crew	intercom				0	¡He pulsado yo eso! Creo.	I pressed that! I think.	calm	chatter	both	any	any	tourist	any	staging	any							
 tu_pstg_05_2	tu_pstg_05_2	tu_pstg_05	2	probe	flight.probe_crew	intercom				0		[beeps very firmly]	calm	chatter	both	any	any	tourist	any	staging	any	offended						
 tu_pstg_05_3	tu_pstg_05_3	tu_pstg_05	3	kerbal_a	flight.probe_crew	intercom				0	Vale, vale. Has sido tú.	Okay, okay. It was you.	calm	chatter	both	any	any	tourist	any	staging	any							bored
-tu_pstg_06_1	tu_pstg_06_1	tu_pstg_06	1	kerbal_a	flight.probe_crew	intercom				0	¡Algo se ha soltado! ¡Etapa, supongo!	Something came off! Stage, I guess!	calm	chatter	both	any	any	tourist	any	staging	any							
+tu_pstg_06_1	tu_pstg_06_1	tu_pstg_06	1	kerbal_a	flight.probe_crew	intercom				0	¡Algo se ha soltado! ¡Etapa, supongo!	Something came off! Stage, I guess!	calm	chatter	both	any	any	tourist	any	staging	any							doubtful
 tu_pstg_06_2	tu_pstg_06_2	tu_pstg_06	2	probe	flight.probe_crew	intercom				0		[beeps very patiently]	calm	chatter	both	any	any	tourist	any	staging	any	bored						
 tu_pstg_07_1	tu_pstg_07_1	tu_pstg_07	1	kerbal_a	flight.probe_crew	intercom				0	¡Etapa! ¿Lo he hecho bien?	Stage! Did I do it right?	calm	chatter	both	any	any	tourist	any	staging	any							
 tu_pstg_07_2	tu_pstg_07_2	tu_pstg_07	2	probe	flight.probe_crew	intercom				0		[beeps a patient yes]	calm	chatter	both	any	any	tourist	any	staging	any	happy						

@@ -28,7 +28,7 @@ sub_tap	sub_tap	sub_tap	1	mission_control	report	radio			suborbital t_ap_min>=2	
 sub_tap__v02	sub_tap	sub_tap	1	mission_control	report	radio			suborbital t_ap_min>=2	0	Apoapsis en {t_ap_min} minutos. Disfrutad de la ingravidez.	Apoapsis in {t_ap_min} minutes. Enjoy the zero g.	calm	chatter	both	any	any	any	any	any	any							
 sub_tap__v03	sub_tap	sub_tap	1	mission_control	report	radio			suborbital t_ap_min>=2	0	Faltan {t_ap_min} minutos para el punto más alto.	{t_ap_min} minutes to the highest point.	calm	chatter	both	any	any	any	any	any	any							
 re_flight	re_flight	re_flight	1	kerbal_a	reply	radio		flight sub*		0	Recibido. Seguimos subiendo, creo.	Copy. Still going up, I think.	calm	chatter	both	any	any	any	any	any	any							doubtful
-re_flight__v02	re_flight	re_flight	1	kerbal_a	reply	radio		flight sub*		0	Vale. Avisad si nos caemos.	Okay. Let us know if we're falling.	calm	chatter	both	any	any	any	any	any	any							worried
+re_flight__v02	re_flight	re_flight	1	kerbal_a	reply	radio		flight sub*		0	Vale. Avisad si nos caemos.	Okay. Let us know if we're falling.	calm	chatter	both	any	any	any	any	any	any							doubtful
 landed	landed	landed	1	mission_control	report	radio			landed wreck=0	0	Os tenemos en la superficie de {body}. Buen sitio.	We have you on the surface of {body}. Nice spot.	calm	chatter	both	any	any	any	any	any	any							
 landed__v02	landed	landed	1	mission_control	report	radio			landed wreck=0	0	Contacto con {body} confirmado. Bienvenidos.	Contact with {body} confirmed. Welcome.	calm	chatter	both	any	any	any	any	any	any							
 landed__v03	landed	landed	1	mission_control	report	radio			landed wreck=0	0	Estáis en {body}. Recordad dónde habéis aparcado.	You're on {body}. Remember where you parked.	calm	chatter	both	any	any	any	any	any	any							
@@ -164,7 +164,7 @@ fuel_empty__v02	fuel_empty	fuel_empty	1	mission_control	report	radio			fuel<5	0	
 re_fuel_empty	re_fuel_empty	re_fuel_empty	1	kerbal_a	reply	radio		fuel_empty		0	¿Alguien tiene una cuerda larga?	Anyone have a long rope?	calm	chatter	both	any	any	any	any	any	any							
 re_fuel_empty__v02	re_fuel_empty	re_fuel_empty	1	kerbal_a	reply	radio		fuel_empty		0	Vale. Plan B. ¿Cuál era el plan B?	Okay. Plan B. What was plan B?	calm	chatter	both	any	any	any	any	any	any							
 mono_ok	mono_ok	mono_ok	1	mission_control	report	radio			mono>=90 has_rcs=1	0	Monopropelente al {mono} por ciento. Podéis jugar con los propulsores.	Monoprop at {mono} percent. You can play with the RCS.	calm	chatter	both	any	any	any	any	any	any							
-re_mono_ok	re_mono_ok	re_mono_ok	1	kerbal_a	reply	radio		mono_ok		0	No lo digas dos veces.	Don't say it twice.	calm	chatter	both	any	any	any	any	any	any							worried
+re_mono_ok	re_mono_ok	re_mono_ok	1	kerbal_a	reply	radio		mono_ok		0	No lo digas dos veces.	Don't say it twice.	calm	chatter	both	any	any	any	any	any	any							doubtful
 re_mono_ok__v02	re_mono_ok	re_mono_ok	1	kerbal_a	reply	radio		mono_ok		0	Genial. Voy a hacer piruetas.	Great. Time for some spins.	calm	chatter	both	any	any	any	any	any	any							excited
 ec_mid	ec_mid	ec_mid	1	mission_control	report	radio			ec>=30 ec<90	0	Batería al {ec} por ciento. Ni bien ni mal.	Battery at {ec} percent. Not good, not bad.	calm	chatter	both	any	any	any	any	any	any							
 ec_mid_solar	ec_mid_solar	ec_mid_solar	1	mission_control	report	radio			ec>=30 ec<90 has_solar=1	0	Energía al {ec} por ciento. Vigilad los paneles.	Power at {ec} percent. Keep an eye on the panels.	calm	chatter	both	any	any	any	any	any	any							

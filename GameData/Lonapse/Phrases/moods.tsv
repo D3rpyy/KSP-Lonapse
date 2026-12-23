@@ -79,7 +79,7 @@ crash		worried	0.85	180
 crash	badass	angry	0.9	180	
 crew_lost		sad	1	420	
 power_low		worried	0.6	900	power_ok
-power_low	badass	angry	0.5	120	power_ok
+power_low	badass	focused	0.5	120	power_ok
 power_ok		relieved	0.6	45	
 signal_lost		worried	0.45	240	signal_back
 signal_lost	badass	bored	0.4	120	signal_back

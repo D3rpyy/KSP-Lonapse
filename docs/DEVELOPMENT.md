@@ -384,6 +384,10 @@ to play, also one from Mission Control, but only for a shock or bad news. The sa
 end of a table names it per wording. Empty means automatic, and `Emotions.Auto` has the rules. `VoiceChannel.SetLine` works it out
 once when the line starts, so a line made during the flight has one too.
 
+Tense talk looks worried, with three exceptions that look focused. The ground comes closer, Mission Control speaks (the crew reacts to
+what it hears), or the line belongs to a badass, brave or veteran kerbal. A plain answer like "Copy, saving every drop." has `focused` in the
+column. The jokes while the crew is stranded have `none`, so the worry of the mood stays visible.
+
 | Emotion | Eyes | Listeners |
 | --- | --- | --- |
 | happy | open, a little lid from above | happy |

@@ -29,7 +29,7 @@ warp_ec	warp_ec	warp_ec	1	mission_control	warp	radio			ec<30	0	La batería está
 warp_ec__v02	warp_ec	warp_ec	1	mission_control	warp	radio			ec<30	0	Batería al {ec} por ciento. Una espera larga se la puede comer.	Battery at {ec} percent. A long wait could eat it.	calm	chatter	both	any	any	any	any	any	any							
 re_warp	re_warp	re_warp	1	kerbal_a	reply	radio		warp*		0	Despertadnos cuando lleguemos.	Wake us when we get there.	calm	chatter	both	any	any	any	any	any	any							bored
 re_warp__v02	re_warp	re_warp	1	kerbal_a	reply	radio		warp*		0	Las estrellas se ven raras desde aquí.	The stars look weird from here.	calm	chatter	both	any	any	any	any	any	any							doubtful
-re_warp__v03	re_warp	re_warp	1	kerbal_a	reply	radio		warp*		0	¿Alguien ha visto mi estómago? Se ha quedado atrás.	Has anyone seen my stomach? It got left behind.	calm	chatter	both	any	any	any	any	any	any							worried
+re_warp__v03	re_warp	re_warp	1	kerbal_a	reply	radio		warp*		0	¿Alguien ha visto mi estómago? Se ha quedado atrás.	Has anyone seen my stomach? It got left behind.	calm	chatter	both	any	any	any	any	any	any							doubtful
 re_warp__v04	re_warp	re_warp	1	kerbal_a	reply	radio		warp*		0	Tranquilos. Aquí no pasa nada. Muy deprisa.	Relax. Nothing's happening up here. Very fast.	calm	chatter	both	any	any	any	any	any	any							bored
 chat_warp_1	chat_warp_1	chat_warp	1	kerbal_a	chat	intercom			in_warp=1	0	{other}, ¿ves las estrellas? Se mueven.	{other}, see the stars? They're moving.	calm	chatter	both	any	any	any	any	any	any							
 chat_warp_2	chat_warp_2	chat_warp	2	kerbal_b	chat	intercom				0	Somos nosotros los que nos movemos.	We're the ones moving.	calm	chatter	both	any	any	any	any	any	any							
@@ -50,7 +50,7 @@ chat_tc_warp_2	chat_tc_warp_2	chat_tc_warp	2	kerbal_b	chat	intercom				0	Acelera
 chat_tc_warp_3	chat_tc_warp_3	chat_tc_warp	3	kerbal_a	chat	intercom				0	¿Eso se puede hacer con las vacaciones?	Can you do that with holidays?	calm	chatter	both	any	any	any	any	any	any							
 chat_ct_warp_1	chat_ct_warp_1	chat_ct_warp	1	kerbal_a	chat	intercom			in_warp=1 job_b=tourist	0	{other}, ahora el tiempo va a pasar muy deprisa. No te asustes.	{other}, time is going to pass very fast now. Don't be scared.	calm	chatter	both	any	any	any	any	any	any							
 chat_ct_warp_2	chat_ct_warp_2	chat_ct_warp	2	kerbal_b	chat	intercom				0	¿Me voy a hacer mayor?	Will I get older?	calm	chatter	both	any	any	any	any	any	any							
-chat_ct_warp_3	chat_ct_warp_3	chat_ct_warp	3	kerbal_a	chat	intercom				0	Solo un poquito.	Just a little.	calm	chatter	both	any	any	any	any	any	any							worried
+chat_ct_warp_3	chat_ct_warp_3	chat_ct_warp	3	kerbal_a	chat	intercom				0	Solo un poquito.	Just a little.	calm	chatter	both	any	any	any	any	any	any							happy
 chat_tt_warp_1	chat_tt_warp_1	chat_tt_warp	1	kerbal_a	chat	intercom			in_warp=1 job_a=tourist job_b=tourist	0	{other}, ¿por qué las estrellas van tan deprisa?	{other}, why are the stars moving so fast?	calm	chatter	both	any	any	any	any	any	any							
 chat_tt_warp_2	chat_tt_warp_2	chat_tt_warp	2	kerbal_b	chat	intercom				0	Han acelerado el tiempo. Para ahorrar.	They sped up time. To save money.	calm	chatter	both	any	any	any	any	any	any							happy
 warp_maneuver_checklist	warp_maneuver_checklist	warp_maneuver_checklist	1	mission_control	warp	radio				0	Mantened la próxima maniobra en la lista de comprobaciones.	Keep the next maneuver on the checklist.	calm	chatter	both	any	any	any	any	any	any							

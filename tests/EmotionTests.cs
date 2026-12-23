@@ -205,13 +205,20 @@ static class EmotionTests
         Auto(check, "flight.eva_check", "calm", "How is the voice?", Emotion.Focused);
         check(Emotions.Of(new PhraseEntry { Role = "crew", Event = "chatter", Band = "tense", Cause = "ground", English = "Ground is close." }) == Emotion.Focused
               && Emotions.Of(new PhraseEntry { Role = "crew", Event = "chatter", Band = "tense", Cause = "spin", English = "We spin." }) == Emotion.Worried, "emotions: the ground that comes closer is work", null);
+        check(Emotions.Of(new PhraseEntry { Role = "mc", Event = "chatter", Band = "tense", Cause = "spin", English = "Turn on SAS." }) == Emotion.Focused
+              && Emotions.Of(new PhraseEntry { Role = "mc", Event = "chatter", Band = "panic", Cause = "spin", English = "Hold on!" }) == Emotion.Scared, "emotions: Mission Control stays with the work in tense talk", null);
+        check(Emotions.Of(new PhraseEntry { Role = "crew", Event = "chatter", Band = "tense", Cause = "spin", Persona = "badass", English = "Nothing we can't fix." }) == Emotion.Focused
+              && Emotions.Of(new PhraseEntry { Role = "crew", Event = "chatter", Band = "tense", Cause = "spin", Persona = "nervous", English = "Is that normal?" }) == Emotion.Worried, "emotions: a badass is not worried in tense talk, a nervous kerbal is", null);
         Auto(check, "chat", "calm", "Did you hear that?", Emotion.Doubtful);
         Auto(check, "chat", "calm", "Snacks!", Emotion.Excited);
         Auto(check, "chat", "calm", "It is quiet.", Emotion.None);
         Auto(check, "flight.touchdown", "calm", "We are down.", Emotion.Relieved);
         Auto(check, "flight.docked", "calm", "Hello there.", Emotion.Happy);
         Auto(check, "flight.soi_enter", "calm", "A new place.", Emotion.Excited);
-        Auto(check, "flight.engine_wait", "calm", "Still waiting.", Emotion.Bored);
+        Auto(check, "flight.warp", "calm", "Still waiting.", Emotion.Bored);
+        Auto(check, "flight.engine_wait", "calm", "Did it break?", Emotion.Doubtful);
+        Auto(check, "flight.engine_wait", "calm", "Still waiting.", Emotion.None);
+        Auto(check, "flight.scream_mc", "tense", "We hear you. Breathe.", Emotion.Focused);
         Auto(check, "flight.plan_node", "calm", "Burn in ten.", Emotion.Focused);
         Auto(check, null, null, null, Emotion.None);
         check(Emotions.Heard(Emotion.Scared) == Emotion.Worried && Emotions.Heard(Emotion.Excited) == Emotion.Happy && Emotions.Heard(Emotion.Bored) == Emotion.None,

@@ -7,10 +7,10 @@ solo_context_05	solo_context_05	solo_context_05	1	kerbal_a	flight.chatter	radio	
 solo_context_06	solo_context_06	solo_context_06	1	kerbal_a	flight.chatter	radio				0	Aquí no hay curvas, pero sigo mirando el mapa.	No bends out here, but I keep checking the map.	calm	chatter	both	coast	any	any	any	any	any							focused
 solo_context_07	solo_context_07	solo_context_07	1	kerbal_a	flight.chatter	radio				0	Un tramo tranquilo. Me lo voy a permitir.	A quiet stretch. I'll allow myself this one.	calm	chatter	both	coast	any	any	any	any	any							relieved
 solo_context_08	solo_context_08	solo_context_08	1	kerbal_a	flight.chatter	radio				0	He revisado los mandos dos veces. Quizá tres.	I've checked the controls twice. Maybe three times.	calm	chatter	both	coast	any	any	any	any	any							doubtful
-solo_context_09	solo_context_09	solo_context_09	1	kerbal_a	flight.chatter	radio				0	La capa de plasma sigue ahí. Mantengo el rumbo.	The plasma layer's still there. Holding course.	tense	chatter	both	reentry	plasma	any	any	any	any							
-solo_context_10	solo_context_10	solo_context_10	1	kerbal_a	flight.chatter	radio				0	El resplandor tapa la vista. Me fío de los instrumentos.	The glow hides the view. I'll trust the instruments.	tense	chatter	both	reentry	plasma	any	any	any	any							
+solo_context_09	solo_context_09	solo_context_09	1	kerbal_a	flight.chatter	radio				0	La capa de plasma sigue ahí. Mantengo el rumbo.	The plasma layer's still there. Holding course.	tense	chatter	both	reentry	plasma	any	any	any	any							focused
+solo_context_10	solo_context_10	solo_context_10	1	kerbal_a	flight.chatter	radio				0	El resplandor tapa la vista. Me fío de los instrumentos.	The glow hides the view. I'll trust the instruments.	tense	chatter	both	reentry	plasma	any	any	any	any							focused
 solo_context_11	solo_context_11	solo_context_11	1	kerbal_a	flight.chatter	radio				0	El escudo está haciendo su trabajo. Eso espero.	The shield's doing its job. I hope.	tense	chatter	both	reentry	heat	any	any	heatshield	any							
-solo_context_12	solo_context_12	solo_context_12	1	kerbal_a	flight.chatter	radio				0	La temperatura sube fuera. Mantengo la nave estable.	It's heating up outside. Keeping the ship steady.	tense	chatter	both	reentry	heat	any	any	any	any							
+solo_context_12	solo_context_12	solo_context_12	1	kerbal_a	flight.chatter	radio				0	La temperatura sube fuera. Mantengo la nave estable.	It's heating up outside. Keeping the ship steady.	tense	chatter	both	reentry	heat	any	any	any	any							focused
 solo_context_13	solo_context_13	solo_context_13	1	kerbal_a	flight.chatter	radio				0	El suelo ya ocupa demasiado de la ventana.	The ground fills too much of the window now.	tense	chatter	both	descent	ground	any	any	any	any							
 solo_context_14	solo_context_14	solo_context_14	1	kerbal_a	flight.chatter	radio				0	Veo el terreno. Ahora necesito un buen sitio.	I see the terrain. Now I need a good spot.	tense	chatter	both	descent	ground	any	any	any	any							
 solo_context_15	solo_context_15	solo_context_15	1	kerbal_a	flight.chatter	radio				0	Bajando. Ojos en la velocidad.	Descending. Eyes on the speed.	tense	chatter	both	descent	any	any	any	any	any							
@@ -59,8 +59,8 @@ chat_rship_1	chat_rship_1	chat_rship	1	kerbal_a	chat	radio			apart=1 a_eva=1 b_e
 chat_rship_1__v02	chat_rship_1	chat_rship	1	kerbal_a	chat	radio			apart=1 a_eva=1 b_eva=0	0	{other}, desde aquí la nave se ve muy pequeña.	{other}, the ship looks really small from here.	calm	chatter	both	any	any	any	any	any	any							
 chat_rship_2	chat_rship_2	chat_rship	2	kerbal_b	chat	radio				0	Igual que siempre. Huele a calcetín.	Same as always. Smells like socks.	calm	chatter	both	any	any	any	any	any	any							
 chat_rship_2__v02	chat_rship_2	chat_rship	2	kerbal_b	chat	radio				0	No digas eso. Te está oyendo.	Don't say that. It can hear you.	calm	chatter	both	any	any	any	any	any	any							
-chat_rship_3	chat_rship_3	chat_rship	3	kerbal_a	chat	radio				0	Ya me acuerdo. Me quedo fuera un rato más.	Now I remember. I'll stay out a bit longer.	calm	chatter	both	any	any	any	any	any	any							worried
-chat_rship_3__v02	chat_rship_3	chat_rship	3	kerbal_a	chat	radio				0	Perdón. Es muy bonita. Muy grande.	Sorry. It's very pretty. Very big.	calm	chatter	both	any	any	any	any	any	any							worried
+chat_rship_3	chat_rship_3	chat_rship	3	kerbal_a	chat	radio				0	Ya me acuerdo. Me quedo fuera un rato más.	Now I remember. I'll stay out a bit longer.	calm	chatter	both	any	any	any	any	any	any							happy
+chat_rship_3__v02	chat_rship_3	chat_rship	3	kerbal_a	chat	radio				0	Perdón. Es muy bonita. Muy grande.	Sorry. It's very pretty. Very big.	calm	chatter	both	any	any	any	any	any	any							happy
 chat_rlander_1	chat_rlander_1	chat_rlander	1	kerbal_a	chat	radio			apart=1 a_eva=0 b_eva=0	0	{their_ship}, aquí {my_ship}. ¿Me recibes?	{their_ship}, this is {my_ship}. Do you copy?	calm	chatter	both	any	any	any	any	any	any							
 chat_rlander_1__v02	chat_rlander_1	chat_rlander	1	kerbal_a	chat	radio			apart=1 a_eva=0 b_eva=0	0	{other}, ¿me oyes desde ahí?	{other}, can you hear me over there?	calm	chatter	both	any	any	any	any	any	any							
 chat_rlander_2	chat_rlander_2	chat_rlander	2	kerbal_b	chat	radio				0	Alto y claro. Te veo por la ventana.	Loud and clear. I can see you out the window.	calm	chatter	both	any	any	any	any	any	any							
@@ -329,7 +329,7 @@ cm_112_1	cm_112_1	cm_112	1	mission_control	flight.chatter	radio				0	El público
 cm_112_2	cm_112_2	cm_112	2	kerbal_a	flight.chatter	radio				0	¡Hola, público!	Hello, crowd!	calm	chatter	both	prelaunch	any	any	any	any	any							
 cm_113_1	cm_113_1	cm_113	1	kerbal_a	flight.chatter	radio				0	Control, ¿el cohete tiene marcha atrás?	Control, does the rocket have reverse?	calm	chatter	both	prelaunch	any	any	any	any	any							
 cm_113_2	cm_113_2	cm_113	2	mission_control	flight.chatter	radio				0	No.	No.	calm	chatter	m	prelaunch	any	any	any	any	any							
-cm_113_3	cm_113_3	cm_113	3	kerbal_a	flight.chatter	radio				0	Vale. Solo preguntaba.	Okay. Just asking.	calm	chatter	both	prelaunch	any	any	any	any	any							sad
+cm_113_3	cm_113_3	cm_113	3	kerbal_a	flight.chatter	radio				0	Vale. Solo preguntaba.	Okay. Just asking.	calm	chatter	both	prelaunch	any	any	any	any	any							doubtful
 cm_114	cm_114	cm_114	1	kerbal_a	flight.chatter	radio				0	Estoy listo. Creo. Casi seguro.	I'm ready. I think. Pretty sure.	calm	chatter	both	prelaunch	any	any	any	any	any							worried
 cm_115	cm_115	cm_115	1	kerbal_a	flight.chatter	radio				0	Dicen que el primer viaje no se olvida.	They say you never forget your first trip.	calm	chatter	both	prelaunch	any	any	any	any	any							happy
 cm_116	cm_116	cm_116	1	kerbal_a	flight.chatter	radio				0	Me he atado el cinturón dos veces. Por si acaso.	I buckled up twice. Just in case.	calm	chatter	both	prelaunch	any	any	any	any	any							worried
@@ -508,7 +508,7 @@ cm_191_3	cm_191_3	cm_191	3	kerbal_a	flight.chatter	radio				0	¡Lalalá!	La la l
 cm_191_4	cm_191_4	cm_191	4	mission_control	flight.chatter	radio				0	Más bajo.	Lower.	calm	chatter	m	idle	any	any	any	any	any							
 cm_192_1	cm_192_1	cm_192	1	kerbal_a	flight.chatter	radio				0	Control, he puesto mi foto en la pared de la nave.	Control, I put my photo on the ship's wall.	calm	chatter	both	idle	any	any	any	any	any							
 cm_192_2	cm_192_2	cm_192	2	mission_control	flight.chatter	radio				0	¿Por qué?	Why?	calm	chatter	m	idle	any	any	any	any	any							
-cm_192_3	cm_192_3	cm_192	3	kerbal_a	flight.chatter	radio				0	Para no echarme de menos.	So I don't miss myself.	calm	chatter	both	idle	any	any	any	any	any							sad
+cm_192_3	cm_192_3	cm_192	3	kerbal_a	flight.chatter	radio				0	Para no echarme de menos.	So I don't miss myself.	calm	chatter	both	idle	any	any	any	any	any							happy
 cm_193_1	cm_193_1	cm_193	1	mission_control	flight.chatter	radio				0	Nave, el director dice que sois un ejemplo para todos.	Ship, the director says you're an example for everyone.	calm	chatter	m	idle	any	any	any	any	any							
 cm_193_2	cm_193_2	cm_193	2	kerbal_a	flight.chatter	radio				0	¿Un buen ejemplo?	A good example?	calm	chatter	both	idle	any	any	any	any	any							
 cm_193_3	cm_193_3	cm_193	3	mission_control	flight.chatter	radio				0	Un ejemplo.	An example.	calm	chatter	m	idle	any	any	any	any	any							
@@ -608,20 +608,20 @@ ct_bad_03_1	ct_bad_03_1	ct_bad_03	1	kerbal_a	flight.chatter	radio				0	Las fuerz
 ct_bad_03_2	ct_bad_03_2	ct_bad_03	2	mission_control	flight.chatter	radio				0	Recibido. Avisad si empeora.	Copy. Tell us if it gets worse.	tense	chatter	m	any	gforce	any	badass	any	any							
 ct_bad_04_1	ct_bad_04_1	ct_bad_04	1	kerbal_a	flight.chatter	radio				0	La temperatura sube. Que suba, el casco aguanta.	Temperature's rising. Let it rise, the hull holds.	tense	chatter	both	any	heat	any	badass	any	any							
 ct_bad_04_2	ct_bad_04_2	ct_bad_04	2	mission_control	flight.chatter	radio				0	Recibido, vigilamos la temperatura.	Copy, we're watching the temperature.	tense	chatter	m	any	heat	any	badass	any	any							
-ct_bad_05_1	ct_bad_05_1	ct_bad_05	1	kerbal_a	flight.chatter	radio				0	Qué luz tan bonita ahí fuera. Todo bajo control.	What a pretty glow out there. All under control.	tense	chatter	both	reentry	plasma	any	badass	any	any							
+ct_bad_05_1	ct_bad_05_1	ct_bad_05	1	kerbal_a	flight.chatter	radio				0	Qué luz tan bonita ahí fuera. Todo bajo control.	What a pretty glow out there. All under control.	tense	chatter	both	reentry	plasma	any	badass	any	any							happy
 ct_bad_05_2	ct_bad_05_2	ct_bad_05	2	mission_control	flight.chatter	radio				0	Recibido. Envidiamos esa vista.	Copy. We envy that view.	tense	chatter	m	reentry	plasma	any	badass	any	any							
 ct_bad_06_1	ct_bad_06_1	ct_bad_06	1	kerbal_a	flight.chatter	radio			fuel>=5	0	Combustible justo. Con lo que queda me sobra.	Fuel is tight. What's left is plenty for me.	tense	chatter	both	any	fuel	any	badass	any	any							
 ct_bad_06_2	ct_bad_06_2	ct_bad_06	2	mission_control	flight.chatter	radio			fuel>=5	0	Recibido. Confiamos en ti.	Copy. We trust you.	tense	chatter	m	any	fuel	any	badass	any	any							
 ct_bad_07_1	ct_bad_07_1	ct_bad_07	1	kerbal_a	flight.chatter	radio				0	El suelo se acerca. Lo tengo.	Ground's coming up. I've got it.	tense	chatter	both	any	ground	any	badass	any	any							
 ct_bad_07_2	ct_bad_07_2	ct_bad_07	2	mission_control	flight.chatter	radio				0	Recibido. Despacio y suave.	Copy. Nice and gentle.	tense	chatter	m	any	ground	any	badass	any	any							
-ct_bad_08_1	ct_bad_08_1	ct_bad_08	1	kerbal_a	flight.chatter	radio				0	Buen golpe. Ni se me ha caído el café.	Good bump. I didn't even spill my coffee.	tense	chatter	both	idle	impulse	any	badass	any	any							
-ct_bad_08_1__v02	ct_bad_08_1	ct_bad_08	1	kerbal_a	flight.chatter	radio				0	Buen golpe. Y sin tirar {heated_snack}.	Nice bump. My {heated_snack} didn't even move.	tense	chatter	both	idle	impulse	any	badass	any	any							
+ct_bad_08_1	ct_bad_08_1	ct_bad_08	1	kerbal_a	flight.chatter	radio				0	Buen golpe. Ni se me ha caído el café.	Good bump. I didn't even spill my coffee.	tense	chatter	both	idle	impulse	any	badass	any	any							happy
+ct_bad_08_1__v02	ct_bad_08_1	ct_bad_08	1	kerbal_a	flight.chatter	radio				0	Buen golpe. Y sin tirar {heated_snack}.	Nice bump. My {heated_snack} didn't even move.	tense	chatter	both	idle	impulse	any	badass	any	any							happy
 ct_bad_08_2	ct_bad_08_2	ct_bad_08	2	mission_control	flight.chatter	radio				0	Recibido. Revisad los daños.	Copy. Check for damage.	tense	chatter	m	idle	impulse	any	badass	any	any							
 ct_bad_09_1	ct_bad_09_1	ct_bad_09	1	kerbal_a	flight.chatter	radio				0	Motor apagado. Sin prisas, tenemos un plan B.	Engine out. No rush, we have a plan B.	tense	chatter	both	any	engine_out	any	badass	any	any							
 ct_bad_09_2	ct_bad_09_2	ct_bad_09	2	mission_control	flight.chatter	radio				0	Recibido. Seguimos con el plan B.	Copy. Going with plan B.	tense	chatter	m	any	engine_out	any	badass	any	any							
 ct_bad_10_1	ct_bad_10_1	ct_bad_10	1	mission_control	flight.chatter	radio				0	Os vemos girando rápido.	We see you spinning fast.	tense	chatter	m	idle	spin	any	badass	any	any							
 ct_bad_10_1__v02	ct_bad_10_1	ct_bad_10	1	mission_control	flight.chatter	radio				0	{vessel}, estáis girando rápido.	{vessel}, you're spinning fast.	tense	chatter	m	idle	spin	any	badass	any	any							
-ct_bad_10_2	ct_bad_10_2	ct_bad_10	2	kerbal_a	flight.chatter	radio				0	Lo sé. Así veo todo dos veces.	I know. This way I see everything twice.	tense	chatter	both	idle	spin	any	badass	any	any							
+ct_bad_10_2	ct_bad_10_2	ct_bad_10	2	kerbal_a	flight.chatter	radio				0	Lo sé. Así veo todo dos veces.	I know. This way I see everything twice.	tense	chatter	both	idle	spin	any	badass	any	any							happy
 ct_bad_11_1	ct_bad_11_1	ct_bad_11	1	mission_control	flight.chatter	radio				0	La presión dinámica está alta.	Dynamic pressure is high.	tense	chatter	m	any	q	any	badass	any	any							
 ct_bad_11_1__v02	ct_bad_11_1	ct_bad_11	1	mission_control	flight.chatter	radio				0	Presión alta, {vessel}.	High pressure, {vessel}.	tense	chatter	m	any	q	any	badass	any	any							
 ct_bad_11_2	ct_bad_11_2	ct_bad_11	2	kerbal_a	flight.chatter	radio				0	Recibido. La nave aguanta, y yo también.	Copy. The ship holds, and so do I.	tense	chatter	both	any	q	any	badass	any	any							
@@ -630,7 +630,7 @@ ct_bad_12_2	ct_bad_12_2	ct_bad_12	2	kerbal_a	flight.chatter	radio				0	Lo noto. 
 ct_dim_01_1	ct_dim_01_1	ct_dim_01	1	kerbal_a	flight.chatter	radio				0	Control, ¿hacia dónde está arriba?	Control, which way is up again?	calm	chatter	both	idle	any	any	dim	any	any							
 ct_dim_01_2	ct_dim_01_2	ct_dim_01	2	mission_control	flight.chatter	radio				0	Depende. Mejor no toques nada.	It depends. Better not touch anything.	calm	chatter	m	idle	any	any	dim	any	any							
 ct_dim_02_1	ct_dim_02_1	ct_dim_02	1	kerbal_a	flight.chatter	radio				0	Control, he encontrado un botón nuevo. ¿Lo pulso?	Control, I found a new button. Should I press it?	calm	chatter	both	idle	any	any	dim	any	any							
-ct_dim_02_2	ct_dim_02_2	ct_dim_02	2	mission_control	flight.chatter	radio				0	¡No! Por favor, no.	No! Please, don't.	calm	chatter	m	idle	any	any	dim	any	any							
+ct_dim_02_2	ct_dim_02_2	ct_dim_02	2	mission_control	flight.chatter	radio				0	¡No! Por favor, no.	No! Please, don't.	calm	chatter	m	idle	any	any	dim	any	any							worried
 ct_dim_03_1	ct_dim_03_1	ct_dim_03	1	kerbal_a	flight.chatter	radio				0	¿Las estrellas se mueven o somos nosotros?	Are the stars moving, or is it us?	calm	chatter	both	idle	any	any	dim	any	any							
 ct_dim_03_2	ct_dim_03_2	ct_dim_03	2	mission_control	flight.chatter	radio				0	Sois vosotros. Siempre sois vosotros.	It's you. It's always you.	calm	chatter	m	idle	any	any	dim	any	any							
 ct_dim_04_1	ct_dim_04_1	ct_dim_04	1	kerbal_a	flight.chatter	radio				0	Control, ¿cuánto falta para llegar al espacio?	Control, how long until we reach space?	calm	chatter	both	orbit	any	any	dim	any	any							
@@ -677,7 +677,7 @@ ct_pil_07_1__v02	ct_pil_07_1	ct_pil_07	1	kerbal_a	flight.chatter	radio				0	Cont
 ct_pil_07_2	ct_pil_07_2	ct_pil_07	2	mission_control	flight.chatter	radio				0	Porque la llevas tú.	Because you're the one flying it.	calm	chatter	m	orbit	any	pilot	any	any	any							
 ct_eng_01_1	ct_eng_01_1	ct_eng_01	1	kerbal_a	flight.chatter	radio				0	Control, he ajustado los giroscopios. Creo que van mejor.	Control, I tuned the gyros. I think they're better.	calm	chatter	both	idle	any	engineer	any	any	any							
 ct_eng_01_2	ct_eng_01_2	ct_eng_01	2	mission_control	flight.chatter	radio				0	¿Crees?	You think?	calm	chatter	m	idle	any	engineer	any	any	any							
-ct_eng_01_3	ct_eng_01_3	ct_eng_01	3	kerbal_a	flight.chatter	radio				0	Al noventa por ciento, sí.	Ninety percent, yes.	calm	chatter	both	idle	any	engineer	any	any	any							worried
+ct_eng_01_3	ct_eng_01_3	ct_eng_01	3	kerbal_a	flight.chatter	radio				0	Al noventa por ciento, sí.	Ninety percent, yes.	calm	chatter	both	idle	any	engineer	any	any	any							doubtful
 ct_eng_03_1	ct_eng_03_1	ct_eng_03	1	kerbal_a	flight.chatter	radio			fuel>=30	0	Control, combustible equilibrado entre los tanques.	Control, fuel balanced between the tanks.	calm	chatter	both	any	any	engineer	any	any	any							
 ct_eng_03_2	ct_eng_03_2	ct_eng_03	2	mission_control	flight.chatter	radio			fuel>=30	0	Recibido, gracias.	Copy, thanks.	calm	chatter	m	any	any	engineer	any	any	any							
 ct_eng_04_1	ct_eng_04_1	ct_eng_04	1	kerbal_a	flight.chatter	radio				0	Sistemas estables. Todo en verde.	Systems stable. All green.	calm	chatter	both	serious	any	engineer	any	any	any							
@@ -758,7 +758,7 @@ mj_inv_tomorrow_2	mj_inv_tomorrow_2	mj_inv_tomorrow	2	kerbal_a	flight.chatter	ra
 mj_inv_pickles_1	mj_inv_pickles_1	mj_inv_pickles	1	mission_control	flight.chatter	radio				0	Recordad: los pepinillos son para emergencias.	Remember: the pickles are for emergencies.	calm	chatter	m	idle	any	any	any	any	any							
 mj_inv_pickles_2	mj_inv_pickles_2	mj_inv_pickles	2	kerbal_a	flight.chatter	radio				0	Ha sido una emergencia de hambre.	It was a hunger emergency.	calm	chatter	both	idle	any	any	any	any	any							happy
 mj_struts_eng_1	mj_struts_eng_1	mj_struts_eng	1	mission_control	flight.chatter	radio				0	Ingeniería dice que no hacen falta más puntales.	Engineering says no more struts are needed.	calm	chatter	m	idle	any	any	any	any	any							
-mj_struts_eng_2	mj_struts_eng_2	mj_struts_eng	2	kerbal_a	flight.chatter	radio				0	Ingeniería no va sentada aquí.	Engineering isn't sitting in here.	calm	chatter	both	idle	any	any	any	any	any							worried
+mj_struts_eng_2	mj_struts_eng_2	mj_struts_eng	2	kerbal_a	flight.chatter	radio				0	Ingeniería no va sentada aquí.	Engineering isn't sitting in here.	calm	chatter	both	idle	any	any	any	any	any							doubtful
 mj_lick_window_1	mj_lick_window_1	mj_lick_window	1	mission_control	flight.chatter	radio				0	Deja de lamer la ventana.	Stop licking the window.	calm	chatter	m	idle	any	any	any	any	any							
 mj_lick_window_2	mj_lick_window_2	mj_lick_window	2	kerbal_a	flight.chatter	radio				0	¿Cómo lo sabéis?	How do you know?	calm	chatter	both	idle	any	any	any	any	any							
 mj_lick_window_3	mj_lick_window_3	mj_lick_window	3	mission_control	flight.chatter	radio				0	Por la cámara interior.	The interior camera.	calm	chatter	m	idle	any	any	any	any	any							
@@ -862,7 +862,7 @@ sp_crumbs_2	sp_crumbs_2	sp_crumbs	2	mission_control	flight.chatter	radio				0	¿
 sp_crumbs_3	sp_crumbs_3	sp_crumbs	3	kerbal_a	flight.chatter	radio				0	Son galletas espaciales. No cuentan.	They're space cookies. They don't count.	calm	chatter	both	orbit	any	any	any	any	any							happy
 sp_stars_1	sp_stars_1	sp_stars	1	kerbal_a	flight.chatter	radio				0	Control, llevo tres mil estrellas contadas.	Control, I've counted three thousand stars.	calm	chatter	both	idle	any	any	any	any	any							
 sp_stars_2	sp_stars_2	sp_stars	2	mission_control	flight.chatter	radio				0	¿Y cuántas te faltan?	And how many to go?	calm	chatter	m	idle	any	any	any	any	any							
-sp_stars_3	sp_stars_3	sp_stars	3	kerbal_a	flight.chatter	radio				0	Todas las demás.	All the others.	calm	chatter	both	idle	any	any	any	any	any							worried
+sp_stars_3	sp_stars_3	sp_stars	3	kerbal_a	flight.chatter	radio				0	Todas las demás.	All the others.	calm	chatter	both	idle	any	any	any	any	any							happy
 sp_toilet_1	sp_toilet_1	sp_toilet	1	kerbal_a	flight.chatter	radio				0	Control, el inodoro hace un ruido raro.	Control, the toilet is making a weird noise.	calm	chatter	both	idle	any	any	any	any	any							
 sp_toilet_2	sp_toilet_2	sp_toilet	2	mission_control	flight.chatter	radio				0	No toquéis nada, por favor.	Don't touch anything, please.	calm	chatter	m	idle	any	any	any	any	any							
 sp_toilet_3	sp_toilet_3	sp_toilet	3	kerbal_a	flight.chatter	radio				0	Demasiado tarde.	Too late.	calm	chatter	both	idle	any	any	any	any	any							worried
@@ -905,13 +905,13 @@ sp_smudge_1	sp_smudge_1	sp_smudge	1	kerbal_a	flight.chatter	radio				0	Control, 
 sp_smudge_2	sp_smudge_2	sp_smudge	2	mission_control	flight.chatter	radio				0	Es la marca de tu nariz.	That's your nose print.	calm	chatter	m	idle	any	any	any	any	any							
 sp_hiccups_1	sp_hiccups_1	sp_hiccups	1	kerbal_a	flight.chatter	radio				0	Control, tengo hipo.	Control, I have hiccups.	calm	chatter	both	orbit	any	any	any	any	any							
 sp_hiccups_2	sp_hiccups_2	sp_hiccups	2	mission_control	flight.chatter	radio				0	Bebe agua del revés.	Drink water upside down.	calm	chatter	m	orbit	any	any	any	any	any							
-sp_hiccups_3	sp_hiccups_3	sp_hiccups	3	kerbal_a	flight.chatter	radio				0	Aquí todo está del revés.	Everything is upside down up here.	calm	chatter	both	orbit	any	any	any	any	any							worried
+sp_hiccups_3	sp_hiccups_3	sp_hiccups	3	kerbal_a	flight.chatter	radio				0	Aquí todo está del revés.	Everything is upside down up here.	calm	chatter	both	orbit	any	any	any	any	any							doubtful
 sp_pizza_1	sp_pizza_1	sp_pizza	1	kerbal_a	flight.chatter	radio				0	Control, ¿hacéis entregas en órbita?	Control, do you deliver to orbit?	calm	chatter	both	orbit	any	any	any	any	any							
 sp_pizza_2	sp_pizza_2	sp_pizza	2	mission_control	flight.chatter	radio				0	Solo pizza. Tarda unos meses.	Only pizza. It takes a few months.	calm	chatter	m	orbit	any	any	any	any	any							
 sp_pizza_3	sp_pizza_3	sp_pizza	3	kerbal_a	flight.chatter	radio				0	Con doble de queso, por favor.	Double cheese, please.	calm	chatter	both	orbit	any	any	any	any	any							happy
 sp_photo_1	sp_photo_1	sp_photo	1	kerbal_a	flight.chatter	radio				0	Control, he sacado una foto preciosa.	Control, I took a gorgeous photo.	calm	chatter	both	idle	any	any	any	any	any							
 sp_photo_2	sp_photo_2	sp_photo	2	mission_control	flight.chatter	radio				0	¿De qué?	Of what?	calm	chatter	m	idle	any	any	any	any	any							
-sp_photo_3	sp_photo_3	sp_photo	3	kerbal_a	flight.chatter	radio				0	De mi dedo.	Of my finger.	calm	chatter	both	idle	any	any	any	any	any							worried
+sp_photo_3	sp_photo_3	sp_photo	3	kerbal_a	flight.chatter	radio				0	De mi dedo.	Of my finger.	calm	chatter	both	idle	any	any	any	any	any							doubtful
 sp_race_1	sp_race_1	sp_race	1	kerbal_a	flight.chatter	radio				0	Control, ¿vamos ganando la carrera espacial?	Control, are we winning the space race?	calm	chatter	both	idle	any	any	any	any	any							
 sp_race_2	sp_race_2	sp_race	2	mission_control	flight.chatter	radio				0	Sois los únicos que corren.	You're the only ones racing.	calm	chatter	m	idle	any	any	any	any	any							
 sp_race_3	sp_race_3	sp_race	3	kerbal_a	flight.chatter	radio				0	¡Entonces vamos primeros!	Then we're in first place!	calm	chatter	both	idle	any	any	any	any	any							
@@ -996,9 +996,9 @@ tu_radt_10_2	tu_radt_10_2	tu_radt_10	2	mission_control	flight.chatter	radio				0
 tu_radt_11_1	tu_radt_11_1	tu_radt_11	1	kerbal_a	flight.chatter	radio				0	Control, la nave hace un ruido triste.	Control, the ship is making a sad noise.	tense	chatter	both	any	q	tourist	any	any	any							
 tu_radt_11_2	tu_radt_11_2	tu_radt_11	2	mission_control	flight.chatter	radio				0	Es el aire. Aguanta.	That's the air. Hold on.	tense	chatter	m	any	q	tourist	any	any	any							
 tu_radt_12	tu_radt_12	tu_radt_12	1	kerbal_a	flight.chatter	radio				0	Todo tiembla. Hasta mis dientes.	Everything rattles. Even my teeth.	tense	chatter	both	any	q	tourist	any	any	any							
-tu_radt_13_1	tu_radt_13_1	tu_radt_13	1	kerbal_a	flight.chatter	radio				0	Control, el suelo se hace grande. ¿Es a propósito?	Control, the ground is getting bigger. Is that on purpose?	tense	chatter	both	any	ground	tourist	any	any	any							
+tu_radt_13_1	tu_radt_13_1	tu_radt_13	1	kerbal_a	flight.chatter	radio				0	Control, el suelo se hace grande. ¿Es a propósito?	Control, the ground is getting bigger. Is that on purpose?	tense	chatter	both	any	ground	tourist	any	any	any							doubtful
 tu_radt_13_2	tu_radt_13_2	tu_radt_13	2	mission_control	flight.chatter	radio				0	Estamos en ello.	We're on it.	tense	chatter	m	any	ground	tourist	any	any	any							
-tu_radt_14	tu_radt_14	tu_radt_14	1	kerbal_a	flight.chatter	radio				0	Control, ¿el suelo tiene que venir tan deprisa?	Control, is the ground supposed to come this fast?	tense	chatter	both	any	ground	tourist	any	any	any							
+tu_radt_14	tu_radt_14	tu_radt_14	1	kerbal_a	flight.chatter	radio				0	Control, ¿el suelo tiene que venir tan deprisa?	Control, is the ground supposed to come this fast?	tense	chatter	both	any	ground	tourist	any	any	any							doubtful
 tu_radt_15	tu_radt_15	tu_radt_15	1	kerbal_a	flight.chatter	radio				0	Hace mucho calor. ¿Alguien está cocinando?	It's very hot. Is someone cooking?	tense	chatter	both	any	heat	tourist	any	any	any							
 tu_radt_16_1	tu_radt_16_1	tu_radt_16	1	kerbal_a	flight.chatter	radio				0	Control, hay luces de colores fuera. ¿Lo hemos pagado aparte?	Control, there are colored lights outside. Did we pay extra?	tense	chatter	both	any	plasma	tourist	any	any	any							
 tu_radt_16_2	tu_radt_16_2	tu_radt_16	2	mission_control	flight.chatter	radio				0	Va incluido. No te levantes.	It's included. Stay seated.	tense	chatter	m	any	plasma	tourist	any	any	any							
@@ -1089,7 +1089,7 @@ tp_height_2__v03	tp_height_2	tp_height	2	mission_control	flight.chatter	radio			
 tp_height_2__v04	tp_height_2	tp_height	2	mission_control	flight.chatter	radio				0	{alt_km} kilómetros, {vessel}. Disfrutad.	{alt_km} km, {vessel}. Enjoy it.	calm	chatter	m	idle	any	any	any	any	any							
 tp_height_2__v05	tp_height_2	tp_height	2	mission_control	flight.chatter	radio			landed	1	Mirad por la ventana. Eso es {here}. Estáis encima.	Check the window. That's {here}. You're on it.	calm	chatter	m	idle	any	any	any	any	any							
 tp_height_2__v06	tp_height_2	tp_height	2	mission_control	flight.chatter	radio			prelaunch	1	Todavía no habéis despegado, {vessel}.	You haven't launched yet, {vessel}.	calm	chatter	m	idle	any	any	any	any	any							
-tp_height_3	tp_height_3	tp_height	3	kerbal_a	flight.chatter	radio				0	Ah. Vale.	Copy.	calm	chatter	both	idle	any	any	any	any	any							sad
+tp_height_3	tp_height_3	tp_height	3	kerbal_a	flight.chatter	radio				0	Ah. Vale.	Copy.	calm	chatter	both	idle	any	any	any	any	any							doubtful
 tp_experiment_1	tp_experiment_1	tp_experiment	1	kerbal_a	flight.chatter	radio			goo	1	Control, el Moco Misterioso hace algo raro.	Control, the Mystery Goo is doing something weird.	calm	chatter	both	orbit	any	any	any	any	any							
 tp_experiment_1__v02	tp_experiment_1	tp_experiment	1	kerbal_a	flight.chatter	radio			thermometer	1	Control, el termómetro hace algo raro.	Control, the thermometer is doing something weird.	calm	chatter	both	orbit	any	any	any	any	any							
 tp_experiment_1__v03	tp_experiment_1	tp_experiment	1	kerbal_a	flight.chatter	radio			barometer	1	Control, el barómetro hace algo raro.	Control, the barometer is doing something weird.	calm	chatter	both	orbit	any	any	any	any	any							
@@ -1191,7 +1191,7 @@ solo_panic_2	solo_panic_2	solo_panic	2	mission_control	flight.chatter	radio				0
 chat_near_suits_01_1	chat_near_suits_01_1	chat_near_suits_01	1	kerbal_a	chat	radio			apart=1 a_eva=1 b_eva=1	0	¿Te suena rara mi radio?	Does my radio sound odd to you?	calm	chatter	both	any	any	any	any	any	any							
 chat_near_suits_01_2	chat_near_suits_01_2	chat_near_suits_01	2	kerbal_b	chat	radio				0	No, {other}. Es tu voz de siempre.	No, {other}. That's your normal voice.	calm	chatter	both	any	any	any	any	any	any							happy
 chat_near_suits_02_1	chat_near_suits_02_1	chat_near_suits_02	1	kerbal_a	chat	radio			apart=1 a_eva=1 b_eva=1	0	{other}, recuérdame por qué no podemos rascarnos la nariz.	{other}, remind me why we can't scratch our noses.	calm	chatter	both	any	any	any	any	any	any							
-chat_near_suits_02_2	chat_near_suits_02_2	chat_near_suits_02	2	kerbal_b	chat	radio				0	Ahora también me pica la mía.	Now mine itches too.	calm	chatter	both	any	any	any	any	any	any							sad
+chat_near_suits_02_2	chat_near_suits_02_2	chat_near_suits_02	2	kerbal_b	chat	radio				0	Ahora también me pica la mía.	Now mine itches too.	calm	chatter	both	any	any	any	any	any	any							doubtful
 chat_near_suits_03_1	chat_near_suits_03_1	chat_near_suits_03	1	kerbal_a	chat	radio			apart=1 a_eva=1 b_eva=1	0	¿Qué tal el traje?	How's the suit treating you?	calm	chatter	both	any	any	any	any	any	any							
 chat_near_suits_03_2	chat_near_suits_03_2	chat_near_suits_03	2	kerbal_b	chat	radio				0	Me queda mejor cuando no me muevo.	It fits better when I stand still.	calm	chatter	both	any	any	any	any	any	any							happy
 chat_near_suits_04_1	chat_near_suits_04_1	chat_near_suits_04	1	kerbal_a	chat	radio			apart=1 a_eva=1 b_eva=1	0	{other}, ¿me oyes respirar?	{other}, can you hear me breathing?	calm	chatter	both	any	any	any	any	any	any							

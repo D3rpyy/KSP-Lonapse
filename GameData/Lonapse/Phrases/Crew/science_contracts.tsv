@@ -85,7 +85,7 @@ re_con_fail__v03	re_con_fail	re_con_fail	1	kerbal_a	reply	radio		con_fail*		0	No
 re_con_fail__v04	re_con_fail	re_con_fail	1	kerbal_a	reply	radio		con_fail*		0	¿Podemos hacer como que no ha pasado?	Can we pretend that didn't happen?	calm	chatter	both	any	any	any	any	any	any							
 re_con_fail__v05	re_con_fail	re_con_fail	1	kerbal_a	reply	radio		con_fail*		0	El manual no decía nada de esto.	The manual said nothing about this.	calm	chatter	both	any	any	any	any	any	any							worried
 re_con_fail__v06	re_con_fail	re_con_fail	1	kerbal_a	reply	radio		con_fail*		0	Culpa del cohete. Está clarísimo.	The rocket's fault. Clearly.	calm	chatter	both	any	any	any	any	any	any							doubtful
-re_con_fail__v07	re_con_fail	re_con_fail	1	kerbal_a	reply	radio		con_fail*		0	Al menos hemos aprendido algo.	At least we learned something.	calm	chatter	both	any	any	any	any	any	any							happy
+re_con_fail__v07	re_con_fail	re_con_fail	1	kerbal_a	reply	radio		con_fail*		0	Al menos hemos aprendido algo.	At least we learned something.	calm	chatter	both	any	any	any	any	any	any							none
 re_con_fail__v08	re_con_fail	re_con_fail	1	kerbal_a	reply	radio		con_fail*		0	No se lo digáis al jefe.	Don't tell the boss.	calm	chatter	both	any	any	any	any	any	any							worried
 re_con_fail__v09	re_con_fail	re_con_fail	1	kerbal_a	reply	radio		con_fail*		0	¿Cuenta si casi lo conseguimos?	Does almost count?	calm	chatter	both	any	any	any	any	any	any							
 sci_evarep	sci_evarep	sci_evarep	1	mission_control	science	radio	evareport			0	Informe recibido. Bonitas vistas, por lo que cuentas.	Report received. Nice views, from what you say.	calm	chatter	both	any	any	any	any	any	any							

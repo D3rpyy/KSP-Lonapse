@@ -78,7 +78,7 @@ re_eva_rock	re_eva_rock	re_eva_rock	1	kerbal_a	reply	radio		eva_landed		0	Huele 
 re_eva_rock__v02	re_eva_rock	re_eva_rock	1	kerbal_a	reply	radio		eva_landed		0	Demasiado tarde. Ya he lamido una. Sabe a polvo.	Too late. I already licked one. Tastes like dust.	calm	chatter	both	any	any	any	any	any	any							happy
 re_eva_orbit	re_eva_orbit	re_eva_orbit	1	kerbal_a	reply	radio		eva_orbit*	eva_wonder=1	0	No pienso soltarme. Nunca. Jamás.	I'm not letting go. Ever. Never.	calm	chatter	both	any	any	any	any	any	any							worried
 re_eva_orbit__v02	re_eva_orbit	re_eva_orbit	1	kerbal_a	reply	radio		eva_orbit*	eva_wonder=1	0	Las vistas valen cada segundo de miedo.	The view is worth every second of fear.	calm	chatter	both	any	any	any	any	any	any							happy
-re_eva_time	re_eva_time	re_eva_time	1	kerbal_a	reply	radio		eva_time eva_long	eva_grounded=1	0	¿Ya? Se me ha pasado volando. Bueno, caminando.	Already? It flew by. Well, walked by.	calm	chatter	both	any	any	any	any	any	any							sad
+re_eva_time	re_eva_time	re_eva_time	1	kerbal_a	reply	radio		eva_time eva_long	eva_grounded=1	0	¿Ya? Se me ha pasado volando. Bueno, caminando.	Already? It flew by. Well, walked by.	calm	chatter	both	any	any	any	any	any	any							happy
 re_eva_time__v02	re_eva_time	re_eva_time	1	kerbal_a	reply	radio		eva_time eva_long		0	Guardadme el postre también.	Save me dessert too.	calm	chatter	both	any	any	any	any	any	any							happy
 flag	flag	flag	1	mission_control	flag	radio				0	Bandera plantada. Desde aquí se ve casi recta.	Flag planted. From here it looks almost straight.	calm	chatter	both	any	any	any	any	any	any							
 flag__v02	flag	flag	1	mission_control	flag	radio				0	Tenemos bandera. Esto ya es oficialmente nuestro. O del primero que lo reclame.	We have a flag. This is officially ours now. Or whoever claims it first.	calm	chatter	both	any	any	any	any	any	any							
@@ -138,10 +138,10 @@ ev_eva_08_1	ev_eva_08_1	ev_eva_08	1	kerbal_a	flight.eva_check	radio				0	Control
 ev_eva_08_2	ev_eva_08_2	ev_eva_08	2	mission_control	flight.eva_check	radio				0	Recibido. Muévete con calma.	Copy. Move calmly.	calm	chatter	m	any	any	any	any	any	any							
 ev_eva_09	ev_eva_09	ev_eva_09	1	kerbal_a	flight.eva_check	radio				0	El traje funciona perfecto.	The suit works perfectly.	calm	chatter	both	any	any	any	any	any	any							
 ev_eva_10	ev_eva_10	ev_eva_10	1	kerbal_a	flight.eva_check	radio			eva_wonder=1	0	Me encanta estar aquí fuera.	I love being out here.	calm	chatter	both	any	any	any	any	any	any							
-ev_evafall_01_1	ev_evafall_01_1	ev_evafall_01	1	kerbal_a	flight.eva_fall	radio				0	¡Uy! ¡Estoy bien!	Whoa! I'm okay!	calm	chatter	both	any	any	any	any	any	any							
+ev_evafall_01_1	ev_evafall_01_1	ev_evafall_01	1	kerbal_a	flight.eva_fall	radio				0	¡Uy! ¡Estoy bien!	Whoa! I'm okay!	calm	chatter	both	any	any	any	any	any	any							relieved
 ev_evafall_01_2	ev_evafall_01_2	ev_evafall_01	2	mission_control	flight.eva_fall	radio				0	Te hemos visto. Con cuidado.	We saw that. Careful.	calm	chatter	m	any	any	any	any	any	any							
-ev_evafall_02_1	ev_evafall_02_1	ev_evafall_02	1	kerbal_a	flight.eva_fall	radio				0	¡Ay! El suelo está duro.	Ow! The ground is hard.	calm	chatter	both	any	any	any	any	any	any							
-ev_evafall_02_1__v02	ev_evafall_02_1	ev_evafall_02	1	kerbal_a	flight.eva_fall	radio				0	¡Ay! El suelo de {here} está duro.	Ow! Hard ground on {here}.	calm	chatter	both	any	any	any	any	any	any							
+ev_evafall_02_1	ev_evafall_02_1	ev_evafall_02	1	kerbal_a	flight.eva_fall	radio				0	¡Ay! El suelo está duro.	Ow! The ground is hard.	calm	chatter	both	any	any	any	any	any	any							doubtful
+ev_evafall_02_1__v02	ev_evafall_02_1	ev_evafall_02	1	kerbal_a	flight.eva_fall	radio				0	¡Ay! El suelo de {here} está duro.	Ow! Hard ground on {here}.	calm	chatter	both	any	any	any	any	any	any							doubtful
 ev_evafall_02_2	ev_evafall_02_2	ev_evafall_02	2	mission_control	flight.eva_fall	radio				0	Levántate despacio.	Get up slowly.	calm	chatter	m	any	any	any	any	any	any							
 ev_evafall_03_1	ev_evafall_03_1	ev_evafall_03	1	mission_control	flight.eva_fall	radio				0	¿Estás bien? Eso ha sonado fuerte.	Are you okay? That sounded hard.	calm	chatter	m	any	any	any	any	any	any							
 ev_evafall_03_2	ev_evafall_03_2	ev_evafall_03	2	kerbal_a	flight.eva_fall	radio				0	Sí. Solo mi orgullo.	Yes. Just my pride.	calm	chatter	both	any	any	any	any	any	any							
@@ -153,20 +153,20 @@ ev_evafall_06_1	ev_evafall_06_1	ev_evafall_06	1	kerbal_a	flight.eva_fall	radio		
 ev_evafall_06_2	ev_evafall_06_2	ev_evafall_06	2	mission_control	flight.eva_fall	radio				0	Bien. Sigue.	Good. Carry on.	calm	chatter	m	any	any	any	any	any	any							
 ev_evafall_07_1	ev_evafall_07_1	ev_evafall_07	1	mission_control	flight.eva_fall	radio				0	Kerbal en el suelo. ¿Nos copias?	Kerbal down. Do you copy?	calm	chatter	m	any	any	any	any	any	any							
 ev_evafall_07_2	ev_evafall_07_2	ev_evafall_07	2	kerbal_a	flight.eva_fall	radio				0	Copio. Me levanto.	Copy. Getting up.	calm	chatter	both	any	any	any	any	any	any							
-ev_evafall_08_1	ev_evafall_08_1	ev_evafall_08	1	kerbal_a	flight.eva_fall	radio				0	¡Ups!	Oops!	calm	chatter	both	any	any	any	any	any	any							
+ev_evafall_08_1	ev_evafall_08_1	ev_evafall_08	1	kerbal_a	flight.eva_fall	radio				0	¡Ups!	Oops!	calm	chatter	both	any	any	any	any	any	any							doubtful
 ev_evafall_08_2	ev_evafall_08_2	ev_evafall_08	2	mission_control	flight.eva_fall	radio				0	Revisa el traje.	Check your suit.	calm	chatter	m	any	any	any	any	any	any							
 ev_evafall_09_1	ev_evafall_09_1	ev_evafall_09	1	kerbal_a	flight.eva_fall	radio				0	Me he caído. Otra vez.	I fell. Again.	calm	chatter	both	any	any	any	any	any	any							
 ev_evafall_09_2	ev_evafall_09_2	ev_evafall_09	2	mission_control	flight.eva_fall	radio				0	Lo estamos contando.	We're keeping count.	calm	chatter	m	any	any	any	any	any	any							
 ev_evafall_10_1	ev_evafall_10_1	ev_evafall_10	1	mission_control	flight.eva_fall	radio				0	Bonito aterrizaje. Un diez.	Nice landing. A ten.	calm	chatter	m	any	any	any	any	any	any							
 ev_evafall_10_2	ev_evafall_10_2	ev_evafall_10	2	kerbal_a	flight.eva_fall	radio				0	Gracias, gracias.	Thank you, thank you.	calm	chatter	both	any	any	any	any	any	any							
-em_098_1	em_098_1	em_098	1	kerbal_a	flight.eva_fall	radio				0	¡Ay! Estoy bien.	Ouch! I'm fine.	calm	chatter	both	any	any	any	any	any	any							
+em_098_1	em_098_1	em_098	1	kerbal_a	flight.eva_fall	radio				0	¡Ay! Estoy bien.	Ouch! I'm fine.	calm	chatter	both	any	any	any	any	any	any							relieved
 em_098_2	em_098_2	em_098	2	mission_control	flight.eva_fall	radio				0	Lo hemos visto. Cuidado.	We saw that. Careful.	calm	chatter	m	any	any	any	any	any	any							
 em_099	em_099	em_099	1	kerbal_a	flight.eva_fall	radio				0	El suelo me ha atacado.	The ground attacked me.	calm	chatter	both	any	any	any	any	any	any							
 em_100_1	em_100_1	em_100	1	kerbal_a	flight.eva_fall	radio				0	Nadie ha visto eso.	Nobody saw that.	calm	chatter	both	any	any	any	any	any	any							
 em_100_2	em_100_2	em_100	2	mission_control	flight.eva_fall	radio				0	Lo hemos visto todos.	We all saw that.	calm	chatter	m	any	any	any	any	any	any							
 em_101	em_101	em_101	1	kerbal_a	flight.eva_fall	radio				0	Me he caído. Con estilo.	I fell. With style.	calm	chatter	both	any	any	any	any	any	any							
-em_102_1	em_102_1	em_102	1	kerbal_a	flight.eva_fall	radio				0	¡Uf! Este suelo es traicionero.	Oof! This ground is treacherous.	calm	chatter	both	any	any	any	any	any	any							
-em_102_1__v02	em_102_1	em_102	1	kerbal_a	flight.eva_fall	radio				0	¡Uf! El suelo de {here} es traicionero.	Oof! Sneaky ground on {here}.	calm	chatter	both	any	any	any	any	any	any							
+em_102_1	em_102_1	em_102	1	kerbal_a	flight.eva_fall	radio				0	¡Uf! Este suelo es traicionero.	Oof! This ground is treacherous.	calm	chatter	both	any	any	any	any	any	any							doubtful
+em_102_1__v02	em_102_1	em_102	1	kerbal_a	flight.eva_fall	radio				0	¡Uf! El suelo de {here} es traicionero.	Oof! Sneaky ground on {here}.	calm	chatter	both	any	any	any	any	any	any							doubtful
 em_102_2	em_102_2	em_102	2	mission_control	flight.eva_fall	radio				0	Despacio. Paso a paso.	Slowly. Step by step.	calm	chatter	m	any	any	any	any	any	any							
 chat_fflag_1	chat_fflag_1	chat_fflag	1	kerbal_a	chat	auto	flag			0	{other}, mira. Bandera plantada.	{other}, look. Flag planted.	calm	chatter	both	any	any	any	any	any	any							
 chat_fflag_1__v02	chat_fflag_1	chat_fflag	1	kerbal_a	chat	auto	flag			0	{other}, ¿qué te parece la bandera?	{other}, what do you think of the flag?	calm	chatter	both	any	any	any	any	any	any							
