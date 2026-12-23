@@ -57,6 +57,8 @@ namespace Lonapse
         static MouthPose P(float expression, float variance, float second) { return new MouthPose(expression, variance, second); }
 
         // The numbers pick the mouths of KSP. The Animator inside a ship has other places for them than the one outside.
+        // Inside, the smiles get crooked with a variance above 0.5, and a frown that is not at its strongest is mixed with those.
+        // So a bad feeling stays at 0.5 or below, and so does everybody who talks: a crooked mouth with a moving jaw looks broken.
         static readonly MouthPose[] None = { P(0, 0, 0) };
         static readonly MouthPose[][] wideIn = new MouthPose[11][], wideOut = new MouthPose[11][], quietIn = new MouthPose[11][],
                                       quietOut = new MouthPose[11][], talkIn = new MouthPose[11][], talkOut = new MouthPose[11][];
@@ -73,7 +75,7 @@ namespace Lonapse
             int i = (int)Emotion.Happy;     // smile, smile with teeth, crooked to one side and to the other, open smile
             quietIn[i] = new[] { P(.45f, 0, 0), P(.45f, 0, 1), P(.4f, 1, .1f), P(.45f, .25f, 0), P(.4f, 1, .9f) };
             quietOut[i] = new[] { P(.45f, 0, 0), P(.5f, 0, 1), P(.3f, 0, .5f), P(.5f, .4f, 0), P(.35f, .2f, 0) };
-            talkIn[i] = new[] { P(.45f, 0, 0), P(.45f, 0, .7f), P(.3f, 1, .1f), P(.35f, 0, .4f), P(.3f, 1, .9f) };
+            talkIn[i] = new[] { P(.45f, 0, 0), P(.45f, 0, .7f), P(.3f, 0, .15f), P(.35f, 0, .4f), P(.4f, .1f, 0) };
             talkOut[i] = new[] { P(.45f, 0, 0), P(.45f, 0, .7f), P(.3f, 0, .5f), P(.4f, .1f, 0), P(.3f, 0, 0) };
             wideIn[i] = new[] { P(.5f, .5f, 0), P(.5f, 0, 1), P(.5f, 1, .5f) };
             wideOut[i] = new[] { P(.5f, 1, 0), P(.5f, 0, 1), P(.8f, 1, 0) };
@@ -88,10 +90,12 @@ namespace Lonapse
 
             i = (int)Emotion.Relieved;      // small smiles
             quietIn[i] = new[] { P(.25f, 0, 0), P(.3f, 0, .5f), P(.22f, 1, .1f), P(.22f, 1, .9f) };
+            talkIn[i] = new[] { P(.25f, 0, 0), P(.3f, 0, .5f), P(.2f, 0, .2f), P(.35f, 0, .2f) };
             quietOut[i] = new[] { P(.25f, 0, 0), P(.35f, 0, .6f), P(.3f, .2f, 0), P(.2f, 0, 1) };
 
             i = (int)Emotion.Doubtful;      // crooked. Outside there is no crooked one
             quietIn[i] = new[] { P(.4f, 1, .1f), P(.4f, 1, .9f), P(-.15f, 0, 0) };
+            talkIn[i] = new[] { P(.12f, 0, 0), P(-.05f, 0, .4f), P(-.15f, 0, 0) };
             quietOut[i] = new[] { P(.2f, 0, 0), P(-.2f, 1, 1), P(-.15f, 0, 0) };
 
             i = (int)Emotion.Focused;       // straight
@@ -103,17 +107,17 @@ namespace Lonapse
             quietOut[i] = new[] { P(-.5f, 1, 1), P(-.25f, 1, 1), P(-.2f, 0, 0) };
 
             i = (int)Emotion.Worried;
-            quietIn[i] = new[] { P(-.3f, 1, 1), P(-.28f, 1, .3f), P(-.45f, 1, 1), P(-.18f, 1, 1) };
+            quietIn[i] = new[] { P(-.33f, .5f, 1), P(-.36f, .4f, .5f), P(-.48f, .5f, 1), P(-.24f, .5f, .8f) };
             quietOut[i] = new[] { P(-.5f, 1, 0), P(-.45f, 0, 1), P(-.6f, 1, .3f), P(-.3f, 1, 0) };
-            talkIn[i] = new[] { P(-.3f, 1, 1), P(-.28f, 1, .3f), P(-.35f, 1, 1), P(-.18f, 1, 1) };
+            talkIn[i] = new[] { P(-.33f, .5f, 1), P(-.36f, .4f, .5f), P(-.4f, .5f, 1), P(-.24f, .5f, .8f) };
             talkOut[i] = new[] { P(-.5f, 1, 0), P(-.4f, 0, 1), P(-.45f, 1, .3f), P(-.3f, 1, 0) };
 
             i = (int)Emotion.Scared;
-            quietIn[i] = new[] { P(-.5f, 0, 1), P(-.55f, 1, 0), P(-.6f, 1, 1) };
+            quietIn[i] = new[] { P(-.5f, 0, 1), P(-.55f, .5f, 0), P(-.6f, .5f, 1) };
             quietOut[i] = new[] { P(-.55f, 0, 0), P(-.65f, 1, 0), P(-.6f, 0, .5f) };
-            talkIn[i] = new[] { P(-.5f, 0, 1), P(-.5f, 1, 0), P(-.45f, 1, 1) };
+            talkIn[i] = new[] { P(-.5f, 0, 1), P(-.5f, .5f, 0), P(-.45f, .5f, 1) };
             talkOut[i] = new[] { P(-.55f, 0, 0), P(-.5f, 1, 0), P(-.5f, 0, .5f) };
-            wideIn[i] = new[] { P(-1, 0, 0), P(-1, 1, 1), P(-1, 0, 1) };
+            wideIn[i] = new[] { P(-1, 0, 0), P(-1, .5f, 1), P(-1, 0, 1) };
             wideOut[i] = new[] { P(-1, 0, 0), P(-1, 0, .5f), P(-1, 1, 0) };
 
             i = (int)Emotion.Sad;
@@ -121,9 +125,9 @@ namespace Lonapse
             quietOut[i] = new[] { P(-.5f, 0, 0), P(-.45f, .5f, .5f), P(-.33f, 0, 0) };
 
             i = (int)Emotion.Angry;
-            quietIn[i] = new[] { P(-.3f, 1, 1), P(-.35f, 1, 0), P(-.3f, .5f, .6f) };
+            quietIn[i] = new[] { P(-.36f, .5f, .9f), P(-.4f, .5f, .2f), P(-.32f, .3f, .6f) };
             quietOut[i] = new[] { P(-.5f, 1, 0), P(-.5f, 0, 1), P(-.45f, .5f, .6f) };
-            wideIn[i] = new[] { P(-.45f, 1, 0), P(-.5f, 1, 1), P(-.4f, .6f, .3f) };
+            wideIn[i] = new[] { P(-.5f, .5f, 0), P(-.6f, .5f, .9f), P(-.45f, .4f, .4f) };
             wideOut[i] = new[] { P(-.6f, 0, 1), P(-.65f, 1, 0), P(-.55f, .5f, .6f) };
         }
     }

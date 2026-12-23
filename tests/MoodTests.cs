@@ -176,6 +176,26 @@ static class MoodTests
                     }
                 }
         check(same == "", "faces: every emotion has at least three different mouths", same);
+        // Inside, the smiles at 0.26 to 0.57 turn into crooked smirks from variance 0.5 to 1. A mouth on the way from a frown at -0.3
+        // to there gets a part of that
+        string crooked = "";
+        foreach (string who in new[] { "Jebediah Kerman", "Bill Kerman", "Valentina Kerman", "Luhat Kerman", "Kerry Kerman" })
+            foreach (bool badass in new[] { true, false })
+                foreach (MouthKind kind in (MouthKind[])Enum.GetValues(typeof(MouthKind)))
+                    foreach (Emotion e in (Emotion[])Enum.GetValues(typeof(Emotion)))
+                        for (int i = 0; i < FaceStyle.Count(e); i++)
+                        {
+                            MouthPose p = new FaceStyle(who).Mouth(e, kind, i, true, badass);
+                            // a weaker emotion lies between this mouth and a straight one
+                            for (float part = 0.25f; part <= 1f; part += 0.25f)
+                            {
+                                float x = p.expression * part, smile = x < 0.26f ? (x + 0.3f) / 0.56f : (1f - x) / 0.43f;
+                                float tilt = Math.Max(0f, Math.Min(1f, smile)) * Math.Max(0f, p.variance - 0.5f) * 2f * Math.Min(1f, Math.Abs(p.second - 0.5f) / 0.3f);
+                                string tag = kind + " " + e + " " + i + ", ";
+                                if (tilt > 0.03f && (Emotions.Bad(e) || kind == MouthKind.Talk) && !crooked.Contains(tag)) crooked += tag;
+                            }
+                        }
+        check(crooked == "", "faces: nobody talks or worries with a crooked mouth", crooked);
         check(shut == "", "faces: somebody excited has an open mouth when they do not talk", shut);
         int taken = 0;
         for (int i = 0; i < 4; i++) taken |= 1 << FaceStyle.Pick(2, taken, 4);
