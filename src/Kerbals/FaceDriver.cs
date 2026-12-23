@@ -902,7 +902,7 @@ namespace Lonapse
                     mood = FaceMath.FaceMood(f.moodTarget, FaceMath.Smooth01(f.moodW), stock, f.faceStress, f.tenseAt, f.panicAt),
                     stress = f.faceStress, tenseAt = f.tenseAt, panicAt = f.panicAt, badass = f.badass, somber = somber, stupidity = f.stupidity,
                     flinch = aboard && jolt, cue = (f.wasTalking && !talking) || Math.Abs(f.yawTarget - f.lidYaw) > 8f, busy = talking,
-                    glare = f.glare, rest = activeTuning.lidCalm, emotion = f.showing, hears = f.hearsLine, lasting = f.mood != Emotion.None,
+                    glare = f.glare, rest = activeTuning.lidCalm, emotion = f.showing, hears = f.hearsLine, lasting = f.mood != Emotion.None, tired = f.mood != Emotion.None ? f.feels.Tired : 0f,
                     emotionW = f.mood != Emotion.None ? activeTuning.moodStrength * f.feels.Level : activeTuning.emotionStrength * (f.hearsLine ? Emotions.HeardShare : 1f)
                 };
                 f.wasTalking = talking;

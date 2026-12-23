@@ -416,8 +416,10 @@ are switched off. `Phrases/moods.tsv` says which feelings an event gives, how st
 with a trait replace the ones without. For a new event, add its name to `MoodTable.Events`, call `Happened` and add rows.
 
 Every kerbal keeps one level per emotion and the strongest shows. Good news pushes bad feelings away and the other way round, but sorrow
-goes slowly. A line leaves a weaker feeling behind (`Mood.Line`). After four to seven minutes without news the event `quiet` comes, which
-bores most of them. While a line gives an emotion, that one shows. Stress, screams, G and mourning still win.
+goes slowly. A line leaves a weaker feeling behind (`Mood.Line`). A coast works
+differently. After 3.5 to 7.5 minutes without news the event `quiet` comes, and after 11 to 25 minutes `long_quiet`. That feeling comes up
+slowly, lies under the others and stays until something happens or stress comes. Talk does not end it, a line only breaks it for less than
+a minute. The long one also makes them tired, with heavier lids and slower blinks. Time warp counts up to 20 times. While a line gives an emotion, that one shows. Stress, screams, G and mourning still win.
 
 The wide mouths of `Emotions.Mouth` only show in the first seconds of something big. The voice moves the jaw on top of the mouth, so
 somebody who talks uses `Emotions.SoftMouth`, and so does a longer mood. Every 26 seconds the mouth lets go for four, and then the

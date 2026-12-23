@@ -4,6 +4,7 @@ event	trait	emotion	strength	seconds	until
 # trait: badass, nervous, brave, dim or veteran. A kerbal with that trait uses those rows and not the ones without a trait.					
 # emotion: happy excited relieved doubtful focused bored worried scared sad angry. strength: 0 to 1. From 0.8 the face shows it at its fullest first.					
 # seconds: how long it stays before it fades. until: an event that ends it sooner.					
+# quiet and long_quiet come when nothing happened for minutes. There seconds is how long the feeling takes to come up. It stays until something happens.					
 					
 launch		excited	0.85	25	
 launch		focused	0.5	90	
@@ -52,6 +53,7 @@ contract_failed	badass	angry	0.7	120
 calm_again		relieved	0.8	45	
 calm_again	badass	happy	0.6	60	
 woke_up		doubtful	0.6	15	
-quiet		bored	0.65	240	
-quiet	nervous	worried	0.35	60	
-quiet	dim	happy	0.4	180	
+quiet		bored	0.65	90	
+quiet	nervous	worried	0.4	90	
+quiet	dim	happy	0.4	90	
+long_quiet		bored	0.85	120	

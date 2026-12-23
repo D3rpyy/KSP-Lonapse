@@ -35,6 +35,7 @@ namespace Lonapse
         public bool busy;               // talking or listening, that keeps a kerbal awake
         public float glare;             // 0..1, the sun in the face
         public float rest;              // 0..1, how far the lids hang in a calm face
+        public float tired;             // 0..1 after a very long coast, heavier lids and slower blinks
         public Emotion emotion;         // of the line this kerbal says or hears
         public float emotionW;          // how much of it shows, 1 is all
         public float emotionT;          // s since it started, LidState keeps that time itself
@@ -258,7 +259,7 @@ namespace Lonapse
         static float Tough(LidInput i) { return i.emotion == Emotion.Worried || i.emotion == Emotion.Scared ? Nerve(i) : 1f; }
 
         /// <summary>A sad, bored or drowsy kerbal blinks slowly.</summary>
-        float BlinkSlow(LidInput i) { return 1f + (i.somber ? 0.6f : 0f) + 2f * Drowsy + (Emotions.BlinkSlow(feel) - 1f) * Clamp01(FeelingW); }
+        float BlinkSlow(LidInput i) { return 1f + (i.somber ? 0.6f : 0f) + 2f * Math.Max(Drowsy, feel == Emotion.Bored ? Clamp01(i.tired) : 0f) + (Emotions.BlinkSlow(feel) - 1f) * Clamp01(FeelingW); }
 
         /// <summary>Seconds to the next blink. Fear makes it faster and sorrow slower.</summary>
         float Gap(LidInput i)
@@ -303,6 +304,7 @@ namespace Lonapse
                 p = p.To(Emotions.Pose(i.emotion, i.emotionT), w);
                 p = new LidPose(Clamp01(p.up), Clamp01(p.low), Math.Max(-1f, Math.Min(1f, p.slant)));   // above 1 it goes past the pose
             }
+            if (i.emotion == Emotion.Bored) p.up += (Math.Max(p.up, 0.78f) - p.up) * Clamp01(i.tired) * (1f - fear);
             if (i.somber) p = p.To(new LidPose(Math.Max(p.up, 0.42f), Math.Max(p.low, 0.08f), -0.85f), 0.9f);
             p = p.To(EyeReactions.Glare, Clamp01(i.glare) * (1f - fear));
 

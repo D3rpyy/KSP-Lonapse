@@ -5,6 +5,9 @@
 // (Line). Every kerbal keeps one level per emotion. A level holds, then fades, and the strongest one shows. That way a landing
 // can give a short cheer that goes over into a long happy face.
 //
+// A coast is different (quiet, long_quiet). That feeling lies under the others: it comes up slowly and stays until something
+// really happens. Talk does not reset it, because a crew talks all the time. A line only breaks it for a moment.
+//
 // Pure rules, FaceDriver shows them. A probe has a mood too, and it chooses a fitting beep with it. Nothing is saved: after a
 // load or a revert everybody starts plain.
 using System;
@@ -27,7 +30,7 @@ namespace Lonapse
         /// <summary>Everything the mod reports. A row for another name would never do anything.</summary>
         public static readonly string[] Events = { "launch", "space", "orbit", "arrive", "land", "splash", "dock", "eva", "board", "flag", "experiment",
             "part_lost", "crash", "crew_lost", "power_low", "power_ok", "signal_lost", "signal_back", "contract_done", "contract_failed",
-            "calm_again", "woke_up", "quiet" };
+            "calm_again", "woke_up", "quiet", "long_quiet" };
         /// <summary>The traits, and which one counts first for somebody with more than one.</summary>
         public static readonly string[] Traits = { "badass", "nervous", "brave", "dim", "veteran" };
 
@@ -101,8 +104,10 @@ namespace Lonapse
     /// <summary>The feelings of one kerbal or probe.</summary>
     public sealed class Mood
     {
-        /// <summary>Quiet seconds before somebody gets bored, times their patience. And how long a big moment shows at its fullest.</summary>
-        public const float QuietAfter = 270f, BurstTime = 2.5f;
+        /// <summary>Quiet seconds before somebody gets bored and before they get tired, times their patience.</summary>
+        public const float QuietAfter = 270f, LongQuietAfter = 900f;
+        /// <summary>How long a big moment shows at its fullest.</summary>
+        public const float BurstTime = 2.5f;
         const float Switch = 0.08f;     // another feeling must be this much stronger to take over, or the face would flicker
 
         struct Feeling
@@ -114,6 +119,10 @@ namespace Lonapse
         readonly Feeling[] all = new Feeling[Emotions.Names.Length];
         readonly float patience, late, phase;
         float quiet, burst, clock;
+        // the feeling of a coast: what it is, how strong it is now, how strong it gets and how fast it comes up
+        Emotion coast;
+        float coastLevel, coastTo, coastRise = 60f, tired;
+        int stage;                      // 0 nothing yet, 1 quiet, 2 long quiet
         Emotion shown;
 
         public Mood(string name)
@@ -124,9 +133,13 @@ namespace Lonapse
         }
 
         public Emotion Shown { get { return shown; } }
-        public float Level { get { return shown == Emotion.None ? 0f : all[(int)shown].level; } }
+        public float Level { get { return LevelOf((int)shown); } }
+        /// <summary>0..1, how tired a very long coast made them. A line wakes them up a bit.</summary>
+        public float Tired { get { return coastTo > 0f ? tired * coastLevel / coastTo : 0f; } }
+
+        float LevelOf(int i) { return i == 0 ? 0f : i == (int)coast ? Math.Max(all[i].level, coastLevel) : all[i].level; }
         /// <summary>What gave the feeling, for the Debug tab.</summary>
-        public string From { get { return all[(int)shown].from ?? ""; } }
+        public string From { get { return shown == coast && coastLevel > all[(int)shown].level ? "the quiet" : all[(int)shown].from ?? ""; } }
         /// <summary>A big moment just happened, so the whole face shows it.</summary>
         public bool Burst { get { return burst > 0f; } }
         /// <summary>Now and then the mouth lets go for a moment. Then the small idle animations of KSP come by, and the face is no mask.</summary>
@@ -161,7 +174,21 @@ namespace Lonapse
                 if (tone < 0) bad = Math.Max(bad, r.strength);
                 most = Math.Max(most, r.strength);
             }
-            if (ev != "quiet") { quiet = 0f; Push(good, bad, most); }
+            if (IsQuiet(ev))
+            {
+                stage = ev == "quiet" ? 1 : 2;
+                quiet = Math.Max(quiet, After(stage));
+                foreach (MoodRow r in table.rows)
+                    if (r.ev == ev && r.trait == trait)
+                    {
+                        if (r.emotion != coast) { coast = r.emotion; coastLevel = 0f; }
+                        coastTo = r.strength;
+                        coastRise = Math.Max(5f, r.seconds);
+                    }
+                return;
+            }
+            Awake();
+            Push(good, bad, most);
             foreach (MoodRow r in table.rows)
                 if (r.ev == ev && r.trait == trait)
                 {
@@ -170,6 +197,13 @@ namespace Lonapse
                 }
             if (most >= 0.8f) burst = BurstTime + late;
         }
+
+        static bool IsQuiet(string ev) { return ev == "quiet" || ev == "long_quiet"; }
+
+        float After(int n) { return (n == 1 ? QuietAfter : LongQuietAfter) * patience; }
+
+        /// <summary>The coast is over.</summary>
+        void Awake() { quiet = 0f; stage = 0; coastTo = 0f; }
 
         /// <summary>A line leaves something behind with who said it, and less with who heard it.</summary>
         public void Line(Emotion e, bool heard, Persona p)
@@ -187,6 +221,8 @@ namespace Lonapse
                 case Emotion.Sad: seconds = 60f; break;
             }
             if (heard) { strength *= 0.7f; seconds *= 0.6f; }
+            // in the middle of a boring coast a joke helps, but not for long
+            if (coastLevel > 0f && e != coast) { coastLevel *= 1f - strength; seconds *= 0.4f; }
             int tone = Tone(e);
             Push(tone > 0 ? strength * 0.3f : 0f, tone < 0 ? strength * 0.3f : 0f, strength);
             Raise(e, strength * Nerves(e, p), seconds, "", "a line", 0f);
@@ -219,31 +255,34 @@ namespace Lonapse
         }
 
         /// <summary>
-        /// dt in seconds of play. calm is false with stress or a scream, that is not boring. Returns true when it was quiet for so
-        /// long that the event "quiet" should come.
+        /// dt in seconds of play. calm is false with stress, that is not boring. Returns the event that comes now because nothing
+        /// happened for so long, or null.
         /// </summary>
-        public bool Update(float dt, bool calm)
+        public string Update(float dt, bool calm)
         {
-            if (!(dt > 0f)) return false;
+            if (!(dt > 0f)) return null;
             clock += dt;
             burst = Math.Max(0f, burst - dt);
-            Emotion best = Emotion.None;
+            if (!calm) Awake();
+            coastLevel = coastTo > 0f ? Math.Min(coastTo, coastLevel + dt * coastTo / coastRise) : Math.Max(0f, coastLevel - dt / 5f);
+            if (coastLevel <= 0f && coastTo <= 0f) coast = Emotion.None;
+            tired = stage == 2 ? Math.Min(1f, tired + dt / 120f) : 0f;
             for (int i = 1; i < all.Length; i++)
             {
                 Feeling f = all[i];
                 if (f.level <= 0f) continue;
-                if (f.wait > 0f) { f.wait -= dt; all[i] = f; if (shown != (Emotion)i) continue; }
+                if (f.wait > 0f) { f.wait -= dt; }
                 else if (f.hold > 0f) f.hold -= dt;
                 else f.level = Math.Max(0f, f.level - dt / f.fall);
                 if (f.level <= 0f) f = new Feeling();
                 all[i] = f;
-                if (f.level > all[(int)best].level) best = (Emotion)i;
             }
-            if (all[(int)shown].level <= 0f || all[(int)best].level > all[(int)shown].level + Switch) shown = best;
-            quiet = calm ? quiet + dt : 0f;
-            if (quiet < QuietAfter * patience) return false;
-            quiet = 0f;
-            return true;
+            Emotion best = Emotion.None;
+            for (int i = 1; i < all.Length; i++)
+                if (LevelOf(i) > LevelOf((int)best) && (all[i].wait <= 0f || shown == (Emotion)i)) best = (Emotion)i;
+            if (Level <= 0f || LevelOf((int)best) > Level + Switch) shown = best;
+            if (calm) quiet += dt;
+            return stage < 1 && quiet >= After(1) ? "quiet" : stage < 2 && quiet >= After(2) ? "long_quiet" : null;
         }
 
         /// <summary>The beep mood that fits, or null for no wish.</summary>
@@ -281,7 +320,8 @@ namespace Lonapse
         public void Update(string key, float dt, bool calm, Persona p)
         {
             Mood m = Of(key);
-            if (m.Update(dt, calm)) m.Happened("quiet", table, p);
+            string ev = m.Update(dt, calm);
+            if (ev != null) m.Happened(ev, table, p);
         }
     }
 }

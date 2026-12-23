@@ -70,6 +70,29 @@ static class MoodTests
         b.Happened("Joe", "orbit", Plain);
         Wait(b, "Joe", 1f, Plain);
         check(early && bored && b.Of("Joe").Shown == Emotion.Excited, "moods: a quiet flight bores them until something happens", null);
+        // a long coast with a chat every minute
+        int dull = 0, glad = 0, said = 0, heard = 0;
+        for (int i = 0; i < 40; i++)
+        {
+            Wait(b, "Tim", 58f, Plain);
+            if (i >= 9 && b.Of("Tim").Shown == Emotion.Bored) dull++;
+            b.Of("Tim").Line(Emotion.Happy, i % 2 == 0, Plain);
+            Wait(b, "Tim", 2f, Plain);
+            if (i < 9) continue;
+            bool happy = b.Of("Tim").Shown == Emotion.Happy;
+            if (i % 2 == 0) { heard++; if (happy) glad++; }
+            else if (happy) said++;
+        }
+        check(dull == 31 && said == 16 && heard == 15 && glad == 0, "moods: on a coast a joke cheers up who tells it for a moment, and then they are bored again",
+              dull + " times bored after a minute, " + said + " glad after their own line, " + glad + " after one they heard");
+        float sleepy = b.Of("Tim").Tired;
+        b.Happened("Tim", "experiment", Plain);
+        Wait(b, "Tim", 6f, Plain);
+        check(sleepy > 0.2f && b.Of("Tim").Tired == 0f && b.Of("Tim").Shown == Emotion.Happy, "moods: a very long coast makes tired until something happens", sleepy.ToString("0.00"));
+        Wait(b, "Nan", 420f, Nervous);
+        bool uneasy = b.Of("Nan").Shown == Emotion.Worried;
+        Wait(b, "Nan", 1400f, Nervous);
+        check(uneasy && b.Of("Nan").Shown == Emotion.Bored, "moods: a nervous kerbal worries on a coast and gets bored in the end", b.Of("Nan").Shown.ToString());
         Wait(b, "Pat", 600f, Plain, false);
         check(b.Of("Pat").Shown == Emotion.None, "moods: stress is not boring", null);
 
