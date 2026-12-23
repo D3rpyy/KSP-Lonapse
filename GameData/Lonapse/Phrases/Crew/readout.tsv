@@ -6541,7 +6541,7 @@ rd_entry_open_p02_2__v02	rd_entry_open_p02_2	rd_entry_open_p02	2	kerbal_a	flight
 rd_entry_open_p03_1	rd_entry_open_p03_1	rd_entry_open_p03	1	kerbal_b	flight.entry_open	intercom				0	Aire, por fin.	Air, finally.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p03_1__v02	rd_entry_open_p03_1	rd_entry_open_p03	1	kerbal_b	flight.entry_open	intercom				0	Primer aire en mucho tiempo.	First air in a long time.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p03_2	rd_entry_open_p03_2	rd_entry_open_p03	2	kerbal_a	flight.entry_open	intercom				0	No abras la ventana.	Don't open the window.	calm	chatter	both	any	any	any	any	any	any							
-rd_entry_open_p03_2__v02	rd_entry_open_p03_2	rd_entry_open_p03	2	kerbal_a	flight.entry_open	intercom				0	Está un poco caliente.	It's a little hot.	calm	chatter	both	any	any	any	any	any	any							
+rd_entry_open_p03_2__v02	rd_entry_open_p03_2	rd_entry_open_p03	2	kerbal_a	flight.entry_open	intercom			air_hot=1	0	Está un poco caliente.	It's a little hot.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p04_1	rd_entry_open_p04_1	rd_entry_open_p04	1	kerbal_b	flight.entry_open	intercom				0	Va a hacer calor.	It's going to get hot.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p04_1__v02	rd_entry_open_p04_1	rd_entry_open_p04	1	kerbal_b	flight.entry_open	intercom				0	Se va a calentar esto.	It's about to heat up.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p04_2	rd_entry_open_p04_2	rd_entry_open_p04	2	kerbal_a	flight.entry_open	intercom				0	¿Quién ha traído el bañador?	Who brought a swimsuit?	calm	chatter	both	any	any	any	any	any	any							
@@ -6550,8 +6550,8 @@ rd_entry_open_p05_1	rd_entry_open_p05_1	rd_entry_open_p05	1	kerbal_b	flight.entr
 rd_entry_open_p05_1__v02	rd_entry_open_p05_1	rd_entry_open_p05	1	kerbal_b	flight.entry_open	intercom				0	Yo leo kilómetros y fuerza.	I'll read kilometers and load.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p05_2	rd_entry_open_p05_2	rd_entry_open_p05	2	kerbal_a	flight.entry_open	intercom				0	Yo intento no girar.	I'll try not to turn.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p05_2__v02	rd_entry_open_p05_2	rd_entry_open_p05	2	kerbal_a	flight.entry_open	intercom				0	Y yo, que no se tuerza.	And I'll keep it straight.	calm	chatter	both	any	any	any	any	any	any							
-rd_entry_open_p06_1	rd_entry_open_p06_1	rd_entry_open_p06	1	kerbal_b	flight.entry_open	intercom				0	La nave empieza a vibrar.	The ship is starting to shake.	calm	chatter	both	any	any	any	any	any	any							
-rd_entry_open_p06_1__v02	rd_entry_open_p06_1	rd_entry_open_p06	1	kerbal_b	flight.entry_open	intercom				0	Ya tiembla un poco.	It's shaking a little already.	calm	chatter	both	any	any	any	any	any	any							
+rd_entry_open_p06_1	rd_entry_open_p06_1	rd_entry_open_p06	1	kerbal_b	flight.entry_open	intercom			air_hot=1	0	La nave empieza a vibrar.	The ship is starting to shake.	calm	chatter	both	any	any	any	any	any	any							
+rd_entry_open_p06_1__v02	rd_entry_open_p06_1	rd_entry_open_p06	1	kerbal_b	flight.entry_open	intercom			air_hot=1	0	Ya tiembla un poco.	It's shaking a little already.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p06_2	rd_entry_open_p06_2	rd_entry_open_p06	2	kerbal_a	flight.entry_open	intercom				0	Eso es el aire, que saluda.	That's the air saying hello.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p06_2__v02	rd_entry_open_p06_2	rd_entry_open_p06	2	kerbal_a	flight.entry_open	intercom				0	Es normal. Creo.	That's normal. I think.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p07_1	rd_entry_open_p07_1	rd_entry_open_p07	1	kerbal_b	flight.entry_open	intercom				0	Entramos en la parte caliente.	Entering the hot part.	calm	chatter	both	any	any	any	any	any	any							
@@ -6578,12 +6578,12 @@ rd_entry_open_p12_1	rd_entry_open_p12_1	rd_entry_open_p12	1	kerbal_b	flight.entr
 rd_entry_open_p12_1__v02	rd_entry_open_p12_1	rd_entry_open_p12	1	kerbal_b	flight.entry_open	intercom				0	El ángulo parece bueno.	The angle looks good.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p12_2	rd_entry_open_p12_2	rd_entry_open_p12	2	kerbal_a	flight.entry_open	intercom				0	Por ahora me basta.	For now is enough for me.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p12_2__v02	rd_entry_open_p12_2	rd_entry_open_p12	2	kerbal_a	flight.entry_open	intercom				0	Avisa si cambia.	Tell me if it changes.	calm	chatter	both	any	any	any	any	any	any							
-rd_entry_open_p13_1	rd_entry_open_p13_1	rd_entry_open_p13	1	kerbal_b	flight.entry_open	intercom				0	Veo un poco de brillo.	I see a little glow.	calm	chatter	both	any	any	any	any	any	any							
-rd_entry_open_p13_1__v02	rd_entry_open_p13_1	rd_entry_open_p13	1	kerbal_b	flight.entry_open	intercom				0	Fuera empieza a brillar.	It's starting to glow outside.	calm	chatter	both	any	any	any	any	any	any							
+rd_entry_open_p13_1	rd_entry_open_p13_1	rd_entry_open_p13	1	kerbal_b	flight.entry_open	intercom			air_hot=1	0	Veo un poco de brillo.	I see a little glow.	calm	chatter	both	any	any	any	any	any	any							
+rd_entry_open_p13_1__v02	rd_entry_open_p13_1	rd_entry_open_p13	1	kerbal_b	flight.entry_open	intercom			air_hot=1	0	Fuera empieza a brillar.	It's starting to glow outside.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p13_2	rd_entry_open_p13_2	rd_entry_open_p13	2	kerbal_a	flight.entry_open	intercom				0	Que sea naranja y no rojo.	Let's hope orange and not red.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p13_2__v02	rd_entry_open_p13_2	rd_entry_open_p13	2	kerbal_a	flight.entry_open	intercom				0	Bonito. Ahora no mires.	Pretty. Now don't look.	calm	chatter	both	any	any	any	any	any	any							
-rd_entry_open_p14_1	rd_entry_open_p14_1	rd_entry_open_p14	1	kerbal_b	flight.entry_open	intercom				0	Cada vez pesamos más.	We're getting heavier.	calm	chatter	both	any	any	any	any	any	any							
-rd_entry_open_p14_1__v02	rd_entry_open_p14_1	rd_entry_open_p14	1	kerbal_b	flight.entry_open	intercom				0	Vuelve el peso.	Weight is coming back.	calm	chatter	both	any	any	any	any	any	any							
+rd_entry_open_p14_1	rd_entry_open_p14_1	rd_entry_open_p14	1	kerbal_b	flight.entry_open	intercom			air_hot=1	0	Cada vez pesamos más.	We're getting heavier.	calm	chatter	both	any	any	any	any	any	any							
+rd_entry_open_p14_1__v02	rd_entry_open_p14_1	rd_entry_open_p14	1	kerbal_b	flight.entry_open	intercom			air_hot=1	0	Vuelve el peso.	Weight is coming back.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p14_2	rd_entry_open_p14_2	rd_entry_open_p14	2	kerbal_a	flight.entry_open	intercom				0	He comido demasiado.	I ate too much.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p14_2__v02	rd_entry_open_p14_2	rd_entry_open_p14	2	kerbal_a	flight.entry_open	intercom				0	Hola, peso. No te echaba de menos.	Hello, weight. I didn't miss you.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p15_1	rd_entry_open_p15_1	rd_entry_open_p15	1	kerbal_b	flight.entry_open	intercom				0	Atmósfera. Empiezo a contar.	Atmosphere. Starting to count.	calm	chatter	both	any	any	any	any	any	any							
@@ -6606,8 +6606,8 @@ rd_entry_open_p19_1	rd_entry_open_p19_1	rd_entry_open_p19	1	kerbal_b	flight.entr
 rd_entry_open_p19_1__v02	rd_entry_open_p19_1	rd_entry_open_p19	1	kerbal_b	flight.entry_open	intercom				0	Vuelta y vuelta, por favor.	Both sides, please.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p19_2	rd_entry_open_p19_2	rd_entry_open_p19	2	kerbal_a	flight.entry_open	intercom				0	Solo por un lado, por favor.	One side only, please.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p19_2__v02	rd_entry_open_p19_2	rd_entry_open_p19	2	kerbal_a	flight.entry_open	intercom				0	Nada de vuelta y vuelta.	No flipping.	calm	chatter	both	any	any	any	any	any	any							
-rd_entry_open_p20_1	rd_entry_open_p20_1	rd_entry_open_p20	1	kerbal_b	flight.entry_open	intercom				0	Temperatura en aumento.	Temperature rising.	calm	chatter	both	any	any	any	any	any	any							
-rd_entry_open_p20_1__v02	rd_entry_open_p20_1	rd_entry_open_p20	1	kerbal_b	flight.entry_open	intercom				0	La temperatura sube.	The temperature's going up.	calm	chatter	both	any	any	any	any	any	any							
+rd_entry_open_p20_1	rd_entry_open_p20_1	rd_entry_open_p20	1	kerbal_b	flight.entry_open	intercom			air_hot=1	0	Temperatura en aumento.	Temperature rising.	calm	chatter	both	any	any	any	any	any	any							
+rd_entry_open_p20_1__v02	rd_entry_open_p20_1	rd_entry_open_p20	1	kerbal_b	flight.entry_open	intercom			air_hot=1	0	La temperatura sube.	The temperature's going up.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p20_2	rd_entry_open_p20_2	rd_entry_open_p20	2	kerbal_a	flight.entry_open	intercom				0	¿Mucho?	A lot?	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p20_2__v02	rd_entry_open_p20_2	rd_entry_open_p20	2	kerbal_a	flight.entry_open	intercom				0	Dime cuándo preocuparme.	Tell me when to worry.	calm	chatter	both	any	any	any	any	any	any							
 rd_entry_open_p21_1	rd_entry_open_p21_1	rd_entry_open_p21	1	kerbal_b	flight.entry_open	intercom				0	Entramos con buena velocidad.	We're going in at a good speed.	calm	chatter	both	any	any	any	any	any	any							

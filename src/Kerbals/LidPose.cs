@@ -201,7 +201,8 @@ namespace Lonapse
             {
                 float w = Clamp01(FeelingW) * (1f - Clamp01(i.gStrain));
                 to.up = Clamp01(to.up + ownUp * w);
-                to.slant += ownSlant * w;
+                // never toward stern in these two, a bit is enough to make them look angry
+                to.slant += (feel == Emotion.Bored || feel == Emotion.Doubtful ? -Math.Abs(ownSlant) : ownSlant) * w;
             }
             if (!i.outCold)
             {

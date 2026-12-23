@@ -103,9 +103,9 @@ namespace Lonapse
             quietIn[i] = new[] { P(0, 0, 0), P(.28f, 0, 0), P(.06f, 0, 0), P(.32f, 0, .5f) };
             quietOut[i] = new[] { P(0, 0, 0), P(.28f, 0, 0), P(.06f, 0, 0), P(.32f, 0, .5f) };
 
-            i = (int)Emotion.Bored;         // corners down
-            quietIn[i] = new[] { P(-.3f, 0, 0), P(-.12f, 0, 0), P(-.2f, 0, .4f) };
-            quietOut[i] = new[] { P(-.5f, 1, 1), P(-.25f, 1, 1), P(-.2f, 0, 0) };
+            i = (int)Emotion.Bored;         // almost straight. Corners that hang far down look angry
+            quietIn[i] = new[] { P(-.12f, 0, 0), P(0, 0, 0), P(-.08f, 0, .4f) };
+            quietOut[i] = new[] { P(-.2f, 0, 0), P(0, 0, 0), P(-.1f, 0, 0) };
 
             i = (int)Emotion.Worried;
             quietIn[i] = new[] { P(-.33f, .5f, 1), P(-.36f, .4f, .5f), P(-.48f, .5f, 1), P(-.24f, .5f, .8f) };

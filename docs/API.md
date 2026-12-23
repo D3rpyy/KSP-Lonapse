@@ -367,6 +367,8 @@ Flight actions:
   `screamed=1` means somebody aboard really screamed in the last ten minutes, `screamed=0` that nobody did.
   `slope` is the steepest ground in degrees under the ship and along its path down, for example `slope<=5`. It has no value far from the ground.
   `fuel_call=1`, `fast_call=1`, `sunlit=1` and `heat_shield=1` work in `when`.
+  `air_hot=1` means the air around the ship glows in an entry. Use it for lines about heat, fire or shaking, because the top of the
+  atmosphere is still cold.
 - `flight.land_tipped`, `fuel_out`, `fuel_out_fall`, `engine_wait`, `low_climb`, `low_fall`, `land_late_open`, `land_late_now` and `land_late_done` are
   talk about the flight itself, with the same `_alone` and `probe_` names. One kerbal aboard says the `_alone` lines on an open radio
   microphone, the channel stays `intercom` in the table. These all work in `when`, as 1 or 0: `has_air` (the body has an atmosphere), `in_air` (the ship is

@@ -1106,7 +1106,7 @@ namespace Lonapse
             {
                 ready = !s.landed, fast = speed > 0.6 * round, altKm = v.altitude / 1000, topKm = b.atmosphereDepth / 1000, vs = s.vs, g = s.g,
                 height = FlightSampler.Height(v), steep = speed > 1 ? Math.Asin(Math.Max(-1, Math.Min(1, -s.vs / speed))) * 180 / Math.PI : 0,
-                shield = readShield != null, hot = host.stress.plasma >= HeatNoticePlasma, chuteStowed = s.mainStowed && !s.mainArmed, chuteSafe = s.mainSafe,
+                shield = readShield != null, hot = host.stress.plasma >= ShieldPlasma, chuteStowed = s.mainStowed && !s.mainArmed, chuteSafe = s.mainSafe,
                 chuteOpen = s.mainOpen, landing = landing.Busy, plane = s.plane, engineOn = s.thrust,
             };
             if (readShield != null)

@@ -18,11 +18,12 @@ namespace Lonapse
         /// <summary>Seconds after leaving the pad before the liftoff exchange, so it does not land on the staging
         /// callout. After LiftoffMaxWait s without a free radio it is dropped.</summary>
         const float LiftoffDelayMin = 1.5f, LiftoffDelayMax = 3f, LiftoffMaxWait = 15f;
-        /// <summary>Entry heat: the call starts at the entry interface (PacingRules.EntryInterface, at least
-        /// EntrySpeedShare of the orbit speed) or, as a fallback, at HeatNoticePlasma (the blackout starts at
-        /// Tuning.blackoutEnter, 0.35 by default). Either must hold HeatNoticeTime s. A new entry may get its own call
+        /// <summary>Entry heat: the call waits until the air around the ship really glows (PacingRules.AirHot), because
+        /// the top of the atmosphere is still cold. That has to hold HeatNoticeTime s. A new entry may get its own call
         /// after HeatResetTime s above the atmosphere (an aerobrake pass skipping out).</summary>
-        const float HeatNoticePlasma = 0.06f, HeatNoticeTime = 0.75f, HeatResetTime = 5f, EntrySpeedShare = 0.6f;
+        const float HeatNoticeTime = 0.75f, HeatResetTime = 5f;
+        /// <summary>A shield that points the wrong way is urgent, so that warning comes with the first bit of plasma.</summary>
+        const float ShieldPlasma = 0.06f;
         /// <summary>Orbit: seconds after KSP says ORBITING before the call, and how long it may wait for the radio or
         /// for the periapsis to clear the lowest safe orbit.</summary>
         const float OrbitDelayMin = 1.5f, OrbitDelayMax = 3.5f, OrbitMaxWait = 30f;
@@ -129,26 +130,14 @@ namespace Lonapse
             FuelTick(v, onPad);
             HomeTick(v, sit, dt);
 
-            // entry heat: once per entry, at the entry interface or when the plasma starts, before the blackout
-            float p = host.stress.plasma;
+            // entry heat: once per entry, when the plasma starts and before the blackout
             CelestialBody b = v.mainBody;
             bool inAir = b != null && b.atmosphere && v.altitude < b.atmosphereDepth;
             if (!inAir) { heatQuiet += dt; if (heatQuiet >= HeatResetTime) heatDone = false; }
             else heatQuiet = 0f;
-            bool entering = false;
-            try
-            {
-                if (inAir)
-                {
-                    double r = b.Radius + v.altitude;
-                    double circular = r > 0 ? Math.Sqrt(b.gravParameter / r) : double.NaN;
-                    entering = PacingRules.EntryInterface(v.altitude, b.atmosphereDepth, v.verticalSpeed, v.srfSpeed, circular, EntrySpeedShare);
-                }
-            }
-            catch (Exception) { entering = false; }
             bool clear = host.blackout == null || host.blackout.state == BlackoutState.Clear;
-            bool heating = p >= HeatNoticePlasma && CurrentPhase == FlightPhase.Reentry;
-            if (!heatDone && clear && (entering || heating)) heatTimer += dt;
+            bool heating = PacingRules.AirHot(host.stress.plasma) && CurrentPhase == FlightPhase.Reentry;
+            if (!heatDone && clear && heating) heatTimer += dt;
             else heatTimer = 0f;
             if (heatTimer >= HeatNoticeTime && LaunchAirFree)
             {

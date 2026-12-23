@@ -87,6 +87,17 @@ static class EmotionTests
         s = Run(new LidState(3), With(Emotion.Doubtful), 1f);
         LidPose left = s.Pose(0), right = s.Pose(1);
         check(Math.Abs(left.up - right.up) > 0.08f && Math.Min(left.up, right.up) > 0.15f && Math.Max(left.slant, right.slant) < 0f, "emotions: doubt narrows both eyes and one of them more", Text(left) + ", " + Text(right));
+        bool soft = true, both = true;
+        for (int seed = 0; seed < 60; seed++)
+        {
+            LidState one = Run(new LidState(seed), With(Emotion.Bored), 1f);
+            LidState two = Run(new LidState(seed), With(Emotion.Doubtful), 1f);
+            if (Math.Max(one.Pose(0).slant, one.Pose(1).slant) > -0.2f || Math.Max(two.Pose(0).slant, two.Pose(1).slant) > 0f) soft = false;
+            float l = two.Pose(0).up, r = two.Pose(1).up;
+            if (Math.Min(l, r) < 0.35f || Math.Abs(l - r) < 0.08f) both = false;
+        }
+        check(soft, "lids: nobody looks stern when bored or doubtful", "");
+        check(both, "lids: doubtful lowers both eyes and one of them more", "");
         s = Run(new LidState(3), With(Emotion.Focused), 1f);
         check(Same(s.Pose(0), s.Pose(1)), "emotions: the other looks are the same for both eyes", null);
 

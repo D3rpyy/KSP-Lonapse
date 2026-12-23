@@ -966,7 +966,7 @@ tu_rad_07_1	tu_rad_07_1	tu_rad_07	1	kerbal_a	flight.chatter	radio				0	Control, 
 tu_rad_07_2	tu_rad_07_2	tu_rad_07	2	mission_control	flight.chatter	radio				0	Ya no. Lo sentimos.	Not anymore. Sorry.	calm	chatter	m	prelaunch	any	tourist	any	any	any							
 tu_rad_08_1	tu_rad_08_1	tu_rad_08	1	kerbal_a	flight.chatter	radio				0	Control, ¿veis mi casa en el radar?	Control, can you see my house on radar?	calm	chatter	both	orbit	any	tourist	any	any	any							
 tu_rad_08_2	tu_rad_08_2	tu_rad_08	2	mission_control	flight.chatter	radio				0	Vemos vuestra nave. Tu casa no.	We see your ship. Not your house.	calm	chatter	m	orbit	any	tourist	any	any	any							
-tu_rad_09_1	tu_rad_09_1	tu_rad_09	1	kerbal_a	flight.chatter	radio				0	Control, ¿qué es ese ruido de fuera?	Control, what's that noise outside?	calm	chatter	both	reentry	any	tourist	any	any	any							
+tu_rad_09_1	tu_rad_09_1	tu_rad_09	1	kerbal_a	flight.chatter	radio			air_hot=1	0	Control, ¿qué es ese ruido de fuera?	Control, what's that noise outside?	calm	chatter	both	reentry	any	tourist	any	any	any							
 tu_rad_09_2	tu_rad_09_2	tu_rad_09	2	mission_control	flight.chatter	radio				0	El aire. Es normal.	The air. It's normal.	calm	chatter	m	reentry	any	tourist	any	any	any							
 tu_rad_10_1	tu_rad_10_1	tu_rad_10	1	mission_control	flight.chatter	radio				0	¿Qué tal el viaje en los asientos de atrás?	How's the trip in the back seats?	calm	chatter	m	orbit	any	tourist	any	any	any							
 tu_rad_10_2	tu_rad_10_2	tu_rad_10	2	kerbal_a	flight.chatter	radio				0	Cinco estrellas. Menos la comida.	Five stars. Minus the food.	calm	chatter	both	orbit	any	tourist	any	any	any							happy

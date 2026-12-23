@@ -1628,15 +1628,25 @@ public static class Tests
             Check(PacingRules.FuelLow(8, 1, 10) && PacingRules.FuelLow(10, 0.5, 10) && !PacingRules.FuelLow(12, 1, 10)
                   && !PacingRules.FuelLow(8, 0, 10) && !PacingRules.FuelLow(0.2, 1, 10) && !PacingRules.FuelLow(double.NaN, 1, 10),
                   "fuel: low fuel calls with the throttle open and some fuel left, never without a burning engine", null);
-            // Kerbin: atmosphere 70 km, circular speed near 2290 m/s at 69 km
-            Check(PacingRules.EntryInterface(69000, 70000, -300, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(71000, 70000, -300, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(30000, 70000, -300, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(60000, 70000, 50, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(60000, 70000, -100, 800, 2290, 0.6)
-                  && !PacingRules.EntryInterface(60000, 0, -300, 2250, 2290, 0.6)
-                  && !PacingRules.EntryInterface(double.NaN, 70000, -300, 2250, 2290, 0.6),
-                  "entry heat: starts at the entry interface, not for a climb, a slow hop, low down or without air", null);
+            // air pressure times speed in a normal entry on Kerbin from a rough simulation: 163 at 62 km, 903 at 55 km. KSP
+            // starts the plasma at 500 and has it full at 2500, the radio goes at 0.35
+            Check(!PacingRules.AirHot(DcMath.Ramp(0, 500, 2500)) && !PacingRules.AirHot(DcMath.Ramp(163, 500, 2500)) && PacingRules.AirHot(DcMath.Ramp(903, 500, 2500))
+                  && PacingRules.HotPlasma < 0.3f, "entry heat: nothing at the top of the atmosphere, but before the radio blackout", null);
+            var hotWords = new System.Text.RegularExpressions.Regex(@"\b(glow\w*|fire|flames? out|oven|cooking|hot in here|little hot|temperature('s| is)? rising|heating up|heat is|heat numbers)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            var early = new List<string>();
+            foreach (string file in new[] { "landing", "stress", "radio_chatter", "readout" })
+            {
+                string[] rows = System.IO.File.ReadAllLines("GameData/Lonapse/Phrases/Crew/" + file + ".tsv"), head = rows[0].Split('\t');
+                int cPhase = Array.IndexOf(head, "phase"), cCause = Array.IndexOf(head, "cause"), cWhen = Array.IndexOf(head, "when"), cEn = Array.IndexOf(head, "english"), cSeq = Array.IndexOf(head, "seq"), cOn = Array.IndexOf(head, "trigger");
+                foreach (string row in rows)
+                {
+                    string[] cell = row.Split('\t');
+                    if (row.StartsWith("#") || cell.Length < head.Length || cell[cSeq] == "2") continue;
+                    if (!(cell[cPhase] == "reentry" && cell[cCause] == "any") && !cell[cOn].EndsWith("entry_open")) continue;
+                    if (hotWords.IsMatch(cell[cEn]) && !cell[cWhen].Contains("air_hot=1") && !cell[cEn].Contains("part with fire")) early.Add(cell[0]);
+                }
+            }
+            Check(early.Count == 0, "entry heat: a line that opens about heat waits for hot air", string.Join(" ", early.ToArray()));
             Check(PacingRules.HomeRest(true, true, true, 0.3, 1) && !PacingRules.HomeRest(false, true, true, 0.3, 1)
                   && !PacingRules.HomeRest(true, false, true, 0.3, 1) && !PacingRules.HomeRest(true, true, false, 0.3, 1)
                   && !PacingRules.HomeRest(true, true, true, 3, 1),
@@ -3973,7 +3983,7 @@ public static class Tests
             var worldErr = new List<string>(); var worldBad = new List<string>(); int worldLines = 0;
             var airIds = new List<string> { "la_lau_s6_1", "la_lau_s7_1", "lx_calm_06_1", "lx_tense_02_1", "lx_tense_12_1", "re_des_s1_1", "re_des_s2_1", "re_des_s3_1", "re_dten_s3_1", "re_dten_s4_1", "sr_012", "sr_013_1", "im_011_1" };
             var homeIds = new List<string> { "re_des_s5_1", "re_des_08", "cm_007_1", "sr_032_2", "sr_033", "sr_023_2", "sr_024", "re_sd_s1_2", "re_sd_s3_2", "em_079_2", "em_081_2", "rx_calm_07_1", "rx_calm_19_1", "im_068_1" };
-            var worldVals = new Dictionary<string, string> { { "vessel", "Kerbal X" } };
+            var worldVals = new Dictionary<string, string> { { "vessel", "Kerbal X" }, { "air_hot", "1" } };
             var worldPer = new Dictionary<string, string> { { "other", "Bob" }, { "self", "Bill" } };
             foreach (string path in System.IO.Directory.GetFiles(rtDir, "*.tsv"))
                 foreach (DialogueLine line in DialogueTable.Parse(System.IO.File.ReadAllLines(path), path, worldErr).Lines)

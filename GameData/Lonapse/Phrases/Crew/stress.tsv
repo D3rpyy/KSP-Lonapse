@@ -209,14 +209,14 @@ sr_017	sr_017	sr_017	1	mission_control	flight.chatter	radio				0	Seguid el perfi
 sr_018	sr_018	sr_018	1	kerbal_a	flight.chatter	radio				0	Todo estable. Mi estómago, menos.	All stable. My stomach, less so.	calm	chatter	both	ascent	any	any	any	any	any							doubtful
 sr_019	sr_019	sr_019	1	mission_control	flight.chatter	radio				0	Bienvenidos de vuelta al aire.	Welcome back to the air.	calm	chatter	m	reentry	any	any	any	any	any							
 sr_020	sr_020	sr_020	1	mission_control	flight.chatter	radio				0	Ángulo bueno. Mantenedlo.	Good angle. Hold it.	calm	chatter	m	reentry	any	any	any	any	any							
-sr_021	sr_021	sr_021	1	kerbal_a	flight.chatter	radio				0	Empezamos a notar el aire.	We're starting to feel the air.	calm	chatter	both	reentry	any	any	any	any	any							focused
-sr_022_1	sr_022_1	sr_022	1	kerbal_a	flight.chatter	radio				0	Control, aquí empieza a brillar.	Control, it's starting to glow here.	calm	chatter	both	reentry	any	any	any	any	any							
+sr_021	sr_021	sr_021	1	kerbal_a	flight.chatter	radio			air_hot=1	0	Empezamos a notar el aire.	We're starting to feel the air.	calm	chatter	both	reentry	any	any	any	any	any							focused
+sr_022_1	sr_022_1	sr_022	1	kerbal_a	flight.chatter	radio			air_hot=1	0	Control, aquí empieza a brillar.	Control, it's starting to glow here.	calm	chatter	both	reentry	any	any	any	any	any							
 sr_022_2	sr_022_2	sr_022	2	mission_control	flight.chatter	radio				0	Normal. Escudo por delante.	Normal. Shield forward.	calm	chatter	m	reentry	any	any	any	any	any							
 sr_023_1	sr_023_1	sr_023	1	kerbal_a	flight.chatter	radio				0	Control, ¿cómo vamos?	Control, how are we doing?	calm	chatter	both	reentry	any	any	any	any	any							
 sr_023_2	sr_023_2	sr_023	2	mission_control	flight.chatter	radio			kerbin	0	Muy bien. Vais a casa.	Very well. You're coming home.	calm	chatter	m	reentry	any	any	any	any	any							
-sr_024	sr_024	sr_024	1	kerbal_a	flight.chatter	radio			kerbin	0	Volvemos a casa. Con algo de calor.	Heading home. With a bit of heat.	calm	chatter	both	reentry	any	any	any	any	any							happy
+sr_024	sr_024	sr_024	1	kerbal_a	flight.chatter	radio			kerbin air_hot=1	0	Volvemos a casa. Con algo de calor.	Heading home. With a bit of heat.	calm	chatter	both	reentry	any	any	any	any	any							happy
 sr_025	sr_025	sr_025	1	mission_control	flight.chatter	radio				0	Trayectoria de entrada correcta.	Entry trajectory looks right.	calm	chatter	m	reentry	any	any	any	any	any							
-sr_026	sr_026	sr_026	1	kerbal_a	flight.chatter	radio				0	El escudo trabaja. Nosotros, también.	The shield is working. So are we.	calm	chatter	both	reentry	any	any	any	any	any							relieved
+sr_026	sr_026	sr_026	1	kerbal_a	flight.chatter	radio			air_hot=1	0	El escudo trabaja. Nosotros, también.	The shield is working. So are we.	calm	chatter	both	reentry	any	any	any	any	any							relieved
 sr_027	sr_027	sr_027	1	mission_control	flight.chatter	radio				0	Ya estáis abajo del todo. Casi.	You're almost all the way down. Almost.	calm	chatter	m	descent	any	any	any	any	any							
 sr_028	sr_028	sr_028	1	mission_control	flight.chatter	radio				0	Velocidad bajando. Muy bien.	Speed coming down. Very good.	calm	chatter	m	descent	any	any	any	any	any							
 sr_029_1	sr_029_1	sr_029	1	kerbal_a	flight.chatter	radio				0	Control, ya veo el suelo. Qué bonito es.	Control, I can see the ground. It's so pretty.	calm	chatter	both	descent	any	any	any	rocket	any							

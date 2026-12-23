@@ -167,7 +167,7 @@ namespace Lonapse
                 case Emotion.Relieved: return t < 0.9f ? new LidPose(1f, 1f, 0f) : new LidPose(0.5f, 0.04f, -0.25f);    // a long blink
                 case Emotion.Doubtful: return new LidPose(0.65f, 0.2f, -0.12f);    // with the inner corners down it looks annoyed
                 case Emotion.Focused: return new LidPose(0.38f, 0.14f, 0.12f);
-                case Emotion.Bored: return new LidPose(0.62f, 0f, 0f);
+                case Emotion.Bored: return new LidPose(0.62f, 0f, -0.28f);   // low and flat lids look angry, soft ones look tired
                 case Emotion.Worried: return new LidPose(0.3f, 0f, -1f);
                 case Emotion.Scared: return new LidPose(0f, 0f, 0f);
                 case Emotion.Sad: return new LidPose(0.58f, 0f, -0.9f);

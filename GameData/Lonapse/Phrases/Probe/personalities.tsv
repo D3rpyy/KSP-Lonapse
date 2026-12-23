@@ -227,7 +227,7 @@ pp_any_serious_12_1	pp_any_serious_12_1	pp_any_serious_12	1	mission_control	flig
 pp_any_serious_12_2	pp_any_serious_12_2	pp_any_serious_12	2	probe	flight.probe_chat	radio				0		[beeps back]	calm	chatter	both	launch	any	any	any	any	any	happy					
 pp_any_serious_13_1	pp_any_serious_13_1	pp_any_serious_13	1	mission_control	flight.probe_chat	radio				0	Ya queda menos para la órbita.	Not long to orbit now.	calm	chatter	m	ascent	any	any	any	any	any						
 pp_any_serious_13_2	pp_any_serious_13_2	pp_any_serious_13	2	probe	flight.probe_chat	radio				0		[beeps impatiently]	calm	chatter	both	ascent	any	any	any	any	any	happy					
-pp_any_serious_14_1	pp_any_serious_14_1	pp_any_serious_14	1	mission_control	flight.probe_chat	radio				0	Sonda, aguanta el calor un poco más.	Probe, hold through the heat a little longer.	calm	chatter	m	reentry	any	any	any	any	any						
+pp_any_serious_14_1	pp_any_serious_14_1	pp_any_serious_14	1	mission_control	flight.probe_chat	radio			air_hot=1	0	Sonda, aguanta el calor un poco más.	Probe, hold through the heat a little longer.	calm	chatter	m	reentry	any	any	any	any	any						
 pp_any_serious_14_2	pp_any_serious_14_2	pp_any_serious_14	2	probe	flight.probe_chat	radio				0		[beeps anxiously]	calm	chatter	both	reentry	any	any	any	any	any	scared					
 pp_any_serious_15_1	pp_any_serious_15_1	pp_any_serious_15	1	mission_control	flight.probe_chat	radio				0	Sonda, el suelo se acerca. Con calma.	Probe, the ground is getting closer. Easy.	calm	chatter	m	descent	any	any	any	any	any						
 pp_any_serious_15_2	pp_any_serious_15_2	pp_any_serious_15	2	probe	flight.probe_chat	radio				0		[beeps nervously]	calm	chatter	both	descent	any	any	any	any	any	scared					

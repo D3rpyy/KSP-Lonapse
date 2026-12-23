@@ -38,6 +38,7 @@ namespace Lonapse
             nums["off_runway"] = offRunway ? 1 : 0;
             nums["sunlit"] = ActiveVessel != null && ActiveVessel.directSunlight ? 1 : 0;
             nums["heat_shield"] = readShield != null ? 1 : 0;
+            nums["air_hot"] = PacingRules.AirHot(host.stress.plasma) ? 1 : 0;
             nums["after_burn"] = AfterBurn ? 1 : 0;
             nums["from_pad"] = fromPad ? 1 : 0;
             FlightSample s = host.sample;
