@@ -5,8 +5,15 @@ event	trait	emotion	strength	seconds	until
 # emotion: happy excited relieved doubtful focused bored worried scared sad angry. strength: 0 to 1. From 0.8 the face shows it at its fullest first.					
 # seconds: how long it stays before it fades. until: an event that ends it sooner.					
 # descent and entry come again every few seconds until they are over. tipped is a ship that falls over after the landing, and then land does not come.					
+# start_: the feeling after a load or a revert, on the pad, on the ground, in the air or in space.					
 # quiet and long_quiet come when nothing happened for minutes. There seconds is how long the feeling takes to come up. It stays until something happens.					
 					
+start_pad		excited	0.6	40	
+start_pad		focused	0.5	120	
+start_pad	nervous	worried	0.5	90	launch
+start_ground		happy	0.55	150	
+start_air		focused	0.55	60	
+start_space		happy	0.5	120	
 launch		excited	0.85	25	
 launch		focused	0.5	90	
 launch	nervous	scared	0.6	20	

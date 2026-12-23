@@ -9,7 +9,7 @@
 // really happens. Talk does not reset it, because a crew talks all the time. A line only breaks it for a moment.
 //
 // Pure rules, FaceDriver shows them. A probe has a mood too, and it chooses a fitting beep with it. Nothing is saved: after a
-// load or a revert everybody starts plain.
+// load or a revert everybody starts with a feeling that fits the place of the ship (the start_ events).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -30,6 +30,7 @@ namespace Lonapse
         /// <summary>Everything the mod reports. A row for another name would never do anything.</summary>
         public static readonly string[] Events = { "launch", "space", "orbit", "arrive", "land", "splash", "dock", "eva", "board", "flag", "experiment",
             "engine_start", "staging", "node_plan", "node_close", "descent", "tipped", "entry", "chute",
+            "start_pad", "start_ground", "start_air", "start_space",
             "part_lost", "crash", "crew_lost", "power_low", "power_ok", "signal_lost", "signal_back", "contract_done", "contract_failed",
             "calm_again", "woke_up", "quiet", "long_quiet" };
         /// <summary>The traits, and which one counts first for somebody with more than one.</summary>

@@ -134,6 +134,18 @@ static class MoodTests
         for (int n = 0; n < 1500; n++) { b.Update("Gus", 0.1f, true, Plain); grin |= b.Of("Gus").Breather; }
         check(!grin && b.Of("Gus").Shown == Emotion.Sad, "moods: a sad face has no breathers", null);
 
+        // after a load nobody starts with an empty face
+        string empty = "";
+        foreach (string ev in new[] { "start_pad", "start_ground", "start_air", "start_space" })
+            foreach (Persona p in new[] { Plain, Badass, Nervous })
+            {
+                string who = ev + p.badass + p.nervous;
+                b.Happened(who, ev, p);
+                Wait(b, who, 2f, p);
+                if (b.Of(who).Shown == Emotion.None || b.Of(who).Burst) empty += who + " ";
+            }
+        check(empty == "", "moods: everybody has a quiet feeling after a load", empty);
+
         // work on the ship
         var w = new WorkWatch();
         var got = new List<string>();

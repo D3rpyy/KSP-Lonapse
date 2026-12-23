@@ -362,9 +362,20 @@ namespace Lonapse
             return fell.Tipped && !was;
         }
 
+        private readonly HashSet<string> started = new HashSet<string>();
+
+        /// <summary>After a load or a revert nobody has a feeling yet, and a new face on board neither. They get one that fits the place.</summary>
+        private void StartMood(KerbalVoice k, Vessel v)
+        {
+            if (v == null || !host.sample.valid || !started.Add(k.name) || moods.Of(k.name).Shown != Emotion.None) return;
+            FlightSample s = host.sample;
+            moods.Happened(k.name, v.situation == Vessel.Situations.PRELAUNCH ? "start_pad" : s.landed ? "start_ground" : s.atmDensity > 0 ? "start_air" : "start_space", PersonaOf(k));
+        }
+
         private void TickMoods(float dt)
         {
             if (host.paused) return;
+            foreach (KerbalVoice k in host.roster.voices) StartMood(k, FlightGlobals.ActiveVessel);
             TickWork(dt);
             // a long warp is long for them too
             dt *= Mathf.Clamp(TimeWarp.CurrentRate, 1f, 20f);
