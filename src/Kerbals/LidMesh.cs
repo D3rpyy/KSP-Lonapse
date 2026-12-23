@@ -33,6 +33,8 @@ namespace Lonapse
         const float Lift = 0.012f;              // the rim lies this far above the skin, so the two do not flicker
         const float Show = 3.5f;                  // degrees of the lid that stay in sight when it is open, with the lash line on it
         const float Tilt = 20f;                 // degrees at a slant of 1
+        // degrees from the rim to where the lid has all the room for the pupil. An open lid shows its edge, a shut one has to cover more
+        const float Room = 25f, RoomShut = 6f;
         const float Ball = 1.03f;              // radius of the lid at the side, where no pupil comes
 
         public readonly EyeShape eye;
@@ -123,13 +125,14 @@ namespace Lonapse
             for (int c = 0; c <= RimCols; c++)
             {
                 float th = c * 2f * (float)Math.PI / RimCols, cx = (float)Math.Cos(th), cy = (float)Math.Sin(th);
-                float R = Radius(cx * sa, cy * sa, ca) + 0.012f, r0 = sa * R, z0 = ca * R;
+                float R = Radius(cx * sa, cy * sa, ca, 0f) + 0.012f, r0 = sa * R, z0 = ca * R;
                 Hit h = Skin(cx * r0, cy * r0);
                 z0 = Math.Max(z0, h.z + 0.03f);
                 // where the eye stands further out of the face the slope is longer
                 float land = r0 + 0.13f + 0.45f * Math.Max(0f, z0 - h.z);
                 // the stock women have a painted lash next to the eye. The skin further out has to cover it
-                float paint = eye.female ? 1.12f + 0.34f * Smooth((cy + 0.25f) / 0.6f) * Smooth((cx * eye.outer + 0.9f) / 1.1f) : 1.1f;
+                // that lash is not there on the side of the nose, and the skin can be the real one closer to the eye
+                float paint = eye.female ? 1.12f - 0.14f * Smooth(-cx * eye.outer * 1.5f) + 0.34f * Smooth((cy + 0.25f) / 0.6f) * Smooth((cx * eye.outer + 0.9f) / 1.1f) : 1.1f;
                 float end = Math.Max(land + 0.12f, eye.female ? paint + 0.04f : 1.3f);
                 Hit l = Skin(cx * land, cy * land), m = Skin(cx * (land + 0.05f), cy * (land + 0.05f));
                 float len = land - r0, slope = (m.z - l.z) / 0.05f;
@@ -314,7 +317,7 @@ namespace Lonapse
                     float a = edge + (back - edge) * t;
                     float y = -(float)Math.Sin(a) * cx, z = (float)Math.Cos(a) * cx;
                     // the first row lies against the eyeball, or the face behind it shows through
-                    float R = r == 0 ? 1f : Radius(x, y, z) + (r == 2 ? 0.01f : r == 3 ? 0.007f : 0f);
+                    float R = r == 0 ? 1f : Radius(x, y, z, closed) + (r == 2 ? 0.01f : r == 3 ? 0.007f : 0f);
                     Put(skin, start + r * (LidCols + 1) + c, x * R, y * R, z * R);
                 }
             }
@@ -340,7 +343,7 @@ namespace Lonapse
                 {
                     float b = r == 0 ? Math.Max(top, a - line * Deg) : r == 1 ? Math.Max(top, a - line * 0.5f * Deg) : a;
                     float y = -(float)Math.Sin(b) * cx, z = (float)Math.Cos(b) * cx;
-                    float R = Radius(x, y, z) + 0.018f;
+                    float R = Radius(x, y, z, closed) + 0.018f;
                     float px = x * R, py = y * R, pz = z * R;
                     if (r > 2)
                     {
@@ -375,11 +378,13 @@ namespace Lonapse
         }
 
         /// <summary>Radius of the lid for a direction in face axes. In front it leaves room for the pupil. The rest lies close to
-        /// the eyeball, or the edge of the lid looks like a thick wall from nearby.</summary>
-        float Radius(float x, float y, float z)
+        /// the eyeball, or the edge of the lid looks like a thick wall from nearby. The eyes of the women look 30 degrees away from
+        /// the face, so their front reaches the rim on the side of the nose. The room for the pupil starts at the rim with nothing.</summary>
+        float Radius(float x, float y, float z, float closed)
         {
             float front = x * xz + y * yz + z * eye.nz;
-            return Ball + (eye.reach - Ball) * Smooth((front - 0.6f) / 0.3f);
+            float inside = rim - (float)Math.Acos(Math.Max(-1f, Math.Min(1f, z)));
+            return Ball + (eye.reach - Ball) * Smooth((front - 0.6f) / 0.3f) * Smooth(inside / ((Room + (RoomShut - Room) * Clamp01(closed)) * Deg));
         }
 
         /// <summary>From face axes to the axes of the eye.</summary>

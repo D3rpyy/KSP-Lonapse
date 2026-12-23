@@ -69,6 +69,17 @@ static class LidTests
             }
             clear = reach > e.reach - 0.03f;
             check(good, "lids: the mesh is whole in every pose, " + who, null);
+            // the edge of an open lid lies against the eyeball all the way round
+            var open = Make(e);
+            open.Set(0f, 0f, 0f);
+            float shelf = 0f;
+            for (int c = 0; c <= 20; c++)
+                foreach (int start in new[] { LidMesh.LidStart, LidMesh.LidStart + LidMesh.LidSize })
+                {
+                    int p = (start + 21 + c) * 3;
+                    shelf = Math.Max(shelf, (float)Math.Sqrt(open.skin[p] * open.skin[p] + open.skin[p + 1] * open.skin[p + 1] + open.skin[p + 2] * open.skin[p + 2]) - 1f);
+                }
+            check(shelf < 0.05f, "lids: an open lid lies close to the eye, " + who, shelf.ToString("0.000"));
             check(clear, "lids: the pupil does not stick through, " + who, reach.ToString("0.000"));
             foreach (int a in m.skinTri) good &= a >= 0 && a < m.skin.Length / 3;
             foreach (int a in m.lashTri) good &= a >= 0 && a < m.lash.Length / 3;
