@@ -398,7 +398,7 @@ once when the line starts, so a line made during the flight has one too.
 A listener shows 60 percent and starts a moment later. The emotion comes up in 0.35 s, stays while the line plays and at least 1.2 s,
 and fades in 0.9 s. It is below mourning, a reaction, high G, a scream and passing out. Stress fades the good ones.
 
-`Emotions.Mouth` gives every emotion its own stock mouth. Stock KSP chooses one with the Animator values Expression, Variance and
+`FaceStyle` gives every emotion its own stock mouths. Stock KSP chooses one with the Animator values Expression, Variance and
 SecondaryVariance, and lets the last two wander. We hold them while the emotion shows (`MouthState`). Inside a ship KSP also puts the
 Animator in an idle state after 10 calm seconds, and there the expression does nothing. `FaceDriver.Wake` keeps a face with an emotion
 out of it. After the line the stock face takes over again. Below 0.2 stress a calm kerbal can frown, but the whole scared mouth needs
@@ -422,11 +422,16 @@ slowly, lies under the others and stays until something happens or stress comes.
 a minute. Work on the ship does end it: an engine that starts after 10 seconds of rest, staging, a new maneuver, or one that is a minute
 away (`WorkWatch`). The long one also makes them tired, with heavier lids and slower blinks. Time warp counts up to 20 times. While a line gives an emotion, that one shows. Stress, screams, G and mourning still win.
 
-The wide mouths of `Emotions.Mouth` only show in the first seconds of something big. The voice moves the jaw on top of the mouth, so
-somebody who talks uses `Emotions.SoftMouth`, and so does a longer mood. Every 26 seconds the mouth lets go for four, and then the
+The `Wide` mouths of `FaceStyle` only show in the first seconds of something big. The voice moves the jaw on top of the mouth, so
+somebody who talks gets a `Talk` mouth. A longer mood has the `Quiet` ones. Every 26 seconds the mouth lets go for four, and then the
 idle animations of KSP come by. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
 the head pose with the same numbers as the mouth, so `FaceDriver.Steady` lets the head follow at a normal speed. Nothing is saved, so after a load, a
 revert or a scene change everybody starts plain. `moodStrength` and a button for every event are in the Debug tab.
+
+A crew must not look like copies. Every emotion has three to five mouths, everybody has a favourite, and nobody takes the one somebody
+else with that emotion wears while there is another. A long mood takes another mouth after each breather. Kerbals also differ in how much
+they show, how soon they react, how long it lasts and a little in their lids. One in four events gets a neighbouring feeling, like happy where
+the table says excited (`Mood.OwnTake`). It all comes from the name, so a kerbal stays the same kerbal.
 
 `lidCalm` is how far the lids hang in a calm face. A probe has no eyes, so nothing changes there. How it looks in the game is not tested yet.
 

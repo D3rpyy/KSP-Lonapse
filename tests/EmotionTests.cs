@@ -27,6 +27,9 @@ static class EmotionTests
         return string.Join("\t", fields);
     }
 
+    static readonly FaceStyle Bob = new FaceStyle("Bob");
+    static MouthPose Mouth(Emotion e, bool inside, bool badass) { return Bob.Mouth(e, MouthKind.Wide, 0, inside, badass); }
+
     public static void Run(Action<bool, string, string> check)
     {
         check(Emotions.Names.Length == Enum.GetValues(typeof(Emotion)).Length && Emotions.Name(Emotion.Sad) == "sad" && Emotions.Name(Emotion.Angry) == "angry" && Emotions.Name(Emotion.None) == "none",
@@ -43,7 +46,7 @@ static class EmotionTests
                 if (a != b)
                     foreach (bool inside in new[] { true, false })
                     {
-                        MouthPose p = Emotions.Mouth(a, inside, false), q = Emotions.Mouth(b, inside, false);
+                        MouthPose p = Mouth(a, inside, false), q = Mouth(b, inside, false);
                         d = Math.Min(d, Far(At(With(a)), At(With(b))) + Math.Abs(p.expression - q.expression) + Math.Abs(Emotions.Pupil(a) - Emotions.Pupil(b)));
                     }
                 if (d < least) { least = d; pair = a + " and " + b; }
@@ -59,7 +62,7 @@ static class EmotionTests
 
         // the mouth
         var m = new MouthState();
-        MouthPose smile = Emotions.Mouth(Emotion.Happy, true, false), scream = Emotions.Mouth(Emotion.Scared, true, false);
+        MouthPose smile = Mouth(Emotion.Happy, true, false), scream = Mouth(Emotion.Scared, true, false);
         float before = 0f, jump = 0f, was = 0f;
         for (int n = 0; n < 400; n++)
         {
@@ -69,13 +72,13 @@ static class EmotionTests
             jump = Math.Max(jump, Math.Abs(x - was));
             was = x;
             if (n == 99) before = x;
-            if (n == 199) check(x < -0.95f && !m.Moving && Math.Abs(before - smile.expression) < 0.01f, "emotions: the mouth reaches every emotion", x.ToString("0.00"));
+            if (n == 199) check(Math.Abs(x - scream.expression) < 0.01f && !m.Moving && Math.Abs(before - smile.expression) < 0.01f, "emotions: the mouth reaches every emotion", x.ToString("0.00"));
         }
         check(jump < 0.15f, "emotions: the mouth never snaps", jump.ToString("0.000"));
         check(m.Weight == 0f && !m.Moving, "emotions: after the line the stock mouth is back", null);
         m.Update(true, smile, float.NaN, 0.1f);
         check(m.Weight == 0f, "emotions: no number is no mouth", null);
-        check(Emotions.Mouth(Emotion.Scared, true, true).expression == -0.5f && Emotions.Mouth(Emotion.Angry, true, true).expression == Emotions.Mouth(Emotion.Angry, true, false).expression,
+        check(Math.Abs(Mouth(Emotion.Scared, true, true).expression - 0.5f * scream.expression) < 0.001f && Mouth(Emotion.Angry, true, true).expression == Mouth(Emotion.Angry, true, false).expression,
               "emotions: a badass is less scared but just as angry", null);
 
         s = Run(new LidState(3), With(Emotion.Doubtful), 1f);

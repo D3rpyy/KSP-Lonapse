@@ -110,48 +110,6 @@ namespace Lonapse
             return badass && m < 0f ? m * 0.5f : m;
         }
 
-        /// <summary>
-        /// The mouth. Stock KSP picks one of its many mouths with the two variances, and they wander about at random. With
-        /// fixed ones every emotion always gets the same clear mouth. The Animator inside a ship has other places for them
-        /// than the one outside.
-        /// </summary>
-        public static MouthPose Mouth(Emotion e, bool inside, bool badass)
-        {
-            switch (e)
-            {
-                case Emotion.Happy: return inside ? new MouthPose(0.5f, 0.5f, 0f) : new MouthPose(0.5f, 1f, 0f);           // open smile
-                case Emotion.Excited: return inside ? new MouthPose(1f, 0.4f, 0f) : new MouthPose(1f, 1f, 1f);             // the biggest laugh
-                case Emotion.Relieved: return new MouthPose(0.4f, 0f, 0f);                                                 // smile, lips closed
-                case Emotion.Doubtful: return inside ? new MouthPose(0.4f, 1f, 0.1f) : new MouthPose(0.2f, 0f, 0f);        // crooked, outside there is none
-                case Emotion.Focused: return new MouthPose(0f, 0f, 0f);                                                    // a straight line
-                case Emotion.Bored: return inside ? new MouthPose(-0.3f, 0f, 0f) : new MouthPose(-0.5f, 1f, 1f);           // lips closed, corners down
-                case Emotion.Worried: return Scale(inside ? new MouthPose(-0.3f, 1f, 1f) : new MouthPose(-0.5f, 1f, 0f), badass);
-                case Emotion.Scared: return Scale(new MouthPose(-1f, 0f, 0f), badass);                                     // a wide open scream
-                case Emotion.Sad: return inside ? new MouthPose(-0.3f, 0f, 1f) : new MouthPose(-0.5f, 0f, 0f);
-                case Emotion.Angry: return inside ? new MouthPose(-0.45f, 1f, 0f) : new MouthPose(-0.6f, 0f, 1f);          // snarl
-            }
-            return new MouthPose(0f, 0f, 0f);
-        }
-
-        /// <summary>
-        /// The same feeling with room to talk. The jaw moves with the voice, and on top of a wide laugh that opened the mouth far too
-        /// much. It is also the mouth of a longer mood, nobody laughs out loud for minutes.
-        /// </summary>
-        public static MouthPose SoftMouth(Emotion e, bool inside, bool badass)
-        {
-            switch (e)
-            {
-                case Emotion.Happy: return new MouthPose(0.45f, 0f, 0f);                                                   // smile, lips closed
-                case Emotion.Excited: return new MouthPose(0.5f, 0f, 1f);                                                  // smile, just open
-                case Emotion.Relieved: return new MouthPose(0.25f, 0f, 0f);
-                case Emotion.Scared: return Scale(inside ? new MouthPose(-0.5f, 0f, 1f) : new MouthPose(-0.55f, 0f, 0f), badass);
-                case Emotion.Angry: return inside ? new MouthPose(-0.3f, 1f, 1f) : new MouthPose(-0.5f, 1f, 0f);
-            }
-            return Mouth(e, inside, badass);
-        }
-
-        static MouthPose Scale(MouthPose m, bool badass) { if (badass) m.expression *= 0.5f; return m; }
-
         /// <summary>The size of the pupils, 1 is normal. Fear makes them small.</summary>
         public static float Pupil(Emotion e)
         {

@@ -104,6 +104,8 @@ namespace Lonapse
             public Mood feels;
             public Emotion lastSaid;           // the emotion of the line of last frame, it leaves something behind
             public bool lastHeard, panicked;
+            public FaceStyle style;
+            public int mouthNo = -1, mouthTurn; // which mouth of that emotion, and in which turn of a long mood it was picked
             public Emotion showing;            // for how long the face shows this one
             public float showT;
             public PhraseEntry feelLine;       // that line, for the Debug tab
@@ -356,8 +358,27 @@ namespace Lonapse
             f.mood = f.emotion == Emotion.None && !test && activeTuning.moodStrength > 0f ? f.feels.Shown : Emotion.None;
             Emotion now = f.emotion != Emotion.None ? f.emotion : f.mood;
             f.showT = now == f.showing ? f.showT + dt : 0f;
+            PickMouth(f, now);
             f.showing = now;
         }
+
+        /// <summary>One mouth for as long as the emotion lasts, and in a long mood another one after a breather. Never the one of
+        /// somebody else with that emotion, as long as there are enough.</summary>
+        private void PickMouth(Face f, Emotion e)
+        {
+            if (f.style == null) f.style = new FaceStyle(f.name);
+            int turn = f.mood != Emotion.None ? f.feels.Turn : f.mouthTurn;
+            if (e == Emotion.None) { f.mouthNo = -1; f.mouthTurn = turn; return; }
+            if (e == f.showing && f.mouthNo >= 0 && turn == f.mouthTurn) return;
+            f.mouthTurn = turn;
+            int taken = 0;
+            foreach (Face o in faces.Values)
+                if (!ReferenceEquals(o, f) && o.mouthNo >= 0 && o.showing == e) taken |= 1 << o.mouthNo;
+            f.mouthNo = FaceStyle.Pick(f.style.Liked(e, turn), taken, FaceStyle.Count(e));
+        }
+
+        /// <summary>How much of a line shows on this face. Not everybody goes along as much with a line they hear.</summary>
+        private static float LineShare(Face f) { return f.hearsLine ? Emotions.HeardShare * 1.3f * f.style.Listen : 1f; }
 
         /// <summary>Who shows which emotion, and where it came from.</summary>
         public string EmotionStatus
@@ -626,7 +647,7 @@ namespace Lonapse
                 // not look calmer for it
                 f.panicAt = kv != null ? kv.panicAt : 0.7f;
                 bool feels = f.emotion != Emotion.None && !test, mooded = f.mood != Emotion.None && !f.feels.Breather;
-                float share = feels ? tu.emotionStrength * (f.hearsLine ? Emotions.HeardShare : 1f) : mooded ? tu.moodStrength * Mathf.Min(1f, f.feels.Level * 1.2f) : 0f;
+                float share = feels ? tu.emotionStrength * LineShare(f) : mooded ? tu.moodStrength * Mathf.Min(1f, f.feels.Level * 1.2f) : 0f;
                 f.mouth.Update(feels || mooded, feels || mooded ? MouthOf(f, show != Emotion.None) : f.mouth.Pose, share, dt);
                 if (f.mouth.Moving && exprOn && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
                 f.moodW = FaceMath.Ramp(f.moodW, engaged || test, dt, MoodRise, MoodFall);
@@ -647,7 +668,8 @@ namespace Lonapse
         private static MouthPose MouthOf(Face f, bool test)
         {
             bool wide = !f.speaking && f.showT < Mood.BurstTime && (test || (f.mood != Emotion.None && f.feels.Burst));
-            MouthPose m = wide ? Emotions.Mouth(f.showing, f.hasIdle, f.badass) : Emotions.SoftMouth(f.showing, f.hasIdle, f.badass);
+            // KSP only has the idle state inside, so that tells which of the two Animators it is
+            MouthPose m = f.style.Mouth(f.showing, wide ? MouthKind.Wide : f.speaking ? MouthKind.Talk : MouthKind.Quiet, Math.Max(0, f.mouthNo), f.hasIdle, f.badass);
             if (test) return m;
             m.expression = Math.Min(m.expression, FaceMath.StressCap(f.faceStress, f.tenseAt, f.panicAt));
             m.expression = Math.Max(m.expression, Math.Min(-0.5f, FaceMath.LimitFear(-1f, f.calmStress)));
@@ -933,7 +955,7 @@ namespace Lonapse
                     stress = f.faceStress, tenseAt = f.tenseAt, panicAt = f.panicAt, badass = f.badass, somber = somber, stupidity = f.stupidity,
                     flinch = aboard && jolt, cue = (f.wasTalking && !talking) || Math.Abs(f.yawTarget - f.lidYaw) > 8f, busy = talking,
                     glare = f.glare, rest = activeTuning.lidCalm, emotion = f.showing, hears = f.hearsLine, lasting = f.mood != Emotion.None, tired = f.mood != Emotion.None ? f.feels.Tired : 0f,
-                    emotionW = f.mood != Emotion.None ? activeTuning.moodStrength * f.feels.Level : activeTuning.emotionStrength * (f.hearsLine ? Emotions.HeardShare : 1f)
+                    emotionW = f.mood != Emotion.None ? activeTuning.moodStrength * f.feels.Level : activeTuning.emotionStrength * LineShare(f)
                 };
                 f.wasTalking = talking;
                 f.lidYaw = f.yawTarget;

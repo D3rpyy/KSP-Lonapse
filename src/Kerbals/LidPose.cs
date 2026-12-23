@@ -125,6 +125,7 @@ namespace Lonapse
         Emotion feel, asked;
         float feelW, feelT, feelAmount, feelWait, skew, pupil = 1f;
         readonly int openEye;           // the eye that stays open in doubt
+        readonly float ownUp, ownSlant; // everybody has slightly other lids in an emotion. A calm face is the same for all
 
         public LidState(int seed)
         {
@@ -132,6 +133,9 @@ namespace Lonapse
             nextIn = 0.5f + (float)rng.NextDouble() * MaxGap;
             patience = 0.8f + (float)rng.NextDouble() * 0.9f;
             openEye = rng.Next(2);
+            var own = new Random(seed ^ 0x5bd1);
+            ownUp = ((float)own.NextDouble() - 0.5f) * 0.14f;
+            ownSlant = ((float)own.NextDouble() - 0.5f) * 0.2f;
         }
 
         public bool Blinking { get { return blinkT >= 0f; } }
@@ -180,6 +184,12 @@ namespace Lonapse
             i.emotionW = FeelingW;
             i.emotionT = feelT;
             LidPose to = Target(i, react, reactT, Drowsy);
+            if (feel != Emotion.None && react == EyeReaction.None && !i.outCold && !i.somber && i.scream == Scream.None && to.up < 0.9f)
+            {
+                float w = Clamp01(FeelingW) * (1f - Clamp01(i.gStrain));
+                to.up = Clamp01(to.up + ownUp * w);
+                to.slant += ownSlant * w;
+            }
             float speed = i.outCold ? 4f : wasOut ? 3f : i.scream != Scream.None ? 25f : react == EyeReaction.Startle ? 20f : 10f;
             pose.up = Follow(pose.up, to.up, dt, speed);
             pose.low = Follow(pose.low, to.low, dt, speed);

@@ -109,6 +109,8 @@ namespace Lonapse
         public const float QuietAfter = 270f, LongQuietAfter = 900f;
         /// <summary>How long a big moment shows at its fullest.</summary>
         public const float BurstTime = 2.5f;
+        /// <summary>How often somebody takes an event in their own way.</summary>
+        public const float OwnShare = 0.25f;
         const float Switch = 0.08f;     // another feeling must be this much stronger to take over, or the face would flicker
 
         struct Feeling
@@ -118,7 +120,9 @@ namespace Lonapse
         }
 
         readonly Feeling[] all = new Feeling[Emotions.Names.Length];
-        readonly float patience, late, phase;
+        readonly float patience, late, phase, lasting;
+        readonly string name;
+        int news;                       // events so far, so somebody does not always take the same event in the same way
         float quiet, burst, clock;
         // the feeling of a coast: what it is, how strong it is now, how strong it gets and how fast it comes up
         Emotion coast;
@@ -128,8 +132,10 @@ namespace Lonapse
 
         public Mood(string name)
         {
+            this.name = name ?? "";
+            lasting = 0.75f + 0.5f * (float)StableHash.Unit(this.name, 44);
             patience = 0.75f + 0.9f * (float)StableHash.Unit(name ?? "", 41);
-            late = 0.4f * (float)StableHash.Unit(name ?? "", 42);
+            late = 0.9f * (float)StableHash.Unit(name ?? "", 42);
             phase = (float)StableHash.Unit(name ?? "", 43);
         }
 
@@ -145,6 +151,26 @@ namespace Lonapse
         public bool Burst { get { return burst > 0f; } }
         /// <summary>Now and then the mouth lets go for a moment. Then the small idle animations of KSP come by, and the face is no mask.</summary>
         public bool Breather { get { return burst <= 0f && (clock / 26f + phase) % 1f > 0.84f; } }
+
+        /// <summary>Goes up at every breather. Then the face takes another mouth for the same feeling.</summary>
+        public int Turn { get { return (int)(clock / 26f + phase + 0.16f); } }
+
+        /// <summary>
+        /// Some take the same event a bit differently, so a crew does not change its face like one kerbal. It stays close to the
+        /// feeling of the table. Rows with a trait are already somebody's own.
+        /// </summary>
+        static Emotion OwnTake(Emotion e)
+        {
+            switch (e)
+            {
+                case Emotion.Excited: return Emotion.Happy;
+                case Emotion.Happy: return Emotion.Relieved;
+                case Emotion.Focused: return Emotion.Happy;
+                case Emotion.Worried: return Emotion.Focused;
+                case Emotion.Scared: return Emotion.Worried;
+            }
+            return e;
+        }
 
         /// <summary>1 good, -1 bad, 0 neither.</summary>
         static int Tone(Emotion e)
@@ -190,11 +216,15 @@ namespace Lonapse
             }
             Awake();
             Push(good, bad, most);
+            bool own = trait == "" && p != null && StableHash.Unit(name + ev, 45 + news++ % 16) < OwnShare;
+            // relief that goes over into happiness must not become only relief
+            bool relief = table.rows.Exists(r => r.ev == ev && r.trait == trait && r.emotion == Emotion.Relieved);
             foreach (MoodRow r in table.rows)
                 if (r.ev == ev && r.trait == trait)
                 {
-                    float n = Nerves(r.emotion, p);
-                    Raise(r.emotion, r.strength * n, r.seconds * (n > 1f ? n : 1f), r.until, ev, late);
+                    Emotion e = own && !(relief && r.emotion == Emotion.Happy) ? OwnTake(r.emotion) : r.emotion;
+                    float n = Nerves(e, p);
+                    Raise(e, r.strength * n, r.seconds * lasting * (n > 1f ? n : 1f), r.until, ev, late);
                 }
             if (most >= 0.8f) burst = BurstTime + late;
         }

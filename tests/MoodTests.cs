@@ -154,10 +154,44 @@ static class MoodTests
         Wait(b, "probe:1", 1f, null);
         check(wrong == "" && Mood.Beep(b.Of("probe:1").Shown) == "scared", "moods: a probe beeps like it feels", wrong);
 
-        // room to talk
-        foreach (bool inside in new[] { true, false })
-            foreach (Emotion e in (Emotion[])Enum.GetValues(typeof(Emotion)))
-                if (Math.Abs(Emotions.SoftMouth(e, inside, false).expression) > 0.56f) wrong += e + " ";
+        // room to talk, and no two kerbals with one mouth
+        string same = "", shut = "";
+        foreach (string who in new[] { "Jebediah Kerman", "Bill Kerman", "Valentina Kerman" })
+            foreach (bool inside in new[] { true, false })
+                foreach (Emotion e in (Emotion[])Enum.GetValues(typeof(Emotion)))
+                {
+                    var style = new FaceStyle(who);
+                    int n = FaceStyle.Count(e);
+                    if (e != Emotion.None && n < 3) same += e + " ";
+                    for (int i = 0; i < n; i++)
+                    {
+                        MouthPose p = style.Mouth(e, MouthKind.Talk, i, inside, false), q = style.Mouth(e, MouthKind.Quiet, i, inside, false);
+                        if (Math.Abs(p.expression) > 0.56f) wrong += e + " ";
+                        if (e == Emotion.Excited && q.variance < 0.3f && q.expression < 0.6f) shut += i + " ";
+                        for (int j = 0; j < i; j++)
+                        {
+                            MouthPose o = style.Mouth(e, MouthKind.Quiet, j, inside, false);
+                            if (Math.Abs(o.expression - q.expression) + Math.Abs(o.variance - q.variance) + Math.Abs(o.second - q.second) < 0.04f) same += e + " ";
+                        }
+                    }
+                }
+        check(same == "", "faces: every emotion has at least three different mouths", same);
+        check(shut == "", "faces: somebody excited has an open mouth when they do not talk", shut);
+        int taken = 0;
+        for (int i = 0; i < 4; i++) taken |= 1 << FaceStyle.Pick(2, taken, 4);
+        check(taken == 15 && FaceStyle.Pick(2, taken, 4) == 2, "faces: a crew of four gets four mouths, and then it starts again", null);
+        var crew = new HashSet<Emotion>();
+        int late = 0;
+        for (int i = 0; i < 40; i++)
+        {
+            b.Happened("crew" + i, "orbit", Plain);
+            b.Update("crew" + i, 0.1f, true, Plain);
+            b.Update("crew" + i, 0.1f, true, Plain);
+            if (b.Of("crew" + i).Shown == Emotion.None) late++;
+            Wait(b, "crew" + i, 2f, Plain);
+            crew.Add(b.Of("crew" + i).Shown);
+        }
+        check(crew.Count > 1 && late > 10 && late < 39, "faces: a crew does not react like one kerbal", crew.Count + " emotions, " + late + " of 40 later");
         check(wrong == "", "moods: no wide mouth while they talk", wrong);
     }
 }
