@@ -36,9 +36,9 @@ namespace Lonapse
             Add(Emotion.Happy, "land_party welcome_home docked burn_done refuel_done sci_done land_body orbit_done rocket_space landing_rating contract_done contract_funds sunrise " +
                                "rocket_clear flag eva_feet science science_pts sci_sample sci_value");
             Add(Emotion.Excited, "liftoff orbit_reached soi_enter splashdown");
-            Add(Emotion.Bored, "engine_wait stranded_bridge warp");
-            // jokes about a ship on its side, while the face goes from worried to excited (event tipped in moods.tsv)
-            Add(Emotion.None, "land_tipped");
+            Add(Emotion.Bored, "engine_wait warp");
+            // jokes about a ship on its side or about the wait for a rescue. The mood shows how they really feel (tipped and stranded in moods.tsv)
+            Add(Emotion.None, "land_tipped stranded_bridge");
             Add(Emotion.Doubtful, "land_1202 sci_again burn_over entry_skip");
             // Work. A tense voice, a question or a shout does not change that look
             Add(Emotion.Focused, "crew_ready rocket_ready rocket_poll crew_speed crew_v1 crew_rotate crew_plane launch_pad countdown staging throttle_full throttle_cut " +

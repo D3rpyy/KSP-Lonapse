@@ -84,6 +84,15 @@ power_ok		relieved	0.6	45
 signal_lost		worried	0.45	240	signal_back
 signal_lost	badass	bored	0.4	120	signal_back
 signal_back		relieved	0.45	30	
+stranded		worried	0.8	150	rescued
+stranded		focused	0.5	300	rescued
+stranded	badass	doubtful	0.7	40	rescued
+stranded	badass	focused	0.6	240	rescued
+stranded	nervous	scared	0.9	8	
+stranded	nervous	worried	0.8	300	rescued
+rescued		relieved	0.95	8	
+rescued		excited	0.8	30	
+rescued		happy	0.7	180	
 contract_done		happy	0.8	120	
 contract_failed		sad	0.6	120	
 contract_failed	badass	angry	0.7	120	

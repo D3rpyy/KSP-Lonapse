@@ -146,6 +146,21 @@ static class MoodTests
             }
         check(empty == "", "moods: everybody has a quiet feeling after a load", empty);
 
+        // no way back, and then help comes
+        string lost = "";
+        foreach (string who in new[] { "Hal", "Ida", "Jon", "Kay" })
+        {
+            b.Happened(who, "land", Plain);
+            Wait(b, who, 20f, Plain);
+            b.Happened(who, "stranded", Plain);
+            Wait(b, who, 60f, Plain);
+            if (Emotions.Good(b.Of(who).Shown)) lost += who + " " + b.Of(who).Shown + " ";
+            b.Happened(who, "rescued", Plain);
+            Wait(b, who, 3f, Plain);
+            if (!Emotions.Good(b.Of(who).Shown)) lost += who + " rescued " + b.Of(who).Shown + " ";
+        }
+        check(lost == "", "moods: a stranded crew does not keep the cheer of the landing, and help makes them glad", lost);
+
         // work on the ship
         var w = new WorkWatch();
         var got = new List<string>();

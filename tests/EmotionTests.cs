@@ -200,6 +200,7 @@ static class EmotionTests
             Auto(check, "flight." + call, "tense", "Now!", Emotion.Focused);
         Auto(check, "flight.land_fuel_out", "tense", "Out of fuel.", Emotion.Worried);
         Auto(check, "flight.land_tipped", "calm", "Why is the door up there?", Emotion.None);
+        Auto(check, "flight.stranded_bridge", "calm", "Is it too soon for a joke?", Emotion.None);
         Auto(check, "flight.land_party", "calm", "Did we really do that?", Emotion.Happy);
         Auto(check, "flight.eva_check", "calm", "How is the voice?", Emotion.Focused);
         check(Emotions.Of(new PhraseEntry { Role = "crew", Event = "chatter", Band = "tense", Cause = "ground", English = "Ground is close." }) == Emotion.Focused
