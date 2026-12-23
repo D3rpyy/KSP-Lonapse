@@ -26,7 +26,7 @@ namespace Lonapse
         static readonly Vector3 UpAxis = new Vector3(-0.1305f, 0.9914f, 0f);
         static readonly Color LashWomen = new Color(0.07f, 0.05f, 0.03f), LashMen = new Color(0.24f, 0.22f, 0.12f);
 
-        static Material lashWomen, lashMen;
+        static readonly Dictionary<string, Material> lashMaterials = new Dictionary<string, Material>();     // the main menu and a flight can have other shaders
         static FieldInfo headField;
         static bool headFieldRead;
         static readonly Dictionary<int, HeadSkin> skins = new Dictionary<int, HeadSkin>();     // by mesh, a crew shares a few
@@ -144,11 +144,12 @@ namespace Lonapse
         /// <summary>The material of the pupil in another colour, so the lashes get the same light as the face.</summary>
         static Material LashMaterial(bool female, Material pupil)
         {
-            Material m = female ? lashWomen : lashMen;
-            if (m != null) return m;
+            string key = (female ? "women " : "men ") + pupil.shader.name;
+            Material m;
+            if (lashMaterials.TryGetValue(key, out m) && m != null) return m;
             m = new Material(pupil) { name = "Lonapse_lash", color = female ? LashWomen : LashMen };
             UnityEngine.Object.DontDestroyOnLoad(m);
-            if (female) lashWomen = m; else lashMen = m;
+            lashMaterials[key] = m;
             return m;
         }
 

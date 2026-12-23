@@ -141,6 +141,39 @@ static class LidTests
         check(g.up > 0.5f && g.low > 1f && g.slant > 0f && !Shut(Make(EyeShapes.Male[0]), g), "lids: high G squeezes both lids and shuts no eyes", Text(g));
         i.gStrain = 0.5f;
         check(At(i).low > 0.75f && At(i).low > At(i).up, "lids: the lower lid comes up early in G", Text(At(i)));
+        // a fall outside
+        var fall = new LidState(5);
+        LidInput tumble = Calm;
+        for (int n = 0; n < 50; n++) fall.Update(tumble, 0.02f);
+        tumble.down = true;
+        float knocked = 0f, between = 1f, soft = 0f, hard = 0f;
+        for (int n = 0; n < 400; n++)
+        {
+            tumble.hit = n == 150 ? 1f : n == 280 ? 6f : 0f;
+            fall.Update(tumble, 0.02f);
+            float shut = fall.Pose(0).up;
+            if (n < 20) knocked = Math.Max(knocked, shut);
+            if (n == 140 || n == 270) between = Math.Min(between, shut);
+            if (n > 150 && n < 170) soft = Math.Max(soft, shut);
+            if (n > 280 && n < 300) hard = Math.Max(hard, shut);
+        }
+        check(knocked > 0.75f && between > 0.4f && between < 0.65f && soft > between + 0.1f && soft < 0.95f && hard > 0.98f,
+              "lids: every bump of a fall shuts the eyes, a hard one all the way", knocked.ToString("0.00") + " " + between.ToString("0.00") + " " + soft.ToString("0.00") + " " + hard.ToString("0.00"));
+        tumble = Calm;
+        int blinks = 0;
+        bool blinked = false;
+        for (int n = 0; n < 100; n++)
+        {
+            fall.Update(tumble, 0.02f);
+            if (fall.Blinking && !blinked) blinks++;
+            blinked = fall.Blinking;
+        }
+        check(blinks >= 3 && blinks <= 5, "lids: who gets up blinks a few times", blinks + " in 2 s");
+        tumble.down = tumble.outCold = true; tumble.hit = 9f;
+        for (int n = 0; n < 200; n++) fall.Update(tumble, 0.02f);
+        tumble.down = false;
+        fall.Update(tumble, 0.02f);
+        check(fall.Pose(0).up > 0.98f && !fall.Blinking, "lids: who passed out does not blink after a fall", null);
         // the head
         float at = 0f, headSpeed = 0f, most = 0f, firstStep = 0f, took = 0f;
         for (int n = 0; n < 300; n++)

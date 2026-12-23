@@ -40,6 +40,8 @@ namespace Lonapse
         public float emotionW;          // how much of it shows, 1 is all
         public float emotionT;          // s since it started, LidState keeps that time itself
         public bool lasting;            // it is a longer mood and not a line, so it does not start with a long blink
+        public bool down;               // fell over and lies or rolls on the ground
+        public float hit;               // m/s, the bump of this frame while down
         public bool hears;              // it is the line of somebody else, so the reaction comes a moment later
     }
 
@@ -124,6 +126,9 @@ namespace Lonapse
         public const float FeelRise = 0.35f, FeelFall = 0.9f, FeelMin = 1.2f;
         Emotion feel, asked;
         float feelW, feelT, feelAmount, feelWait, skew, pupil = 1f;
+        float hurt, hurtHold;           // 0..1, how far the last bump still shuts the eyes
+        bool wasDown;
+        int wakeBlinks;                 // blinks to go after getting up
         readonly int openEye;           // the eye that stays open in doubt
         readonly float ownUp, ownSlant; // everybody has slightly other lids in an emotion. A calm face is the same for all
 
@@ -172,7 +177,8 @@ namespace Lonapse
             if (react != EyeReaction.None && (reactT += dt) >= EyeReactions.Length(react)) react = EyeReaction.None;
 
             // nothing to do for minutes: the lids come down. Any news, talk or jolt wakes them up again
-            if (i.busy || i.flinch || i.outCold || i.somber || i.scream != Scream.None || !(i.stress < 0.12f) || i.gStrain > 0.05f)
+            Fall(i, dt);
+            if (i.busy || i.down || i.flinch || i.outCold || i.somber || i.scream != Scream.None || !(i.stress < 0.12f) || i.gStrain > 0.05f)
             {
                 if (Drowsy > 0.3f) Blink();
                 quiet = 0f;
@@ -190,7 +196,12 @@ namespace Lonapse
                 to.up = Clamp01(to.up + ownUp * w);
                 to.slant += ownSlant * w;
             }
-            float speed = i.outCold ? 4f : wasOut ? 3f : i.scream != Scream.None ? 25f : react == EyeReaction.Startle ? 20f : 10f;
+            if (!i.outCold)
+            {
+                if (i.down && i.scream == Scream.None) to = to.To(Dazed, 1f);
+                to = to.To(Hurt, hurt);
+            }
+            float speed = i.outCold ? 4f : wasOut ? 3f : i.scream != Scream.None || hurt > 0f ? 25f : react == EyeReaction.Startle ? 20f : 10f;
             pose.up = Follow(pose.up, to.up, dt, speed);
             pose.low = Follow(pose.low, to.low, dt, speed);
             pose.slant = Follow(pose.slant, to.slant, dt, speed);
@@ -199,7 +210,7 @@ namespace Lonapse
             if (i.outCold) wasOut = true;
             else if (Math.Abs(pose.up - to.up) < 0.05f) wasOut = false;
 
-            bool held = i.outCold || (ScreamPose.IsScream(i.scream) && i.screamW > 0.3f);
+            bool held = i.outCold || i.down || (ScreamPose.IsScream(i.scream) && i.screamW > 0.3f);
             sinceBlink += dt;
             lag = i.stupidity > 0.7f ? LagTime : 0f;
             if (held) { blinkT = -1f; again = false; nextIn = Math.Max(nextIn, 0.4f); }
@@ -211,15 +222,34 @@ namespace Lonapse
                 if (blinkT < 0f && (nextIn -= dt) <= 0f)
                 {
                     Blink();
+                    if (wakeBlinks > 0) wakeBlinks--;
                     again = !again && rng.NextDouble() < 0.12;
                 }
                 if (blinkT >= 0f)
                 {
                     blinkT += dt / BlinkSlow(i);
-                    if (blinkT >= BlinkTime + lag) { blinkT = -1f; nextIn = again ? 0.1f : Gap(i); }
+                    if (blinkT >= BlinkTime + lag) { blinkT = -1f; nextIn = wakeBlinks > 0 ? 0.08f + 0.14f * (float)rng.NextDouble() : again ? 0.1f : Gap(i); }
                 }
             }
             last = i.scream;
+        }
+
+        /// <summary>Half shut while lying there, shut at a bump: a soft one a bit, a hard one all the way.</summary>
+        static readonly LidPose Dazed = new LidPose(0.55f, 0.3f, 0.1f), Hurt = new LidPose(1f, 1.1f, 0.2f);
+        public const float HitSoft = 0.6f, HitHard = 3.5f;  // m/s
+
+        /// <summary>Every bump of a fall shuts the eyes, and who gets up blinks a few times.</summary>
+        void Fall(LidInput i, float dt)
+        {
+            float bump = 0f;
+            if (i.down && !wasDown) bump = 0.7f;        // whatever knocked them over
+            if (i.down && i.hit >= HitSoft) bump = Math.Max(bump, 0.45f + 0.55f * Clamp01((i.hit - HitSoft) / (HitHard - HitSoft)));
+            if (bump > 0f && bump >= hurt) { hurt = bump; hurtHold = 0.15f + 0.25f * bump; }
+            else if (hurtHold > 0f) hurtHold -= dt;
+            else hurt = Math.Max(0f, hurt - dt * 2f);
+            if (wasDown && !i.down && !i.outCold) { wakeBlinks = 3 + rng.Next(2); nextIn = 0.25f; }
+            if (i.down || i.outCold) wakeBlinks = 0;
+            wasDown = i.down;
         }
 
         /// <summary>Follows the emotion of the line. It stays a moment after a short line and then fades.</summary>

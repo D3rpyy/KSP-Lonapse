@@ -367,6 +367,8 @@ have a thin smooth line with very short lashes.
 | Impact | squeezed shut |
 | Whimper | half shut and sad, fast blinks |
 | High G | both lids squeeze, the lower one comes up early |
+| Falls over on EVA | half shut, and every bump shuts them further. After getting up three or four quick blinks (`EvaBumps`) |
+| Main menu | only blinks (`MenuEyelids`) |
 | Emotion of a line | see below, for the speaker and softer for who hears it |
 | Mood of the face (lines, stress, stock grin) | a smile changes little, fear pulls the outer corners down |
 | Mourning | sad, slow blinks |

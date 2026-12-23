@@ -91,6 +91,7 @@ namespace Lonapse
             public bool Moved { get { return Yaw != 0f || Nod != 0f || tilt != 0f; } }
             public Arm leftArm, rightArm;      // null: the bones were not found
             public KerbalEVA evaBody;          // null in IVA
+            public EvaBumps bumps;
             public bool armsWritten;           // the arms are off their Animator pose
             // eyelids, made on the first frame that needs them
             public Eyelids lids;
@@ -861,7 +862,7 @@ namespace Lonapse
 
         private const float LidTestStep = 2.5f;   // s per pose
         private static readonly string[] LidTests = { "blinks", "smile", "worried", "high G", "impact", "fall", "gasp", "whimper",
-                                                      "good news", "relief", "sun in the eyes", "startled", "bad news", "mourning", "drowsy", "passed out" };
+                                                      "good news", "relief", "sun in the eyes", "startled", "bad news", "mourning", "drowsy", "passed out", "falls over" };
         private static readonly EyeReaction[] LidTestReactions = { EyeReaction.Joy, EyeReaction.Relief, EyeReaction.Glare, EyeReaction.Startle, EyeReaction.Grief };
         private int lidTestStep = -1;
         private readonly Dictionary<VoiceChannel, string> heardLines = new Dictionary<VoiceChannel, string>();
@@ -934,6 +935,7 @@ namespace Lonapse
                     if (f.lids == null) { f.lidsMissing = true; Log.Info("Eyelids: none for " + f.name + ", " + why); continue; }
                     if (f.lid == null) f.lid = new LidState((int)StableHash.Hash(f.name, 31));
                     f.glare = 0f;
+                    if (f.evaBody != null) f.bumps = EvaBumps.On(f.evaBody);
                     f.lidsLogAt = f.eva ? now + 3f : 0f;
                 }
                 else if (sync) { f.lids.Sync(); f.glare = SunGlare(f); }
@@ -958,6 +960,11 @@ namespace Lonapse
                     glare = f.glare, rest = activeTuning.lidCalm, emotion = f.showing, hears = f.hearsLine, lasting = f.mood != Emotion.None, tired = f.mood != Emotion.None ? f.feels.Tired : 0f,
                     emotionW = f.mood != Emotion.None ? activeTuning.moodStrength * f.feels.Level : activeTuning.emotionStrength * LineShare(f)
                 };
+                if (f.evaBody != null && f.bumps != null)
+                {
+                    i.hit = f.bumps.Take();
+                    i.down = f.evaBody.isRagdoll;
+                }
                 f.wasTalking = talking;
                 f.lidYaw = f.yawTarget;
                 if (test >= 0)
@@ -987,6 +994,7 @@ namespace Lonapse
                 case 13: i.somber = true; break;
                 case 14: i.drowsy = true; break;
                 case 15: i.outCold = true; break;
+                case 16: i.down = true; break;
             }
             return i;
         }
