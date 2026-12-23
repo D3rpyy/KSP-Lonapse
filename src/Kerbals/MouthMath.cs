@@ -219,6 +219,23 @@ namespace Lonapse
             return o > 1f ? 1f : o;
         }
 
+        /// <summary>The closed jaw in degrees around its own Z. Measured in the face clips and the kerbal models of KSP, it is the
+        /// same for men and women, inside and outside.</summary>
+        public const float ClosedJawDeg = 73f;
+        /// <summary>The widest scream of KSP is 40 degrees open, and a smirk turns the jaw up to 10 degrees sideways.</summary>
+        const float StockJawRange = 50f;
+
+        /// <summary>True when this local rotation can be the jaw of a KSP kerbal, so ClosedJawDeg counts for it. The head of
+        /// another mod can have other bones.</summary>
+        public static bool StockJaw(float x, float y, float z, float w)
+        {
+            double len = Math.Sqrt((double)x * x + (double)y * y + (double)z * z + (double)w * w);
+            if (!(len > 1e-6)) return false;
+            double half = ClosedJawDeg * Math.PI / 360.0;
+            double dot = Math.Abs(z * Math.Sin(half) + w * Math.Cos(half)) / len;
+            return 2.0 * Math.Acos(Math.Min(1.0, dot)) * 180.0 / Math.PI <= StockJawRange;
+        }
+
         /// <summary>Hinge axis index from the tuning float: 0 = X, 1 = Y, anything else = Z.</summary>
         public static int AxisIndex(float axis)
         {

@@ -4,7 +4,10 @@
 //
 // The stock Animator (and with it the kerbal expressions) may write the jaw every frame, so this runs in LateUpdate
 // with a very late execution order. While a kerbal talks the jaw is not driven as a small offset on the expression
-// pose, because a wide-open scream pose would hide it. It is driven from a "closed reference": the most closed
+// pose, because a wide-open scream pose would hide it. It is driven from a "closed reference". For the kerbals of KSP that is
+// a fixed pose (MouthMath.ClosedJawDeg). It used to be learned from the face between the lines, but a scared face has its
+// mouth open for minutes, and then the mouth did not close anymore while talking. Only the head of another mod is still
+// learned: the most closed
 // Animator pose seen around the hinge axis, at most MaxRefDrift degrees from the reference pose. The first
 // WarmFrames frames (and WarmTime s) after resolve are not tracked, because a freshly spawned IVA kerbal can show a
 // bind or blend pose. After that the reference pose is re-taken and the closed reference also relaxes slowly
@@ -58,6 +61,7 @@ namespace Lonapse
             public Quaternion refPose;     // jaw pose at resolve time, re-taken once the rig is warm
             public int warmFrames;         // frames observed since resolve
             public float warmAge;          // seconds observed since resolve
+            public bool known;             // a KSP jaw: refPose and closedRef are the real closed pose and stay
             public bool warm;              // past WarmFrames and WarmTime: the closed reference is tracked
             public Quaternion animPose;    // last pose the Animator wrote (or the resolve pose)
             public Quaternion closedRef;   // most closed Animator pose around the hinge, within MaxRefDrift of refPose
@@ -471,7 +475,7 @@ namespace Lonapse
         /// </summary>
         private static void Warm(Rig r, float dt)
         {
-            if (r.warm) return;
+            if (r.warm || r.known) return;
             r.warmFrames++;
             r.warmAge += dt;
             if (!MouthMath.RefWarm(r.warmFrames, r.warmAge, WarmFrames, WarmTime)) return;
@@ -483,7 +487,7 @@ namespace Lonapse
         /// <summary>Not talking: the closed reference eases toward the idle Animator pose (within MaxRefDrift).</summary>
         private static void Relax(Rig r, float dt)
         {
-            if (!r.warm) return;
+            if (!r.warm || r.known) return;
             Quaternion idle = Quaternion.RotateTowards(r.refPose, r.animPose, MaxRefDrift);
             r.closedRef = Quaternion.Slerp(r.closedRef, idle, MouthMath.DecayAlpha(dt, RefRelaxTau));
         }
@@ -491,7 +495,7 @@ namespace Lonapse
         /// <summary>Keep the most closed pose around the hinge, limited to MaxRefDrift degrees from the reference pose.</summary>
         private void TrackClosed(Rig r, Quaternion pose, Tuning tu)
         {
-            if (!r.warm) return;
+            if (!r.warm || r.known) return;
             Quaternion cand = Quaternion.RotateTowards(r.refPose, pose, MaxRefDrift);
             if (OpenAngle(r, cand, tu) < OpenAngle(r, r.closedRef, tu)) r.closedRef = cand;
         }
@@ -779,8 +783,10 @@ namespace Lonapse
             r.seed = StableHash.Hash(name, 9);
             r.refPose = jaw.localRotation;
             r.animPose = r.refPose;
-            r.closedRef = r.refPose;
             r.lastWritten = r.refPose;
+            r.known = MouthMath.StockJaw(r.refPose.x, r.refPose.y, r.refPose.z, r.refPose.w);
+            if (r.known) r.refPose = Quaternion.AngleAxis(MouthMath.ClosedJawDeg, Vector3.forward);
+            r.closedRef = r.refPose;
             if (dbg)
             {
                 Vector3 e = jaw.localEulerAngles;

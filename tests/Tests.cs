@@ -7331,6 +7331,10 @@ public static class Tests
                       && FaceMath.ListenerNod(-0.1f, 0.5f) == 0f,
                       "head nod: on a louder syllable, not on a steady voice. A listener nods once", peak + " / " + steady);
             }
+            Func<double, bool> jawAt = deg => MouthMath.StockJaw(0f, 0f, (float)Math.Sin(deg * Math.PI / 360), (float)Math.Cos(deg * Math.PI / 360));
+            Check(jawAt(71.6) && jawAt(82) && jawAt(73 + 40) && MouthMath.StockJaw(0f, 0f, -0.59447f, -0.80411f) && !jawAt(0) && !jawAt(180)
+                  && !MouthMath.StockJaw(0f, 0f, 0f, 0f) && !MouthMath.StockJaw(0.6f, 0f, 0f, 0.8f),
+                  "mouth: the jaw of KSP is known, also while it screams, and another one is not", null);
             Near(MouthMath.Rms(new float[] { 1f, -1f, 1f, -1f }), 1.0, 1e-6, "mouth: Rms of a full-scale square is 1");
             Near(MouthMath.Rms(new float[] { 3f, 4f }), Math.Sqrt(12.5), 1e-5, "mouth: Rms of 3, 4");
             Check(MouthMath.Rms(null) == 0f && MouthMath.Rms(new float[0]) == 0f && MouthMath.Rms(new float[] { 1f }, 0) == 0f,
