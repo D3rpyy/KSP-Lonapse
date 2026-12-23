@@ -369,7 +369,7 @@ have a thin smooth line with very short lashes.
 | Mood of the face (lines, stress, stock grin) | a smile lifts the lower lid, fear pulls the outer corners down |
 | Mourning | sad, slow blinks |
 | Sun in the face on EVA, an orbital sunrise | squint |
-| Badass | a little lowered and stern |
+| Badass | normal in rest, but only half as scared |
 | Three to seven minutes without talk or stress | drowsy, any news or jolt wakes them up |
 
 `EyeReactions.For` gives an event a short reaction: startled, bad news, relief or good news. It is asked twice. `PlayEvent` asks it when

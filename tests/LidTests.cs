@@ -137,8 +137,11 @@ static class LidTests
         LidPose smile = At(i);
         i.stress = 0.9f;
         check(smile.low > 0.3f && At(i).low < 0.05f, "lids: a smile lifts the lower lid, but not in fear", Text(smile) + ", " + Text(At(i)));
-        i = Calm; i.badass = true;
-        check(At(i).up > At(Calm).up && Math.Abs(At(i).slant) < 0.1f, "lids: a badass looks cool and not angry", Text(At(i)));
+        i = Calm; i.rest = 0.25f;
+        LidInput tough = i; tough.badass = true;
+        check(Text(At(i)) == Text(At(tough)), "lids: a badass has the same eyes in rest", Text(At(tough)));
+        i.stress = tough.stress = 0.6f; i.mood = tough.mood = -0.8f;
+        check(At(tough).up > At(i).up && At(tough).slant > At(i).slant, "lids: a badass looks less scared", Text(At(i)) + ", " + Text(At(tough)));
         i = Calm; i.rest = 0.5f;
         float rest = At(i).up;
         i.stress = 1f;

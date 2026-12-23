@@ -202,10 +202,13 @@ namespace Lonapse
             return g * (1f - 0.55f * Fear(i));
         }
 
+        /// <summary>A badass has the same eyes in rest, but shows only half of the fear.</summary>
+        static float Nerve(LidInput i) { return i.badass ? 0.5f : 1f; }
+
         static float Fear(LidInput i)
         {
             float span = Math.Max(0.01f, i.panicAt - i.tenseAt);
-            return Clamp01((i.stress - i.tenseAt) / span);
+            return Clamp01((i.stress - i.tenseAt) / span) * Nerve(i);
         }
 
         /// <summary>
@@ -219,9 +222,8 @@ namespace Lonapse
 
             // calm: a little lid above the eye. Fear takes it away, so wide open eyes can be seen
             LidPose p = new LidPose(0.6f * Clamp01(i.rest), 0.15f * Clamp01(i.rest), 0f);
-            if (i.badass) p = new LidPose(p.up + 0.1f, p.low + 0.08f, 0.04f);   // cool. More slant looks angry
             if (mood > 0f) p = p.To(new LidPose(p.up, 0.42f, p.slant), mood * (1f - fear));   // smiling eyes
-            else if (mood < 0f) p.slant += (-0.55f - p.slant) * -mood;                          // worried
+            else if (mood < 0f) p.slant += (-0.55f - p.slant) * -mood * Nerve(i);                          // worried
             p.up *= 1f - fear;
             p.low *= 1f - fear;
             p = p.To(new LidPose(0.5f, 0.12f, p.slant), Clamp01(drowsy));
@@ -243,7 +245,7 @@ namespace Lonapse
                 case Scream.Impact: s = new LidPose(0.8f, 1.25f, 0.5f); break;      // squeezed: the lower lid comes up too
                 case Scream.Whimper: s = new LidPose(0.55f, 0.45f, -0.9f); break;
                 case Scream.Gasp: s = new LidPose(0f, 0f, -0.2f); break;
-                default: s = new LidPose(0f, 0f, -0.35f); break;                    // wide open
+                default: s = new LidPose(0f, 0f, -0.35f * Nerve(i)); break;         // wide open
             }
             return p.To(s, Clamp01(i.screamW));
         }

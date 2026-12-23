@@ -6,6 +6,9 @@
 // eyeballs. The rim needs the skin of the head itself. It comes from the head mesh, or from HeadSkinData for the suits where
 // the game does not let us read that mesh. The skin part hangs on the bones of the head, so it goes along with the cheeks.
 //
+// The objects hang under the eyeball and not under the bone. Outside a ship KSP switches the objects of the bones off, except
+// when the kerbal falls over (ragdoll), and everything under them goes along. A skinned mesh still follows such a bone.
+//
 // The eyeballs do not turn, only the pupils do, so the lids do not follow the gaze. The Animator does not know our objects
 // and never writes them. The lash of the stock women is painted on the face. The rim covers it, because paint can not blink.
 using System;
@@ -30,9 +33,8 @@ namespace Lonapse
         sealed class Lid
         {
             public SkinnedMeshRenderer ball;
-            public GameObject pivot;
-            public SkinnedMeshRenderer skinR;
-            public MeshRenderer lashR;
+            public GameObject holder;
+            public SkinnedMeshRenderer skinR, lashR;
             public LidMesh shape;
             public Mesh skin, lash;
             public Vector3[] skinV, skinN, lashV, lashN;    // reused, a blink must not make garbage
@@ -44,7 +46,7 @@ namespace Lonapse
         Kerbal kerbal;
         bool lashes = true;
 
-        public bool Alive { get { return lids[0].pivot != null && lids[1].pivot != null; } }
+        public bool Alive { get { return lids[0].holder != null && lids[1].holder != null; } }
 
         /// <summary>Null when the model has no stock eyes. why says what was missing.</summary>
         public static Eyelids Build(Transform root, Kerbal kerbal, out string why)
@@ -142,13 +144,11 @@ namespace Lonapse
 
         static Lid MakeLid(Transform bone, EyeShape eye, HeadSkin on, SkinnedMeshRenderer ball, SkinnedMeshRenderer head, Material lash)
         {
-            var l = new Lid { ball = ball, pivot = new GameObject("Lonapse_eyelid"), shape = new LidMesh(eye, on) };
-            Transform t = l.pivot.transform;
-            t.SetParent(bone, false);
-            t.localPosition = new Vector3(eye.cx, eye.cy, eye.cz);
-            t.localRotation = Quaternion.LookRotation(new Vector3(eye.fx, eye.fy, eye.fz), UpAxis);
-            t.localScale = new Vector3(eye.sx, eye.sy, eye.sz);
-            l.pivot.layer = ball.gameObject.layer;
+            var l = new Lid { ball = ball, holder = new GameObject("Lonapse_eyelid"), shape = new LidMesh(eye, on) };
+            Transform t = l.holder.transform;
+            t.SetParent(ball.transform, false);
+            l.holder.layer = ball.gameObject.layer;
+            var middle = new Vector3(eye.cx, eye.cy, eye.cz);
             l.skinV = new Vector3[l.shape.skin.Length / 3];
             l.skinN = new Vector3[l.skinV.Length];
             l.lashV = new Vector3[l.shape.lash.Length / 3];
@@ -170,34 +170,33 @@ namespace Lonapse
             l.lash.triangles = l.shape.lashTri;
             Transform[] bones = BonesFor(on, head, bone);
             HangOn(l.skin, l.shape, on, bones);
-            // no pose reaches outside this, so the bounds never need a new look
-            l.lash.bounds = new Bounds(Vector3.zero, Vector3.one * 4f);
-            l.lashR = MakePart("Lonapse_lid_lash", t, ball).AddComponent<MeshRenderer>();
-            l.lashR.gameObject.AddComponent<MeshFilter>().sharedMesh = l.lash;
-            l.skinR = MakePart("Lonapse_lid_skin", t, ball).AddComponent<SkinnedMeshRenderer>();
-            l.skinR.bones = bones;
-            l.skinR.rootBone = bone;
-            l.skinR.sharedMesh = l.skin;
-            l.skinR.localBounds = new Bounds(t.localPosition, Vector3.one * 0.3f);
+            // the lashes are in the space of the eye and go along with the upper jaw only
+            var one = new BoneWeight[l.lashV.Length];
+            for (int i = 0; i < one.Length; i++) one[i].weight0 = 1f;
+            l.lash.boneWeights = one;
+            l.lash.bindposes = new[] { Matrix4x4.TRS(middle, Quaternion.LookRotation(new Vector3(eye.fx, eye.fy, eye.fz), UpAxis), new Vector3(eye.sx, eye.sy, eye.sz)) };
+            l.skinR = MakePart("Lonapse_lid_skin", t, ball, l.skin, bones, bone, middle);
+            l.lashR = MakePart("Lonapse_lid_lash", t, ball, l.lash, new[] { bone }, bone, middle);
             l.skinR.quality = head.quality;
-            Dress(l.skinR, head.sharedMaterial, ball);
-            Dress(l.lashR, lash, ball);
+            l.skinR.sharedMaterial = head.sharedMaterial;
+            l.lashR.sharedMaterial = lash;
             return l;
         }
 
-        static GameObject MakePart(string name, Transform pivot, SkinnedMeshRenderer ball)
+        static SkinnedMeshRenderer MakePart(string name, Transform holder, SkinnedMeshRenderer ball, Mesh mesh, Transform[] bones, Transform root, Vector3 middle)
         {
             var go = new GameObject(name);
             go.layer = ball.gameObject.layer;
-            go.transform.SetParent(pivot, false);
-            return go;
-        }
-
-        static void Dress(Renderer r, Material mat, SkinnedMeshRenderer ball)
-        {
-            r.sharedMaterial = mat;
+            go.transform.SetParent(holder, false);
+            SkinnedMeshRenderer r = go.AddComponent<SkinnedMeshRenderer>();
+            r.sharedMesh = mesh;
+            r.bones = bones;
+            r.rootBone = root;
+            // no pose reaches outside this, so the bounds never need a new look
+            r.localBounds = new Bounds(middle, Vector3.one * 0.3f);
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             r.enabled = ball.enabled;
+            return r;
         }
 
         static void HangOn(Mesh mesh, LidMesh shape, HeadSkin on, Transform[] bones)
@@ -294,10 +293,8 @@ namespace Lonapse
         {
             Lid l = lids[0];
             if (l.ball == null || !Alive) return "gone";
-            Transform t = l.pivot.transform;
             return "eyeball " + Show(l.ball) + ", lid " + Show(l.skinR) + ", lash " + Show(l.lashR) + ", " +
-                   (t.position - l.ball.bounds.center).magnitude.ToString("0.000") + " m from the eyeball, scale " + t.lossyScale.x.ToString("0.0000") +
-                   ", shader " + (l.skinR.sharedMaterial != null ? l.skinR.sharedMaterial.shader.name : "none");
+                   (l.skinR.bounds.center - l.ball.bounds.center).magnitude.ToString("0.000") + " m from the eyeball, shader " + (l.skinR.sharedMaterial != null ? l.skinR.sharedMaterial.shader.name : "none");
         }
 
         static string Show(Renderer r)
@@ -314,7 +311,7 @@ namespace Lonapse
                 if (l.ball == null) continue;
                 if (l.skinR.sharedMaterial != head.sharedMaterial) l.skinR.sharedMaterial = head.sharedMaterial;
                 int layer = l.ball.gameObject.layer;
-                if (l.pivot.layer != layer) l.pivot.layer = l.skinR.gameObject.layer = l.lashR.gameObject.layer = layer;
+                if (l.holder.layer != layer) l.holder.layer = l.skinR.gameObject.layer = l.lashR.gameObject.layer = layer;
             }
         }
 
@@ -324,7 +321,7 @@ namespace Lonapse
             foreach (Lid l in lids)
             {
                 if (l == null) continue;
-                if (l.pivot != null) UnityEngine.Object.Destroy(l.pivot);
+                if (l.holder != null) UnityEngine.Object.Destroy(l.holder);
                 UnityEngine.Object.Destroy(l.skin);     // a mesh made in code stays in memory otherwise
                 UnityEngine.Object.Destroy(l.lash);
             }
