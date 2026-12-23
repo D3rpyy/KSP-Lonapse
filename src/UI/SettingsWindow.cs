@@ -15,7 +15,14 @@ namespace Lonapse
                                               ControlTypes.TWEAKABLES | ControlTypes.MANNODE_ADDEDIT | ControlTypes.MANNODE_DELETE;
         private bool locked;
         private readonly UiClickBlocker uiBlocker = new UiClickBlocker("Lonapse_window_blocker");
-        private readonly LonapseAddon host;
+        // at the Space Center a click that goes through the window would open the building behind it
+        private const ControlTypes CenterMask = ControlTypes.CAMERACONTROLS | ControlTypes.KSC_FACILITIES | ControlTypes.KSC_UI;
+        private readonly ISettingsHost host;
+        private readonly LonapseAddon flight;   // null at the Space Center
+        private ChatterDirector Director { get { return flight != null ? flight.director : null; } }
+        private FaceDriver Face { get { return flight != null ? flight.face : null; } }
+        private MouthDriver Mouth { get { return flight != null ? flight.mouth : null; } }
+        private CountdownPlayer Countdown { get { return flight != null ? flight.countdown : null; } }
         private ApplicationLauncherButton button;
         private bool visible;
         private bool fit;         // just opened: the whole window comes back on the screen
@@ -30,9 +37,10 @@ namespace Lonapse
         private const float ValueWidth = 56f;
         private bool pendingSave; // a toggle flipped this frame: save once after the window is drawn
 
-        public SettingsWindow(LonapseAddon host)
+        public SettingsWindow(ISettingsHost host)
         {
             this.host = host;
+            flight = host as LonapseAddon;
             rect = new Rect(host.settings.windowX, host.settings.windowY, WindowWidth, 10f);
             if (host.subtitles != null) host.subtitles.settings = host.settings;
         }
@@ -47,7 +55,7 @@ namespace Lonapse
             ReleaseLock();
             button = ApplicationLauncher.Instance.AddModApplication(
                 OnTrue, OnFalse, Noop, Noop, Noop, Noop,
-                ApplicationLauncher.AppScenes.FLIGHT | ApplicationLauncher.AppScenes.MAPVIEW,
+                flight != null ? ApplicationLauncher.AppScenes.FLIGHT | ApplicationLauncher.AppScenes.MAPVIEW : ApplicationLauncher.AppScenes.SPACECENTER,
                 GetIcon());
             Log.Debug("AppLauncher button added");
         }
@@ -71,7 +79,7 @@ namespace Lonapse
             if (over == locked) return;
             try
             {
-                if (over) InputLockManager.SetControlLock(LockMask, LockId);
+                if (over) InputLockManager.SetControlLock(flight != null ? LockMask : CenterMask, LockId);
                 else InputLockManager.RemoveControlLock(LockId);
                 locked = over;
             }

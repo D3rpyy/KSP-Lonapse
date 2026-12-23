@@ -83,7 +83,7 @@ your settings.
 
 ## Settings
 
-Click the antenna button on the toolbar in flight. There you can set how chatty the radio is, the volumes, which
+Click the antenna button on the toolbar in flight or at the Space Center. There you can set how chatty the radio is, the volumes, which
 events Mission Control reacts to, the probe behaviour, the subtitles and a bunch more just to your liking.
 Volume sliders run from 0 to 100%. The maximum gives twice the gain of the old 100% setting. Your saved
 audio levels stay the same, at lower slider positions.
@@ -126,7 +126,7 @@ without crew a beep plays instead of the voicelines. A group without a beep stil
 A craft you never set up beeps for Abort, Gear and Lights. The built-in beeps for Brakes, RCS and SAS are there but
 switched off.
 
-The Crew tab of the settings window in flight has the switches for this feature and the quiet time per action group.
+The Crew tab of the settings window has the switches for this feature and the quiet time per action group.
 
 Good to know:
 

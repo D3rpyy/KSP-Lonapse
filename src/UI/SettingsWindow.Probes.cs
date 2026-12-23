@@ -45,7 +45,8 @@ namespace Lonapse
             EndCard();
 
             Card("Probe voice modifier");
-            DrawProbeVoice(s);
+            if (flight != null) DrawProbeVoice(s);
+            else Hint("Fly a probe to change its voice. It is about the probe you are flying.");
             // ProbeRules.BeepPitch never goes above 1.25x, so a higher maximum would do nothing
             float shownPitch = Math.Min(tu.probeBeepPitchMax, 1.25f);
             float np = Mathf.Round(Row("Highest pitch, all probes", shownPitch, 1f, 1.25f, shownPitch, "0.0#'x'", "Stressed probes beep higher. This is the highest they go.") * 20f) / 20f;
@@ -85,16 +86,16 @@ namespace Lonapse
         /// </summary>
         private void DrawProbeVoice(Settings s)
         {
-            ProbeVoiceSpec v = host.probeVoice;
-            string part = host.probeVoicePart;
+            ProbeVoiceSpec v = flight.probeVoice;
+            string part = flight.probeVoicePart;
             bool have = v != null && !string.IsNullOrEmpty(part);
-            ProbeVoiceRegistry reg = host.probeVoices;
+            ProbeVoiceRegistry reg = flight.probeVoices;
 
             string status = !have ? "No probe core on this vessel."
-                : PartTitle(part) + ": voice " + v.Name + " (" + WhyText(host.probeVoiceWhy, reg.SourceOf(v.Name)) + ")";
+                : PartTitle(part) + ": voice " + v.Name + " (" + WhyText(flight.probeVoiceWhy, reg.SourceOf(v.Name)) + ")";
             // a pick of the player's own wins over a mod's ModuleLonapse: say what Default would give
-            if (have && host.probeVoiceWhy == ProbeVoicePick.Why.Player && host.probeDefaultVoice != null)
-                status += ". Default: " + host.probeDefaultVoice + " (" + WhyText(host.probeDefaultWhy, reg.SourceOf(host.probeDefaultVoice)) + ")";
+            if (have && flight.probeVoiceWhy == ProbeVoicePick.Why.Player && flight.probeDefaultVoice != null)
+                status += ". Default: " + flight.probeDefaultVoice + " (" + WhyText(flight.probeDefaultWhy, reg.SourceOf(flight.probeDefaultVoice)) + ")";
             GUILayout.Label(status);
             GUI.enabled = have;
             GUILayout.BeginHorizontal();
@@ -112,8 +113,8 @@ namespace Lonapse
             GUI.SetNextControlName(NameField);
             // the raw name, so the field can be cleared while typing. An unknown core shows its part title.
             // A part with a ModuleLonapse displayName keeps that name: the field shows it and cannot change it.
-            bool partNamed = have && !string.IsNullOrEmpty(host.probeModuleName);
-            string shownName = !have ? "" : partNamed || host.probeVoiceWhy == ProbeVoicePick.Why.Generic ? host.ProbeDisplayName : (v.DisplayName ?? "");
+            bool partNamed = have && !string.IsNullOrEmpty(flight.probeModuleName);
+            string shownName = !have ? "" : partNamed || flight.probeVoiceWhy == ProbeVoicePick.Why.Generic ? flight.ProbeDisplayName : (v.DisplayName ?? "");
             GUI.enabled = have && !partNamed;
             string typedName = GUILayout.TextField(shownName, 32);
             GUI.enabled = have;
@@ -154,9 +155,9 @@ namespace Lonapse
             GUILayout.BeginHorizontal();
             int md = Pick("Try a mood", ProbeCores.Moods[previewMood % ProbeCores.Moods.Length]);
             if (md != 0) previewMood = ((previewMood + md) % ProbeCores.Moods.Length + ProbeCores.Moods.Length) % ProbeCores.Moods.Length;
-            if (GUILayout.Button("Play", GUILayout.Width(60f)) && have && host.director != null)
+            if (GUILayout.Button("Play", GUILayout.Width(60f)) && have && Director != null)
             {
-                try { voiceStatus = host.director.PreviewProbeVoice(v, ProbeCores.Moods[previewMood % ProbeCores.Moods.Length]); }
+                try { voiceStatus = Director.PreviewProbeVoice(v, ProbeCores.Moods[previewMood % ProbeCores.Moods.Length]); }
                 catch (Exception e) { voiceStatus = "error: " + e.Message; Log.Exception("PreviewProbeVoice", e); }
             }
             GUILayout.EndHorizontal();
@@ -173,7 +174,7 @@ namespace Lonapse
                 string shown = (newVoiceName ?? "").Trim();
                 copy.DisplayName = shown.Length > 0 ? shown : PartTitle(part);
                 s.probeVoices.Add(copy);
-                host.RebuildProbeVoices();
+                flight.RebuildProbeVoices();
                 AssignVoice(s, part, copy.Name);
                 voiceStatus = "Made " + copy.Name + " (\"" + copy.DisplayName + "\") for this part";
                 newVoiceName = "";
@@ -226,7 +227,7 @@ namespace Lonapse
         private bool ConfigHas(string name)
         {
             // a settings voice that replaces a GameData voice is reset, not deleted
-            foreach (ProbeVoiceSpec c in host.ConfigVoices) if (c.Name == name) return true;
+            foreach (ProbeVoiceSpec c in flight.ConfigVoices) if (c.Name == name) return true;
             return false;
         }
 
@@ -236,7 +237,7 @@ namespace Lonapse
             string key = ProbeCores.Normalise(part);
             if (voice == null) s.probeParts.Remove(key);
             else s.probeParts[key] = voice;
-            host.RefreshProbeVoice();
+            flight.RefreshProbeVoice();
             host.settingsDirty = true;
             pendingSave = true;
             voiceStatus = voice == null ? "Default voice for this part" : "Voice " + voice + " for this part";
@@ -248,21 +249,21 @@ namespace Lonapse
         /// </summary>
         private ProbeVoiceSpec EditVoice(Settings s)
         {
-            ProbeVoiceSpec v = host.probeVoice;
-            if (host.probeVoiceWhy == ProbeVoicePick.Why.Generic && !string.IsNullOrEmpty(host.probeVoicePart))
+            ProbeVoiceSpec v = flight.probeVoice;
+            if (flight.probeVoiceWhy == ProbeVoicePick.Why.Generic && !string.IsNullOrEmpty(flight.probeVoicePart))
             {
                 // a core Lonapse does not know shares the generic voice with every other unknown core: the first
                 // change gives this part a voice of its own, named after the part, so the others stay as they are
-                string title = PartTitle(host.probeVoicePart);
+                string title = PartTitle(flight.probeVoicePart);
                 string key = VoiceKey(title);
-                if (key.Length == 0 || host.probeVoices.Get(key) != null) key = host.probeVoices.FreeName(key.Length == 0 ? "custom" : key + "_");
+                if (key.Length == 0 || flight.probeVoices.Get(key) != null) key = flight.probeVoices.FreeName(key.Length == 0 ? "custom" : key + "_");
                 ProbeVoiceSpec mine = v.Clone(key);
                 mine.DisplayName = title;
                 s.probeVoices.Add(mine);
-                host.RebuildProbeVoices();
-                AssignVoice(s, host.probeVoicePart, key);
-                host.probeVoice = mine;
-                host.probeVoiceWhy = ProbeVoicePick.Why.Player;
+                flight.RebuildProbeVoices();
+                AssignVoice(s, flight.probeVoicePart, key);
+                flight.probeVoice = mine;
+                flight.probeVoiceWhy = ProbeVoicePick.Why.Player;
                 voiceStatus = "Made " + key + " for this part";
                 return mine;
             }
@@ -271,8 +272,8 @@ namespace Lonapse
             {
                 own = v.Clone(v.Name);
                 s.probeVoices.Add(own);
-                host.RebuildProbeVoices();
-                host.probeVoice = own;   // the new pick on the next frame gives the same object
+                flight.RebuildProbeVoices();
+                flight.probeVoice = own;   // the new pick on the next frame gives the same object
             }
             host.settingsDirty = true;
             pendingSave = true;
@@ -282,8 +283,8 @@ namespace Lonapse
         private void ResetVoice(Settings s, string name)
         {
             s.probeVoices.RemoveAll(x => x.Name == name);
-            host.RebuildProbeVoices();
-            if (host.probeVoices.Get(name) == null)
+            flight.RebuildProbeVoices();
+            if (flight.probeVoices.Get(name) == null)
             {
                 // a voice only the settings had: parts that used it go back to their default
                 var drop = new List<string>();
@@ -292,7 +293,7 @@ namespace Lonapse
                 voiceStatus = "Deleted " + name;
             }
             else voiceStatus = "Reset " + name;
-            host.RefreshProbeVoice();
+            flight.RefreshProbeVoice();
             host.settingsDirty = true;
             pendingSave = true;
         }

@@ -207,9 +207,14 @@ cause a burst of calls.
 
 ## Settings
 
-Click the antenna button on the toolbar in flight or map view. The tabs are at the left, and the options of a tab are
+Click the antenna button on the toolbar at the Space Center, in flight or in map view. The tabs are at the left, and the options of a tab are
 grouped in cards. The bar at the bottom explains the option under the mouse. A card with a `+` starts closed and holds
 the fine tuning.
+
+`LonapseAddon` shows the window in a flight and `SpaceCenterTalk` at the Space Center, both through
+[ISettingsHost](../src/UI/SettingsHost.cs). Without a flight the voice of one probe, the countdown button and the tests for lines and
+faces are not there. Code that runs at the Space Center takes its settings from `SpaceCenterTalk.Live()`. A second copy would undo a
+change when it saves.
 
 - **General**: on or off, mute, English or loñapsE, who talks (radio, intercom, beeps, nearby kerbals), how much they
   talk, time warp, the launch countdown with its hotkey, which lines they pick, and a button that puts the fine tuning

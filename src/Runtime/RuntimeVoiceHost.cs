@@ -39,7 +39,7 @@ namespace Lonapse
         bool LanguageSetting()
         {
             ProbeLinesetNodes.Load();   // before the settings, as in a flight
-            Settings s = Settings.Load();
+            Settings s = SpaceCenterTalk.Live();
             if (s.loadFailed) return Settings.ReadFlag("englishVoice");
             if (NoticeEnglishPack(s)) Invoke("ShowEnglishNote", EnglishNoteDelay);
             return s.englishVoice;
@@ -63,7 +63,7 @@ namespace Lonapse
             try
             {
                 ScreenMessages.PostScreenMessage("Lonapse: English Voices found, your kerbals now speak English. "
-                    + "Switch back to loñapsE under General in the Lonapse settings during a flight.", 12f);
+                    + "Switch back to loñapsE under General in the Lonapse settings.", 12f);
             }
             catch (Exception e) { Log.Exception("RuntimeVoiceHost.ShowEnglishNote", e); }
         }

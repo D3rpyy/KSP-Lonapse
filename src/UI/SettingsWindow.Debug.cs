@@ -71,8 +71,8 @@ namespace Lonapse
 
         private void DrawDebug(Settings s)
         {
-            ChatterDirector d = host.director;
-            FaceDriver face = host.face;
+            ChatterDirector d = Director;
+            FaceDriver face = Face;
 
             // a face that is held looks like a bug when you forgot about it
             if (If("held", face != null && (face.emotionHold != Emotion.None || face.lidForce >= 0f)))
@@ -92,13 +92,24 @@ namespace Lonapse
             GUI.enabled = true;
             Switch(ref s.showDebug, "Readout at the top left", "Stress, signal, phase, crew, channels and timers of now.");
             Switch(ref s.flightLogWindow, "Flight log window", "What Lonapse remembers of your flights. It also shows at the Space Center and in the Tracking Station.");
+            GUI.enabled = flight != null;
             if (GUILayout.Button("Write the kerbal models to a file"))
             {
                 string r = KerbalDump.Run();
                 try { ScreenMessages.PostScreenMessage("Lonapse: " + r, 6f); } catch (Exception) { }
             }
+            GUI.enabled = true;
             Tip("The bones and faces of the kerbals here. Useful when faces don't work with another mod.");
             EndCard();
+
+            if (flight == null)
+            {
+                Card("Tests");
+                Hint("The tests for lines and faces need a crew or a probe, so they are here during a flight.");
+                EndCard();
+                DrawStatus(null);
+                return;
+            }
 
             Card("Hear a line");
             testKind = Cycle("What", testKind, TestKinds);
@@ -137,7 +148,7 @@ namespace Lonapse
                 GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Every emotion (40 s)")) face.TestEmotions();
                 if (GUILayout.Button("Every eye pose (40 s)")) face.TestLids();
-                if (GUILayout.Button("Mouth (3 s)") && host.mouth != null) host.mouth.TestMouth(3f);
+                if (GUILayout.Button("Mouth (3 s)") && Mouth != null) Mouth.TestMouth(3f);
                 GUILayout.EndHorizontal();
             }
             GUILayout.BeginHorizontal();
@@ -151,6 +162,11 @@ namespace Lonapse
             GUILayout.Label(string.IsNullOrEmpty(screamStatus) ? " " : screamStatus, Look.Hint);
             EndCard();
 
+            DrawStatus(d);
+        }
+
+        private void DrawStatus(ChatterDirector d)
+        {
             if (Folded("What Lonapse is doing now", "status"))
             {
                 if (statusLines == null || Event.current.type == EventType.Layout && Time.unscaledTime >= statusAt)
@@ -186,10 +202,10 @@ namespace Lonapse
                 sb.Append("\nRadio gap now: ").Append(d.currentInterval.ToString("0")).Append(" s, next intercom chat ").Append(next < 0f ? "not now" : "in " + next.ToString("0") + " s");
                 sb.Append("\nRuntime lines: ").Append(d.RuntimeStats);
             }
-            if (host.face != null) sb.Append("\n\n").Append(host.face.LidStatus).Append('\n').Append(host.face.EmotionStatus);
-            if (host.mouth != null) sb.Append("\n\n").Append(host.mouth.Status).Append('\n').Append(host.mouth.PortraitStatus);
-            if (host.portraits != null) sb.Append('\n').Append(host.portraits.Status);
-            sb.Append("\n\n").Append(host.flightLog != null ? host.flightLog.Status : "no flight log");
+            if (Face != null) sb.Append("\n\n").Append(Face.LidStatus).Append('\n').Append(Face.EmotionStatus);
+            if (Mouth != null) sb.Append("\n\n").Append(Mouth.Status).Append('\n').Append(Mouth.PortraitStatus);
+            if (flight != null && flight.portraits != null) sb.Append('\n').Append(flight.portraits.Status);
+            sb.Append("\n\n").Append(flight != null && flight.flightLog != null ? flight.flightLog.Status : "Flight log: not in a flight");
             return sb.ToString();
         }
 
@@ -212,7 +228,7 @@ namespace Lonapse
             {
                 switch (Array.IndexOf(TestKinds, testKind))
                 {
-                    case 1: host.TestExchange(); testStatus = ""; break;
+                    case 1: flight.TestExchange(); testStatus = ""; break;
                     case 2: testStatus = d.DebugRuntimeReport(); break;
                     case 3: testStatus = d.DebugRuntimeChat(); break;
                     case 4: testStatus = d.DebugRuntimeReply(); break;

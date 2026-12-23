@@ -7,7 +7,7 @@ using KSP.UI.Screens;
 namespace Lonapse
 {
     [KSPAddon(KSPAddon.Startup.Flight, false)]
-    public class LonapseAddon : MonoBehaviour
+    public class LonapseAddon : MonoBehaviour, ISettingsHost
     {
         public const string Version = "1.2.2";
 
@@ -458,12 +458,17 @@ namespace Lonapse
 
         public string CountdownKeyText
         {
-            get { return countdownKey == KeyCode.None ? "none" : (countdownModifier == KeyCode.None ? "" : countdownModifier + "+") + countdownKey; }
+            get { return KeyText(countdownKey, countdownModifier); }
         }
 
         public string HotkeyText
         {
-            get { return (muteModifier == KeyCode.None ? "" : muteModifier + "+") + muteKey; }
+            get { return KeyText(muteKey, muteModifier); }
+        }
+
+        internal static string KeyText(KeyCode key, KeyCode modifier)
+        {
+            return key == KeyCode.None ? "none" : (modifier == KeyCode.None ? "" : modifier + "+") + key;
         }
 
         // ---------------------------------------------------------------- events
@@ -2539,11 +2544,26 @@ namespace Lonapse
 
         public void SaveSettings()
         {
-            settings.Clamp();
-            Log.verbose = settings.verboseLog;
-            Log.quiet = settings.quietLog;
-            if (settings.Save()) settingsDirty = false;
+            if (Store(settings)) settingsDirty = false;
+        }
+
+        /// <summary>Saves the settings and what was heard. The Space Center uses it too.</summary>
+        internal static bool Store(Settings s)
+        {
+            s.Clamp();
+            Log.verbose = s.verboseLog;
+            Log.quiet = s.quietLog;
+            bool saved = s.Save();
             SaveLineMemory();   // also when the window closes, so a crash loses little
+            return saved;
+        }
+
+        Settings ISettingsHost.settings { get { return settings; } }
+        Subtitles ISettingsHost.subtitles { get { return subtitles; } }
+        bool ISettingsHost.settingsDirty { set { settingsDirty = value; } }
+        void ISettingsHost.TryContract(bool completed, double funds, double sci, double rep, IList<string> keys)
+        {
+            if (director != null) director.RuntimeContract(completed, funds, sci, rep, keys);
         }
 
         public void ResetTuning()

@@ -670,7 +670,7 @@ they show up under the pack's folder in the Mods tab and can be muted there. Bad
 under `[Lonapse] Contract lines`. Module Manager patches work on these nodes like on any other.
 
 Players can also give one of their own contracts a line for when it's finished and one for when it fails, when
-they accept it in Mission Control or in the Contracts tab of the Lonapse window during a flight. Those lines beat
+they accept it in Mission Control or in the Contracts tab of the Lonapse window. Those lines beat
 the pack's lines and are saved with the game. In a failed line `<funds>` and `<rep>` are what failing costs.
 Contracts that accept themselves are not asked about.
 

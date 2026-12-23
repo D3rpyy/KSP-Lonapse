@@ -22,7 +22,7 @@ namespace Lonapse
         {
             try
             {
-                Settings s = Settings.Load();
+                Settings s = SpaceCenterTalk.Live();
                 if (s.loadFailed || s.welcomeShown) return;
                 s.welcomeShown = true;
                 s.Save();
@@ -39,7 +39,7 @@ namespace Lonapse
         {
             string mute = (s.MuteModifierCode == KeyCode.None ? "" : s.MuteModifierCode + "+") + s.MuteKeyCode;
             return "Your crew, Mission Control and your probes now talk on the radio, with subtitles.\n\n"
-                 + "The settings are behind the Lonapse button in the toolbar during a flight. "
+                 + "The settings are behind the Lonapse button in the toolbar, at the Space Center and during a flight. "
                  + "In the VAB and SPH the Lonapse button sets up voicelines for action groups.\n\n"
                  + "The voices are made on this computer, nothing goes online. "
                  + "The first lines of a flight can take a moment while the voices load.\n\n"

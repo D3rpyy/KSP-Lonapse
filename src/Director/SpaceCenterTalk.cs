@@ -7,11 +7,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using KSP.UI.Screens;
 
 namespace Lonapse
 {
     [KSPAddon(KSPAddon.Startup.SpaceCentre, false)]
-    public sealed class SpaceCenterTalk : MonoBehaviour
+    public sealed class SpaceCenterTalk : MonoBehaviour, ISettingsHost
     {
         public static SpaceCenterTalk Instance;
 
@@ -37,6 +38,9 @@ namespace Lonapse
         static bool tableRead;
 
         internal Settings settings;
+        SettingsWindow window;
+        bool settingsDirty;
+        string hotkeyText = "", countdownText = "";
         readonly System.Random rng = new System.Random();
         readonly Subtitles subtitles = new Subtitles();
         readonly Queue<Said> queue = new Queue<Said>();
@@ -62,6 +66,8 @@ namespace Lonapse
                 GameEvents.onGameUnpause.Add(OnUnpause);
                 GameEvents.onHideUI.Add(OnHideUI);
                 GameEvents.onShowUI.Add(OnShowUI);
+                GameEvents.onGUIApplicationLauncherReady.Add(AddButton);
+                GameEvents.onGUIApplicationLauncherDestroyed.Add(RemoveButton);
             }
             catch (Exception e) { Log.Exception("SpaceCenterTalk.Awake", e); }
         }
@@ -83,7 +89,10 @@ namespace Lonapse
                 crewCh = new VoiceChannel(transform, "centerCrew", ChannelKind.Crew, 64, tu.crewHp, tu.crewLpCalm, 0f, true);
                 controlCh = new VoiceChannel(transform, "centerControl", ChannelKind.Crew, 80, tu.crewHp, tu.crewLpCalm, 0f, true);
                 beepCh = new VoiceChannel(transform, "centerBeep", ChannelKind.Beep, 100, 250f, 6000f, 0.08f, false);
+                RefreshKeys();
+                window = new SettingsWindow(this);
                 started = true;
+                if (ApplicationLauncher.Ready) AddButton();
             }
             catch (Exception e) { Log.Exception("SpaceCenterTalk.Start", e); }
         }
@@ -100,8 +109,12 @@ namespace Lonapse
                 GameEvents.onGameUnpause.Remove(OnUnpause);
                 GameEvents.onHideUI.Remove(OnHideUI);
                 GameEvents.onShowUI.Remove(OnShowUI);
+                GameEvents.onGUIApplicationLauncherReady.Remove(AddButton);
+                GameEvents.onGUIApplicationLauncherDestroyed.Remove(RemoveButton);
             }
             catch (Exception e) { Log.Exception("SpaceCenterTalk.events", e); }
+            RemoveButton();
+            try { if (settingsDirty) SaveSettings(); } catch (Exception e) { Log.Exception("SpaceCenterTalk.save", e); }
             try { StopAll(); } catch (Exception e) { Log.Exception("SpaceCenterTalk.stop", e); }
             foreach (VoiceChannel c in new[] { crewCh, controlCh, beepCh })
                 try { if (c != null) c.Destroy(); } catch (Exception e) { Log.Exception("SpaceCenterTalk.channel", e); }
@@ -112,6 +125,57 @@ namespace Lonapse
         void OnUnpause() { paused = false; foreach (VoiceChannel c in new[] { crewCh, controlCh, beepCh }) if (c != null) c.UnPause(); }
         void OnHideUI() { uiHidden = true; }
         void OnShowUI() { uiHidden = false; }
+
+        // ---------------- settings window ----------------
+
+        void AddButton()
+        {
+            try { if (window != null) window.CreateButton(); }
+            catch (Exception e) { Log.Exception("SpaceCenterTalk.AddButton", e); }
+        }
+
+        void RemoveButton()
+        {
+            try { if (window != null) window.RemoveButton(); }
+            catch (Exception e) { Log.Exception("SpaceCenterTalk.RemoveButton", e); }
+        }
+
+        /// <summary>The settings in use at the Space Center. Everything there has to change this one copy, a save of a
+        /// second copy would undo what the player just set in the window.</summary>
+        internal static Settings Live()
+        {
+            return Instance != null && Instance.settings != null ? Instance.settings : Settings.Load();
+        }
+
+        Settings ISettingsHost.settings { get { return settings; } }
+        Subtitles ISettingsHost.subtitles { get { return subtitles; } }
+        bool ISettingsHost.settingsDirty { set { settingsDirty = value; } }
+        public string HotkeyText { get { return hotkeyText; } }
+        public string CountdownKeyText { get { return countdownText; } }
+
+        public void RefreshKeys()
+        {
+            hotkeyText = LonapseAddon.KeyText(settings.MuteKeyCode, settings.MuteModifierCode);
+            countdownText = LonapseAddon.KeyText(settings.CountdownKeyCode, settings.CountdownModifierCode);
+        }
+
+        public void SaveSettings()
+        {
+            if (LonapseAddon.Store(settings)) settingsDirty = false;
+        }
+
+        public void ResetTuning()
+        {
+            settings.tuning = new Tuning();
+            SaveSettings();
+            Log.Info("Tuning reset to defaults");
+        }
+
+        public void TryContract(bool completed, double funds, double sci, double rep, IList<string> keys)
+        {
+            CenterLine line = OwnContractLine(keys, completed, funds, sci, rep);
+            if (line != null) queue.Enqueue(new Said { line = line, who = "MC" });
+        }
 
         static void ReadTable()
         {
@@ -139,6 +203,9 @@ namespace Lonapse
         void Tick(float dt)
         {
             MuteKey();
+            if (window != null && (!window.Visible || uiHidden || paused)) window.ReleaseLock();
+            // muted or switched off in the window
+            if (!On && (playing != null || queue.Count > 0)) StopAll();
             float all = settings.masterVolume * LonapseAddon.GameGain(settings, AudioListener.volume);
             crewCh.SetDsp(settings.useDsp); controlCh.SetDsp(settings.useDsp); beepCh.SetDsp(settings.useDsp);
             crewCh.Update(dt, settings.intercomVolume, all);
@@ -287,8 +354,13 @@ namespace Lonapse
 
         private void OnGUI()
         {
-            if (!started || uiHidden || paused || !settings.subtitles) return;
-            subtitles.Draw(settings);
+            if (!started || uiHidden || paused) return;
+            try
+            {
+                if (settings.subtitles) subtitles.Draw(settings);
+                if (window != null) window.Draw();
+            }
+            catch (Exception e) { Log.Exception("SpaceCenterTalk.OnGUI", e); }
         }
 
         // ---------------- voices ----------------
@@ -365,7 +437,7 @@ namespace Lonapse
             {
                 // a contract event can come while the scene is still changing, the flight addon has its own
                 if (!started || HighLogic.LoadedScene != GameScenes.SPACECENTER || !On || !settings.centerContracts) return;
-                CenterLine line = OwnContractLine(c, completed, funds, sci, rep);
+                CenterLine line = OwnContractLine(ContractIdentity.Keys(c), completed, funds, sci, rep);
                 bool mine = line != null;
                 if (Time.unscaledTime - contractsAt > ContractGap) { contracts = 0; contractsAt = Time.unscaledTime; }
                 if (contracts >= (mine ? MaxOwnContracts : MaxContracts)) return;
@@ -380,10 +452,10 @@ namespace Lonapse
         }
 
         /// <summary>The line the player, a contract pack or a mod gave this contract, null when there is none that fits.</summary>
-        CenterLine OwnContractLine(Contracts.Contract c, bool completed, double funds, double sci, double rep)
+        CenterLine OwnContractLine(IList<string> keys, bool completed, double funds, double sci, double rep)
         {
             IList<RuntimeTemplate> all = PhraseClips.runtimeTemplates;
-            string type = RuntimeLines.ContractFor(all, ContractIdentity.Keys(c), completed, funds >= 1);
+            string type = RuntimeLines.ContractFor(all, keys, completed, funds >= 1);
             string topic = RuntimeLines.ContractTopic(all, type);
             if (topic == null) return null;
             bool every = type == ContractLines.EveryContract;
@@ -426,13 +498,12 @@ namespace Lonapse
         /// <summary>The mute key of a flight also works here. It is the only way to stop a talk that is going on.</summary>
         void MuteKey()
         {
+            if (window != null && window.CapturingKey) return;
             KeyCode key = settings.MuteKeyCode, mod = settings.MuteModifierCode;
             if (key == KeyCode.None || !Input.GetKeyDown(key) || (mod != KeyCode.None && !LonapseAddon.ModifierHeld(mod))) return;
             if (InputLockManager.IsLocked(ControlTypes.KEYBOARDINPUT)) return;
-            settings = Settings.Load();     // another window may have saved something
-            subtitles.settings = settings;
             settings.muted = !settings.muted;
-            settings.Save();
+            SaveSettings();
             if (settings.muted) StopAll();
             ScreenMessages.PostScreenMessage(settings.muted ? "Lonapse: muted" : "Lonapse: unmuted", 2f);
         }
