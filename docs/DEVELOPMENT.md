@@ -440,7 +440,8 @@ With the mod DeepFreeze `comatose` holds the worry until `revived` (`DeepFreezeB
 
 The `Wide` mouths of `FaceStyle` only show in the first seconds of something big. The voice moves the jaw on top of the mouth, so
 somebody who talks gets a `Talk` mouth. A longer mood has the `Quiet` ones. Every 26 seconds the mouth lets go for four, and then the
-idle animations of KSP come by, but not with a bad feeling. While the crew mourns every mouth is sad, whatever the mood was. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
+idle animations of KSP come by, but only with a good feeling. A mood shows for a part and the stock face fills the rest, so under a
+feeling that is not good `FaceMath.NoGrin` takes the stock grin away. While the crew mourns every mouth is sad, whatever the mood was. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
 the head pose with the same numbers as the mouth, so `FaceDriver.Steady` lets the head follow at a normal speed. Nothing is saved. After a load, a
 revert or a scene change a `start_` event gives everybody a feeling that fits the place of the ship. `moodStrength` is in the Kerbals tab, and you can try every event in the Debug tab.
 

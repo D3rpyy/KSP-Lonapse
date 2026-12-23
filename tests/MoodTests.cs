@@ -161,6 +161,20 @@ static class MoodTests
         }
         check(lost == "", "moods: a stranded crew does not keep the cheer of the landing, and help makes them glad", lost);
 
+        // the whole wait, also for the ones who take it in their own way
+        string cheered = "";
+        for (int n = 0; n < 60; n++)
+        {
+            string who = "Waits" + n;
+            Persona p = n % 3 == 0 ? Badass : n % 3 == 1 ? Nervous : Plain;
+            b.Happened(who, "stranded", p);
+            bool good = false;
+            for (int sec = 0; sec < 900; sec++) { b.Update(who, 1f, true, p); good |= Emotions.Good(b.Of(who).Shown) || b.Of(who).Breather; }
+            if (good) cheered += who + " ";
+        }
+        check(cheered == "", "moods: nobody gets happy or lets the stock grin through while they are stranded", cheered);
+        check(FaceMath.NoGrin(1f, 1f) == 0f && FaceMath.NoGrin(1f, 0f) == 1f && FaceMath.NoGrin(-0.6f, 1f) == -0.6f, "face: a feeling that is not glad takes the stock grin away and leaves the fear", null);
+
         // somebody stays asleep after the freezer failed
         b.Happened("Lou", "comatose", Plain);
         Wait(b, "Lou", 240f, Plain);
@@ -215,7 +229,7 @@ static class MoodTests
             if (b.Of("Max").Breather) rest++;
         }
         check(changes <= 4 && burst > 20 && burst < 35, "moods: no flicker and a short burst", changes + " changes, burst " + burst / 10f + " s");
-        check(rest > 300 && rest < 700, "moods: the mouth takes a breather now and then", rest / 10f + " of 300 s");
+        check(rest > 100 && rest < 700, "moods: a glad mouth takes a breather now and then", rest / 10f + " of 300 s");
         b.Update("Max", float.NaN, true, Plain);
         check(!float.IsNaN(b.Of("Max").Level), "moods: no number is no time", null);
 

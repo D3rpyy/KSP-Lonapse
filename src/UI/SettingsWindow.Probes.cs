@@ -16,7 +16,7 @@ namespace Lonapse
             Switch(ref s.probeHail, "The probe calls Mission Control");
             float h = Row("Time between its calls", tu.hailInterval, 60f, 600f, tu.hailInterval / 60f, "0.#' min'", "Average time between two calls from the probe to Mission Control.");
             tu.hailInterval = Mathf.Round(h / 10f) * 10f;
-// saved as how many times longer the radio is quiet, shown as how much they talk. Only a moved slider writes
+            // saved as how many times longer the radio is quiet, shown as how much they talk. Only a moved slider writes
             float amount = 1f / Mathf.Clamp(tu.probeRateFactor, 0.5f, 4f);
             float na = Row("Talk amount with crew", amount, 0.25f, 2f, Mathf.Round(amount * 100f), "0'%'", "How much is said on the radio with a probe, compared with a crew. 50% is half as much.");
             if (Math.Abs(na - amount) > 1e-4f) tu.probeRateFactor = 1f / (Mathf.Round(na * 20f) / 20f);
@@ -44,14 +44,12 @@ namespace Lonapse
             tu.probeCrewShare = Mathf.Round(Volume("Share of the chats", tu.probeCrewShare, 1f, "With 2 or more crew: how many of the intercom chats the probe joins.") * 20f) / 20f;
             EndCard();
 
-            if (Folded("Voice of this probe", "probevoice"))
-            {
-                DrawProbeVoice(s);
-                // ProbeRules.BeepPitch never goes above 1.25x, so a higher maximum would do nothing
-                float shownPitch = Math.Min(tu.probeBeepPitchMax, 1.25f);
-                float np = Mathf.Round(Row("Highest pitch, all probes", shownPitch, 1f, 1.25f, shownPitch, "0.0#'x'", "Stressed probes beep higher. This is the highest they go.") * 20f) / 20f;
-                if (np != shownPitch) tu.probeBeepPitchMax = np;   // only a moved slider writes, the saved default stays as it is
-            }
+            Card("Probe voice modifier");
+            DrawProbeVoice(s);
+            // ProbeRules.BeepPitch never goes above 1.25x, so a higher maximum would do nothing
+            float shownPitch = Math.Min(tu.probeBeepPitchMax, 1.25f);
+            float np = Mathf.Round(Row("Highest pitch, all probes", shownPitch, 1f, 1.25f, shownPitch, "0.0#'x'", "Stressed probes beep higher. This is the highest they go.") * 20f) / 20f;
+            if (np != shownPitch) tu.probeBeepPitchMax = np;   // only a moved slider writes, the saved default stays as it is
             EndCard();
         }
 

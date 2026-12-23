@@ -129,6 +129,12 @@ namespace Lonapse
         }
 
         /// <summary>
+        /// The stock face under an emotion that is not a glad one. An emotion often shows for a part only, and the rest is the
+        /// stock face, so a worried kerbal grinned whenever KSP did. w is 0..1, at 1 no grin is left. Fear stays.
+        /// </summary>
+        public static float NoGrin(float mood, float w) { return mood > 0f ? mood * (1f - Clamp01(w)) : mood; }
+
+        /// <summary>
         /// The mood written to the face: the idle mood, moved toward the held line mood by the line weight (0..1). With
         /// no stress the idle mood is the stock face, so this is the old blend of stock face and line.
         /// </summary>

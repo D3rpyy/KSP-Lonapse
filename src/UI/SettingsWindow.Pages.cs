@@ -85,7 +85,7 @@ namespace Lonapse
             }
             EndCard();
 
-            if (Folded("Start over", "reset"))
+            if (Folded("Reset", "reset"))
             {
                 Hint("Puts the fine tuning back: how much they talk, the pitch and sound of the voices, the faces and the probe limits. Your volumes, switches, subtitles, probe voices and contract lines stay.");
                 if (GUILayout.Button(resetArmed ? "Click again to put it back" : "Put the fine tuning back to normal"))

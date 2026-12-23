@@ -100,7 +100,8 @@ namespace Lonapse
             return Glare;
         }
 
-        public static readonly LidPose Glare = new LidPose(0.5f, 0.68f, 0.35f);
+        /// <summary>Mostly the upper lid. A lower lid that comes further up has to go around the pupil, and then its edge looks thick.</summary>
+        public static readonly LidPose Glare = new LidPose(0.55f, 0.34f, 0.2f);
     }
 
     /// <summary>The lids of one kerbal.</summary>

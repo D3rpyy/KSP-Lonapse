@@ -79,6 +79,7 @@ namespace Lonapse
             public bool badass;
             public float moodW;
             public float lastExpr;
+            public float noGrin;               // 0..1, how much of the stock grin is taken away under a feeling that is not glad
             public bool exprWritten;           // SetFloat ran this frame
             public bool exprLost;              // LateUpdate read back a different value: the override did not hold
             // a scream, gasp or whimper (ScreamPose). It fades out after the sound
@@ -757,9 +758,10 @@ namespace Lonapse
                 // the own panicAt, not the escalated one: escalation keeps panic lines from repeating, the face should
                 // not look calmer for it
                 f.panicAt = kv != null ? kv.panicAt : 0.7f;
-                bool feels = f.emotion != Emotion.None && !test, mooded = f.mood != Emotion.None && (!f.feels.Breather || Emotions.Bad(f.mood));
+                bool feels = f.emotion != Emotion.None && !test, mooded = f.mood != Emotion.None && (!f.feels.Breather || !Emotions.Good(f.mood));
                 float share = feels ? tu.emotionStrength * LineShare(f) : mooded ? tu.moodStrength * (f.mood != f.feels.Shown ? 1f : Mathf.Min(1f, f.feels.Level * 1.2f)) : 0f;
                 f.mouth.Update(feels || mooded, feels || mooded ? MouthOf(f, show != Emotion.None) : f.mouth.Pose, share, dt, Eases(f));
+                f.noGrin = FaceMath.Ramp(f.noGrin, share > 0f && !Emotions.Good(f.showing), dt, MouthState.Rise, MouthState.Fall);
                 if (f.mouth.Moving && exprOn && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
                 f.moodW = FaceMath.Ramp(f.moodW, engaged || test, dt, MoodRise, MoodFall);
                 if (test) f.moodTarget = testMood; // the fade after the test starts from the last test value
@@ -799,6 +801,7 @@ namespace Lonapse
                 if (!f.hasExpr || f.anim == null || f.kes == null) continue;
                 // the face keeps its fear and follows the stress: a calm line never turns a scared face into a grin
                 float stockMood = exprSign < 0f ? -f.kes.expression : f.kes.expression;
+                float grin = exprTest ? 0f : FaceMath.Smooth01(f.noGrin) * Math.Min(1f, exprWeight * 1.25f);
                 float mood, w, feel = exprTest ? 0f : f.mouth.Weight * Math.Min(1f, exprWeight * 1.25f);   // all of it at the normal faceWeight
                 if (exprTest) { mood = exprTestMood; w = 1f; }
                 else
@@ -806,7 +809,7 @@ namespace Lonapse
                     // between lines the stress still caps the face, so it does not grin between two scared lines
                     float lw = FaceMath.Smooth01(f.moodW);
                     mood = FaceMath.FaceMood(f.moodTarget, lw, stockMood, f.faceStress, f.tenseAt, f.panicAt);
-                    if (lw <= 0f && feel <= 0f && Math.Abs(mood - stockMood) < 1e-4f
+                    if (lw <= 0f && feel <= 0f && grin <= 0f && Math.Abs(mood - stockMood) < 1e-4f
                         && stockMood >= FaceMath.LimitFear(-1f, f.calmStress)) { f.awake = false; continue; }
                     // under stress the stock face (a grin at speed and G) no longer waters the fear down
                     w = FaceMath.StressWeight(exprWeight, f.faceStress, f.tenseAt, f.panicAt);
@@ -814,12 +817,13 @@ namespace Lonapse
                 if (w <= 0f) continue;
                 f.lastExpr = FaceMath.Blend(f.kes.expression, mood, w, exprSign);
                 if (!exprTest) f.lastExpr = exprSign * FaceMath.LimitFear(exprSign * f.lastExpr, f.calmStress);
+                if (grin > 0f) f.lastExpr = exprSign * FaceMath.NoGrin(exprSign * f.lastExpr, grin);
                 if (feel > 0f) f.lastExpr += (exprSign * f.mouth.Pose.expression - f.lastExpr) * feel;
                 // a scream is always scared, also when the stress is still low
                 if (!exprTest && f.screamW > 0f)
                     f.lastExpr += (exprSign * ScreamPose.Mood(f.scream, f.badass) - f.lastExpr) * FaceMath.Smooth01(f.screamW);
                 f.anim.SetFloat(f.exprHash, f.lastExpr);
-                if (f.hasVar) ApplyVariance(f, feel * (1f - FaceMath.Smooth01(f.screamW)));
+                if (f.hasVar) ApplyVariance(f, Math.Max(feel, grin) * (1f - FaceMath.Smooth01(f.screamW)));
                 if (f.hasIdle) Wake(f);
                 f.exprWritten = true;
             }
@@ -1006,6 +1010,8 @@ namespace Lonapse
         private float SunGlare(Face f)
         {
             if (!f.eva || f.vessel == null || !f.vessel.directSunlight || Planetarium.fetch == null || Planetarium.fetch.Sun == null) return 0f;
+            // behind the gold visor the sun is no trouble
+            if (f.evaBody != null && (f.evaBody.VisorState == KerbalEVA.VisorStates.Lowered || f.evaBody.VisorState == KerbalEVA.VisorStates.Lowering)) return 0f;
             Vector3 sun = ((Vector3)(Planetarium.fetch.Sun.position - f.vessel.GetWorldPos3D())).normalized;
             return LidState.Smooth((Vector3.Dot(ForwardWorld(f, activeTuning), sun) - 0.6f) / 0.3f);
         }
@@ -1059,7 +1065,7 @@ namespace Lonapse
                 bool aboard = !f.eva && ReferenceEquals(f.vessel, FlightGlobals.ActiveVessel);   // the G force is only known there
                 bool talking = f.speaking || f.listening || f.hearsControl;
                 // the mood the face shows, so the eyes and the mouth say the same
-                float stock = f.kes != null ? exprSign * f.kes.expression : 0f;
+                float stock = f.kes != null ? FaceMath.NoGrin(exprSign * f.kes.expression, FaceMath.Smooth01(f.noGrin)) : 0f;
                 LidInput i = new LidInput
                 {
                     outCold = f.outCold, scream = f.scream, screamW = f.screamW, gStrain = aboard && host.stress != null ? host.stress.gStrain : 0f,

@@ -151,8 +151,8 @@ namespace Lonapse
         /// <summary>A big moment just happened, so the whole face shows it.</summary>
         public bool Burst { get { return burst > 0f; } }
         /// <summary>Now and then the mouth lets go for a moment. Then the small idle animations of KSP come by, and the face is no mask.
-        /// Not with a bad feeling, because most of the stock faces grin.</summary>
-        public bool Breather { get { return burst <= 0f && !Emotions.Bad(shown) && (clock / 26f + phase) % 1f > 0.84f; } }
+        /// Only with a good feeling, because most of the stock faces grin.</summary>
+        public bool Breather { get { return burst <= 0f && Emotions.Good(shown) && (clock / 26f + phase) % 1f > 0.84f; } }
 
         /// <summary>Goes up at every breather. Then the face takes another mouth for the same feeling.</summary>
         public int Turn { get { return (int)(clock / 26f + phase + 0.16f); } }
@@ -225,7 +225,9 @@ namespace Lonapse
             foreach (MoodRow r in table.rows)
                 if (r.ev == ev && r.trait == trait)
                 {
-                    Emotion e = own && !(relief && r.emotion == Emotion.Happy) ? OwnTake(r.emotion) : r.emotion;
+                    // and who keeps calm in trouble is not happy about it
+                    bool keeps = relief && r.emotion == Emotion.Happy || bad > 0f && r.emotion == Emotion.Focused;
+                    Emotion e = own && !keeps ? OwnTake(r.emotion) : r.emotion;
                     float n = Nerves(e, p);
                     Raise(e, r.strength * n, r.seconds * lasting * (n > 1f ? n : 1f), r.until, ev, late);
                 }
