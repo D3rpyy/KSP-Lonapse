@@ -651,7 +651,7 @@ namespace Lonapse
             {
                 ClipKey = "readout_" + (++runtimeAsked), Event = "readout", Severity = "callout", Band = "calm", Role = k == null ? "mc" : "crew",
                 Gender = "both", Phase = "any", Cause = "any", Trait = "any", Persona = "any", Topic = "any", Core = "any",
-                Spanish = es, English = ReadWords.Digits(en), LonapseText = RuntimeSpeech.Spoken(es),
+                Spanish = es, English = ReadWords.Digits(en), LonapseText = RuntimeSpeech.Spoken(es), Emotion = "none",
             };
             PhraseClips.SetRuntimeClip(e, clip);
             readNumberAt = clock;

@@ -5,6 +5,8 @@ from collections import OrderedDict
 from pathlib import Path
 
 COLUMNS = ['id','line','scene','seq','speaker','trigger','channel','on','to','when','prefer','spanish','english','band','type','gender','phase','cause','job','trait','topic','core','beep','body','who','cooldown','priority','registration']
+# Optional last column, only in the files that use it. Empty: the mod picks the emotion itself.
+EMOTIONS = ['none', 'happy', 'excited', 'relieved', 'doubtful', 'focused', 'bored', 'worried', 'scared', 'sad']
 LEGACY_COLUMNS = [dict(speaker='role',type='severity',job='trait',trait='persona').get(k,k) for k in COLUMNS]
 SHARED = ['trigger','channel','on','band','type','phase','cause','job','trait','topic','core','who','cooldown','priority']
 DEFAULTS = dict(channel='auto',band='calm',type='chatter',gender='both',phase='any',cause='any',job='any',trait='any',topic='any',core='any')
@@ -82,7 +84,7 @@ def load(path):
     with path.open(encoding='utf-8') as stream:
         reader=csv.DictReader((line for line in stream if line.strip() and not line.startswith('#')),delimiter='\t')
         header=reader.fieldnames;rows=list(reader)
-    if header != COLUMNS and header != LEGACY_COLUMNS:
+    if header not in (COLUMNS, COLUMNS + ['emotion'], LEGACY_COLUMNS):
         raise ValueError(f'{path}: expected the unified dialogue header')
     pools = read_choices()
     authored = rows
@@ -98,6 +100,7 @@ def load(path):
             old=dict(row)
             row={new:old[key] for new,key in zip(COLUMNS,LEGACY_COLUMNS)}
             row['speaker']={'crew':'kerbal_a','partner':'kerbal_b','mc':'mission_control'}.get(row['speaker'],row['speaker'])
+        row.setdefault('emotion', '')
         group=row['scene'],row['body']
         head=heads.get(group)
         if head:

@@ -39,6 +39,10 @@ namespace Lonapse
         public string Beep = "";
         // Body key of a {body} variant (kerbin, mun, ..., generic). Empty for a row without {body}.
         public string Body = "";
+        // The emotion the wording asks for (column emotion), empty when Lonapse picks one itself.
+        public string Emotion = "";
+        // The real trigger of a line made during the flight, their Event is always chatter. Null: the Event.
+        public string Cue;
         public string Spanish;
         public string LonapseText;
         // English subtitle text (optional column "english"), empty when the table has none

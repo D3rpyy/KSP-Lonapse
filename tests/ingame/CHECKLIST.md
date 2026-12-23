@@ -35,6 +35,12 @@ Debug tab, Eyelids. Do it with a man and a woman aboard.
 
 - [ ] Land well. The crew gives a long blink of relief.
 
+- [ ] Debug tab, Test every emotion. All nine look different, also in a small portrait. Doubtful looks clever and not broken.
+- [ ] The same test with 'Show the test like a listener'.
+- [ ] Listen to a few chats on the pad and in orbit. The eyes fit the line, and the Debug tab says 'table' or 'automatic' for each.
+- [ ] Plain lines have a small smile, not the big grin of before.
+- [ ] Mission Control says something good or bad. The whole crew shows it, also in an EVA suit.
+- [ ] A probe that talks changes nothing for the probe. A kerbal who talks to it shows the emotion of its own line.
 - [ ] Turn Eyelashes off and on, then Eyelids. The stock face comes back.
 
 - [ ] Switch ships, stage and dock a few times. No errors from Eyelids in `KSP.log`.

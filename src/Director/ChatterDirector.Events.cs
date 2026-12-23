@@ -573,7 +573,7 @@ namespace Lonapse
             c.SetRadioVoice(RadioVoice.Control);
             c.boost = VoiceBoost;
             c.compressor = host.settings.voiceCompressor;
-            c.phraseKey = e.ClipKey;
+            c.SetLine(e, null);
             c.baseDistortion = Math.Max(tu.controlDistortion, p.Distortion);
             c.dropout = 0f;
             ShowSubtitle(e, "MC", c.duration);

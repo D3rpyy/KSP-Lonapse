@@ -227,7 +227,7 @@ namespace Lonapse
                 {
                     ClipKey = talk[i].Id + "_" + (++runtimeAsked), Event = "chatter", Severity = talk[i].Dialogue != null ? talk[i].Dialogue.Get("severity") : "chatter", Band = talk[i].Dialogue != null ? talk[i].Dialogue.Get("band") : "calm",
                     Role = crew ? "crew" : "mc", Scene = talk[0].Id, Seq = i + 1, Gender = crew ? "both" : "m", Phase = "any", Cause = "any",
-                    Spanish = RuntimeSpeech.Unmarked(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en,
+                    Spanish = RuntimeSpeech.Unmarked(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en, Emotion = talk[i].Emotion(vi), Cue = talk[i].Kind,
                 };
                 e.Folder = PhraseTable.FolderFor(e.Role, e.Severity, e.Band, e.Event);
                 entries.Add(e);

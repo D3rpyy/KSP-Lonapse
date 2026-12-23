@@ -1441,7 +1441,14 @@ namespace Lonapse
                 GUILayout.Label("Closed: " + at.ToString("0.00"));
                 at = GUILayout.HorizontalSlider(at, 0f, 1f);
                 host.face.lidForce = hold ? at : -1f;
+
+                Header("Emotions");
+                GUILayout.Label(host.face.EmotionStatus);
+                if (GUILayout.Button("Test every emotion (36 s)")) host.face.TestEmotions();
+                host.face.emotionHold = (Emotion)Array.IndexOf(Emotions.Names, Cycle("Hold", Emotions.Name(host.face.emotionHold), Emotions.Names));
+                host.face.emotionTestHears = GUILayout.Toggle(host.face.emotionTestHears, "Show the test like a listener");
             }
+            tu.emotionStrength = Mathf.Round(Slider("Emotion strength", tu.emotionStrength, 0f, 1.5f, "0.00") * 20f) / 20f;
 
             Header("Flight log");
             GUILayout.Label(host.flightLog != null ? host.flightLog.Status : "no flight log");

@@ -1,0 +1,178 @@
+// The emotions of the lines: the poses, what wins, the automatic choice and the emotion column.
+using System;
+using System.Collections.Generic;
+using Lonapse;
+
+static class EmotionTests
+{
+    static LidInput Calm { get { return new LidInput { tenseAt = 0.3f, panicAt = 0.7f, rest = 0.25f }; } }
+    static LidInput With(Emotion e) { LidInput i = Calm; i.emotion = e; i.emotionW = 1f; i.emotionT = 2f; i.busy = true; return i; }
+    static LidPose At(LidInput i) { return LidState.Target(i, EyeReaction.None, 0f, 0f); }
+    static bool Same(LidPose a, LidPose b) { return Far(a, b) < 0.01f; }
+    static float Far(LidPose a, LidPose b) { return Math.Abs(a.up - b.up) + Math.Abs(a.low - b.low) + Math.Abs(a.slant - b.slant); }
+    static string Text(LidPose p) { return p.up.ToString("0.00") + " " + p.low.ToString("0.00") + " " + p.slant.ToString("0.00"); }
+
+    static LidState Run(LidState s, LidInput i, float seconds)
+    {
+        for (float t = 0; t < seconds; t += 0.02f) s.Update(i, 0.02f);
+        for (int n = 0; n < 40 && s.Blinking; n++) s.Update(i, 0.02f);   // not in the middle of a blink
+        return s;
+    }
+
+    static string Row(params string[] pairs)
+    {
+        var fields = new string[DialogueTable.Columns.Length];
+        for (int n = 0; n < fields.Length; n++) fields[n] = "";
+        for (int n = 0; n < pairs.Length; n += 2) fields[Array.IndexOf(DialogueTable.Columns, pairs[n])] = pairs[n + 1];
+        return string.Join("\t", fields);
+    }
+
+    public static void Run(Action<bool, string, string> check)
+    {
+        check(Emotions.Names.Length == Enum.GetValues(typeof(Emotion)).Length && Emotions.Name(Emotion.Sad) == "sad" && Emotions.Name(Emotion.None) == "none",
+              "emotions: every emotion has a name", null);
+
+        // the poses
+        var all = (Emotion[])Enum.GetValues(typeof(Emotion));
+        float least = 9f;
+        string pair = "";
+        foreach (Emotion a in all)
+            foreach (Emotion b in all)
+            {
+                float d = a == b ? 9f : Far(At(With(a)), At(With(b)));
+                if (d < least) { least = d; pair = a + " and " + b; }
+            }
+        check(least > 0.2f, "emotions: every emotion has its own look", pair + " " + least.ToString("0.00"));
+        LidState s = Run(new LidState(3), With(Emotion.Doubtful), 1f);
+        LidPose left = s.Pose(0), right = s.Pose(1);
+        check(Math.Abs(left.up - right.up) > 0.3f, "emotions: doubt narrows one eye", Text(left) + ", " + Text(right));
+        s = Run(new LidState(3), With(Emotion.Focused), 1f);
+        check(Same(s.Pose(0), s.Pose(1)), "emotions: the other looks are the same for both eyes", null);
+
+        // the time
+        s = new LidState(6);
+        Run(s, With(Emotion.Happy), 0.6f);
+        check(s.FeelingW == 1f, "emotions: it comes with the voice", s.FeelingW.ToString("0.00"));
+        Run(s, With(Emotion.Happy), 10f);
+        check(s.FeelingW == 1f, "emotions: it stays as long as the line", null);
+        Run(s, Calm, 0.3f);
+        float half = s.FeelingW;
+        Run(s, Calm, 0.6f);
+        check(half > 0f && half < 1f && s.Feeling == Emotion.None, "emotions: it fades after the line", half.ToString("0.00"));
+        s = new LidState(6);
+        s.Update(With(Emotion.Sad), 0.02f);
+        for (float t = 0; t < 1f; t += 0.02f) s.Update(Calm, 0.02f);
+        check(s.Feeling == Emotion.Sad, "emotions: a very short line shows long enough to see", null);
+        bool shut = false;
+        s = new LidState(6);
+        for (float t = 0; t < 0.6f; t += 0.02f) { s.Update(With(Emotion.Relieved), 0.02f); shut |= s.Pose(0).up > 0.9f; }
+        Run(s, With(Emotion.Relieved), 1.5f);
+        check(shut && s.Pose(0).up < 0.5f, "emotions: relief starts with a long blink", Text(s.Pose(0)));
+        LidInput i = With(Emotion.Happy);
+        i.hears = true;
+        s = new LidState(6);
+        s.Update(i, 0.05f);
+        bool late = s.Feeling == Emotion.None;
+        Run(s, i, 1f);
+        check(late && s.Feeling == Emotion.Happy, "emotions: a listener reacts a moment later", null);
+
+        // what wins
+        foreach (Emotion e in all)
+        {
+            i = With(e); i.outCold = true;
+            bool good = At(i).up == 1f;
+            i = With(e); i.scream = Scream.Fall; i.screamW = 1f;
+            good &= At(i).up == 0f && At(i).low == 0f;
+            i = With(e); i.gStrain = 1f;
+            LidInput g = Calm; g.gStrain = 1f;
+            good &= Same(At(i), At(g));
+            i = With(e); i.somber = true;
+            good &= At(i).slant < -0.6f;
+            check(good, "emotions: passing out, a scream, high G and mourning win from " + Emotions.Name(e), null);
+        }
+        i = With(Emotion.Doubtful); i.gStrain = 1f;
+        s = Run(new LidState(3), i, 1f);
+        check(Same(s.Pose(0), s.Pose(1)), "emotions: high G squints with both eyes", null);
+        i = With(Emotion.Happy); i.stress = 0.9f;
+        check(At(i).low < 0.05f, "emotions: no happy eyes in fear", Text(At(i)));
+        i = With(Emotion.Worried); i.stress = 0.9f;
+        check(At(i).slant < -0.6f, "emotions: worry stays in fear", Text(At(i)));
+        i = With(Emotion.Worried);
+        LidInput tough = i; tough.badass = true;
+        check(At(tough).slant > At(i).slant * 0.6f, "emotions: a badass shows half of the worry", Text(At(tough)));
+        check(Emotions.Mood(Emotion.Scared, true) == -0.5f && Emotions.Mood(Emotion.Happy, true) == Emotions.Mood(Emotion.Happy, false), "emotions: a badass still laughs", null);
+        i = With(Emotion.Happy); i.emotionW = 0f;
+        check(Same(At(i), At(Calm)), "emotions: strength 0 is off", null);
+        i.emotionW = 1.5f; i.emotion = Emotion.Sad;
+        LidPose most = At(i);
+        check(most.up <= 1f && most.low >= 0f && most.slant >= -1f, "emotions: full strength stays in range", Text(most));
+        s = new LidState(1);
+        i = With(Emotion.Doubtful); i.emotionW = float.NaN;
+        Run(s, i, 1f);
+        check(!float.IsNaN(s.Pose(0).up) && !float.IsNaN(s.Pose(1).slant), "emotions: no number is no emotion", null);
+
+        // the automatic choice
+        Auto(check, "flight.stranded", "calm", "We live here now!", Emotion.Worried);
+        Auto(check, "flight.stranded_alone", "calm", "I live here now.", Emotion.Worried);
+        Auto(check, "flight.crew_lost", "tense", "Oh no.", Emotion.Sad);
+        Auto(check, "flight.fuel_out_last", "calm", "That was it.", Emotion.Scared);
+        Auto(check, "flight.staging", "panic", "Stage!", Emotion.Scared);
+        Auto(check, "flight.staging", "tense", "Stage!", Emotion.Focused);
+        Auto(check, "flight.stress", "tense", "It shakes.", Emotion.Worried);
+        Auto(check, "flight.rocket_poll", "calm", "Go!", Emotion.Focused);
+        Auto(check, "flight.tower_clear", "calm", "Ready?", Emotion.Focused);
+        Auto(check, "chat", "calm", "Did you hear that?", Emotion.Doubtful);
+        Auto(check, "chat", "calm", "Snacks!", Emotion.Excited);
+        Auto(check, "chat", "calm", "It is quiet.", Emotion.None);
+        Auto(check, "flight.touchdown", "calm", "We are down.", Emotion.Relieved);
+        Auto(check, "flight.docked", "calm", "Hello there.", Emotion.Happy);
+        Auto(check, "flight.soi_enter", "calm", "A new place.", Emotion.Excited);
+        Auto(check, "flight.engine_wait", "calm", "Still waiting.", Emotion.Bored);
+        Auto(check, "flight.plan_node", "calm", "Burn in ten.", Emotion.Focused);
+        Auto(check, null, null, null, Emotion.None);
+        check(Emotions.Heard(Emotion.Scared) == Emotion.Worried && Emotions.Heard(Emotion.Excited) == Emotion.Happy && Emotions.Heard(Emotion.Bored) == Emotion.None,
+              "emotions: listeners feel something that fits", null);
+        check(Emotions.Of(new PhraseEntry { Role = "probe", Event = "crew_lost", English = "Beep!" }) == Emotion.None, "emotions: a probe has no face", null);
+        check(Emotions.Of(new PhraseEntry { Role = "crew", Event = "chatter", Cue = "sunrise", English = "There it is." }) == Emotion.Happy,
+              "emotions: a line made during the flight uses its real trigger", null);
+
+        // the column
+        string header = string.Join("\t", DialogueTable.Columns);
+        string[] first = { "id", "a_1", "line", "a_1", "scene", "a", "seq", "1", "speaker", "kerbal_a", "trigger", "flight.chatter", "prefer", "0", "spanish", "Hola.", "english", "Hello.", "emotion", "bored" };
+        var second = (string[])first.Clone(); second[1] = "a_1_2"; second[15] = "Adiós."; second[17] = "Bye."; second[19] = "sad";
+        var third = (string[])first.Clone(); third[1] = "a_1_3"; third[15] = "Eh."; third[17] = "Eh."; third[19] = "";
+        var errors = new List<string>();
+        var doc = DialogueTable.Parse(new List<string> { header, Row(first), Row(second), Row(third) }, "emotion.tsv", errors);
+        var alts = doc.Lines[0].Alternatives;
+        check(errors.Count == 0 && alts.Count == 3 && alts[0].Emotion == "bored" && alts[1].Emotion == "sad" && alts[2].Emotion == "",
+              "emotions: every wording can have its own", string.Join(" | ", errors.ToArray()));
+
+        PhraseTable table = PhraseTable.Parse(doc.SceneRows(), errors);
+        PhraseEntry e0 = table.Get("a_1");
+        e0.Dialogue = doc.Lines[0];
+        bool named;
+        var filled = SubtitleSlots.Fill(new[] { e0 }, null, null, null, (pool, options) => options[1], null, null, false, false, out named);
+        check(filled.Count == 1 && filled[0].Emotion == "sad" && Emotions.Of(filled[0]) == Emotion.Sad && Emotions.Of(SubtitleSlots.ForTower(filled[0])) == Emotion.Sad,
+              "emotions: the chosen wording takes its emotion along", null);
+
+        third[19] = "hungry";
+        errors.Clear();
+        doc = DialogueTable.Parse(new List<string> { header, Row(third) }, "emotion.tsv", errors);
+        check(errors.Count == 1 && doc.Lines.Count == 1 && doc.Lines[0].Alternatives[0].Emotion == "", "emotions: a wrong name is reported and the line stays", null);
+        string[] beep = { "id", "p_1", "line", "p_1", "scene", "p", "seq", "1", "speaker", "probe", "trigger", "flight.probe_chat", "prefer", "0", "english", "Beep.", "beep", "happy", "emotion", "happy" };
+        errors.Clear();
+        doc = DialogueTable.Parse(new List<string> { header, Row(beep) }, "emotion.tsv", errors);
+        check(errors.Count == 1 && doc.Lines.Count == 1, "emotions: not for a probe row", string.Join(" | ", errors.ToArray()));
+        errors.Clear();
+        third[19] = "";
+        string old = header.Substring(0, header.LastIndexOf('\t')), row = Row(third);
+        doc = DialogueTable.Parse(new List<string> { old, row.Substring(0, row.LastIndexOf('\t')) }, "emotion.tsv", errors);
+        check(errors.Count == 0 && doc.Lines.Count == 1, "emotions: a table without the column works", null);
+    }
+
+    static void Auto(Action<bool, string, string> check, string trigger, string band, string english, Emotion want)
+    {
+        Emotion got = Emotions.Auto(trigger, band, english);
+        check(got == want, "emotions: " + (trigger ?? "nothing") + " " + band + " \"" + english + "\" is " + Emotions.Name(want), Emotions.Name(got));
+    }
+}

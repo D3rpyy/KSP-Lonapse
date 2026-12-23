@@ -221,6 +221,8 @@ namespace Lonapse
         public float portraitRefresh = 1f;
         // how far the eyelids hang in a calm face, 0 is wide open and 1 is half shut
         public float lidCalm = 0.25f;
+        // how strong the emotion of a line shows in the eyes, 0 is off and above 1 is more than normal
+        public float emotionStrength = 1f;
 
         /// <summary>TUNING floats that may hold a negative value. The generic Sanitize check skips them.</summary>
         public static readonly string[] SignedFields = { "faceExpressionSign" };
@@ -339,6 +341,7 @@ namespace Lonapse
             mouthPortraitAlternate = mouthPortraitAlternate >= 0.5f ? 1f : 0f;
             portraitRefresh = portraitRefresh >= 0.5f ? 1f : 0f;
             lidCalm = DcMath.Clamp01(lidCalm);
+            emotionStrength = DcMath.Clamp(emotionStrength, 0f, 1.5f);
             mouthGain = DcMath.Clamp(mouthGain, 0f, 50f);
             mouthGate = DcMath.Clamp(mouthGate, 0f, 0.5f);
             mouthAttack = DcMath.Clamp(mouthAttack, 0.005f, 1f);

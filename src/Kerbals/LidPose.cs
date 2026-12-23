@@ -1,4 +1,4 @@
-// What the eyes of a kerbal do: screams, passing out, high G, sorrow, the mood of the face, news and normal blinks.
+// What the eyes of a kerbal do: screams, passing out, high G, sorrow, the emotion of a line, the mood of the face, news and blinks.
 // Pure maths, so the offline tests can check it. Eyelids puts it on the model and FaceDriver feeds it.
 using System;
 
@@ -35,6 +35,10 @@ namespace Lonapse
         public bool busy;               // talking or listening, that keeps a kerbal awake
         public float glare;             // 0..1, the sun in the face
         public float rest;              // 0..1, how far the lids hang in a calm face
+        public Emotion emotion;         // of the line this kerbal says or hears
+        public float emotionW;          // how much of it shows, 1 is all
+        public float emotionT;          // s since it started, LidState keeps that time itself
+        public bool hears;              // it is the line of somebody else, so the reaction comes a moment later
     }
 
     public static class EyeReactions
@@ -114,16 +118,24 @@ namespace Lonapse
         EyeReaction react;
         float reactT, sinceReact = 1000f;
         EyeReaction lastReact;
+        /// <summary>Seconds for an emotion to come up and to go, and the least time it stays.</summary>
+        public const float FeelRise = 0.2f, FeelFall = 0.6f, FeelMin = 1.2f;
+        Emotion feel, asked;
+        float feelW, feelT, feelAmount, feelWait, skew;
+        readonly int openEye;           // the eye that stays open in doubt
 
         public LidState(int seed)
         {
             rng = new Random(seed);
             nextIn = 0.5f + (float)rng.NextDouble() * MaxGap;
             patience = 0.8f + (float)rng.NextDouble() * 0.9f;
+            openEye = rng.Next(2);
         }
 
         public bool Blinking { get { return blinkT >= 0f; } }
         public EyeReaction Reaction { get { return react; } }
+        public Emotion Feeling { get { return feel; } }
+        public float FeelingW { get { return feelW * feelAmount; } }
         public float Drowsy { get { return Smooth((quiet - DrowsyAfter * patience) / DrowsyTime); } }
 
         public void Blink()
@@ -159,11 +171,16 @@ namespace Lonapse
             }
             else quiet = i.drowsy ? Math.Max(quiet, (DrowsyAfter + DrowsyTime) * 1.7f) : quiet + dt;
 
+            Feel(i, dt);
+            i.emotion = feel;
+            i.emotionW = FeelingW;
+            i.emotionT = feelT;
             LidPose to = Target(i, react, reactT, Drowsy);
             float speed = i.outCold ? 4f : wasOut ? 3f : i.scream != Scream.None ? 25f : react == EyeReaction.Startle ? 20f : 10f;
             pose.up = Follow(pose.up, to.up, dt, speed);
             pose.low = Follow(pose.low, to.low, dt, speed);
             pose.slant = Follow(pose.slant, to.slant, dt, speed);
+            skew = Follow(skew, SkewOf(i, react != EyeReaction.None && reactT > 0f), dt, speed);
             if (i.outCold) wasOut = true;
             else if (Math.Abs(pose.up - to.up) < 0.05f) wasOut = false;
 
@@ -190,8 +207,38 @@ namespace Lonapse
             last = i.scream;
         }
 
-        /// <summary>A sad or drowsy kerbal blinks slowly.</summary>
-        float BlinkSlow(LidInput i) { return 1f + (i.somber ? 0.6f : 0f) + 2f * Drowsy; }
+        /// <summary>Follows the emotion of the line. It stays a moment after a short line and then fades.</summary>
+        void Feel(LidInput i, float dt)
+        {
+            if (i.emotion != asked)
+            {
+                asked = i.emotion;
+                feelWait = i.hears ? 0.1f + (float)rng.NextDouble() * EyeReactions.DelayMax : 0f;
+            }
+            bool on = asked != Emotion.None;
+            if (on && feelWait > 0f) { feelWait -= dt; on = feel == asked; }
+            else if (on && feel != asked)
+            {
+                feel = asked;
+                feelT = 0f;
+                if (feel != Emotion.Relieved && !i.outCold) Blink();   // a face changes in a blink, and relief is a long blink itself
+            }
+            if (feel == Emotion.None) return;
+            feelT += dt;
+            if (on) feelAmount = float.IsNaN(i.emotionW) ? 0f : Math.Max(0f, Math.Min(1.5f, i.emotionW));
+            feelW = Clamp01(feelW + (on || feelT < FeelMin ? dt / FeelRise : -dt / FeelFall));
+            if (feelW <= 0f) feel = Emotion.None;
+        }
+
+        /// <summary>How crooked a doubtful look is now. Everything that wins from the emotion makes the eyes equal again.</summary>
+        static float SkewOf(LidInput i, bool reacting)
+        {
+            if (i.emotion != Emotion.Doubtful || i.outCold || i.somber || reacting || i.scream != Scream.None) return 0f;
+            return Clamp01(i.emotionW) * (1f - Fear(i)) * (1f - Clamp01(i.gStrain)) * (1f - Clamp01(i.glare));
+        }
+
+        /// <summary>A sad, bored or drowsy kerbal blinks slowly.</summary>
+        float BlinkSlow(LidInput i) { return 1f + (i.somber ? 0.6f : 0f) + 2f * Drowsy + (Emotions.BlinkSlow(feel) - 1f) * Clamp01(FeelingW); }
 
         /// <summary>Seconds to the next blink. Fear makes it faster and sorrow slower.</summary>
         float Gap(LidInput i)
@@ -199,6 +246,7 @@ namespace Lonapse
             float g = MinGap + (float)rng.NextDouble() * (MaxGap - MinGap);
             if (i.scream == Scream.Whimper) return g * 0.2f;
             if (i.somber) g *= 1.6f;
+            else g *= 1f + (Emotions.BlinkGap(feel) - 1f) * Clamp01(FeelingW);
             return g * (1f - 0.55f * Fear(i));
         }
 
@@ -212,8 +260,8 @@ namespace Lonapse
         }
 
         /// <summary>
-        /// The pose the lids go to. Passing out wins, then a scream, then high G, then a reaction, and last the mood,
-        /// the sorrow and the character of the kerbal.
+        /// The pose the lids go to. Passing out wins, then a scream, then high G, then a reaction, the sun, sorrow, the
+        /// emotion of the line, and last the mood and the character of the kerbal.
         /// </summary>
         public static LidPose Target(LidInput i, EyeReaction react, float reactT, float drowsy)
         {
@@ -227,6 +275,14 @@ namespace Lonapse
             p.up *= 1f - fear;
             p.low *= 1f - fear;
             p = p.To(new LidPose(0.5f, 0.12f, p.slant), Clamp01(drowsy));
+            if (i.emotion != Emotion.None && i.emotionW > 0f)
+            {
+                float w = Math.Min(1.5f, i.emotionW);
+                if (!Emotions.Bad(i.emotion)) w *= 1f - fear;
+                else if (i.emotion != Emotion.Sad) w *= Nerve(i);
+                p = p.To(Emotions.Pose(i.emotion, i.emotionT), w);
+                p = new LidPose(Clamp01(p.up), Clamp01(p.low), Math.Max(-1f, Math.Min(1f, p.slant)));   // above 1 it goes past the pose
+            }
             if (i.somber) p = p.To(new LidPose(Math.Max(p.up, 0.42f), Math.Max(p.low, 0.08f), -0.85f), 0.9f);
             p = p.To(EyeReactions.Glare, Clamp01(i.glare) * (1f - fear));
 
@@ -254,7 +310,9 @@ namespace Lonapse
         public LidPose Pose(int eye)
         {
             float b = blinkT < 0f ? 0f : BlinkCurve(blinkT - (eye == 1 ? lag : 0f));
-            return new LidPose(Math.Max(pose.up, b), Math.Max(pose.low, b), pose.slant);
+            float k = eye == openEye ? skew : 0f;
+            return new LidPose(Math.Max(Clamp01(pose.up + Emotions.Skew.up * k), b), Math.Max(Math.Max(0f, pose.low + Emotions.Skew.low * k), b),
+                               pose.slant + Emotions.Skew.slant * k);
         }
 
         public static float BlinkCurve(float t)

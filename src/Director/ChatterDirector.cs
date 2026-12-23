@@ -1126,7 +1126,7 @@ namespace Lonapse
                     c.boost = VoiceBoost;
                     if (IsYelp(u.entry)) { c.scream = Scream.Yelp; c.boost *= cfg.screamVolume; }
                     c.compressor = cfg.voiceCompressor;
-                    c.phraseKey = u.entry != null ? u.entry.ClipKey : null;
+                    c.SetLine(u.entry, shown);
                     c.tremRate = sp.tremRate;
                     c.SetCrewFilters(sk, sp.timbre, gs, tu);
                     ApplyProfile(c);
@@ -1176,7 +1176,7 @@ namespace Lonapse
                     c.boost = VoiceBoost;
                     if (IsYelp(u.entry)) { c.scream = Scream.Yelp; c.boost *= cfg.screamVolume; }
                     c.compressor = cfg.voiceCompressor;
-                    c.phraseKey = u.entry != null ? u.entry.ClipKey : null;
+                    c.SetLine(u.entry, shown);
                     c.tremRate = sp.tremRate;
                     // radio sound on the intercom: the crew radio band, the radio profile band and grit, and the static
                     // bed. No signal dropouts: the crew is in the same cabin, not on CommNet.
@@ -1285,7 +1285,7 @@ namespace Lonapse
                     else c.SetRadioVoice(RadioVoice.Control, ReceiverWeakness, true);
                     c.boost = VoiceBoost;
                     c.compressor = cfg.voiceCompressor;
-                    c.phraseKey = u.entry != null ? u.entry.ClipKey : null; // the table row (FaceDriver), also for a named line
+                    c.SetLine(u.entry, shown); // the table row (FaceDriver), also for a named line
                     c.baseDistortion = Math.Max(tu.controlDistortion, p.Distortion) + 0.3f * host.StaticLevel * host.settings.weakSignalVolume;
                     c.dropout = host.Dropout;
                     if (staticChop) c.TruncateAt(U(tu.chopMin, tu.chopMax) * pitch);
@@ -2262,7 +2262,7 @@ namespace Lonapse
             c.speaker = sp;
             c.boost = VoiceBoost * host.settings.calloutVolume; // own gain on top of the voice boost
             c.compressor = host.settings.voiceCompressor;
-            c.phraseKey = sc != null ? scLines[0].ClipKey : null;
+            c.SetLine(sc != null ? scLines[0] : null, null);
             c.tremRate = sp.tremRate;
             c.SetCrewFilters(sk, sp.timbre, gs, tu);
             ApplyProfile(c);

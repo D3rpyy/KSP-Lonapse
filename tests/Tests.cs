@@ -1956,6 +1956,7 @@ public static class Tests
                   "staging: scene ids map to separation, ignition and neutral", null);
             ScreamTests.Run((ok, name, detail) => Check(ok, name, detail));
             LidTests.Run((ok, name, detail) => Check(ok, name, detail));
+            EmotionTests.Run((ok, name, detail) => Check(ok, name, detail));
             FlightLogTests.Run((ok, name, detail) => Check(ok, name, detail));
 
             // generated file: lonapse_text column is read as written

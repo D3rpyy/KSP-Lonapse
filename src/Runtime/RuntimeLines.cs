@@ -35,6 +35,11 @@ namespace Lonapse
         /// <summary>Reply only: the Mission Control lines it answers, ids or prefixes ending in * (to=fuel* in the
         /// when column). Empty: any report or warp line.</summary>
         public readonly List<string> To = new List<string>();
+        /// <summary>The emotion of a version, empty when its row names none.</summary>
+        public string Emotion(int version)
+        {
+            return Dialogue != null && version >= 0 && version < Dialogue.Alternatives.Count ? Dialogue.Alternatives[version].Emotion : "";
+        }
         /// <summary>Where the row is: "reports.tsv:12".</summary>
         public string Where = "";
         /// <summary>A version talks to one kerbal by name ({kerbal}): that kerbal answers more often.</summary>

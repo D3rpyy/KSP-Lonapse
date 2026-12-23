@@ -13,7 +13,7 @@ CONTRACT_FIELDS = ['id', 'scene', 'seq', 'event', 'role', 'core', 'beep', 'phase
 
 
 def validate():
-    from unified_dialogue import load, legacy_view, COLUMNS, VARIABLE, reserved_variables
+    from unified_dialogue import load, legacy_view, COLUMNS, EMOTIONS, VARIABLE, reserved_variables
     import csv
     reserved = reserved_variables()
     errors, entries, categories, all_ids, line_ids, references = [], {}, 0, set(), set(), []
@@ -51,6 +51,7 @@ def validate():
                 if alt['id'] in all_ids:errors.append(f"duplicate alternative {alt['id']}")
                 all_ids.add(alt['id'])
                 if any(alt[k]!=line[k] for k in shared):errors.append(f'{key}: alternatives disagree on line metadata')
+                if alt['emotion'] and (alt['emotion'] not in EMOTIONS or alt['role']=='probe'):errors.append(f"{alt['id']}: invalid emotion {alt['emotion']}")
                 if any('|' in alt[k] for k in ('spanish','english','when')):errors.append(f'{key}: pipe-delimited alternatives are retired')
                 if not alt['prefer'].lstrip('-').isdigit():errors.append(f'{key}: invalid preference')
                 if trigger not in ('meta','experiment','device','contract') and (not alt['english'] or alt['role']!='probe' and not alt['spanish']):errors.append(f'{key}: missing paired dialogue')

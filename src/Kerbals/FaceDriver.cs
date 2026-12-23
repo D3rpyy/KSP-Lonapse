@@ -93,6 +93,9 @@ namespace Lonapse
             public bool lidsMissing;           // this model has no stock eyes
             public bool outCold, wasTalking;
             public float stupidity, lidYaw, glare;
+            public Emotion emotion;            // of the line this kerbal says or hears, this frame
+            public bool hearsLine, hearsControl;
+            public PhraseEntry feelLine;       // that line, for the Debug tab
             // head
             public Face lookAt;                // face to turn toward this frame, null = straight
             public float lookScale;            // 1 listener, GlanceScale speaker
@@ -151,6 +154,8 @@ namespace Lonapse
         private readonly List<Face> speakers = new List<Face>();
         private readonly List<float> speakerMoods = new List<float>();
         private readonly List<Scream> speakerScreams = new List<Scream>();
+        private readonly List<PhraseEntry> speakerLines = new List<PhraseEntry>();
+        private readonly List<Emotion> speakerEmotions = new List<Emotion>();
         private VoiceChannel[] speakingCh = new VoiceChannel[8];
         private int speakingCount;
         private float testUntil = -1f, testStart;
@@ -214,6 +219,41 @@ namespace Lonapse
         {
             lidTestStart = Time.unscaledTime;
             lidTestUntil = lidTestStart + LidTests.Length * LidTestStep;
+        }
+
+        // the emotion test of the Debug tab, not saved
+        private const float EmotionTestStep = 4f;
+        private float emotionTestStart = -1000f;
+        /// <summary>Debug tab: everybody keeps this emotion. None is off.</summary>
+        public Emotion emotionHold;
+        /// <summary>Debug tab: show how a listener does it.</summary>
+        public bool emotionTestHears;
+
+        public void TestEmotions() { emotionTestStart = Time.unscaledTime; }
+
+        private Emotion TestedEmotion(float now)
+        {
+            int n = (int)((now - emotionTestStart) / EmotionTestStep) + 1;
+            return n < Emotions.Names.Length ? (Emotion)n : emotionHold;
+        }
+
+        /// <summary>Who shows which emotion, and where it came from.</summary>
+        public string EmotionStatus
+        {
+            get
+            {
+                Emotion t = TestedEmotion(Time.unscaledTime);
+                var sb = new StringBuilder("emotions");
+                if (t != Emotion.None) sb.Append(", test: ").Append(Emotions.Name(t));
+                foreach (Face f in faces.Values)
+                {
+                    if (f.lid == null) continue;
+                    sb.Append('\n').Append(f.name).Append(": ").Append(Emotions.Name(f.lid.Feeling)).Append(' ').Append(f.lid.FeelingW.ToString("0.00"));
+                    if (f.feelLine != null)
+                        sb.Append(f.hearsLine ? ", hears " : ", says ").Append(f.feelLine.ClipKey).Append(string.IsNullOrEmpty(f.feelLine.Emotion) ? " (automatic)" : " (table)");
+                }
+                return sb.ToString();
+            }
         }
 
         public string LidStatus
@@ -368,7 +408,9 @@ namespace Lonapse
             foreach (Face f in faces.Values)
             {
                 f.speaking = false;
-                f.listening = false;
+                f.listening = f.hearsLine = f.hearsControl = false;
+                f.emotion = Emotion.None;
+                f.feelLine = null;
                 f.lookAt = null;
                 f.lookScale = 0f;
                 f.exprWritten = false;
@@ -381,7 +423,13 @@ namespace Lonapse
                 Face sp = speakers[i];
                 sp.speaking = true;
                 sp.moodTarget = speakerMoods[i];
+                sp.emotion = speakerEmotions[i];
+                sp.feelLine = speakerLines[i];
             }
+            // Mission Control has no face, but everybody aboard hears it
+            VoiceChannel mc = host.control;
+            Emotion news = mc != null && mc.src != null && mc.Busy && !mc.paused ? mc.emotion : Emotion.None;
+            Vessel radio = news != Emotion.None ? FlightGlobals.ActiveVessel : null;
             foreach (Face f in faces.Values)
             {
                 if (f.speaking) continue;
@@ -393,12 +441,31 @@ namespace Lonapse
                     if (sp.vessel == null || !ReferenceEquals(sp.vessel, f.vessel)) continue;
                     mood = heard ? FaceMath.Stronger(mood, speakerMoods[i]) : speakerMoods[i];
                     heard = true;
+                    if (f.emotion == Emotion.None && (f.emotion = Emotions.Heard(speakerEmotions[i])) != Emotion.None) f.feelLine = speakerLines[i];
                     // head turn: the first speaker in the same part
                     if (f.lookAt == null && SamePart(f, sp)) { f.lookAt = sp; f.lookScale = 1f; }
                 }
                 // a listener reacts to the line, but not with more fear than its own stress gives
                 if (heard) { f.listening = true; f.moodTarget = FaceMath.ListenerMood(mood, f.faceStress, f.tenseAt, f.panicAt); }
+                else if (radio != null && ReferenceEquals(f.vessel, radio) && (f.emotion = Emotions.Heard(news)) != Emotion.None)
+                {
+                    f.hearsControl = true;
+                    f.feelLine = mc.line;
+                    f.moodTarget = FaceMath.ListenerMood(Emotions.Mood(f.emotion, f.badass), f.faceStress, f.tenseAt, f.panicAt);
+                }
+                f.hearsLine = f.emotion != Emotion.None;
             }
+            Emotion show = TestedEmotion(now);
+            if (show != Emotion.None)
+                foreach (Face f in faces.Values)
+                {
+                    f.emotion = emotionTestHears ? Emotions.Heard(show) : show;
+                    f.hearsLine = emotionTestHears;
+                    f.hearsControl = f.emotion != Emotion.None;
+                    f.feelLine = null;
+                    float m = Emotions.Mood(f.emotion, f.badass);
+                    f.moodTarget = emotionTestHears ? FaceMath.ListenerMood(m, f.faceStress, f.tenseAt, f.panicAt) : m;
+                }
             // the speaker glances at the nearest listener in the same part
             for (int i = 0; i < speakers.Count; i++)
             {
@@ -419,7 +486,7 @@ namespace Lonapse
             float testMood = FaceMath.TestMood(now - testStart);
             foreach (Face f in faces.Values)
             {
-                bool engaged = f.speaking || f.listening;
+                bool engaged = f.speaking || f.listening || f.hearsControl;
                 KerbalVoice kv = host.roster != null ? host.roster.Find(f.name) : null;
                 f.stress = kv != null ? kv.sk : 0f;
                 f.calmStress = Math.Min(f.stress, host.stress != null ? host.stress.stress : 0f);
@@ -502,6 +569,8 @@ namespace Lonapse
             speakers.Clear();
             speakerMoods.Clear();
             speakerScreams.Clear();
+            speakerLines.Clear();
+            speakerEmotions.Clear();
             speakingCount = 0;
             VoiceChannel[] crew = host.crew;
             int need = (crew != null ? crew.Length : 0) + 1;
@@ -517,6 +586,8 @@ namespace Lonapse
                 speakers.Add(f);
                 speakerMoods.Add(MoodOf(c));
                 speakerScreams.Add(c.scream);
+                speakerLines.Add(c.line);
+                speakerEmotions.Add(c.emotion);
             }
         }
 
@@ -541,16 +612,16 @@ namespace Lonapse
         }
 
         /// <summary>
-        /// Mood of the playing line: band, event and phase from the Lonapse table row of c.phraseKey. Lines without a
-        /// table row (or band "none") use the speaker's current stress band.
+        /// Mood of the playing line. The emotion of the line decides, and without one its band, event and phase do. Clips
+        /// without a line (or band "none") use the speaker's current stress band.
         /// </summary>
         private static float MoodOf(VoiceChannel c)
         {
             KerbalVoice k = c.speaker;
             if (c.scream != Scream.None) return ScreamPose.Mood(c.scream, k.BadassEffective);
             string band = null, ev = null, phase = null;
-            PhraseEntry e = null;
-            if (!string.IsNullOrEmpty(c.phraseKey) && PhraseClips.table != null) e = PhraseClips.table.Get(c.phraseKey);
+            if (c.emotion != Emotion.None) return Emotions.Mood(c.emotion, k.BadassEffective);
+            PhraseEntry e = c.line;
             if (e != null)
             {
                 band = e.Band;
@@ -558,7 +629,8 @@ namespace Lonapse
                 phase = e.Phase;
             }
             if (string.IsNullOrEmpty(band) || band == "none") band = FaceMath.BandName((int)k.band);
-            return FaceMath.Mood(band, ev, phase, c.intercom, k.BadassEffective); // persona flag, only with personalityEffects
+            // the badass is a persona flag, only with personalityEffects
+            return Math.Min(Emotions.PlainGrin, FaceMath.Mood(band, ev, phase, c.intercom, k.BadassEffective));
         }
 
         private static bool SamePart(Face a, Face b)
@@ -601,7 +673,10 @@ namespace Lonapse
                 if (f.lid != null && f.vessel != null && ReferenceEquals(f.vessel, v)) f.lid.React(r);
         }
 
-        /// <summary>The crew reacts to a line when it starts to play, also to one from Mission Control.</summary>
+        /// <summary>
+        /// Bad news gives the crew a shock when its line starts to play, also from Mission Control. Only the first line of a
+        /// scene, or they would jump at every answer. The emotion of the line does the rest.
+        /// </summary>
         private void HearLine(VoiceChannel c)
         {
             if (c == null) return;
@@ -609,8 +684,10 @@ namespace Lonapse
             heardLines.TryGetValue(c, out old);
             if (key == old) return;
             heardLines[c] = key;
-            PhraseEntry e = string.IsNullOrEmpty(key) || PhraseClips.table == null ? null : PhraseClips.table.Get(key);
-            if (e != null) React(EyeReactions.For(e.Event));
+            PhraseEntry e = key == null ? null : c.line;
+            if (e == null || e.Seq > 1) return;
+            EyeReaction r = EyeReactions.For(e.Event);
+            if (r == EyeReaction.Startle || r == EyeReaction.Grief) React(r);
         }
 
         /// <summary>How much a kerbal outside looks into the sun, 0..1. Inside a ship nobody knows where the windows are.</summary>
@@ -667,7 +744,7 @@ namespace Lonapse
                 }
 
                 bool aboard = !f.eva && ReferenceEquals(f.vessel, FlightGlobals.ActiveVessel);   // the G force is only known there
-                bool talking = f.speaking || f.listening;
+                bool talking = f.speaking || f.listening || f.hearsControl;
                 // the mood the face shows, so the eyes and the mouth say the same
                 float stock = f.kes != null ? exprSign * f.kes.expression : 0f;
                 LidInput i = new LidInput
@@ -676,7 +753,8 @@ namespace Lonapse
                     mood = FaceMath.FaceMood(f.moodTarget, FaceMath.Smooth01(f.moodW), stock, f.faceStress, f.tenseAt, f.panicAt),
                     stress = f.faceStress, tenseAt = f.tenseAt, panicAt = f.panicAt, badass = f.badass, somber = somber, stupidity = f.stupidity,
                     flinch = aboard && jolt, cue = (f.wasTalking && !talking) || Math.Abs(f.yawTarget - f.lidYaw) > 8f, busy = talking,
-                    glare = f.glare, rest = activeTuning.lidCalm
+                    glare = f.glare, rest = activeTuning.lidCalm, emotion = f.emotion, hears = f.hearsLine,
+                    emotionW = activeTuning.emotionStrength * (f.hearsLine ? Emotions.HeardShare : 1f)
                 };
                 f.wasTalking = talking;
                 f.lidYaw = f.yawTarget;

@@ -66,6 +66,21 @@ The filename helps you find the lines. The fields inside decide when and how the
 and `docking.tsv` and `landing.tsv` for those parts of the flight. Replies sit beside the reports they answer.
 Shared replies are in `reports.tsv` and still use `trigger=reply`.
 
+## Emotions
+
+A kerbal shows an emotion while it says a line, and the others aboard show a softer one that fits. They also react to
+what Mission Control says. You don't have to do anything for that. Lonapse picks an emotion from the trigger, the `band`
+and a `?` or `!` in the English text.
+
+To choose it yourself, add a column `emotion` at the end of your header. Every alternative can have its own:
+
+- `happy`, `excited`, `relieved`, `doubtful`, `focused`, `bored`, `worried`, `scared` or `sad`
+- `none` keeps the plain face
+- empty lets Lonapse pick
+
+A probe has no face, so leave it empty on `probe` rows. A file without the column works like before. A wrong name is
+reported in `KSP.log` and the line then gets the automatic emotion.
+
 ## One alternative per row
 
 Use a UTF-8 file with tabs between the columns and a header on the first data row. A line starting with `#` is a
@@ -76,7 +91,7 @@ Each row is one Spanish line with its English subtitle. If you want another way 
 another row with the same `line`, `scene` and `seq`, and a different `id`. The conditions in `when` belong to
 that alternative. Do not put several alternatives in one cell with pipes.
 
-This Mission Control report has three ways to say it. The example includes all 28 columns, in the same order
+This Mission Control report has three ways to say it. The example includes all 28 normal columns, in the same order
 as the files in `docs/api`. Keep the tabs for empty cells when copying it into a TSV:
 
 ```tsv
@@ -120,6 +135,7 @@ These are the fields you can use:
 - `body` limits a flight scene to one body. Leave it empty when the same line can use `{body}` for its name.
 - `who`, `cooldown` and `priority` set how a mod event is handled. See Mod event settings below.
 - `registration` holds the KSP experiment ID, part name or contract class for a registration row.
+- `emotion` is optional and sets the eyes and the mouth while the line plays. See Emotions below.
 
 The first row of a scene sets its shared fields. Empty cells in later rows inherit `trigger`, `channel`, `on`,
 `band`, `type`, `phase`, `cause`, `job`, `trait`, `topic`, `core`, `who`, `cooldown` and `priority`. A different

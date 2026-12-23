@@ -366,6 +366,7 @@ have a thin smooth line with very short lashes.
 | Impact | squeezed shut |
 | Whimper | half shut and sad, fast blinks |
 | High G | stern squint, more with more G |
+| Emotion of a line | see below, for the speaker and softer for who hears it |
 | Mood of the face (lines, stress, stock grin) | a smile lifts the lower lid, fear pulls the outer corners down |
 | Mourning | sad, slow blinks |
 | Sun in the face on EVA, an orbital sunrise | squint |
@@ -373,8 +374,29 @@ have a thin smooth line with very short lashes.
 | Three to seven minutes without talk or stress | drowsy, any news or jolt wakes them up |
 
 `EyeReactions.For` gives an event a short reaction: startled, bad news, relief or good news. It is asked twice. `PlayEvent` asks it when
-the event happens, also when the line has to wait or never plays. `FaceDriver.HearLine` asks it when a line starts to play, also
-one from Mission Control. The same reaction does not come twice within 8 seconds.
+the event happens, also when the line has to wait or never plays. `FaceDriver.HearLine` asks it when the first line of a scene starts
+to play, also one from Mission Control, but only for a shock or bad news. The same reaction does not come twice within 8 seconds.
+
+[Emotions.cs](../src/Kerbals/Emotions.cs) gives every line an emotion for the eyes and the mouth. The optional column `emotion` at the
+end of a table names it per wording. Empty means automatic, and `Emotions.Auto` has the rules. `VoiceChannel.SetLine` works it out
+once when the line starts, so a line made during the flight has one too.
+
+| Emotion | Eyes | Listeners |
+| --- | --- | --- |
+| happy | the lower lid comes up | happy |
+| excited | wide open, then a smile | happy |
+| relieved | one long blink, then soft | relieved |
+| doubtful | one eye narrow | nothing |
+| focused | light stern squint, few blinks | focused |
+| bored | heavy upper lids, slow blinks | nothing |
+| worried | sad corners, fast blinks | worried |
+| scared | wide open, fast blinks | worried |
+| sad | low and sad, slow blinks | sad |
+
+A listener shows 60 percent and starts a moment later. The emotion comes up in 0.2 s, stays while the line plays and at least 1.2 s,
+and fades in 0.6 s. It is below mourning, a reaction, high G, a scream and passing out. Stress fades the good ones. Below 0.2 stress the
+mouth never looks scared (`FaceMath.LimitFear`), so a calm kerbal with a worried line only shows it with the eyes. A line without
+sound, only as a subtitle, does not move the face. `emotionStrength` and the test buttons are in the Debug tab.
 
 `lidCalm` is how far the lids hang in a calm face. A probe has no eyes, so nothing changes there. How it looks in the game is not tested yet.
 

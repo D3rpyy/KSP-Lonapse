@@ -123,7 +123,7 @@ namespace Lonapse
 
     public sealed class DialogueAlternative
     {
-        public string Id, Spanish, English, When;
+        public string Id, Spanish, English, When, Emotion = "";
         public int Prefer;
     }
 
@@ -185,7 +185,7 @@ namespace Lonapse
     /// <summary>Canonical Crew/Probe authoring: one alternative per row, independent of the event scheduler.</summary>
     public sealed class DialogueTable
     {
-        public static readonly string[] Columns = { "id", "line", "scene", "seq", "speaker", "trigger", "channel", "on", "to", "when", "prefer", "spanish", "english", "band", "type", "gender", "phase", "cause", "job", "trait", "topic", "core", "beep", "body", "who", "cooldown", "priority", "registration" };
+        public static readonly string[] Columns = { "id", "line", "scene", "seq", "speaker", "trigger", "channel", "on", "to", "when", "prefer", "spanish", "english", "band", "type", "gender", "phase", "cause", "job", "trait", "topic", "core", "beep", "body", "who", "cooldown", "priority", "registration", "emotion" };
         // Keep the scheduler's field names private to the adapter; old mod tables remain readable.
         public static string FieldKey(string key) { return key == "speaker" ? "role" : key == "type" ? "severity" : key == "job" ? "trait" : key == "trait" ? "persona" : key; }
         public static string SpeakerRole(string speaker) { return speaker == "kerbal_a" ? "crew" : speaker == "kerbal_b" ? "partner" : speaker == "mission_control" ? "mc" : speaker; }
@@ -324,6 +324,10 @@ namespace Lonapse
                 { errors.Add(at + ": missing spoken text or subtitle"); continue; }
                 if (values["role"] == "probe" && (get("spanish").Length > 0 || Array.IndexOf(ProbeCores.Moods, values["beep"]) < 0))
                 { errors.Add(at + ": invalid beep row"); continue; }
+                string emotion = get("emotion");
+                // a wrong name costs only the emotion, the line can still be said
+                if (!Emotions.Known(emotion)) { errors.Add(at + ": unknown emotion " + emotion); emotion = ""; }
+                else if (emotion.Length > 0 && values["role"] == "probe") { errors.Add(at + ": a probe has no face for an emotion"); emotion = ""; }
                 DialogueLine line;
                 if (!lines.TryGetValue(lineId, out line))
                 {
@@ -336,7 +340,7 @@ namespace Lonapse
                         if (line.Get(key) != values[key]) { errors.Add(at + ": alternatives disagree on " + key); valid = false; }
                     if (!valid) continue;
                 }
-                line.Alternatives.Add(new DialogueAlternative { Id = id, Spanish = get("spanish"), English = get("english"), When = get("when"), Prefer = prefer });
+                line.Alternatives.Add(new DialogueAlternative { Id = id, Spanish = get("spanish"), English = get("english"), When = get("when"), Prefer = prefer, Emotion = emotion });
                 if (!heads.ContainsKey(group)) heads[group] = values;
             }
             var positions = new HashSet<string>(); var sequences = new Dictionary<string, List<int>>();

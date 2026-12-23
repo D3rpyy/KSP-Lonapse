@@ -214,7 +214,7 @@ namespace Lonapse
                 ClipKey = key, DialogueRole = e.DialogueRole, IsReply = e.IsReply, Event = e.Event, Severity = e.Severity, Band = e.Band, Role = e.Role, Scene = e.Scene,
                 Seq = e.Seq, Gender = e.Gender, Phase = e.Phase, Cause = e.Cause, Trait = e.Trait, Persona = e.Persona,
                 Topic = e.Topic, Core = e.Core, Beep = e.Beep, Body = e.Body, Spanish = e.Spanish,
-                LonapseText = e.LonapseText, English = e.English, Folder = e.Folder,
+                LonapseText = e.LonapseText, English = e.English, Folder = e.Folder, Emotion = e.Emotion, Cue = e.Cue,
             };
         }
 
@@ -1460,7 +1460,7 @@ namespace Lonapse
                 {
                     ClipKey = chat[i].Id + "_" + (++runtimeAsked), DialogueRole = chat[i].Role, Event = "chatter", Severity = chat[i].Dialogue != null ? chat[i].Dialogue.Get("severity") : "chatter", Band = chat[i].Dialogue != null ? chat[i].Dialogue.Get("band") : "calm", Role = "crew",
                     Scene = chat[0].Id, Seq = i + 1, Gender = "both", Phase = "any", Cause = "any",
-                    Spanish = RuntimeSpeech.Unmarked(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en,
+                    Spanish = RuntimeSpeech.Unmarked(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en, Emotion = chat[i].Emotion(vi), Cue = chat[i].Kind,
                 };
                 e.Folder = PhraseTable.FolderFor(e.Role, e.Severity, e.Band, e.Event);
                 if (chat[0].AboutWarp && host.warpChatter) MarkWarpOnly(e.ClipKey);
@@ -1751,7 +1751,7 @@ namespace Lonapse
             {
                 ClipKey = t.Id + "_" + (++runtimeAsked), Event = "chatter", Severity = t.Dialogue != null ? t.Dialogue.Get("severity") : "chatter", Band = t.Dialogue != null ? t.Dialogue.Get("band") : "calm", Role = "mc",
                 Scene = t.Id, Seq = 1, Gender = "m", Phase = "any", Cause = "any",
-                Spanish = RuntimeSpeech.Unmarked(spanish), LonapseText = RuntimeSpeech.Spoken(spanish), English = english,
+                Spanish = RuntimeSpeech.Unmarked(spanish), LonapseText = RuntimeSpeech.Spoken(spanish), English = english, Emotion = t.Emotion(vi), Cue = t.Kind,
             };
             if (t.Kind == "arrival" || t.Kind == "arrival_probe")
             {
@@ -1905,7 +1905,7 @@ namespace Lonapse
             {
                 ClipKey = t.Id + "_" + (++runtimeAsked), Event = "chatter", Severity = t.Dialogue != null ? t.Dialogue.Get("severity") : "chatter", Band = t.Dialogue != null ? t.Dialogue.Get("band") : "calm", Role = "crew",
                 Scene = line.Id, Seq = 2, Gender = "both", Phase = "any", Cause = "any",
-                Spanish = RuntimeSpeech.Unmarked(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en,
+                Spanish = RuntimeSpeech.Unmarked(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en, Emotion = t.Emotion(vi), Cue = t.Kind,
             };
             e.Folder = PhraseTable.FolderFor(e.Role, e.Severity, e.Band, e.Event);
             e.IsReply = true;
