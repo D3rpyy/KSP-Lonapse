@@ -901,8 +901,8 @@ warp, the intercom, the phrase table, probe mode, the subtitles and more.
 
 `tests/ShipTests.cs` runs the code that reads a real ship (parachutes, stages, joints, nodes and docking ports) against a
 small stand-in for KSP, RealChute and FAR. It also reads our own source, for example to check that everything that cuts off
-talk looks for a mayday first. It can't show that KSP behaves like the stand-in, so `tests/ingame/CHECKLIST.md` has what is
-left to fly.
+talk looks for a mayday first. It can't show that KSP behaves like the stand-in, only a test flight
+does that.
 
 ## What is untested
 
