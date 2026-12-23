@@ -13,7 +13,7 @@ MAX_CHOICE_ALTERNATIVES = 256
 
 
 def reserved_variables():
-    source = (Path(__file__).resolve().parents[1] / 'src/Slots.cs').read_text()
+    source = (Path(__file__).resolve().parents[1] / 'src/Phrases/Slots.cs').read_text()
     names = set()
     for field in ('Numbers', 'Names', 'Persons'):
         names.update(re.findall(r'"([a-z0-9_]+)"', re.search(rf'{field} = \{{(.*?)\}};', source, re.S)[1]))

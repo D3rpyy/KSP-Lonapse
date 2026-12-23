@@ -425,7 +425,7 @@ static class ShipTests
         string[] callers = { "EnqueueProbeReaction" };
         string open = "", text = "", heights = "";
         int cuts = 0;
-        foreach (string file in Directory.GetFiles("src", "*.cs"))
+        foreach (string file in Directory.GetFiles("src", "*.cs", SearchOption.AllDirectories))
         {
             string[] lines = File.ReadAllLines(file);
             if (file.Contains("ChatterDirector")) text += string.Join("\n", lines);

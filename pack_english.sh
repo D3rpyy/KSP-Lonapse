@@ -14,8 +14,8 @@ STAGED="$REPO/audio/build/runtime/LonapseEnglishVoices"
 VERSION_FILE="$PACK_REPO/GameData/LonapseEnglishVoices/LonapseEnglishVoices.version"
 
 # the voices Lonapse asks for (RuntimeDelivery.AllEnglish) must be the voices in the pack
-WANT="$(sed -n '/AllEnglish = {/,/};/s/.*Voice = "\([^"]*\)".*/\1/p' "$REPO/src/RuntimeSpeech.cs" | sort -u)"
-[[ -n "$WANT" ]] || { echo "ERROR: no English voices found in src/RuntimeSpeech.cs" >&2; exit 1; }
+WANT="$(sed -n '/AllEnglish = {/,/};/s/.*Voice = "\([^"]*\)".*/\1/p' "$REPO/src/Runtime/RuntimeSpeech.cs" | sort -u)"
+[[ -n "$WANT" ]] || { echo "ERROR: no English voices found in src/Runtime/RuntimeSpeech.cs" >&2; exit 1; }
 HAVE="$(cd "$STAGED/PluginData/voices" 2>/dev/null && ls *.onnx | sed 's/\.onnx$//' | sort -u || true)"
 if [[ "$WANT" != "$HAVE" ]]; then
   echo "ERROR: Lonapse asks for these English voices:" >&2; echo "$WANT" >&2

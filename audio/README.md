@@ -147,7 +147,7 @@ Probes don't talk, they beep. Every stock probe core has its own beep voice, and
 | `beeps/probe_<core>_<mood>` | 3 each | 10 cores x 7 moods = 70 folders, 210 clips. One beep phrase in the timbre of the core and the shape of the mood. |
 | `beeps/probe_data` | 4 (min 3) | The data stream while an antenna sends science. 10 to 16 short even chirps on 4 pitches, generic timbre without glide (`make_probe_data`). |
 
-The folder names are the same as `ProbeCores.Folders()` in `src/ProbeCore.cs`. `ClipLibrary` loads them, and an
+The folder names are the same as `ProbeCores.Folders()` in `src/Probe/ProbeCore.cs`. `ClipLibrary` loads them, and an
 empty core folder falls back to `beeps/probe_generic_<mood>`.
 
 The timbre per core comes from `audio/probe/cores.tsv`. The columns are `key base_hz wave rhythm glide`:
@@ -164,7 +164,7 @@ The values I chose: stayputnik is a clean sine at 1320 Hz with no glide. Okto is
 swing. HECS is a square at 700 Hz that stutters. RoveMate is a saw at 520 Hz, lazy, with a lot of glide.
 Snob is the FM bell at 1050 Hz. Generic is a pulse at 940 Hz. The build stops when the file is wrong.
 
-`src/ProbeSynth.cs` is a C# copy of this synth (0.6.0), so probe voices can also be made in the game.
+`src/Probe/ProbeSynth.cs` is a C# copy of this synth (0.6.0), so probe voices can also be made in the game.
 `ProbeVoiceSpec.Stock()` holds the same values as `cores.tsv`, and the offline tests check that. After a change
 to the beep synth or to `cores.tsv`, update the C# side and run `python3 -I audio/probe_reference.py`. It writes
 `tests/probe_reference.tsv` with a fingerprint of every probe clip (random timing replaced by its midpoint), and

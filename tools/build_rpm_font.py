@@ -45,7 +45,7 @@ def main():
             assert len(bits) in (16, 32)
             glyphs[code] = bits
     repo = Path(__file__).resolve().parent.parent
-    generated = (repo / "src/ChinesePronunciation.Data.cs").read_text(encoding="utf-8")
+    generated = (repo / "src/Phrases/ChinesePronunciation.Data.cs").read_text(encoding="utf-8")
     wanted = {int(a or b, 16) for a, b in re.findall(r"\\(?:u([0-9A-F]{4})|U([0-9A-F]{8}))", generated)}
     with zipfile.ZipFile(args.jigmo_zip) as archive:
         for entry in archive.namelist():

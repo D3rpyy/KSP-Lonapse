@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write tests/probe_reference.tsv: fingerprints of every probe beep from build_clips.py, for the C# port in
-src/ProbeSynth.cs. The random timing jitter is replaced by its midpoint, so both sides are deterministic.
+src/Probe/ProbeSynth.cs. The random timing jitter is replaced by its midpoint, so both sides are deterministic.
 
 Usage: python3 -I audio/probe_reference.py
 Run it again after changing the beep synth or audio/probe/cores.tsv in build_clips.py.

@@ -49,9 +49,9 @@ done
 
 mkdir -p "$REPO/build"
 OUT="$REPO/build/Lonapse.dll"
-shopt -s nullglob
-SRC=("$REPO"/src/*.cs)
-shopt -u nullglob
+shopt -s nullglob globstar
+SRC=("$REPO"/src/**/*.cs)
+shopt -u nullglob globstar
 if [[ ${#SRC[@]} -eq 0 ]]; then echo "ERROR: no sources in $REPO/src" >&2; exit 1; fi
 
 echo "Compiling ${#SRC[@]} source files against: $MG"

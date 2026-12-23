@@ -176,7 +176,7 @@ PLACEHOLDER_RE = re.compile(r"\{([^{}]*)\}")
 # Experimental (procedural talk): subtitle slots in the english only, filled in game (SubtitleSlots in C#).
 # {pool} or {pool:2} from pools.tsv, a flight value, or (intercom only) a kerbal's first name.
 SLOT_RE = re.compile(r"^([a-z_]+)(?::([1-9]))?$")
-# The slot catalogue. Same lists as Slots.Numbers, Slots.Names and Slots.Persons in src/Slots.cs (the tests
+# The slot catalogue. Same lists as Slots.Numbers, Slots.Names and Slots.Persons in src/Phrases/Slots.cs (the tests
 # compare them). Every one of them is reserved: it cannot be a pool name.
 NUMBER_SLOTS = ["alt_km", "climb_ms", "pe_km", "ap_km", "speed", "fuel", "day", "sci", "funds",
                 "inc_deg", "period_min", "t_ap_min", "t_pe_min", "ec", "mono", "parts", "crew", "node_dv", "node_min",

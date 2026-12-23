@@ -185,7 +185,7 @@ With one kerbal aboard, a flight scene is skipped when a crew line says "we", "u
 Spanish plural like "nos", "estamos" or "vamos". Mission Control lines are skipped for the Spanish plural "os" and
 its commands, like "revisad" or "mantened". This holds for every version of a line. Write a few scenes per trigger
 in the singular, or a one-kerbal capsule will hear only a small part of them. The check is in
-`ChatterDirector.SlotsOk` ([ChatterDirector.cs](../src/ChatterDirector.cs)).
+`ChatterDirector.SlotsOk` ([ChatterDirector.cs](../src/Director/ChatterDirector.cs)).
 
 The `air` tag holds when the body has an atmosphere. A star does not count.
 
@@ -282,7 +282,7 @@ name starts with `orbit`. The asterisk is a match rule and is never spoken.
 ### All flight triggers
 
 There are 283 accepted `flight.*` triggers. The full list is `PhraseTable.Events` in
-[PhraseTable.cs](../src/PhraseTable.cs). Write the full value, including `flight.`, in the `trigger` column.
+[PhraseTable.cs](../src/Phrases/PhraseTable.cs). Write the full value, including `flight.`, in the `trigger` column.
 The related setting, flight conditions and available speakers still decide whether a line can play.
 
 Routine dialogue:
@@ -456,9 +456,9 @@ For these conversations, put `probe` in the `trigger` column and the topic below
 `trigger=probe` with `on=probe.power` selects a contextual power conversation. The `flight.probe_*` values above
 are the separate flight-scene triggers.
 
-The runtime selects these topics in [ChatterDirector.ProbeContext.cs](../src/ChatterDirector.ProbeContext.cs),
-[ProbeContext.cs](../src/ProbeContext.cs) and
-[ChatterDirector.ProbeStress.cs](../src/ChatterDirector.ProbeStress.cs). Conditions and settings still decide
+The runtime selects these topics in [ChatterDirector.ProbeContext.cs](../src/Director/ChatterDirector.ProbeContext.cs),
+[ProbeContext.cs](../src/Probe/ProbeContext.cs) and
+[ChatterDirector.ProbeStress.cs](../src/Director/ChatterDirector.ProbeStress.cs). Conditions and settings still decide
 whether a conversation can play.
 
 Routine reports:
@@ -514,7 +514,7 @@ Individual experiments use `probe.science_<experiment-topic>`. These are the bui
 - `probe.science_roc` is a Breaking Ground surface-feature experiment.
 - `probe.science_other` is an experiment without a known or registered topic.
 
-These names follow the experiment topics in [EventWatchers.cs](../src/EventWatchers.cs). They describe the data
+These names follow the experiment topics in [EventWatchers.cs](../src/Flight/EventWatchers.cs). They describe the data
 being reported. The vessel, available instruments and experiment events decide which ones can occur.
 
 Stress responses:

@@ -19,7 +19,7 @@ The GPL covers espeak-ng in the runtime voice, not the Lonapse code.
    starts Piper as a separate program. The source code of Piper, piper-phonemize and espeak-ng is on GitHub at
    the commits listed in [runtime/licenses](../runtime/licenses/README.md#source-code).
 
-4. **Chinese pronunciation data** in `src/ChinesePronunciation.Data.cs` is derived from Unicode 17.0.0 Unihan
+4. **Chinese pronunciation data** in `src/Phrases/ChinesePronunciation.Data.cs` is derived from Unicode 17.0.0 Unihan
    `kMandarin` readings. Copyright © 2025 Unicode, Inc. Distributed under Unicode License v3, see
    [LICENSE-UNICODE](../LICENSE-UNICODE) (shipped as `LICENSE-UNICODE.txt`). The generator is
    `tools/build_chinese_pronunciation.py`. Source https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip.

@@ -1,4 +1,4 @@
-// Offline tests for the pure part of the action group voicelines (src/ActionVoicelines.cs): the stored format,
+// Offline tests for the pure part of the action group voicelines (src/Director/ActionVoicelines.cs): the stored format,
 // the shipped phrase table, the random pick and the edge detector. Run with tests/run.sh.
 using System;
 using System.Collections.Generic;

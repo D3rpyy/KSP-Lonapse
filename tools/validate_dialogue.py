@@ -91,7 +91,7 @@ def validate():
                 expected = ''  # the authored {body} template now works on every body
             if current.get(field, '') != expected:
                 errors.append(f'{key}: changed {field}: {expected!r} -> {current.get(field)!r}')
-    runtime_aliases = dict(re.findall(r'\{ "([^"\n]+)", "([^"\n]+)" \}', (ROOT / 'src/DialogueIds.cs').read_text()))
+    runtime_aliases = dict(re.findall(r'\{ "([^"\n]+)", "([^"\n]+)" \}', (ROOT / 'src/Phrases/DialogueIds.cs').read_text()))
     if runtime_aliases != ALIASES:
         errors.append('runtime ID alias map and migration contract disagree')
     for old, target in ALIASES.items():

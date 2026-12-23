@@ -64,7 +64,7 @@ def main():
         "    }",
         "}",
     ]
-    target = REPO / "src" / "ChinesePronunciation.Data.cs"
+    target = REPO / "src" / "Phrases" / "ChinesePronunciation.Data.cs"
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("Generated %d character readings in %s" % (sum(map(len, groups.values())) + 1, target))
 

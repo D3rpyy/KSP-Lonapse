@@ -7,41 +7,41 @@ python3 "$REPO/tools/validate_dialogue.py"
 python3 "$REPO/tools/check_dialogue_context.py"
 mkdir -p "$OUT"
 mcs -sdk:4.x -define:DC_OFFLINE_TEST -warn:4 -out:"$OUT/DcTests.exe" \
-    "$REPO/src/DcMath.cs" "$REPO/src/StableHash.cs" "$REPO/src/StressModel.cs" \
-    "$REPO/src/FlightSample.cs" "$REPO/src/CrewRoster.cs" "$REPO/src/Settings.cs" "$REPO/src/DockingWatcher.cs" "$REPO/src/Callouts.cs" \
-    "$REPO/src/StagePoll.cs" "$REPO/src/Pacing.cs" "$REPO/src/MixMath.cs" "$REPO/src/SignalMath.cs" "$REPO/src/RadioProfile.cs" \
-    "$REPO/src/DescentSequence.cs" "$REPO/src/ThrottleWatch.cs" "$REPO/src/Audit.cs" \
-    "$REPO/src/PhraseTable.cs" "$REPO/src/Slots.cs" "$REPO/src/SubtitleSlots.cs" "$REPO/src/Countdown.cs" "$REPO/src/FlightPhase.cs" "$REPO/src/PlaneWatch.cs" "$REPO/src/PlaneWarnings.cs" "$REPO/src/PlaneRadio.cs" "$REPO/src/PlaneMoments.cs" "$REPO/src/ReadoutRules.cs" "$REPO/src/GroundWatch.cs" "$REPO/src/FlightWatch.cs" "$REPO/src/LateBurn.cs" "$REPO/src/ScreamRules.cs" "$REPO/src/ScreamPose.cs" "$REPO/src/GaspRules.cs" "$REPO/tests/ScreamTests.cs" "$REPO/src/FrameWatch.cs" "$REPO/tests/ReadoutTests.cs" "$REPO/src/AirFields.cs" "$REPO/src/TakeoffCalls.cs" "$REPO/src/LaunchCalls.cs" "$REPO/src/MouthMath.cs" "$REPO/src/Persona.cs" \
-    "$REPO/src/EventWatchers.cs" "$REPO/src/Aftermath.cs" "$REPO/src/SubtitleLayout.cs" "$REPO/src/RpmPageText.cs" "$REPO/src/CabinAmbience.cs" "$REPO/src/FaceMath.cs" "$REPO/src/ProbeCore.cs" "$REPO/src/ProbeSynth.cs" "$REPO/src/ProbeVoices.cs" "$REPO/src/SceneMemory.cs" "$REPO/src/RuntimeSpeech.cs" "$REPO/src/DialogueIds.cs" "$REPO/src/RuntimeLines.cs" "$REPO/src/ModEvents.cs" "$REPO/src/ProbeRules.cs" "$REPO/src/ProbeMoments.cs" \
-    "$REPO/src/ChinesePronunciation.cs" "$REPO/src/ChinesePronunciation.Data.cs" \
-    "$REPO/src/RpmUnicodeText.cs" "$REPO/src/RpmUnicodeFontData.cs" "$REPO/src/RpmShaderLoader.cs" \
-    "$REPO/src/DialogueTable.cs" "$REPO/src/RuntimeSceneTable.cs" "$REPO/src/ProbeRuntimeTable.cs" "$REPO/src/ProbeContext.cs" "$REPO/src/RadioDsp.cs" "$REPO/src/RadioNoise.cs" "$REPO/tests/RadioDspTests.cs" \
-    "$REPO/src/ActionVoicelines.cs" "$REPO/src/EnglishSpanish.cs" "$REPO/src/ContractLines.cs" "$REPO/tests/ActionVoicelineTests.cs" "$REPO/tests/Tests.cs"
+    "$REPO/src/Core/DcMath.cs" "$REPO/src/Core/StableHash.cs" "$REPO/src/Flight/StressModel.cs" \
+    "$REPO/src/Flight/FlightSample.cs" "$REPO/src/Kerbals/CrewRoster.cs" "$REPO/src/Core/Settings.cs" "$REPO/src/Flight/DockingWatcher.cs" "$REPO/src/Director/Callouts.cs" \
+    "$REPO/src/Flight/StagePoll.cs" "$REPO/src/Director/Pacing.cs" "$REPO/src/Audio/MixMath.cs" "$REPO/src/Flight/SignalMath.cs" "$REPO/src/Audio/RadioProfile.cs" \
+    "$REPO/src/Flight/DescentSequence.cs" "$REPO/src/Flight/ThrottleWatch.cs" "$REPO/src/UI/Audit.cs" \
+    "$REPO/src/Phrases/PhraseTable.cs" "$REPO/src/Phrases/Slots.cs" "$REPO/src/Phrases/SubtitleSlots.cs" "$REPO/src/Director/Countdown.cs" "$REPO/src/Flight/FlightPhase.cs" "$REPO/src/Flight/PlaneWatch.cs" "$REPO/src/Flight/PlaneWarnings.cs" "$REPO/src/Flight/PlaneRadio.cs" "$REPO/src/Flight/PlaneMoments.cs" "$REPO/src/Flight/ReadoutRules.cs" "$REPO/src/Flight/GroundWatch.cs" "$REPO/src/Flight/FlightWatch.cs" "$REPO/src/Flight/LateBurn.cs" "$REPO/src/Kerbals/ScreamRules.cs" "$REPO/src/Kerbals/ScreamPose.cs" "$REPO/src/Kerbals/GaspRules.cs" "$REPO/tests/ScreamTests.cs" "$REPO/src/Core/FrameWatch.cs" "$REPO/tests/ReadoutTests.cs" "$REPO/src/Flight/AirFields.cs" "$REPO/src/Flight/TakeoffCalls.cs" "$REPO/src/Flight/LaunchCalls.cs" "$REPO/src/Kerbals/MouthMath.cs" "$REPO/src/Director/Persona.cs" \
+    "$REPO/src/Flight/EventWatchers.cs" "$REPO/src/Director/Aftermath.cs" "$REPO/src/UI/SubtitleLayout.cs" "$REPO/src/Compat/RpmPageText.cs" "$REPO/src/Audio/CabinAmbience.cs" "$REPO/src/Kerbals/FaceMath.cs" "$REPO/src/Probe/ProbeCore.cs" "$REPO/src/Probe/ProbeSynth.cs" "$REPO/src/Probe/ProbeVoices.cs" "$REPO/src/Director/SceneMemory.cs" "$REPO/src/Runtime/RuntimeSpeech.cs" "$REPO/src/Phrases/DialogueIds.cs" "$REPO/src/Runtime/RuntimeLines.cs" "$REPO/src/Director/ModEvents.cs" "$REPO/src/Probe/ProbeRules.cs" "$REPO/src/Probe/ProbeMoments.cs" \
+    "$REPO/src/Phrases/ChinesePronunciation.cs" "$REPO/src/Phrases/ChinesePronunciation.Data.cs" \
+    "$REPO/src/Compat/RpmUnicodeText.cs" "$REPO/src/Compat/RpmUnicodeFontData.cs" "$REPO/src/Compat/RpmShaderLoader.cs" \
+    "$REPO/src/Phrases/DialogueTable.cs" "$REPO/src/Runtime/RuntimeSceneTable.cs" "$REPO/src/Probe/ProbeRuntimeTable.cs" "$REPO/src/Probe/ProbeContext.cs" "$REPO/src/Audio/RadioDsp.cs" "$REPO/src/Audio/RadioNoise.cs" "$REPO/tests/RadioDspTests.cs" \
+    "$REPO/src/Director/ActionVoicelines.cs" "$REPO/src/Phrases/EnglishSpanish.cs" "$REPO/src/Director/ContractLines.cs" "$REPO/tests/ActionVoicelineTests.cs" "$REPO/tests/Tests.cs"
 mono "$OUT/DcTests.exe"
 
 # Scenario lifecycle regression: compile the real module against a small KSP contract stub.
 mcs -sdk:4.x -warn:4 -out:"$OUT/ProbeHistoryTests.exe" \
-    "$REPO/src/ProbeHistory.cs" "$REPO/tests/ProbeHistoryTests.cs"
+    "$REPO/src/Probe/ProbeHistory.cs" "$REPO/tests/ProbeHistoryTests.cs"
 mono "$OUT/ProbeHistoryTests.exe"
 
 # Exercise the production sample gain stage without the Unity runtime.
 mcs -sdk:4.x -warn:4 -out:"$OUT/GainDspTests.exe" \
-    "$REPO/src/GainDsp.cs" "$REPO/tests/GainDspTests.cs"
+    "$REPO/src/Audio/GainDsp.cs" "$REPO/tests/GainDspTests.cs"
 mono "$OUT/GainDspTests.exe"
 
 # The countdown uses loaded recordings and must not depend on a runtime voice implementation.
 mcs -sdk:4.x -warn:4 -out:"$OUT/CountdownPlayerTests.exe" \
-    "$REPO/src/Countdown.cs" "$REPO/src/CountdownPlayer.cs" "$REPO/tests/CountdownPlayerTests.cs"
+    "$REPO/src/Director/Countdown.cs" "$REPO/src/Director/CountdownPlayer.cs" "$REPO/tests/CountdownPlayerTests.cs"
 mono "$OUT/CountdownPlayerTests.exe"
 
 # Read real EVA provider logic against vessel and CommNet contracts, not just relay distance math.
 mcs -sdk:4.x -warn:4 -out:"$OUT/SignalProviderTests.exe" \
-    "$REPO/src/SignalProvider.cs" "$REPO/src/SignalMath.cs" "$REPO/src/EvaRadioLink.cs" "$REPO/tests/SignalProviderTests.cs"
+    "$REPO/src/Flight/SignalProvider.cs" "$REPO/src/Flight/SignalMath.cs" "$REPO/src/Flight/EvaRadioLink.cs" "$REPO/tests/SignalProviderTests.cs"
 mono "$OUT/SignalProviderTests.exe"
 
 # The code that reads a ship: parachutes (also of RealChute and FAR), stages, joints, nodes and docking ports. Against a small
 # stand-in for KSP, so it needs no game. It also checks a few rules in our own source.
 mcs -sdk:4.x -warn:4 -out:"$OUT/ShipTests.exe" \
-    "$REPO/src/Callouts.cs" "$REPO/src/DockingWatcher.cs" "$REPO/src/FlightSampler.Reads.cs" "$REPO/src/PlanWatcher.cs" \
-    "$REPO/src/FlightWatch.cs" "$REPO/src/PumpWatch.cs" "$REPO/src/EventWatchers.cs" "$REPO/src/ReadoutRules.cs" "$REPO/src/Pacing.cs" "$REPO/src/DcMath.cs" "$REPO/tests/ShipTests.cs"
+    "$REPO/src/Director/Callouts.cs" "$REPO/src/Flight/DockingWatcher.cs" "$REPO/src/Flight/FlightSampler.Reads.cs" "$REPO/src/Flight/PlanWatcher.cs" \
+    "$REPO/src/Flight/FlightWatch.cs" "$REPO/src/Flight/PumpWatch.cs" "$REPO/src/Flight/EventWatchers.cs" "$REPO/src/Flight/ReadoutRules.cs" "$REPO/src/Director/Pacing.cs" "$REPO/src/Core/DcMath.cs" "$REPO/tests/ShipTests.cs"
 (cd "$REPO" && mono "$OUT/ShipTests.exe")

@@ -7,7 +7,7 @@
     <RootNamespace>Lonapse</RootNamespace>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
-    <!-- src/AssemblyInfo.cs sets the version, the SDK must not add a second set -->
+    <!-- src/Core/AssemblyInfo.cs sets the version, the SDK must not add a second set -->
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <!-- the KSP install comes from $KSP_DIR or the first line of .ksp_dir, same as build.sh -->

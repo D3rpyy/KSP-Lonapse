@@ -553,7 +553,7 @@ static class ReadoutTests
 
         // no body gets its own treatment
         string named = "";
-        foreach (string file in new[] { "LateBurn", "ReadoutRules", "ChatterDirector.Readout" })
+        foreach (string file in new[] { "Flight/LateBurn", "Flight/ReadoutRules", "Director/ChatterDirector.Readout" })
             foreach (string row in File.ReadAllLines("src/" + file + ".cs"))
             {
                 string code = row.Split(new[] { "//" }, StringSplitOptions.None)[0];

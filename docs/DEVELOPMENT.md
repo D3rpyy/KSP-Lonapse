@@ -464,12 +464,12 @@ for 5 s with the engines off, with a jet running, or after it has been in space.
 - Scenes with the topic `rocket` don't play in an atmosphere. They talk about the pad, the tower, a rocket or being in
   space.
 
-The debug overlay shows `mode: plane`. The rules are in [PlaneWatch.cs](../src/PlaneWatch.cs).
+The debug overlay shows `mode: plane`. The rules are in [PlaneWatch.cs](../src/Flight/PlaneWatch.cs).
 
 ## Cockpit warnings
 
-[PlaneWarnings.cs](../src/PlaneWarnings.cs) decides what a plane says and has no KSP code, so the tests fly simulated
-planes through it. [CockpitWarnings.cs](../src/CockpitWarnings.cs) reads the vessel and plays the sounds. The limits are
+[PlaneWarnings.cs](../src/Flight/PlaneWarnings.cs) decides what a plane says and has no KSP code, so the tests fly simulated
+planes through it. [CockpitWarnings.cs](../src/Flight/CockpitWarnings.cs) reads the vessel and plays the sounds. The limits are
 reasoned starting values.
 
 | Warning, most urgent first | When |
@@ -498,7 +498,7 @@ does not delete them.
 
 ## After a crash or a death
 
-[Aftermath.cs](../src/Aftermath.cs) replaces the normal chatter with lines that fit. The lines are in `Phrases/Crew/events.tsv`.
+[Aftermath.cs](../src/Director/Aftermath.cs) replaces the normal chatter with lines that fit. The lines are in `Phrases/Crew/events.tsv`.
 
 - A wreck is at least 4 parts lost on or near the ground, or at least half of the craft in the air. It plays `crash` in place of
   `part_lost`, then `after_wreck` for 4 minutes, or 75 s when the craft still flies.
@@ -521,8 +521,8 @@ does not delete them.
 
 ## Plane radio
 
-[PlaneRadio.cs](../src/PlaneRadio.cs) decides when a plane calls: takeoff, handoff, approach, final and go-around. It has no KSP code and
-the tests fly it. [ChatterDirector.Planes.cs](../src/ChatterDirector.Planes.cs) plays the exchange from
+[PlaneRadio.cs](../src/Flight/PlaneRadio.cs) decides when a plane calls: takeoff, handoff, approach, final and go-around. It has no KSP code and
+the tests fly it. [ChatterDirector.Planes.cs](../src/Director/ChatterDirector.Planes.cs) plays the exchange from
 `Phrases/Crew/planes.tsv`. The tower has a radius of 16 km around the space center, up and sideways, and lets go at 18 km. Inside it
 the tower plays `tower_*`, speaks every other line Mission Control would have (`RuntimeDelivery.TowerOnAir`), and small talk with
 Mission Control and its reports stop. Leaving the radius plays `tower_handoff`, then the same
@@ -533,8 +533,8 @@ The approach and "runway in sight" calls wait for that first call (`CheckingIn`)
 A plane that flies toward the space center calls earlier: about 3 minutes out, so 25 to 50 km depending on its speed. If it turns
 away for 4 km, the tower lets go again.
 
-[AirFieldFinder.cs](../src/AirFieldFinder.cs) lists the airfields of the home world: the space center, KSP's launch sites with an airfield
-and the open Kerbal Konstructs sites of the category Runway, read through reflection. [AirFields.cs](../src/AirFields.cs) picks the
+[AirFieldFinder.cs](../src/Flight/AirFieldFinder.cs) lists the airfields of the home world: the space center, KSP's launch sites with an airfield
+and the open Kerbal Konstructs sites of the category Runway, read through reflection. [AirFields.cs](../src/Flight/AirFields.cs) picks the
 closest one for a plane. A small field only counts below about 5 km, so a cruising plane is left alone, and another one has to be 3 km
 closer before it takes over. Two radii that touch give a `tower_transfer`. All towers share one voice, with a small step in pitch.
 Other planets have no towers. Tested with Kerbal Konstructs' source only, not with the mod in the game.
@@ -565,12 +565,12 @@ hide it, then the landing counts as normal. Not tried in the game.
 
 ### Probe planes
 
-A probe has nobody who can call a tower. [ChatterDirector.ProbePlanes.cs](../src/ChatterDirector.ProbePlanes.cs) uses the same
+A probe has nobody who can call a tower. [ChatterDirector.ProbePlanes.cs](../src/Director/ChatterDirector.ProbePlanes.cs) uses the same
 `PlaneRadio`, but Mission Control stays the one who talks and speaks for the tower. There are no handoffs and no final call.
 
 ### Landing rating and mayday
 
-[PlaneMoments.cs](../src/PlaneMoments.cs) decides both, for a crew and for a probe. [ChatterDirector.Moments.cs](../src/ChatterDirector.Moments.cs)
+[PlaneMoments.cs](../src/Flight/PlaneMoments.cs) decides both, for a crew and for a probe. [ChatterDirector.Moments.cs](../src/Director/ChatterDirector.Moments.cs)
 plays them.
 
 - The rating uses the sink speed just before the wheels touched, the hardest touch when the plane bounced: below 1.5 m/s, 3.5 m/s,
@@ -583,8 +583,8 @@ plays them.
 
 ### Crew callouts
 
-[ReadoutRules.cs](../src/ReadoutRules.cs) has one reader for each part and no KSP code, so the tests can fly them. Each gets the state of the
-ship every frame and answers with calls. [ChatterDirector.Readout.cs](../src/ChatterDirector.Readout.cs) reads the ship, picks who says it and
+[ReadoutRules.cs](../src/Flight/ReadoutRules.cs) has one reader for each part and no KSP code, so the tests can fly them. Each gets the state of the
+ship every frame and answers with calls. [ChatterDirector.Readout.cs](../src/Director/ChatterDirector.Readout.cs) reads the ship, picks who says it and
 plays it.
 
 | Part | When | What |
@@ -627,8 +627,8 @@ plays it.
 
 ### After the landing and the next takeoff
 
-[GroundWatch.cs](../src/GroundWatch.cs) says when a ship has landed (it was above 200 m and stands still for 5 s) and when it left
-(it stood there for 10 s, is 80 m up and its path goes higher than 2 km). Falling again makes it a hop, and a jump in height is a teleport. [ChatterDirector.Ground.cs](../src/ChatterDirector.Ground.cs) plays `land_party` and
+[GroundWatch.cs](../src/Flight/GroundWatch.cs) says when a ship has landed (it was above 200 m and stands still for 5 s) and when it left
+(it stood there for 10 s, is 80 m up and its path goes higher than 2 km). Falling again makes it a hop, and a jump in height is a teleport. [ChatterDirector.Ground.cs](../src/Director/ChatterDirector.Ground.cs) plays `land_party` and
 `land_leave`. Both also work with the numbers off.
 
 - A first landing on a body gets three celebrations, or two with a radio amount under 0.75x. A later one gets one. A higher radio amount
@@ -642,9 +642,9 @@ plays it.
 
 ### Pumping fuel
 
-KSP has no event for a fuel transfer. [PumpWatch.cs](../src/PumpWatch.cs) compares the tanks twice a second: one goes up while another
+KSP has no event for a fuel transfer. [PumpWatch.cs](../src/Flight/PumpWatch.cs) compares the tanks twice a second: one goes up while another
 goes down by at least as much. An engine, a drill or a launch pad that fills the ship never looks like that.
-[ChatterDirector.Fuel.cs](../src/ChatterDirector.Fuel.cs) plays `refuel_open`, `refuel_done` and `tanks_move`.
+[ChatterDirector.Fuel.cs](../src/Director/ChatterDirector.Fuel.cs) plays `refuel_open`, `refuel_done` and `tanks_move`.
 
 - Another ship begins at a docked port or a claw. Ports that were put together in the editor are one ship, and so is a docked stage that
   never came loose. Two modules of a station that docked to each other count as two ships.
@@ -654,8 +654,8 @@ goes down by at least as much. An engine, a drill or a launch pad that fills the
 
 ### Talk about the flight
 
-[FlightWatch.cs](../src/FlightWatch.cs) and [LateBurn.cs](../src/LateBurn.cs) have the rules and no KSP code.
-[ChatterDirector.FlightTalk.cs](../src/ChatterDirector.FlightTalk.cs) reads the ship and plays the lines. All limits are reasoned, they are not
+[FlightWatch.cs](../src/Flight/FlightWatch.cs) and [LateBurn.cs](../src/Flight/LateBurn.cs) have the rules and no KSP code.
+[ChatterDirector.FlightTalk.cs](../src/Director/ChatterDirector.FlightTalk.cs) reads the ship and plays the lines. All limits are reasoned, they are not
 tuned in the game.
 
 | Event | When |
@@ -685,7 +685,7 @@ tuned in the game.
 
 ### Slow frames
 
-[FrameWatch.cs](../src/FrameWatch.cs) logs `Slow frames:` at most every 15 s when a frame in flight took more than 50 ms. The line has the
+[FrameWatch.cs](../src/Core/FrameWatch.cs) logs `Slow frames:` at most every 15 s when a frame in flight took more than 50 ms. The line has the
 time that Lonapse used in the worst one and whether the game collected garbage. The audio threads and Piper are not in that time.
 
 ### How scary the ground is
@@ -696,20 +696,20 @@ parachutes change nothing here. `DcMath.StressRate` lowers a radio amount above 
 
 ### Critical phases
 
-`CriticalNow` in [ChatterDirector.Rocket.cs](../src/ChatterDirector.Rocket.cs) is true for the takeoff roll and the first 12 s in the
+`CriticalNow` in [ChatterDirector.Rocket.cs](../src/Director/ChatterDirector.Rocket.cs) is true for the takeoff roll and the first 12 s in the
 air, a landing below 600 m with the wheels down, the roll after it, the first seconds of a launch and the last 15 s before a rocket
 touches down. There is no small talk and there are no reports then. A chat that runs into it stops after its line. Radio calls,
 callouts and warnings go on.
 
 ### The crew during a launch
 
-[LaunchCalls.cs](../src/LaunchCalls.cs) decides the calls of a rocket from the pad: clear of the tower, Mach 1, past max Q and out of
+[LaunchCalls.cs](../src/Flight/LaunchCalls.cs) decides the calls of a rocket from the pad: clear of the tower, Mach 1, past max Q and out of
 the atmosphere. Before that comes the pad exchange, then `rocket_ready`, then `rocket_poll`. A countdown pauses it, and
 a liftoff ends it. `takeoffCalls` off turns all of it off.
 
 ### The crew during a takeoff
 
-[TakeoffCalls.cs](../src/TakeoffCalls.cs) decides the calls, [ChatterDirector.Takeoff.cs](../src/ChatterDirector.Takeoff.cs) speaks them on
+[TakeoffCalls.cs](../src/Flight/TakeoffCalls.cs) decides the calls, [ChatterDirector.Takeoff.cs](../src/Director/ChatterDirector.Takeoff.cs) speaks them on
 the intercom when a second eligible kerbal can call the speeds. Tourists do not count. A lone pilot reads them aloud
 on an open microphone. Mission Control calls them for a probe with a working radio link and at most 1.5 s of light delay.
 

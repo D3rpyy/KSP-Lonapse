@@ -101,9 +101,9 @@ clip_key	event	severity	band	role	scene	seq	gender	phase	cause	core	beep	spanish
 | `spanish` | the Spanish source, not empty. May hold `{body}`. Empty on the subtitle-only role `probe`. |
 | `english` | the English subtitle, not empty. In game the subtitles show only this text. Holds `{body}` when `spanish` does. |
 
-`phase` says when a scene may play. `serious` stands for launch, ascent, reentry and descent. `calm` stands for prelaunch, orbit, coast and landed. This phase group is independent of the `calm` delivery band; the old phase spelling `goofy` is accepted when loading legacy tables. `any` plays in every phase. The code that decides the current phase is `src/FlightPhase.cs`.
+`phase` says when a scene may play. `serious` stands for launch, ascent, reentry and descent. `calm` stands for prelaunch, orbit, coast and landed. This phase group is independent of the `calm` delivery band; the old phase spelling `goofy` is accepted when loading legacy tables. `any` plays in every phase. The code that decides the current phase is `src/Flight/FlightPhase.cs`.
 
-`cause` says which stress component the line is about. The names are the components in `src/StressModel.cs`, plus `engine_out`. Use `any` for a line that fits every cause. A tense or panic line only names what the game measures. So no fire: the game has no fire. Use heat instead.
+`cause` says which stress component the line is about. The names are the components in `src/Flight/StressModel.cs`, plus `engine_out`. Use `any` for a line that fits every cause. A tense or panic line only names what the game measures. So no fire: the game has no fire. Use heat instead.
 
 The build checks these rules for you, so you can't break the game with a typo:
 
@@ -155,7 +155,7 @@ The rules, checked by the script:
 
 - Slots only go in the English. The Spanish only knows `{body}`.
 - A slot name is `[a-z_]+`. A pool slot needs a pool in `pools.tsv`, and `{pool:n}` needs at least n values.
-- `body` and every number, name and person slot of `src/Slots.cs` cannot be pool names.
+- `body` and every number, name and person slot of `src/Phrases/Slots.cs` cannot be pool names.
 - A pool value has no `|` and no `{body}`. A pool cannot lead back to itself.
 - Versions (`|`) are all non-empty and cannot be used together with `{body}`.
 - A pool that can give `{other}` or `{self}` only works in intercom scenes.
@@ -181,7 +181,7 @@ The Spanish of a pool value is the `spanish` column of `pools.tsv`. Put `m:`, `f
 
 ### Numbers on recorded lines
 
-A version can also use the numbers of the runtime reports: `{ec}`, `{fuel}`, `{node_dv}`, `{node_min}`, `{speed}`, `{sci_total}`, `{parts}`, `{crew}` and the rest of the list in `src/Slots.cs`. The recording cannot say a number, so such a version needs its `spanish_rt`. It is only picked when the runtime voice is on and KSP has the value. Then it takes its turn with the other versions. Without the runtime voice the subtitle never shows it.
+A version can also use the numbers of the runtime reports: `{ec}`, `{fuel}`, `{node_dv}`, `{node_min}`, `{speed}`, `{sci_total}`, `{parts}`, `{crew}` and the rest of the list in `src/Phrases/Slots.cs`. The recording cannot say a number, so such a version needs its `spanish_rt`. It is only picked when the runtime voice is on and KSP has the value. Then it takes its turn with the other versions. Without the runtime voice the subtitle never shows it.
 
 ```
 english:     It's the battery. Save power. | It's the battery. Save power. | Battery. Save power. | It's the battery. {ec} percent left. Save power.
@@ -291,7 +291,7 @@ The clips go into these folders:
 
 The subtitle-only role (`probe`) has no clip. Their `folder` is empty.
 
-The rule is in the code twice: `folder_for` in `audio/build_lonapse.py` and `PhraseTable.FolderFor` in `src/PhraseTable.cs`. The build writes the folder as an extra column `folder` in `phrases.tsv`. The C# parser rejects a row when that column differs from its own rule. So the offline tests catch a difference.
+The rule is in the code twice: `folder_for` in `audio/build_lonapse.py` and `PhraseTable.FolderFor` in `src/Phrases/PhraseTable.cs`. The build writes the folder as an extra column `folder` in `phrases.tsv`. The C# parser rejects a row when that column differs from its own rule. So the offline tests catch a difference.
 
 ## The built table
 

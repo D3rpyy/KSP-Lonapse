@@ -9,7 +9,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf -- "$TMP"' EXIT
 mkdir -p "$OUT"
 # the pure sources of the offline tests, without the tests
-mapfile -t SRC < <(sed -n '/DcTests.exe/,/^mono/p' "$REPO/tests/run.sh" | grep -oE 'src/[A-Za-z.]+\.cs' | sort -u)
+mapfile -t SRC < <(sed -n '/DcTests.exe/,/^mono/p' "$REPO/tests/run.sh" | grep -oE 'src/[A-Za-z./]+\.cs' | sort -u)
 mcs -sdk:4.x -define:DC_OFFLINE_TEST -out:"$TMP/build.exe" "${SRC[@]/#/$REPO/}" "$REPO/audio/warnings/BuildWarnings.cs"
 mono "$TMP/build.exe" "$REPO" "$TMP"
 for f in "$TMP"/*_lo.wav "$TMP"/*_en.wav; do

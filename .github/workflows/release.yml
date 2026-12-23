@@ -36,7 +36,7 @@ jobs:
       - name: Check versions
         run: |
           TAG_VERSION="${TAG#v}"
-          SRC_VERSION="$(sed -n 's/.*const string Version = "\([0-9.]*\)".*/\1/p' src/LonapseAddon.cs)"
+          SRC_VERSION="$(sed -n 's/.*const string Version = "\([0-9.]*\)".*/\1/p' src/Core/LonapseAddon.cs)"
           AVC_VERSION="$(python3 -c 'import json,sys;v=json.load(open(sys.argv[1]))["VERSION"];print("%d.%d.%d"%(v["MAJOR"],v["MINOR"],v["PATCH"]))' GameData/Lonapse/Lonapse.version)"
           # the Version constant is stored in the DLL as a UTF-16 string, so a DLL built from older source shows here
           DLL_VERSION="$(strings -e l GameData/Lonapse/Plugins/Lonapse.dll | grep -xE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)"

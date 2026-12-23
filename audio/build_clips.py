@@ -63,7 +63,7 @@ FOLDERS = {
     "beeps/master_alarm": dict(min=1, count=1, lo=2.0, hi=2.0, rms=-26.0, kind="loop"),
 }
 
-# Probe mode: beeps per probe core and mood, timbre from audio/probe/cores.tsv. Same keys as ProbeCores.Keys and ProbeCores.Moods in src/ProbeCore.cs, folders as ProbeCores.Folders().
+# Probe mode: beeps per probe core and mood, timbre from audio/probe/cores.tsv. Same keys as ProbeCores.Keys and ProbeCores.Moods in src/Probe/ProbeCore.cs, folders as ProbeCores.Folders().
 PROBE_CORES_TSV = ROOT / "probe" / "cores.tsv"
 PROBE_CORE_KEYS = ["stayputnik", "okto", "hecs", "rovemate", "snob", "qbe", "mk2drone", "mpo", "mtm", "generic"]
 PROBE_MOODS = ["happy", "offended", "curious", "scared", "sleepy", "proud", "bored"]

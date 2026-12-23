@@ -15,8 +15,8 @@ cd "$REPO"
 GD="$REPO/GameData/Lonapse"
 AVC_FILE="$GD/Lonapse.version"
 
-VERSION="$(sed -n 's/.*const string Version = "\([0-9.]*\)".*/\1/p' src/LonapseAddon.cs)"
-if [[ -z "$VERSION" ]]; then echo "ERROR: no Version found in src/LonapseAddon.cs" >&2; exit 1; fi
+VERSION="$(sed -n 's/.*const string Version = "\([0-9.]*\)".*/\1/p' src/Core/LonapseAddon.cs)"
+if [[ -z "$VERSION" ]]; then echo "ERROR: no Version found in src/Core/LonapseAddon.cs" >&2; exit 1; fi
 AVC="$(python3 -c 'import json,sys;v=json.load(open(sys.argv[1]))["VERSION"];print("%d.%d.%d"%(v["MAJOR"],v["MINOR"],v["PATCH"]))' "$AVC_FILE")"
 if [[ "$AVC" != "$VERSION" ]]; then
   echo "ERROR: Lonapse.version says $AVC but LonapseAddon.Version is $VERSION" >&2

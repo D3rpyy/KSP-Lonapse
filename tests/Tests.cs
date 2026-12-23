@@ -1852,7 +1852,7 @@ public static class Tests
         V3Tests.Run();
         V4Tests.Run();
 
-        // ---- Lonapse phrase table (self-contained block, src/PhraseTable.cs) ----
+        // ---- Lonapse phrase table (self-contained block, src/Phrases/PhraseTable.cs) ----
         {
             Check(LonapseText.ReverseWord("hola") == "aloh", "lonapse: hola -> aloh", null);
             string espanol = "espa\u00f1ol";
@@ -4191,7 +4191,7 @@ public static class Tests
                   "spanish_rt: a {fuel} version is never picked without the value, with it the voice says the number in words",
                   onF[0].English + " / " + onF[0].RuntimeSpanish);
         }
-        // the slot catalogue in src/Slots.cs and in audio/build_lonapse.py are the same
+        // the slot catalogue in src/Phrases/Slots.cs and in audio/build_lonapse.py are the same
         {
             string py = System.IO.File.ReadAllText(System.IO.Path.GetFullPath(System.IO.Path.Combine(here, "../../audio/build_lonapse.py")), System.Text.Encoding.UTF8);
             Func<string, string> list = name =>
@@ -4204,7 +4204,7 @@ public static class Tests
             };
             bool same = list("NUMBER_SLOTS") == string.Join(" ", Slots.Numbers) && list("NAME_SLOTS") == string.Join(" ", Slots.Names)
                         && list("RUNTIME_PERSONS") == string.Join(" ", Slots.Persons) && list("FLIGHT_SLOTS") == string.Join(" ", Slots.Flight);
-            Check(same, "slots: src/Slots.cs and audio/build_lonapse.py list the same slots", list("NUMBER_SLOTS") + " | " + list("NAME_SLOTS"));
+            Check(same, "slots: src/Phrases/Slots.cs and audio/build_lonapse.py list the same slots", list("NUMBER_SLOTS") + " | " + list("NAME_SLOTS"));
         }
         {
             float[] pitch = { 1.005f, 0.948f, 1.163f };

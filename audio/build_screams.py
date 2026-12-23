@@ -48,7 +48,7 @@ SMALL = [("gasp", "346213__floydp__women-gasping.wav", [(0.38, 1.25), (2.41, 3.0
           {"m": (3.0, 1.0), "f": (6.0, 3.0)}),
          ("whimper", "318077__drkvixn91__whimper_gasp_1_male.wav", None, {"m": (3.0, 7.0)}),
          ("whimper", "318078__drkvixn91__whimper_gasp_1_female.wav", None, {"f": (3.0, 3.0)})]
-# When each version plays is decided by ScreamRules in src/ScreamRules.cs.
+# When each version plays is decided by ScreamRules in src/Kerbals/ScreamRules.cs.
 KINDS = {"yelp": ["yelp"], "spin": ["shaky", "crack"], "fall": ["held", "held_falling", "held_rising"],
          "impact": ["impact", "impact_higher", "impact_rising"]}
 
