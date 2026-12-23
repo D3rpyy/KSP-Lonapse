@@ -26,6 +26,16 @@ namespace Lonapse
     {
         public double ut;
         public string kind, detail;
+        public string body, phase;      // where it happened: on which world, and going up, down, in space or on the ground
+        public int crew;                // kerbals aboard
+    }
+
+    /// <summary>A contract that this flight worked on. It is the only plan the log really knows.</summary>
+    public sealed class TripGoal
+    {
+        public string id = "";
+        public int done, total;
+        public string state = "";       // done or failed, empty while it goes on
     }
 
     public sealed class Trip
@@ -41,6 +51,10 @@ namespace Lonapse
         public string group = "";   // the same for everybody who came home in one recovery
         public bool told;           // the Space Center talked about it, or let it pass
         public string voice = "";   // of a probe, the name of its beeps
+        public string from = "";    // the ship they left in
+        public string body = "", phase = "";    // where they are now, or where it ended
+        public int crew;            // kerbals aboard now
+        public readonly List<TripGoal> goals = new List<TripGoal>();
         public readonly List<TripMoment> moments = new List<TripMoment>();
         public readonly SortedDictionary<string, double> nums = new SortedDictionary<string, double>(StringComparer.Ordinal);
 
@@ -60,7 +74,27 @@ namespace Lonapse
             if (kind.Length == 0) return;
             nums[kind] = Num(kind) + 1;
             if (moments.Count >= MaxMoments || (!again && Has(kind, detail))) return;
-            moments.Add(new TripMoment { ut = ut, kind = kind, detail = detail });
+            moments.Add(new TripMoment { ut = ut, kind = kind, detail = detail, body = body, phase = phase, crew = crew });
+        }
+
+        /// <summary>KSP says why a part broke after the part is gone, so the reason is filled in later. An older loss without
+        /// a reason keeps it that way.</summary>
+        public void Explain(double ut, string kind, string reason)
+        {
+            int i = moments.FindLastIndex(m => m.kind == kind && m.detail.Length == 0 && ut - m.ut < 1);
+            if (Has(kind, reason)) { if (i >= 0) moments.RemoveAt(i); return; }
+            if (i < 0 && moments.Count >= MaxMoments) return;
+            var n = new TripMoment { ut = ut, kind = kind, detail = reason, body = body, phase = phase, crew = crew };
+            if (i >= 0) moments[i] = n; else moments.Add(n);
+        }
+
+        public void Goal(string id, int done, int total, string state)
+        {
+            TripGoal g = goals.Find(x => x.id == id);
+            if (g == null) goals.Add(g = new TripGoal { id = id });
+            g.done = done;
+            g.total = total;
+            g.state = state;
         }
 
         public void Max(string id, double v)
@@ -96,7 +130,12 @@ namespace Lonapse
             if (told) add("told", "True");
             if (voice.Length > 0) add("voice", Clean(voice));
             foreach (KeyValuePair<string, double> n in nums) add("num", n.Key + "|" + n.Value.ToString("R", Inv));
-            foreach (TripMoment m in moments) add("moment", m.ut.ToString("R", Inv) + "|" + m.kind + "|" + m.detail);
+            if (from.Length > 0) add("from", Clean(from));
+            if (body.Length > 0) add("body", Clean(body));
+            if (phase.Length > 0) add("phase", phase);
+            foreach (TripGoal g in goals) add("goal", Clean(g.id) + "|" + g.done.ToString(Inv) + "|" + g.total.ToString(Inv) + "|" + g.state);
+            foreach (TripMoment m in moments)
+                add("moment", m.ut.ToString("R", Inv) + "|" + m.kind + "|" + m.detail + "|" + Clean(m.body) + "|" + m.phase + "|" + m.crew.ToString(Inv));
             return l;
         }
 
@@ -121,6 +160,16 @@ namespace Lonapse
                     case "group": t.group = v; break;
                     case "told": t.told = v == "True"; break;
                     case "voice": t.voice = v; break;
+                    case "from": t.from = v; break;
+                    case "body": t.body = v; break;
+                    case "phase": t.phase = v; break;
+                    case "goal":
+                    {
+                        string[] p = v.Split('|');
+                        int a, b;
+                        if (p.Length == 4 && p[0].Length > 0 && int.TryParse(p[1], out a) && int.TryParse(p[2], out b)) t.Goal(p[0], a, b, p[3]);
+                        break;
+                    }
                     case "num":
                     {
                         string[] p = v.Split('|');
@@ -130,8 +179,11 @@ namespace Lonapse
                     case "moment":
                     {
                         string[] p = v.Split('|');
-                        if (p.Length == 3 && p[1].Length > 0 && Read(p[0], out d) && t.moments.Count < MaxMoments)
-                            t.moments.Add(new TripMoment { ut = d, kind = p[1], detail = p[2] });
+                        int n = 0;
+                        bool place = p.Length >= 6;     // an older log has no place
+                        if (place) int.TryParse(p[5], out n);
+                        if (p.Length >= 3 && p[1].Length > 0 && Read(p[0], out d) && t.moments.Count < MaxMoments)
+                            t.moments.Add(new TripMoment { ut = d, kind = p[1], detail = p[2], body = place ? p[3] : "", phase = place ? p[4] : "", crew = n });
                         break;
                     }
                 }
@@ -152,6 +204,7 @@ namespace Lonapse
             sb.Append(", ").Append(Span((how == TripEnd.Open ? now : end) - start));
             if (how != TripEnd.Open) sb.Append(", ").Append(how.ToString().ToLowerInvariant());
             if (told) sb.Append(", talked about");
+            foreach (TripGoal g in goals) sb.Append(", contract ").Append(g.done).Append(" of ").Append(g.total).Append(g.state.Length > 0 ? " " + g.state : "");
             foreach (KeyValuePair<string, double> n in nums)
                 sb.Append(", ").Append(n.Key).Append(' ').Append(n.Value.ToString(n.Value < 100 ? "0.#" : "0", Inv));
             return sb.ToString();
@@ -173,7 +226,37 @@ namespace Lonapse
         public readonly List<Trip> open = new List<Trip>();
         public readonly List<Trip> done = new List<Trip>();
 
-        public void Clear() { open.Clear(); done.Clear(); }
+        /// <summary>Everything before the finished trips here.</summary>
+        public readonly FlightHistory past = new FlightHistory();
+
+        public void Clear() { open.Clear(); done.Clear(); past.Clear(); }
+
+        /// <summary>The oldest flight goes out of the list and into the history, with everybody who was on it.</summary>
+        public void Retire()
+        {
+            if (done.Count == 0) return;
+            Trip oldest = done[0];
+            List<Trip> flight = done.FindAll(t => ReferenceEquals(t, oldest) || FlightHistory.SameFlight(t, oldest));
+            done.RemoveAll(t => flight.Contains(t));
+            past.Add(flight);
+        }
+
+        /// <summary>What was known before this flight, so a talk that plays again still says the same.</summary>
+        public FlightHistory Before(List<Trip> flight)
+        {
+            FlightHistory h = past.Clone();
+            double end = double.MinValue;
+            foreach (Trip t in flight) end = Math.Max(end, t.end);
+            List<Trip> rest = done.FindAll(t => t.end <= end && !flight.Exists(x => x.key == t.key && x.end == t.end || FlightHistory.SameFlight(x, t)));
+            while (rest.Count > 0)
+            {
+                Trip a = rest[0];
+                List<Trip> one = rest.FindAll(t => ReferenceEquals(t, a) || FlightHistory.SameFlight(t, a));
+                rest.RemoveAll(t => one.Contains(t));
+                h.Add(one);
+            }
+            return h;
+        }
 
         public Trip Find(string key)
         {
@@ -204,7 +287,8 @@ namespace Lonapse
             t.group = Trip.Clean(group);
             if (how != TripEnd.Recovered && how != TripEnd.Lost) return t;
             done.Add(t);
-            while (done.Count > MaxDone) done.RemoveAt(0);
+            // a very big crew stays together, however many they are
+            while (done.Count > MaxDone && !ReferenceEquals(done[0], t) && !FlightHistory.SameFlight(done[0], t)) Retire();
             return t;
         }
     }

@@ -1,5 +1,6 @@
 // The talk at the Space Center after a flight: which flight is next, what of it is worth talking about, and the lines.
 // Everything comes out of the flight log, so nobody asks about a landing that a revert took back.
+// A talk is one story: the biggest thing, another side of the same flight, and an end that comes back to it.
 // Pure code: no Unity or KSP references, so the offline tests can compile it.
 using System;
 using System.Collections.Generic;
@@ -36,8 +37,10 @@ namespace Lonapse
     /// <summary>What the talk has to know about the worlds.</summary>
     public sealed class DebriefWorld
     {
-        /// <summary>The names of the home world and its star, as the flight log writes them.</summary>
-        public string Home, Star;
+        /// <summary>The name of the home world, as the flight log writes it.</summary>
+        public string Home;
+        /// <summary>A modded game can have more than one. Coming near a star is no visit.</summary>
+        public readonly HashSet<string> Stars = new HashSet<string>();
         public double Day = 21600;      // s
     }
 
@@ -49,8 +52,11 @@ namespace Lonapse
         public const int MaxWaiting = 2;
         /// <summary>s of game time. A flight that ended longer ago is no news any more.</summary>
         public const double MaxAge = 21600;
-        public const double ShortFlight = 300, LongDays = 20;   // s, days
-        public const double HardG = 6, NonsenseG = 50;          // a glitch or a teleport gives numbers nobody survives
+        public const double ShortFlight = 300;                  // s
+        /// <summary>From so many flights on, a flight is compared with the others and not with a fixed limit.</summary>
+        public const int Enough = 3;
+        public const double LongDays = 20, HardG = 6;           // only while there are fewer flights
+        public const double RecordDays = 1, RecordG = 3;        // less than this is no record worth a word
 
         public const string Prefix = "center.";
         /// <summary>The triggers of Phrases/SpaceCenter, after the prefix.</summary>
@@ -59,7 +65,16 @@ namespace Lonapse
             "part_lost", "dock", "eva_space", "eva_ground", "flag", "experiment", "close", "open_sad", "mate_lost", "close_sad", "lost",
             "probe_open", "probe_land", "probe_orbit", "probe_flyby", "probe_space", "probe_splash", "probe_quiet", "probe_short", "probe_long", "probe_g",
             "probe_part_lost", "probe_dock", "probe_experiment", "probe_close", "probe_lost",
-            "contract_done", "contract_funds", "contract_failed", "contract_cost" };
+            "contract_done", "contract_funds", "contract_failed", "contract_cost",
+            "open_first", "open_rough", "land_first", "land_crew", "land_self", "land_again", "orbit_first", "orbit_crew", "orbit_self", "orbit_again",
+            "flyby_first", "flyby_crew", "flyby_self", "flyby_again", "space_first", "space_self", "orbit_home_first", "orbit_home_self",
+            "far_record", "long_record", "g_record", "lost_crash", "lost_heat", "lost_g", "lost_pressure", "lost_launch_part", "lost_many",
+            "other_ship", "goal_done", "goal_part", "goal_failed", "aim_missed", "turn", "close_first", "close_record", "close_rough", "close_part",
+            "lost_launch", "lost_at",
+            "probe_open_first", "probe_open_rough", "probe_land_first", "probe_land_again", "probe_orbit_first", "probe_orbit_again",
+            "probe_flyby_first", "probe_flyby_again", "probe_space_first", "probe_far_record", "probe_long_record", "probe_g_record",
+            "probe_lost_crash", "probe_lost_heat", "probe_lost_g", "probe_goal_done", "probe_goal_part", "probe_goal_failed", "probe_aim_missed",
+            "probe_turn", "probe_close_first", "probe_close_record", "probe_close_rough", "probe_close_part", "probe_lost_launch", "probe_lost_at" };
 
         public static bool Known(string trigger)
         {
@@ -104,114 +119,307 @@ namespace Lonapse
 
         // ---------------- what of it ----------------
 
+        enum Sort { Deed, Size, Plan, Cost, Daily }
+        /// <summary>How new it is. Unknown when nobody can tell what happened before this log.</summary>
+        enum News { Unknown, Again, Self, Crew, Ever }
+
         sealed class Topic
         {
-            public string Id, Body, Other, Target;
+            /// <summary>The triggers that fit, the best one first.</summary>
+            public string[] Ids = new string[0];
+            public string Body, Other, Target;
             public Trip Who;
-            public double Weight;
+            public Sort Kind;
+            public News New;
+            public double Ratio = 1, Score;
         }
 
-        /// <summary>What happened on this flight, the most remarkable first and the rest in any order.</summary>
-        static List<Topic> Remarkable(DebriefJob job, DebriefWorld world, Random rng)
+        /// <summary>What happened on one flight, and what it is worth. A thing counts for how new it is, how big it is next to the
+        /// other flights of this save, what it cost, and if it was the plan. No world has a place in here: the limits
+        /// come from the player's own flights, so a modded system works the same way.</summary>
+        sealed class Judge
         {
-            var l = new List<Topic>();
-            string home = world.Home;
-            string p = job.Probe ? "probe_" : "";
-            bool far = false, orbit = false, space = false;
-            foreach (Trip t in job.Trips)
+            readonly DebriefJob job;
+            readonly DebriefWorld world;
+            readonly FlightHistory past;
+            readonly Random rng;
+            readonly string who, p;
+            public readonly List<Topic> All = new List<Topic>();
+
+            public Judge(DebriefJob job, DebriefWorld world, FlightHistory past, Random rng)
             {
-                Action<string, double, string, string> add = (id, weight, body, target) =>
+                this.job = job; this.world = world; this.past = past ?? new FlightHistory(); this.rng = rng;
+                who = job.Probe ? FlightHistory.Probe : FlightHistory.Crew;
+                p = job.Probe ? "probe_" : "";
+                Deeds();
+                Costs();
+                Sizes();
+                Plan();
+                if (!All.Exists(t => t.Kind != Sort.Daily)) Add(Sort.Daily, 20, null, job.Trips, "quiet");
+                // two flights that look the same do not get the same talk
+                foreach (Topic t in All) t.Score *= 0.85 + 0.3 * rng.NextDouble();
+                All.Sort((a, b) => b.Score.CompareTo(a.Score));
+            }
+
+            Topic Add(Sort kind, double score, string body, List<Trip> tellers, params string[] ids)
+            {
+                var t = new Topic { Kind = kind, Score = score, Body = body, Who = tellers[rng.Next(tellers.Count)], Ids = Array.ConvertAll(ids, x => p + x) };
+                All.Add(t);
+                return t;
+            }
+
+            List<Trip> With(string deed) { return job.Trips.FindAll(t => FlightHistory.Deeds(t).Contains(deed)); }
+
+            /// <summary>A place or a deed, with the lines for how new it is.</summary>
+            void Deed(string what, string body, double worth, string name, string plain)
+            {
+                List<Trip> did = With(what + "|" + (body ?? ""));
+                if (did.Count == 0) return;
+                News news = News.Unknown;
+                double factor = 1;
+                if (past.Sure)
                 {
-                    Topic had = l.Find(x => x.Id == id);
-                    if (had != null && rng.Next(2) == 0) return;    // somebody else of the crew can tell it too
-                    if (had != null) l.Remove(had);
-                    l.Add(new Topic { Id = id, Weight = weight, Body = body, Target = target, Who = t });
-                };
-                foreach (TripMoment m in t.moments)
+                    double crew = past.Count(FlightHistory.Crew, what, body), probes = past.Count(FlightHistory.Probe, what, body);
+                    List<Trip> fresh = job.Probe ? new List<Trip>() : did.FindAll(t => past.Count(FlightHistory.Kerbal + t.key, what, body) < 1);
+                    if (crew + probes < 1) { news = News.Ever; factor = 3; }
+                    else if (!job.Probe && crew < 1) { news = News.Crew; factor = 2.4; }
+                    else if (fresh.Count > 0) { news = News.Self; factor = 1.6; did = fresh; }
+                    else if (job.Probe && probes < 1) factor = 1.4;     // a crew was there, and no probe yet
+                    else { news = News.Again; factor = 1 / (1 + 0.35 * Math.Min(6, job.Probe ? probes : crew)); }
+                }
+                // over the home world a first kerbal is a first, a probe up there before does not change that
+                bool home = what == "space" || body == world.Home;
+                string own = news == News.Ever ? name + "_first" : news == News.Crew ? name + (home ? "_first" : "_crew") : news == News.Self ? name + "_self" : news == News.Again ? name + "_again" : plain;
+                // an old place has both kinds of lines
+                bool swap = news == News.Again && rng.Next(3) == 0;
+                Topic t0 = Add(Sort.Deed, worth * factor, body, did, swap ? plain : own, swap ? own : plain);
+                t0.New = news;
+            }
+
+            void Deeds()
+            {
+                string home = world.Home ?? "";
+                var deeds = new HashSet<string>();
+                foreach (Trip t in job.Trips) deeds.UnionWith(FlightHistory.Deeds(t));
+                var landed = new HashSet<string>();
+                bool far = false;
+                foreach (string d in deeds)
                 {
-                    bool away = m.detail.Length > 0 && m.detail != home;
-                    switch (m.kind)
+                    string[] c = d.Split('|');
+                    if (c[1].Length == 0 || c[1] == home || world.Stars.Contains(c[1])) continue;
+                    if (c[0] == "arrive" || c[0] == "orbit" || c[0] == "land") far = true;
+                    if (c[0] == "land") landed.Add(c[1]);
+                }
+                foreach (string d in deeds)
+                {
+                    string[] c = d.Split('|');
+                    string b = c[1];
+                    bool star = world.Stars.Contains(b);
+                    switch (c[0])
                     {
-                        case "mate_lost": if (!job.Probe) l.Add(new Topic { Id = "mate_lost", Weight = 1000, Other = m.detail, Who = t }); break;
-                        case "land": case "splash":
-                            if (away) { add(p + (job.Probe ? "land" : "land_body"), 90, m.detail, null); far = true; }
-                            else if (m.kind == "splash") add(p + "splash", 30, null, null);
-                            else if (!job.Probe) add("land_home", 25, null, null);
-                            break;
-                        case "orbit": if (away) { add(p + (job.Probe ? "orbit" : "orbit_body"), 60, m.detail, null); far = true; } else orbit = true; break;
-                        case "arrive":
-                            if (!away) break;
-                            far = true;
-                            if (m.detail != world.Star) add(p + "flyby", 52, m.detail, null);
-                            break;
-                        case "space": space = true; break;
-                        case "faint": if (!job.Probe) add("faint", 75, null, null); break;
-                        case "panic": if (!job.Probe) add("panic", 60, null, null); break;
-                        case "part_lost": add(p + "part_lost", 65, null, null); break;
-                        case "dock": add(p + "dock", 55, null, m.detail); break;
-                        case "flag": add("flag", 50, m.detail, null); break;
-                        case "experiment": add(p + "experiment", 40, null, null); break;
-                        case "eva":
-                            if (job.Probe) break;
-                            if (m.detail.StartsWith("space ", StringComparison.Ordinal)) add("eva_space", 58, m.detail.Substring(6), null);
-                            else if (m.detail.StartsWith("ground ", StringComparison.Ordinal) && m.detail.Substring(7) != home)
-                                add("eva_ground", 58, m.detail.Substring(7), null);
-                            break;
+                        case "land": if (b != home) Deed("land", b, 40, "land", job.Probe ? "land" : "land_body"); break;
+                        // a landing says more than the orbit before it, and an orbit more than passing by
+                        case "orbit": if (b != home && !star && !landed.Contains(b)) Deed("orbit", b, 28, "orbit", job.Probe ? "orbit" : "orbit_body"); break;
+                        case "arrive": if (b != home && !star && !landed.Contains(b) && !deeds.Contains("orbit|" + b)) Deed("arrive", b, 26, "flyby", "flyby"); break;
+                        case "flag": if (!job.Probe) Add(Sort.Deed, b == home ? 12 : 24, b, With(d), "flag"); break;
+                        case "eva_ground": if (!job.Probe && b != home) Add(Sort.Deed, past.Sure && past.Count(who, c[0], b) < 1 ? 36 : 22, b, With(d), "eva_ground"); break;
+                        case "eva_space": if (!job.Probe) Add(Sort.Deed, past.Sure && past.Count(who, c[0], "") < 1 ? 40 : 24, null, With(d), "eva_space"); break;
                     }
                 }
-                double g = t.Num("max_g"), lasted = t.end - t.start;
-                if (g >= HardG && g <= NonsenseG) add(p + "g", 50, null, null);
-                if (!t.joined && world.Day > 0 && lasted >= LongDays * world.Day) add(p + "long", 55, null, null);
-                if (!t.joined && !space && !far && lasted >= 0 && lasted <= ShortFlight) add(p + "short", 45, null, null);
+                if (!far && !job.Probe && deeds.Contains("orbit|" + home)) Deed("orbit", home, 22, "orbit_home", "orbit_home");
+                else if (!far && deeds.Contains("space|")) Deed("space", "", 22, "space", "space");
+                foreach (Trip t in job.Trips)
+                    foreach (TripMoment m in t.moments)
+                    {
+                        if (m.kind == "dock" && !All.Exists(x => x.Target == m.detail)) Add(Sort.Deed, 26, null, new List<Trip> { t }, "dock").Target = m.detail;
+                        if (m.kind == "experiment" && !All.Exists(x => x.Ids[0] == p + "experiment")) Add(Sort.Deed, 16, null, job.Trips.FindAll(x => x.Num("experiment") > 0), "experiment");
+                        if (m.detail != home) continue;
+                        // it says nothing about the flight, so it does not count as something to talk about
+                        if (m.kind == "splash" && !All.Exists(x => x.Ids[0] == p + "splash")) Add(Sort.Daily, 12, null, job.Trips, "splash");
+                        if (m.kind == "land" && !job.Probe && !All.Exists(x => x.Ids[0] == "land_home")) Add(Sort.Daily, 10, null, job.Trips, "land_home");
+                    }
+                Trip a = job.Trips[0];
+                if (!far && !a.joined && !deeds.Contains("space|") && a.end >= a.start && a.end - a.start <= ShortFlight) Add(Sort.Daily, 14, null, job.Trips, "short");
+                Trip moved = job.Probe ? null : job.Trips.Find(ChangedShip);
+                if (moved != null) Add(Sort.Plan, 32, null, new List<Trip> { moved }, "other_ship");
             }
-            // a landing or an orbit says more than the passing by before it
-            if (l.Exists(x => x.Id == "land_body" || x.Id == "orbit_body" || x.Id == "probe_land" || x.Id == "probe_orbit")) l.RemoveAll(x => x.Id == p + "flyby");
-            if (!far && orbit) l.Add(new Topic { Id = job.Probe ? "probe_space" : "orbit_home", Weight = 45, Body = home, Who = job.Trips[rng.Next(job.Trips.Count)] });
-            else if (!far && space) l.Add(new Topic { Id = p + "space", Weight = 45, Who = job.Trips[rng.Next(job.Trips.Count)] });
-            // the landing at home is always there, so it does not count as something to talk about
-            if (!l.Exists(x => x.Id != "land_home" && x.Id != p + "short"))
-                l.Add(new Topic { Id = p + "quiet", Weight = 40, Who = job.Trips[rng.Next(job.Trips.Count)] });
-            foreach (Topic t in l) if (t.Weight < 1000) t.Weight *= 0.75 + 0.5 * rng.NextDouble();
-            l.Sort((a, b) => b.Weight.CompareTo(a.Weight));
-            // the biggest thing goes first. After that anything can come up, or a big mission always gives the same talk
-            for (int i = l.Count - 1; i > 1; i--)
+
+            /// <summary>They boarded the ship they came home in. A name alone says nothing, the player can change it.</summary>
+            static bool ChangedShip(Trip t)
             {
-                int j = 1 + rng.Next(i);
-                Topic swap = l[i]; l[i] = l[j]; l[j] = swap;
+                if (t.joined || t.from.Length == 0 || t.from == t.ship) return false;
+                int i = t.moments.FindLastIndex(m => m.kind == "board");
+                return i >= 0 && t.moments[i].detail == t.ship;
             }
-            return l;
+
+            /// <summary>What goes wrong on every flight is no news. 1.3 when it never did, 0.6 when it always does.</summary>
+            double Rare(string what)
+            {
+                double n = past.Flights(who);
+                return n < Enough ? 1 : 1.3 - 0.7 * Math.Min(1, past.Count(who, what, "") / n);
+            }
+
+            void Costs()
+            {
+                if (!job.Probe)
+                {
+                    if (With("faint|").Count > 0) Add(Sort.Cost, 36 * Rare("faint"), null, With("faint|"), "faint");
+                    if (With("panic|").Count > 0) Add(Sort.Cost, 26 * Rare("panic"), null, With("panic|"), "panic");
+                }
+                List<Trip> broke = With("part_lost|");
+                if (broke.Count == 0) return;
+                double parts = 0;
+                string why = "";
+                bool launch = false;
+                foreach (Trip t in broke)
+                {
+                    parts = Math.Max(parts, t.Num("part_lost"));
+                    foreach (TripMoment m in t.moments)
+                    {
+                        if (m.kind != "part_lost") continue;
+                        if (m.detail.Length > 0) why = m.detail;
+                        if (m.phase == "up" && m.body == world.Home && m.ut - t.start < ShortFlight && !t.joined) launch = true;
+                    }
+                }
+                var ids = new List<string>();
+                if (why.Length > 0) ids.Add("lost_" + why);
+                if (!job.Probe && launch) ids.Insert(rng.Next(ids.Count + 1), "lost_launch_part");
+                if (!job.Probe && parts >= 8) ids.Insert(rng.Next(ids.Count + 1), "lost_many");
+                ids.Insert(rng.Next(4) == 0 ? 0 : ids.Count, "part_lost");
+                Add(Sort.Cost, (30 + 3 * Math.Min(6, parts)) * Rare("part_lost"), null, broke, ids.ToArray());
+            }
+
+            void Sizes()
+            {
+                foreach (string id in new[] { "g", "far", "time" })
+                {
+                    Trip most = null;
+                    double v = 0;
+                    foreach (Trip t in job.Trips)
+                    {
+                        double x = id == "g" ? t.Num("max_g") : id == "far" ? t.Num("far") : t.joined ? 0 : t.end - t.start;
+                        if (id == "g" && x > FlightHistory.NonsenseG) continue;
+                        if (x > v) { v = x; most = t; }
+                    }
+                    double day = world.Day > 0 ? world.Day : 21600;
+                    if (most == null || id == "g" && v < RecordG || id == "time" && v < RecordDays * day) continue;
+                    var tell = new List<Trip> { most };
+                    double best = past.Best(who, id), mean = past.Mean(who, id);
+                    string plain = id == "g" ? "g" : id == "time" ? "long" : null;
+                    if (past.Known(who, id) < Enough)
+                    {
+                        // too few flights to compare with
+                        if (id == "g" && v >= HardG || id == "time" && v >= LongDays * day) Add(Sort.Size, 30, null, tell, plain);
+                        continue;
+                    }
+                    if (best > 0 && v > best * 1.1)
+                    {
+                        string rec = id == "time" ? "long_record" : id + "_record";
+                        Topic t = plain != null ? Add(Sort.Size, 0, null, tell, rec, plain) : Add(Sort.Size, 0, null, tell, rec);
+                        t.Ratio = v / best;
+                        t.Score = 30 * Math.Min(2, t.Ratio);
+                    }
+                    else if (plain != null && v >= 1.6 * mean) Add(Sort.Size, 22, null, tell, plain);
+                }
+            }
+
+            void Plan()
+            {
+                TripGoal best = null;
+                Trip of = null;
+                foreach (Trip t in job.Trips)
+                    foreach (TripGoal g in t.goals)
+                    {
+                        if (g.state.Length == 0 && g.done < 1) continue;
+                        if (best == null || Rank(g) > Rank(best)) { best = g; of = t; }
+                    }
+                if (best != null)
+                    Add(Sort.Plan, best.state == "failed" ? 36 : best.state == "done" ? 32 : 27, null, job.Trips.FindAll(t => t.goals.Exists(g => g.id == best.id)),
+                        best.state == "failed" ? "goal_failed" : best.state == "done" ? "goal_done" : "goal_part");
+                // a target nobody came near. That is a guess about the plan, so the lines only ask
+                foreach (Trip t in job.Trips)
+                {
+                    TripMoment m = t.moments.FindLast(x => x.kind == "aim");
+                    if (m.kind == null || job.Trips.Exists(x => x.Has("arrive", m.detail))) continue;
+                    Add(Sort.Plan, 28, m.detail, job.Trips, "aim_missed");
+                    break;
+                }
+            }
+
+            static int Rank(TripGoal g) { return g.state == "failed" ? 3 : g.state == "done" ? 2 : 1; }
         }
 
-        /// <summary>The lines of the talk, empty when the table has none that fit.</summary>
-        public static List<CenterLine> Write(DialogueTable table, DebriefJob job, DebriefWorld world, SceneMemory mem, Random rng)
+        /// <summary>Every topic of the flight with its score, for the log window.</summary>
+        public static List<string> Explain(DebriefJob job, DebriefWorld world, FlightHistory past, Random rng)
+        {
+            return new Judge(job, world, past, rng).All.ConvertAll(t => t.Score.ToString("0", System.Globalization.CultureInfo.InvariantCulture) + "  " + string.Join(" or ", t.Ids)
+                + (string.IsNullOrEmpty(t.Body) ? "" : " " + t.Body) + (string.IsNullOrEmpty(t.Target) ? "" : " " + t.Target)
+                + (t.New > News.Unknown ? ", new: " + t.New.ToString().ToLowerInvariant() : "")
+                + (t.Ratio > 1 ? ", " + t.Ratio.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " times the record" : ""));
+        }
+
+        // ---------------- the story ----------------
+
+        /// <summary>The lines of the talk, empty when the table has none that fit. past is what was known before this flight.</summary>
+        public static List<CenterLine> Write(DialogueTable table, DebriefJob job, DebriefWorld world, FlightHistory past, SceneMemory mem, Random rng)
         {
             var lines = new List<CenterLine>();
             if (table == null || job == null || job.Trips.Count == 0) return lines;
+            var tell = new Teller { table = table, job = job, world = world, mem = mem, rng = rng, lines = lines };
+            string p = job.Probe ? "probe_" : "";
             Trip first = job.Trips[rng.Next(job.Trips.Count)];
+            var plain = new Topic { Who = first };
             if (job.Lost)
             {
-                Say(table, job.Probe ? "probe_lost" : "lost", new Topic { Who = first }, job, world, mem, rng, MaxLines, lines);
+                plain.Body = first.body;
+                bool away = first.body.Length > 0 && first.body != world.Home && !world.Stars.Contains(first.body);
+                bool launch = !first.joined && first.phase == "up" && first.body == world.Home && !first.Has("space", world.Home ?? "") && first.end - first.start < ShortFlight;
+                if ((away || launch) && tell.Say(plain, MaxLines, p + (away ? "lost_at" : "lost_launch"))) return lines;
+                tell.Say(plain, MaxLines, p + "lost");
                 return lines;
             }
-            List<Topic> topics = Remarkable(job, world, rng);
-            Topic sad = topics.Find(t => t.Id == "mate_lost");
-            if (sad != null)
+            foreach (Trip t in job.Trips)
             {
+                TripMoment m = t.moments.Find(x => x.kind == "mate_lost");
+                if (job.Probe || m.kind == null) continue;
                 // no jokes about anything else on a day like this
-                Say(table, "open_sad", new Topic { Who = sad.Who }, job, world, mem, rng, MaxLines, lines);
-                Say(table, sad.Id, sad, job, world, mem, rng, MaxLines - lines.Count, lines);
-                Say(table, "close_sad", new Topic { Who = sad.Who }, job, world, mem, rng, MaxLines - lines.Count, lines);
+                var sad = new Topic { Who = t, Other = m.detail };
+                tell.Say(new Topic { Who = t }, MaxLines, "open_sad");
+                tell.Say(sad, MaxLines - lines.Count, "mate_lost");
+                tell.Say(new Topic { Who = t }, MaxLines - lines.Count, "close_sad");
                 return lines;
             }
+            List<Topic> topics = new Judge(job, world, past, rng).All;
+            Topic main = topics[0];
+            Topic cost = topics.Find(t => t.Kind == Sort.Cost);
+            bool history = main.New >= News.Crew, rough = cost != null && cost.Score >= 36 && ReferenceEquals(main, cost);
+
             const int closing = 2;     // lines kept free for the end of the talk
-            Say(table, job.Probe ? "probe_open" : "open", new Topic { Who = first }, job, world, mem, rng, MaxLines - closing, lines);
-            int told = 0;
-            foreach (Topic t in topics)
+            tell.Say(plain, MaxLines - closing, history ? p + "open_first" : rough ? p + "open_rough" : null, p + "open");
+
+            // the main thing, and then another side of the same flight: what it cost, how it went with the plan, or what was good about it
+            var order = new List<Topic>(topics);
+            order.Remove(main);
+            Topic other = Second(order, main, rng);
+            if (other != null) { order.Remove(other); order.Insert(0, other); }
+            order.Insert(0, main);
+            var told = new List<Topic>();
+            foreach (Topic t in order)
             {
-                if (told == MaxTopics) break;
-                if (Say(table, t.Id, t, job, world, mem, rng, MaxLines - closing - lines.Count, lines)) told++;
+                if (told.Count == MaxTopics) break;
+                // a flight with something to tell needs no talk about the landing at home, unless it is all there is left
+                int room = MaxLines - closing - lines.Count;
+                if (told.Count == 1 && t.Kind == Sort.Cost && told[0].Kind != Sort.Cost && room >= 4) { tell.Say(plain, 1, p + "turn"); room = MaxLines - closing - lines.Count; }
+                if (tell.Say(t, room, t.Ids)) told.Add(t);
             }
-            Say(table, job.Probe ? "probe_close" : "close", new Topic { Who = first }, job, world, mem, rng, MaxLines - lines.Count, lines);
+
+            // the end comes back to what the talk was about
+            Topic record = told.Find(t => t.Kind == Sort.Size && t.Ratio > 1), hurt = told.Find(t => t.Kind == Sort.Cost);
+            string end = history && told.Contains(main) && !string.IsNullOrEmpty(main.Body) && main.Body != world.Home ? "close_first" : record != null ? "close_record"
+                       : hurt != null && !hurt.Ids[0].EndsWith("panic", StringComparison.Ordinal) ? "close_rough" : told.Exists(t => t.Ids[0] == p + "goal_part") ? "close_part" : null;
+            var last = new Topic { Who = end == "close_first" ? main.Who : record != null ? record.Who : first, Body = end == "close_first" ? main.Body : null };
+            if (end != null && rng.Next(5) == 0) end = null;
+            tell.Say(last, MaxLines - lines.Count, end != null ? p + end : null, p + "close");
             return lines;
         }
 
@@ -223,35 +431,74 @@ namespace Lonapse
             string topic = completed ? (funds >= 1 && rng.NextDouble() < 0.6 ? "contract_funds" : "contract_done")
                                      : funds >= 1 && rng.NextDouble() < 0.5 ? "contract_cost" : "contract_failed";
             var lines = new List<CenterLine>();
-            Pick(table, topic, nums, new Dictionary<string, string[]>(), null, null, false, mem, rng, 1, lines);
+            bool number;
+            Pick(table, topic, nums, new Dictionary<string, string[]>(), null, null, false, mem, rng, 1, lines, out number);
             return lines.Count > 0 ? lines[0] : null;
         }
 
-        static bool Say(DialogueTable table, string id, Topic t, DebriefJob job, DebriefWorld world, SceneMemory mem, Random rng, int room,
-                        List<CenterLine> into)
+        /// <summary>The second topic. A high score has the best chance, and another side of the flight more than more of the same.
+        /// With only the highest one a big mission always gives the same talk.</summary>
+        static Topic Second(List<Topic> rest, Topic main, Random rng)
         {
-            var nums = new Dictionary<string, double> { { "crew", job.Trips.Count } };
-            var names = new Dictionary<string, string[]>();
-            Trip who = t.Who;
-            nums["trip_g"] = who.Num("max_g");
-            nums["trip_min"] = (who.end - who.start) / 60;
-            if (world.Day > 0) nums["trip_days"] = Math.Floor((who.end - who.start) / world.Day);
-            Trip other = null;
-            if (!job.Probe)
+            List<Topic> l = rest.FindAll(t => t.Kind != Sort.Daily);
+            double all = 0;
+            foreach (Topic t in l) all += Chance(t, main);
+            double roll = rng.NextDouble() * all;
+            foreach (Topic t in l) if ((roll -= Chance(t, main)) <= 0) return t;
+            return null;
+        }
+
+        static double Chance(Topic t, Topic main) { return t.Score * t.Score * (t.Kind != main.Kind ? 2 : t.Body != null && t.Body == main.Body ? 1.3 : 1); }
+
+        /// <summary>Puts the topics into lines.</summary>
+        sealed class Teller
+        {
+            public DialogueTable table;
+            public DebriefJob job;
+            public DebriefWorld world;
+            public SceneMemory mem;
+            public Random rng;
+            public List<CenterLine> lines;
+            bool counted;       // one number in a talk is enough, more of them is a report
+
+            /// <summary>The first of these triggers with a scene that fits. An empty one is skipped.</summary>
+            public bool Say(Topic t, int room, params string[] ids)
             {
-                List<Trip> rest = job.Trips.FindAll(x => !ReferenceEquals(x, who));
-                if (rest.Count > 0) other = rest[rng.Next(rest.Count)];
-                Put(names, "kerbal", First(who.name));
-                Put(names, "other", First(t.Other ?? (other != null ? other.name : null)));
+                var nums = new Dictionary<string, double> { { "crew", job.Trips.Count } };
+                var names = new Dictionary<string, string[]>();
+                Trip who = t.Who;
+                nums["trip_ratio"] = Math.Floor(t.Ratio * 10) / 10;
+                if (!counted)
+                {
+                    nums["trip_g"] = who.Num("max_g");
+                    if (!who.joined) nums["trip_min"] = (who.end - who.start) / 60;
+                    if (!who.joined && world.Day > 0) nums["trip_days"] = Math.Floor((who.end - who.start) / world.Day);
+                }
+                Trip other = null;
+                if (!job.Probe)
+                {
+                    List<Trip> rest = job.Trips.FindAll(x => !ReferenceEquals(x, who));
+                    if (rest.Count > 0) other = rest[rng.Next(rest.Count)];
+                    Put(names, "kerbal", First(who.name));
+                    Put(names, "other", First(t.Other ?? (other != null ? other.name : null)));
+                }
+                string say = RuntimeLines.VesselSpeakable(who.ship);
+                if (say != null) names["vessel"] = new[] { RuntimeSpeech.Respell(say), RuntimeLines.CleanName(who.ship) };
+                string dock = RuntimeLines.VesselSpeakable(t.Target);
+                if (dock != null) names["target"] = new[] { RuntimeSpeech.Respell(dock), RuntimeLines.CleanName(t.Target) };
+                Body(names, "body", t.Body);
+                Body(names, "home", world.Home);
+                foreach (string id in ids)
+                {
+                    if (id == null) continue;
+                    bool number;
+                    if (!Pick(table, id, nums, names, job.Probe ? null : who.key, other != null ? other.key : null,
+                              !job.Probe && !job.Lost && job.Trips.Count == 1, mem, rng, room, lines, out number)) continue;
+                    counted |= number;
+                    return true;
+                }
+                return false;
             }
-            string say = RuntimeLines.VesselSpeakable(who.ship);
-            if (say != null) names["vessel"] = new[] { RuntimeSpeech.Respell(say), RuntimeLines.CleanName(who.ship) };
-            string dock = RuntimeLines.VesselSpeakable(t.Target);
-            if (dock != null) names["target"] = new[] { RuntimeSpeech.Respell(dock), RuntimeLines.CleanName(t.Target) };
-            Body(names, "body", t.Body);
-            Body(names, "home", world.Home);
-            return Pick(table, id, nums, names, job.Probe ? null : who.key, other != null ? other.key : null,
-                        !job.Probe && !job.Lost && job.Trips.Count == 1, mem, rng, room, into);
         }
 
         static string First(string name) { return string.IsNullOrEmpty(name) ? null : RuntimeLines.CleanName(SubtitleSlots.FirstName(name)); }
@@ -271,8 +518,9 @@ namespace Lonapse
 
         /// <summary>Adds one scene of the topic: one where every line can be said now, of at most room lines.</summary>
         static bool Pick(DialogueTable table, string topic, Dictionary<string, double> nums, Dictionary<string, string[]> names, string a, string b,
-                         bool alone, SceneMemory mem, Random rng, int room, List<CenterLine> into)
+                         bool alone, SceneMemory mem, Random rng, int room, List<CenterLine> into, out bool number)
         {
+            number = false;
             var scenes = new Dictionary<string, List<DialogueLine>>();
             var order = new List<string>();
             foreach (DialogueLine l in table.Lines)
@@ -299,6 +547,7 @@ namespace Lonapse
                 {
                     List<int> ways = l.Matching(nums, names);
                     DialogueAlternative alt = l.Alternatives[ways[rng.Next(ways.Count)]];
+                    number |= alt.English.Contains("{trip_");
                     string es, en;
                     RuntimeLines.FillText(alt.Spanish, alt.English, nums, names, out es, out en);
                     string role = l.Get("role");

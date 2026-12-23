@@ -88,7 +88,7 @@ namespace Lonapse
             }
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Write to KSP.log")) Log.Always("Flight log readout\n" + text);
-            if (GUILayout.Button("Clear finished") && FlightLogModule.Current != null) { FlightLogModule.Current.book.done.Clear(); refreshAt = 0f; }
+            if (GUILayout.Button("Clear finished") && FlightLogModule.Current != null) { FlightLogBook b = FlightLogModule.Current.book; while (b.done.Count > 0) b.Retire(); refreshAt = 0f; }
             if (GUILayout.Button("Close"))
             {
                 Settings s = Cfg;
@@ -107,7 +107,20 @@ namespace Lonapse
             sb.Append("Game time ").Append(Trip.Span(now)).Append(", ").Append(m.loadNote).Append("\n\n");
             List(sb, "GOING ON", m.book.open, now);
             List(sb, "FINISHED", m.book.done, now);
+            Scores(sb, m.book);
             return sb.ToString();
+        }
+
+        /// <summary>What the debrief finds worth talking about in the last flight, the highest score first.</summary>
+        static void Scores(StringBuilder sb, FlightLogBook book)
+        {
+            Trip last = book.done.FindLast(t => t.how == TripEnd.Recovered);
+            if (last == null) return;
+            var job = new DebriefJob { Probe = last.probe };
+            job.Trips.AddRange(book.done.FindAll(t => t.probe == last.probe && (ReferenceEquals(t, last) || FlightHistory.SameFlight(t, last))));
+            sb.Append("SCORES OF ").Append(last.ship).Append(", compared with ").Append(book.past.Size).Append(" older things")
+              .Append(book.past.Sure ? "" : ", nothing counts as a first").Append('\n');
+            foreach (string s in Debrief.Explain(job, SpaceCenterTalk.World(), book.Before(job.Trips), new System.Random(1))) sb.Append("    ").Append(s).Append('\n');
         }
 
         static void List(StringBuilder sb, string title, List<Trip> trips, double now)

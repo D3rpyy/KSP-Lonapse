@@ -178,8 +178,8 @@ namespace Lonapse
         {
             string why = RuntimeVoice.Missing("mc");
             if (why != null) return "no voices (" + why + ")";
-            var world = new DebriefWorld { Home = Names.OfHome(), Star = StarName(), Day = DayLength() };
-            List<CenterLine> lines = Debrief.Write(table, job, world, LonapseAddon.LineMemory, rng);
+            Goals(job);
+            List<CenterLine> lines = Debrief.Write(table, job, World(), FlightLogModule.Current.book.Before(job.Trips), LonapseAddon.LineMemory, rng);
             if (lines.Count == 0) return "no lines fit";
             Trip t = job.Trips[0];
             if (job.Probe && !job.Lost) probe = ProbeVoice(t);
@@ -317,9 +317,28 @@ namespace Lonapse
             return ProbeVoiceBank.Next(probe, mood, rng) ?? ClipLibrary.Next(ProbeCores.Folder(probe.Lines, mood), rng);
         }
 
-        static string StarName()
+        internal static DebriefWorld World()
         {
-            try { return Planetarium.fetch != null ? Names.OfBody(Planetarium.fetch.Sun) : null; } catch (Exception) { return null; }
+            var w = new DebriefWorld { Home = Names.OfHome(), Day = DayLength() };
+            foreach (CelestialBody b in FlightGlobals.Bodies) if (FlightLogWatcher.IsStar(b)) w.Stars.Add(Trip.Clean(Names.OfBody(b)));
+            return w;
+        }
+
+        /// <summary>How the contracts of this flight stand now. Many of them only end with the recovery.</summary>
+        static void Goals(DebriefJob job)
+        {
+            Contracts.ContractSystem all = Contracts.ContractSystem.Instance;
+            if (all == null) return;
+            foreach (Trip t in job.Trips)
+                foreach (TripGoal g in t.goals)
+                {
+                    if (g.state.Length > 0) continue;
+                    Predicate<Contracts.Contract> same = x => x != null && x.ContractGuid.ToString("N") == g.id;
+                    Contracts.Contract c = all.Contracts.Find(same) ?? all.ContractsFinished.Find(same);
+                    if (c == null) continue;
+                    if (c.ContractState == Contracts.Contract.State.Completed) g.state = "done";
+                    else if (c.ContractState == Contracts.Contract.State.Failed || c.ContractState == Contracts.Contract.State.DeadlineExpired) g.state = "failed";
+                }
         }
 
         static double DayLength()

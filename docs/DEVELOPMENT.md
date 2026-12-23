@@ -471,15 +471,37 @@ the player arrives at the Space Center. A flight that still goes on has no finis
 in the save.
 
 [Debrief.cs](../src/Director/Debrief.cs) is pure code. It decides which flight is next, what of it is worth talking about, and picks
-the lines. A talk has at most two topics and ten lines. Everybody who came home in one recovery shares one talk. A probe without a crew
-gets topics of its own (`probe_...`). When somebody of the crew died, the talk is only about them. A loss without a recovery gets two
-lines of Mission Control, and it waits as long as crew mates still fly.
+the lines. A talk has at most two topics, ten lines and one number. Everybody who came home in one recovery shares one talk. A probe
+without a crew gets topics of its own (`probe_...`). When somebody of the crew died, the talk is only about them. A loss without a
+recovery gets two lines of Mission Control, and it waits as long as crew mates still fly.
+
+`Judge` gives everything that happened a score:
+
+- How new it is. The first time ever counts for more than the first crew after a probe, and that for more than the first time for one
+  kerbal. After that it counts for less every time.
+- How big it is. g, distance from home and flight time are compared with the player's own flights. A record needs three flights to
+  compare with. There are no names or sizes of worlds in the rules, so modded systems work the same way. OPM and RSS are not tested.
+- What it cost, like lost parts and fainting. What goes wrong on every flight counts for less.
+- The plan. Contract goals are the only plan the log really knows. A world that was a target or the end of a maneuver is a guess, so
+  Mission Control only asks about it. Without both there is no plan to talk about.
+
+The highest score is the main topic. The second one is drawn by score, with a better chance for another side of the flight.
+
+[FlightHistory.cs](../src/Flight/FlightHistory.cs) keeps the counts and bests, in the same save node as the log. The last flights stay in
+the list, and older ones only count in the history. A flight is compared with the ones before it, so a talk that plays again says the
+same. An older save gets a head start from KSP's `ProgressTracking` and the careers of the kerbals. That says if something happened and
+not how often. Without it nothing is called a first.
+
+KSP says why a part broke before it dies for heat, g and pressure, and after it for a crash. The log handles both. Ships that nobody was
+flying are not watched, so the log only knows that they are gone.
 
 The lines are in `Phrases/SpaceCenter/debrief.tsv`, in the same format as the other tables. The trigger is `center.` and a topic of
-`Debrief.Topics`. A scene only plays when every line in it can be filled in, so a line with `kerbal_b` needs a second kerbal.
-`trip_g`, `trip_min` and `trip_days` only have a value here.
+`Debrief.Topics`. A topic without a fitting scene falls back to a more general one. A scene only plays when every line in it can be
+filled in, so a line with `kerbal_b` needs a second kerbal. `trip_g`, `trip_min`, `trip_days` and `trip_ratio` (times the old record) only
+have a value here.
 
 To test it, open the flight log window with its switch in the Debug tab. At the Space Center it has a button that plays the last debrief again.
+The window also lists the scores of the last recovered flight.
 
 ## Hotkeys
 

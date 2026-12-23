@@ -433,3 +433,438 @@ sc_contract_failed_03_1	sc_contract_failed_03_1	sc_contract_failed_03	1	mission_
 sc_contract_cost_01_1	sc_contract_cost_01_1	sc_contract_cost_01	1	mission_control	center.contract_cost	auto				0	Contrato fallido. Nos cuesta {funds} fondos.	Contract failed. It costs us {funds} funds.	calm	chatter	both	any	any	any	any	any	any						
 sc_contract_cost_01_1__v02	sc_contract_cost_01_1	sc_contract_cost_01	1	mission_control	center.contract_cost	auto				0	Perdimos ese contrato, y {funds} fondos.	We lost that contract, and {funds} funds.	calm	chatter	both	any	any	any	any	any	any						
 sc_contract_cost_02_1	sc_contract_cost_02_1	sc_contract_cost_02	1	mission_control	center.contract_cost	auto				0	{funds} fondos menos. Contabilidad necesita una silla.	{funds} funds less. Accounting needs to sit down.	calm	chatter	both	any	any	any	any	any	any						
+# open_first																											
+sc_open_first_01_1	sc_open_first_01_1	sc_open_first_01	1	mission_control	center.open_first	auto				0	{kerbal}, siéntate. Toda la sala habla de esto.	{kerbal}, sit down. The whole building is talking about this.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_01_2	sc_open_first_01_2	sc_open_first_01	2	kerbal_a	center.open_first	auto				0	¿Rompí algo?	Did I break something?	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_01_2__v02	sc_open_first_01_2	sc_open_first_01	2	kerbal_a	center.open_first	auto				0	¿Bien o mal?	In a good way?	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_02_1	sc_open_first_02_1	sc_open_first_02	1	mission_control	center.open_first	auto				0	{vessel} hizo historia. Quiero oírlo todo.	{vessel} made history. I want to hear all of it.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_02_1__v02	sc_open_first_02_1	sc_open_first_02	1	mission_control	center.open_first	auto				0	Hoy escribo con el bolígrafo bueno. Empieza.	I brought the good pen today. Go ahead.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_02_2	sc_open_first_02_2	sc_open_first_02	2	kerbal_a	center.open_first	auto				0	¿Por el principio?	From the start?	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_02_2__v02	sc_open_first_02_2	sc_open_first_02	2	kerbal_a	center.open_first	auto				0	Es una historia larga.	It's a long story.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_03_1	sc_open_first_03_1	sc_open_first_03	1	mission_control	center.open_first	auto				0	Pasa, {kerbal}. Hay alguien haciendo una placa.	Come in, {kerbal}. Somebody is already making a plaque.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_03_2	sc_open_first_03_2	sc_open_first_03	2	kerbal_a	center.open_first	auto				0	Que escriban bien mi nombre.	They'd better spell my name right.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_04_1	sc_open_first_04_1	sc_open_first_04	1	mission_control	center.open_first	auto			crew>=2	0	Ahí están. Los {crew} del libro de historia.	There they are. The {crew} from the history books.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_04_2	sc_open_first_04_2	sc_open_first_04	2	kerbal_a	center.open_first	auto				0	¿Ya hay libro?	There's a book already?	calm	chatter	both	any	any	any	any	any	any						
+sc_open_first_04_3	sc_open_first_04_3	sc_open_first_04	3	kerbal_b	center.open_first	auto				0	Yo salgo en la portada.	I'm on the cover.	calm	chatter	both	any	any	any	any	any	any						
+# open_rough																											
+sc_open_rough_01_1	sc_open_rough_01_1	sc_open_rough_01	1	mission_control	center.open_rough	auto				0	Siéntate, {kerbal}. Ese vuelo fue difícil.	Sit down, {kerbal}. That was a rough one.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_01_1__v02	sc_open_rough_01_1	sc_open_rough_01	1	mission_control	center.open_rough	auto				0	Me alegro de verte entero, {kerbal}.	Good to see you in one piece, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_01_2	sc_open_rough_01_2	sc_open_rough_01	2	kerbal_a	center.open_rough	auto				0	Más o menos entero.	More or less.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_01_2__v02	sc_open_rough_01_2	sc_open_rough_01	2	kerbal_a	center.open_rough	auto				0	Necesito un té.	I need some tea.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_02_1	sc_open_rough_02_1	sc_open_rough_02	1	mission_control	center.open_rough	auto				0	{vessel} ha visto días mejores. ¿Y tú?	{vessel} has seen better days. And you?	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_02_2	sc_open_rough_02_2	sc_open_rough_02	2	kerbal_a	center.open_rough	auto				0	Igual que la nave.	Same as the ship.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_02_2__v02	sc_open_rough_02_2	sc_open_rough_02	2	kerbal_a	center.open_rough	auto				0	Yo hago menos ruido.	I rattle less.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_03_1	sc_open_rough_03_1	sc_open_rough_03	1	mission_control	center.open_rough	auto				0	Primero lo importante. ¿Te duele algo?	First things first. Does anything hurt?	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_03_2	sc_open_rough_03_2	sc_open_rough_03	2	kerbal_a	center.open_rough	auto				0	Solo el orgullo.	Just my pride.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_03_2__v02	sc_open_rough_03_2	sc_open_rough_03	2	kerbal_a	center.open_rough	auto				0	Pregunta qué no me duele.	Ask me what doesn't.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_04_1	sc_open_rough_04_1	sc_open_rough_04	1	mission_control	center.open_rough	auto			crew>=2	0	Los {crew} habéis vuelto. Eso es lo importante.	All {crew} of you are back. That's what counts.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_04_2	sc_open_rough_04_2	sc_open_rough_04	2	kerbal_a	center.open_rough	auto				0	Contamos dos veces.	We counted twice.	calm	chatter	both	any	any	any	any	any	any						
+sc_open_rough_04_3	sc_open_rough_04_3	sc_open_rough_04	3	kerbal_b	center.open_rough	auto				0	A mí me contaste tres.	You counted me three times.	calm	chatter	both	any	any	any	any	any	any						
+# land_first																											
+sc_land_first_01_1	sc_land_first_01_1	sc_land_first_01	1	mission_control	center.land_first	auto				0	{body}, {kerbal}. Nadie había aterrizado allí.	{body}, {kerbal}. Nobody ever landed there before.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_01_2	sc_land_first_01_2	sc_land_first_01	2	kerbal_a	center.land_first	auto				0	Por eso no había aparcamiento.	That explains the parking.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_01_2__v02	sc_land_first_01_2	sc_land_first_01	2	kerbal_a	center.land_first	auto				0	Entonces elegí el mejor sitio.	So I got to pick the best spot.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_02_1	sc_land_first_02_1	sc_land_first_02	1	mission_control	center.land_first	auto				0	El primer aterrizaje en {body}. ¿Qué pensaste?	The first landing on {body}. What went through your head?	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_02_2	sc_land_first_02_2	sc_land_first_02	2	kerbal_a	center.land_first	auto				0	No lo rompas. No lo rompas.	Don't break it. Don't break it.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_02_2__v02	sc_land_first_02_2	sc_land_first_02	2	kerbal_a	center.land_first	auto				0	Que tenía que ir al baño.	That I needed the bathroom.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_03_1	sc_land_first_03_1	sc_land_first_03	1	mission_control	center.land_first	auto				0	Había un hueco en la pared para {body}. Ya no.	We had an empty spot on the wall for {body}. Not any more.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_03_2	sc_land_first_03_2	sc_land_first_03	2	kerbal_a	center.land_first	auto				0	Poned una foto bonita.	Put up a nice picture.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_04_1	sc_land_first_04_1	sc_land_first_04	1	mission_control	center.land_first	auto				0	Eres la historia de {body}, {kerbal}. Literalmente.	You are the history of {body}, {kerbal}. All of it.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_04_2	sc_land_first_04_2	sc_land_first_04	2	kerbal_a	center.land_first	auto				0	Entonces es una historia corta.	Then it's a short history.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_05_1	sc_land_first_05_1	sc_land_first_05	1	mission_control	center.land_first	auto			crew>=2	0	Primeros en {body}. ¿Quién tocó el suelo antes?	First ever on {body}. Who touched the ground first?	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_05_2	sc_land_first_05_2	sc_land_first_05	2	kerbal_a	center.land_first	auto				0	La nave.	The ship did.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_first_05_3	sc_land_first_05_3	sc_land_first_05	3	kerbal_b	center.land_first	auto				0	Buena respuesta.	Good answer.	calm	chatter	both	any	any	any	any	any	any						
+# land_crew																											
+sc_land_crew_01_1	sc_land_crew_01_1	sc_land_crew_01	1	mission_control	center.land_crew	auto				0	Las sondas ya conocían {body}. Un kerbal no.	Probes had seen {body}. A kerbal never had.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_crew_01_2	sc_land_crew_01_2	sc_land_crew_01	2	kerbal_a	center.land_crew	auto				0	Las sondas no contaron lo mejor.	The probes left out the good part.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_crew_01_2__v02	sc_land_crew_01_2	sc_land_crew_01	2	kerbal_a	center.land_crew	auto				0	Les dejé una nota.	I left them a note.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_crew_02_1	sc_land_crew_02_1	sc_land_crew_02	1	mission_control	center.land_crew	auto				0	Primera tripulación en {body}. ¿Mejor que en las fotos?	First crew on {body}. Better than the probe pictures?	calm	chatter	both	any	any	any	any	any	any						
+sc_land_crew_02_2	sc_land_crew_02_2	sc_land_crew_02	2	kerbal_a	center.land_crew	auto				0	La sonda nunca se dio la vuelta.	The probe never turned around.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_crew_02_2__v02	sc_land_crew_02_2	sc_land_crew_02	2	kerbal_a	center.land_crew	auto				0	Más grande. Mucho más.	Bigger. A lot bigger.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_crew_03_1	sc_land_crew_03_1	sc_land_crew_03	1	mission_control	center.land_crew	auto				0	La sonda de {body} tardó poco. Tú trajiste maletas.	The probe went to {body} with no luggage. You brought bags.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_crew_03_2	sc_land_crew_03_2	sc_land_crew_03	2	kerbal_a	center.land_crew	auto				0	Solo bocadillos.	Only sandwiches.	calm	chatter	both	any	any	any	any	any	any						
+# land_self																											
+sc_land_self_01_1	sc_land_self_01_1	sc_land_self_01	1	mission_control	center.land_self	auto				0	Tu primera vez en {body}, {kerbal}. ¿Y bien?	Your first time on {body}, {kerbal}. Well?	calm	chatter	both	any	any	any	any	any	any						
+sc_land_self_01_2	sc_land_self_01_2	sc_land_self_01	2	kerbal_a	center.land_self	auto				0	Ahora entiendo por qué la gente vuelve.	Now I get why others go back.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_self_01_2__v02	sc_land_self_01_2	sc_land_self_01	2	kerbal_a	center.land_self	auto				0	Nadie me habló del silencio.	Nobody told me about the quiet.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_self_02_1	sc_land_self_02_1	sc_land_self_02	1	mission_control	center.land_self	auto				0	Ya puedes tachar {body} de tu lista, {kerbal}.	You can cross {body} off your list, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_self_02_2	sc_land_self_02_2	sc_land_self_02	2	kerbal_a	center.land_self	auto				0	Era una lista larga.	It's a long list.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_self_02_2__v02	sc_land_self_02_2	sc_land_self_02	2	kerbal_a	center.land_self	auto				0	Con dos rayas.	I'll cross it off twice.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_self_03_1	sc_land_self_03_1	sc_land_self_03	1	mission_control	center.land_self	auto				0	Otros te contaron cómo es {body}. ¿Tenían razón?	Others told you about {body}. Were they right?	calm	chatter	both	any	any	any	any	any	any						
+sc_land_self_03_2	sc_land_self_03_2	sc_land_self_03	2	kerbal_a	center.land_self	auto				0	Exageraban con las historias.	They made up half of it.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_self_03_2__v02	sc_land_self_03_2	sc_land_self_03	2	kerbal_a	center.land_self	auto				0	En casi nada.	About almost nothing.	calm	chatter	both	any	any	any	any	any	any						
+# land_again																											
+sc_land_again_01_1	sc_land_again_01_1	sc_land_again_01	1	mission_control	center.land_again	auto				0	{body} otra vez. ¿Ya tienes un sitio favorito?	{body} again. Do you have a favorite spot by now?	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_01_2	sc_land_again_01_2	sc_land_again_01	2	kerbal_a	center.land_again	auto				0	Cualquiera que sea plano.	Any spot that's flat.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_01_2__v02	sc_land_again_01_2	sc_land_again_01	2	kerbal_a	center.land_again	auto				0	Sí. Es secreto.	I do. It's a secret.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_02_1	sc_land_again_02_1	sc_land_again_02	1	mission_control	center.land_again	auto				0	{body} se está volviendo rutina, {kerbal}.	{body} is turning into a routine, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_02_2	sc_land_again_02_2	sc_land_again_02	2	kerbal_a	center.land_again	auto				0	Díselo a mis manos.	Tell that to my hands.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_02_2__v02	sc_land_again_02_2	sc_land_again_02	2	kerbal_a	center.land_again	auto				0	Nunca es rutina a esa altura.	Never while I'm still falling.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_03_1	sc_land_again_03_1	sc_land_again_03	1	mission_control	center.land_again	auto				0	Conocemos el camino a {body}. ¿Algo nuevo esta vez?	We know the way to {body}. Anything new this time?	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_03_2	sc_land_again_03_2	sc_land_again_03	2	kerbal_a	center.land_again	auto				0	Otro sitio. La misma vista.	Different spot. Same view.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_03_2__v02	sc_land_again_03_2	sc_land_again_03	2	kerbal_a	center.land_again	auto				0	Nadie movió nada.	Nobody moved anything.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_04_1	sc_land_again_04_1	sc_land_again_04	1	mission_control	center.land_again	auto			crew>=2	0	De vuelta en {body}. ¿Quién quería ir otra vez?	Back on {body}. Who wanted to go again?	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_04_2	sc_land_again_04_2	sc_land_again_04	2	kerbal_a	center.land_again	auto				0	{other}.	{other} did.	calm	chatter	both	any	any	any	any	any	any						
+sc_land_again_04_3	sc_land_again_04_3	sc_land_again_04	3	kerbal_b	center.land_again	auto				0	Me gusta el sitio.	I like the place.	calm	chatter	both	any	any	any	any	any	any						
+# orbit_first																											
+sc_orbit_first_01_1	sc_orbit_first_01_1	sc_orbit_first_01	1	mission_control	center.orbit_first	auto				0	Nadie había dado la vuelta a {body}. Hasta ahora.	Nobody ever went around {body}. Until now.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_first_01_2	sc_orbit_first_01_2	sc_orbit_first_01	2	kerbal_a	center.orbit_first	auto				0	Alguien tenía que mirar detrás.	Somebody had to check the back.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_first_01_2__v02	sc_orbit_first_01_2	sc_orbit_first_01	2	kerbal_a	center.orbit_first	auto				0	Está entero. Lo miré todo.	It's all there. I looked.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_first_02_1	sc_orbit_first_02_1	sc_orbit_first_02	1	mission_control	center.orbit_first	auto				0	La primera órbita de {body}. ¿Cómo suena eso?	The first orbit of {body}. How does that sound?	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_first_02_2	sc_orbit_first_02_2	sc_orbit_first_02	2	kerbal_a	center.orbit_first	auto				0	Como un póster con mi cara.	Like a poster with my face on it.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_first_02_2__v02	sc_orbit_first_02_2	sc_orbit_first_02	2	kerbal_a	center.orbit_first	auto				0	Suena bien. Repítelo.	Sounds good. Say it again.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_first_03_1	sc_orbit_first_03_1	sc_orbit_first_03	1	mission_control	center.orbit_first	auto				0	Ahora tenemos mapa de {body}, gracias a ti.	We're drawing a map of {body}, thanks to you.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_first_03_2	sc_orbit_first_03_2	sc_orbit_first_03	2	kerbal_a	center.orbit_first	auto				0	Tomé notas. Y un dibujo.	I took notes. And drew a picture.	calm	chatter	both	any	any	any	any	any	any						
+# orbit_crew																											
+sc_orbit_crew_01_1	sc_orbit_crew_01_1	sc_orbit_crew_01	1	mission_control	center.orbit_crew	auto				0	Las sondas ya giraban en {body}. Ahora también tú.	Probes went around {body} before. Now a crew did too.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_crew_01_2	sc_orbit_crew_01_2	sc_orbit_crew_01	2	kerbal_a	center.orbit_crew	auto				0	Con mejores comentarios.	With better comments.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_crew_01_2__v02	sc_orbit_crew_01_2	sc_orbit_crew_01	2	kerbal_a	center.orbit_crew	auto				0	Yo me quejé más.	I complained more.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_crew_02_1	sc_orbit_crew_02_1	sc_orbit_crew_02	1	mission_control	center.orbit_crew	auto				0	Primera tripulación en órbita de {body}.	First crew in orbit of {body}.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_crew_02_2	sc_orbit_crew_02_2	sc_orbit_crew_02	2	kerbal_a	center.orbit_crew	auto				0	Los asientos eran de primera fila.	Front row seats.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_crew_02_2__v02	sc_orbit_crew_02_2	sc_orbit_crew_02	2	kerbal_a	center.orbit_crew	auto				0	La ventana está llena de narices.	There are nose prints on the window.	calm	chatter	both	any	any	any	any	any	any						
+# orbit_self																											
+sc_orbit_self_01_1	sc_orbit_self_01_1	sc_orbit_self_01	1	mission_control	center.orbit_self	auto				0	Tu primera órbita de {body}, {kerbal}.	Your first time in orbit of {body}, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_self_01_2	sc_orbit_self_01_2	sc_orbit_self_01	2	kerbal_a	center.orbit_self	auto				0	Casi me olvidé de volver.	I almost forgot to come back.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_self_01_2__v02	sc_orbit_self_01_2	sc_orbit_self_01	2	kerbal_a	center.orbit_self	auto				0	Miré tanto que no comí.	I looked so long I skipped lunch.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_self_02_1	sc_orbit_self_02_1	sc_orbit_self_02	1	mission_control	center.orbit_self	auto				0	¿Valió la pena ir hasta {body}, {kerbal}?	So that was your first look at {body}, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_self_02_2	sc_orbit_self_02_2	sc_orbit_self_02	2	kerbal_a	center.orbit_self	auto				0	Quiero un segundo.	I'd like a second one.	calm	chatter	both	any	any	any	any	any	any						
+# orbit_again																											
+sc_orbit_again_01_1	sc_orbit_again_01_1	sc_orbit_again_01	1	mission_control	center.orbit_again	auto				0	{body} otra vez, desde arriba. ¿Ha cambiado?	{body} from above, again. Did it change?	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_again_01_2	sc_orbit_again_01_2	sc_orbit_again_01	2	kerbal_a	center.orbit_again	auto				0	Sigue siendo redondo.	Still round.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_again_01_2__v02	sc_orbit_again_01_2	sc_orbit_again_01	2	kerbal_a	center.orbit_again	auto				0	Yo he cambiado.	I did.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_again_02_1	sc_orbit_again_02_1	sc_orbit_again_02	1	mission_control	center.orbit_again	auto				0	Ya sabes girar en {body} con los ojos cerrados.	You could go around {body} in your sleep by now.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_again_02_2	sc_orbit_again_02_2	sc_orbit_again_02	2	kerbal_a	center.orbit_again	auto				0	Lo hice una vez.	I did, once.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_again_02_2__v02	sc_orbit_again_02_2	sc_orbit_again_02	2	kerbal_a	center.orbit_again	auto				0	Mejor que no preguntes.	Better not ask.	calm	chatter	both	any	any	any	any	any	any						
+# flyby_first																											
+sc_flyby_first_01_1	sc_flyby_first_01_1	sc_flyby_first_01	1	mission_control	center.flyby_first	auto				0	Nadie había pasado tan cerca de {body}.	Nobody had ever been that close to {body}.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_first_01_2	sc_flyby_first_01_2	sc_flyby_first_01	2	kerbal_a	center.flyby_first	auto				0	Y yo sin peinar.	And I didn't even comb my hair.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_first_01_2__v02	sc_flyby_first_01_2	sc_flyby_first_01	2	kerbal_a	center.flyby_first	auto				0	Saludé de parte de todos.	I said hello from the whole building.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_first_02_1	sc_flyby_first_02_1	sc_flyby_first_02	1	mission_control	center.flyby_first	auto				0	La primera visita a {body}. Muy corta.	The first visit to {body}. A very short one.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_first_02_2	sc_flyby_first_02_2	sc_flyby_first_02	2	kerbal_a	center.flyby_first	auto				0	No quería molestar.	I didn't want to be rude.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_first_02_2__v02	sc_flyby_first_02_2	sc_flyby_first_02	2	kerbal_a	center.flyby_first	auto				0	Iba muy rápido para parar.	I was going too fast to stay.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_first_03_1	sc_flyby_first_03_1	sc_flyby_first_03	1	mission_control	center.flyby_first	auto				0	{body} era un punto. Ahora tenemos fotos.	{body} was a dot. Now there are pictures.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_first_03_2	sc_flyby_first_03_2	sc_flyby_first_03	2	kerbal_a	center.flyby_first	auto				0	Mi dedo sale en dos.	My thumb is in two of them.	calm	chatter	both	any	any	any	any	any	any						
+# flyby_self																											
+sc_flyby_self_01_1	sc_flyby_self_01_1	sc_flyby_self_01	1	mission_control	center.flyby_self	auto				0	Tu primer vistazo a {body}, {kerbal}.	Your first look at {body}, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_self_01_2	sc_flyby_self_01_2	sc_flyby_self_01	2	kerbal_a	center.flyby_self	auto				0	Fue corto, pero bonito.	Short, but nice.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_self_01_2__v02	sc_flyby_self_01_2	sc_flyby_self_01	2	kerbal_a	center.flyby_self	auto				0	Quiero volver y parar.	Next time I want to stop.	calm	chatter	both	any	any	any	any	any	any						
+# flyby_again																											
+sc_flyby_again_01_1	sc_flyby_again_01_1	sc_flyby_again_01	1	mission_control	center.flyby_again	auto				0	Otra vez de paso por {body}. ¿Algo nuevo?	Past {body} again. Anything new?	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_again_01_2	sc_flyby_again_01_2	sc_flyby_again_01	2	kerbal_a	center.flyby_again	auto				0	Esta vez miré por la otra ventana.	I used the other window this time.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_again_01_2__v02	sc_flyby_again_01_2	sc_flyby_again_01	2	kerbal_a	center.flyby_again	auto				0	Ya nos saludamos.	It knows me by now.	calm	chatter	both	any	any	any	any	any	any						
+# space_first																											
+sc_space_first_01_1	sc_space_first_01_1	sc_space_first_01	1	mission_control	center.space_first	auto				0	Eres el primer kerbal en el espacio, {kerbal}.	You're the first kerbal in space, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_space_first_01_2	sc_space_first_01_2	sc_space_first_01	2	kerbal_a	center.space_first	auto				0	¿Dan un certificado?	Do I get a certificate?	calm	chatter	both	any	any	any	any	any	any						
+sc_space_first_01_2__v02	sc_space_first_01_2	sc_space_first_01	2	kerbal_a	center.space_first	auto				0	Alguien apague mi pulso.	Tell that to my heartbeat.	calm	chatter	both	any	any	any	any	any	any						
+sc_space_first_02_1	sc_space_first_02_1	sc_space_first_02	1	mission_control	center.space_first	auto				0	Nadie de aquí había estado en el espacio. ¿Es verdad?	Nobody here had ever been to space. Is it all true?	calm	chatter	both	any	any	any	any	any	any						
+sc_space_first_02_2	sc_space_first_02_2	sc_space_first_02	2	kerbal_a	center.space_first	auto				0	Sí. Es negro y no huele.	It is. Black, and it doesn't smell.	calm	chatter	both	any	any	any	any	any	any						
+sc_space_first_02_2__v02	sc_space_first_02_2	sc_space_first_02	2	kerbal_a	center.space_first	auto				0	Las estrellas están despiertas de día.	The stars are awake in the daytime.	calm	chatter	both	any	any	any	any	any	any						
+sc_space_first_03_1	sc_space_first_03_1	sc_space_first_03	1	mission_control	center.space_first	auto				0	Toda la sala se levantó cuando saliste al espacio.	The whole room stood up when you reached space.	calm	chatter	both	any	any	any	any	any	any						
+sc_space_first_03_2	sc_space_first_03_2	sc_space_first_03	2	kerbal_a	center.space_first	auto				0	Yo no podía. Estaba atado.	I couldn't. I was strapped in.	calm	chatter	both	any	any	any	any	any	any						
+# space_self																											
+sc_space_self_01_1	sc_space_self_01_1	sc_space_self_01	1	mission_control	center.space_self	auto				0	Tu primera vez en el espacio, {kerbal}. Enhorabuena.	Your first time in space, {kerbal}. Congratulations.	calm	chatter	both	any	any	any	any	any	any						
+sc_space_self_01_2	sc_space_self_01_2	sc_space_self_01	2	kerbal_a	center.space_self	auto				0	Aún sigo ahí arriba.	Part of me is still up there.	calm	chatter	both	any	any	any	any	any	any						
+sc_space_self_01_2__v02	sc_space_self_01_2	sc_space_self_01	2	kerbal_a	center.space_self	auto				0	Nadie avisa del estómago.	Nobody warned me about the stomach.	calm	chatter	both	any	any	any	any	any	any						
+sc_space_self_02_1	sc_space_self_02_1	sc_space_self_02	1	mission_control	center.space_self	auto				0	Ahora eres astronauta de verdad, {kerbal}.	You're a real astronaut now, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_space_self_02_2	sc_space_self_02_2	sc_space_self_02	2	kerbal_a	center.space_self	auto				0	¿Y antes qué era?	What was I before?	calm	chatter	both	any	any	any	any	any	any						
+sc_space_self_02_2__v02	sc_space_self_02_2	sc_space_self_02	2	kerbal_a	center.space_self	auto				0	Voy a llamar a casa.	I need to call home.	calm	chatter	both	any	any	any	any	any	any						
+# orbit_home_first																											
+sc_orbit_home_first_01_1	sc_orbit_home_first_01_1	sc_orbit_home_first_01	1	mission_control	center.orbit_home_first	auto				0	La primera órbita de {home}. Con un kerbal dentro.	The first orbit of {home}. With a kerbal inside.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_home_first_01_2	sc_orbit_home_first_01_2	sc_orbit_home_first_01	2	kerbal_a	center.orbit_home_first	auto				0	Di la vuelta al mundo antes de comer.	All the way around before lunch.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_home_first_01_2__v02	sc_orbit_home_first_01_2	sc_orbit_home_first_01	2	kerbal_a	center.orbit_home_first	auto				0	Pasé por encima de mi casa.	I flew right over my own house.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_home_first_02_1	sc_orbit_home_first_02_1	sc_orbit_home_first_02	1	mission_control	center.orbit_home_first	auto				0	Nadie se había quedado ahí arriba. Tú sí.	Nobody had ever stayed up there. You did.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_home_first_02_2	sc_orbit_home_first_02_2	sc_orbit_home_first_02	2	kerbal_a	center.orbit_home_first	auto				0	Caer sin llegar. Muy raro.	Falling and never landing. Very odd.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_home_first_02_2__v02	sc_orbit_home_first_02_2	sc_orbit_home_first_02	2	kerbal_a	center.orbit_home_first	auto				0	Me gustó tanto que di otra vuelta.	I liked it, so I went around again.	calm	chatter	both	any	any	any	any	any	any						
+# orbit_home_self																											
+sc_orbit_home_self_01_1	sc_orbit_home_self_01_1	sc_orbit_home_self_01	1	mission_control	center.orbit_home_self	auto				0	Tu primera órbita, {kerbal}. ¿Qué tal?	Your first orbit, {kerbal}. How was it?	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_home_self_01_2	sc_orbit_home_self_01_2	sc_orbit_home_self_01	2	kerbal_a	center.orbit_home_self	auto				0	Vi salir el sol demasiadas veces.	Too many sunrises. No complaints.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_home_self_01_2__v02	sc_orbit_home_self_01_2	sc_orbit_home_self_01	2	kerbal_a	center.orbit_home_self	auto				0	Mi bolígrafo aún está girando.	My pen is still spinning.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_home_self_02_1	sc_orbit_home_self_02_1	sc_orbit_home_self_02	1	mission_control	center.orbit_home_self	auto				0	¿Miraste {home} desde ahí arriba, {kerbal}?	Your first good look at {home} from up there, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_orbit_home_self_02_2	sc_orbit_home_self_02_2	sc_orbit_home_self_02	2	kerbal_a	center.orbit_home_self	auto				0	No vi las fronteras. Ni mi coche.	I couldn't find my car.	calm	chatter	both	any	any	any	any	any	any						
+# far_record																											
+sc_far_record_01_1	sc_far_record_01_1	sc_far_record_01	1	mission_control	center.far_record	auto				0	Nadie en mi cuaderno llegó tan lejos, {kerbal}.	Nobody in my notebook went that far out, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_01_2	sc_far_record_01_2	sc_far_record_01	2	kerbal_a	center.far_record	auto				0	La radio sonaba muy pequeña.	Home got very small.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_01_2__v02	sc_far_record_01_2	sc_far_record_01	2	kerbal_a	center.far_record	auto				0	Por eso la cena llegó fría.	That's why dinner got cold.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_02_1	sc_far_record_02_1	sc_far_record_02	1	mission_control	center.far_record	auto				0	He buscado en el registro. Es nuestro vuelo más lejano.	I checked the log. It's our farthest crew flight in there.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_02_2	sc_far_record_02_2	sc_far_record_02	2	kerbal_a	center.far_record	auto				0	Y la vuelta es igual de larga.	And the way back is just as long.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_02_2__v02	sc_far_record_02_2	sc_far_record_02	2	kerbal_a	center.far_record	auto				0	Buen kilometraje.	Good mileage.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_03_1	sc_far_record_03_1	sc_far_record_03	1	mission_control	center.far_record	auto			trip_ratio>=2	0	Más del doble de lejos que el récord del registro.	More than twice as far as the record in the log.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_03_2	sc_far_record_03_2	sc_far_record_03	2	kerbal_a	center.far_record	auto				0	No vi la señal de stop.	I didn't see a stop sign.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_03_2__v02	sc_far_record_03_2	sc_far_record_03	2	kerbal_a	center.far_record	auto				0	Es que no quería dar la vuelta.	I missed the exit.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_04_1	sc_far_record_04_1	sc_far_record_04	1	mission_control	center.far_record	auto			trip_ratio>=2	0	Doblaste de sobra el récord de distancia, {kerbal}.	You more than doubled the distance record, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_far_record_04_2	sc_far_record_04_2	sc_far_record_04	2	kerbal_a	center.far_record	auto				0	Alguien contó los metros por mí.	Good thing somebody was counting.	calm	chatter	both	any	any	any	any	any	any						
+# long_record																											
+sc_long_record_01_1	sc_long_record_01_1	sc_long_record_01	1	mission_control	center.long_record	auto				0	Es el vuelo más largo del registro, {kerbal}.	That's the longest crew flight in the log, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_long_record_01_2	sc_long_record_01_2	sc_long_record_01	2	kerbal_a	center.long_record	auto				0	Mi reloj pidió vacaciones.	My watch asked for a day off.	calm	chatter	both	any	any	any	any	any	any						
+sc_long_record_01_2__v02	sc_long_record_01_2	sc_long_record_01	2	kerbal_a	center.long_record	auto				0	Me sé el manual de memoria.	I know the manual by heart.	calm	chatter	both	any	any	any	any	any	any						
+sc_long_record_02_1	sc_long_record_02_1	sc_long_record_02	1	mission_control	center.long_record	auto				0	{trip_days} días. El registro no tiene nada más largo.	{trip_days} days. The log has nothing longer.	calm	chatter	both	any	any	any	any	any	any						
+sc_long_record_02_2	sc_long_record_02_2	sc_long_record_02	2	kerbal_a	center.long_record	auto				0	Yo tampoco.	Neither do I.	calm	chatter	both	any	any	any	any	any	any						
+sc_long_record_02_2__v02	sc_long_record_02_2	sc_long_record_02	2	kerbal_a	center.long_record	auto				0	Olvidé cómo se usa una puerta.	I forgot how doors work.	calm	chatter	both	any	any	any	any	any	any						
+sc_long_record_03_1	sc_long_record_03_1	sc_long_record_03	1	mission_control	center.long_record	auto			trip_ratio>=2	0	Más del doble que el vuelo más largo del registro.	More than twice the longest crew flight in the log.	calm	chatter	both	any	any	any	any	any	any						
+sc_long_record_03_2	sc_long_record_03_2	sc_long_record_03	2	kerbal_a	center.long_record	auto				0	Los bocadillos no se doblaron.	The sandwiches didn't double.	calm	chatter	both	any	any	any	any	any	any						
+sc_long_record_03_2__v02	sc_long_record_03_2	sc_long_record_03	2	kerbal_a	center.long_record	auto				0	Se me hizo corto. Mentira.	Felt short. That's a lie.	calm	chatter	both	any	any	any	any	any	any						
+# g_record																											
+sc_g_record_01_1	sc_g_record_01_1	sc_g_record_01	1	mission_control	center.g_record	auto				0	El sensor de g marcó un récord. ¿Lo notaste?	The g meter set a record. Did you notice?	calm	chatter	both	any	any	any	any	any	any						
+sc_g_record_01_2	sc_g_record_01_2	sc_g_record_01	2	kerbal_a	center.g_record	auto				0	Mi casco sí.	My helmet did.	calm	chatter	both	any	any	any	any	any	any						
+sc_g_record_01_2__v02	sc_g_record_01_2	sc_g_record_01	2	kerbal_a	center.g_record	auto				0	Pregúntale a mi espalda.	Ask my back.	calm	chatter	both	any	any	any	any	any	any						
+sc_g_record_02_1	sc_g_record_02_1	sc_g_record_02	1	mission_control	center.g_record	auto				0	{trip_g} g. Ninguna tripulación del registro pasó por tanto.	{trip_g} g. No crew in the log ever took that much.	calm	chatter	both	any	any	any	any	any	any						
+sc_g_record_02_2	sc_g_record_02_2	sc_g_record_02	2	kerbal_a	center.g_record	auto				0	Quiero ese récord por escrito.	I want that in writing.	calm	chatter	both	any	any	any	any	any	any						
+sc_g_record_02_2__v02	sc_g_record_02_2	sc_g_record_02	2	kerbal_a	center.g_record	auto				0	Que otro lo mejore. Por favor.	Somebody else can beat it. Please.	calm	chatter	both	any	any	any	any	any	any						
+sc_g_record_03_1	sc_g_record_03_1	sc_g_record_03	1	mission_control	center.g_record	auto			trip_ratio>=2	0	El doble de g que nuestro récord. ¿Qué hiciste?	Twice the g of our old record. What did you do?	calm	chatter	both	any	any	any	any	any	any						
+sc_g_record_03_2	sc_g_record_03_2	sc_g_record_03	2	kerbal_a	center.g_record	auto				0	Frenar. De golpe.	I stopped. All at once.	calm	chatter	both	any	any	any	any	any	any						
+sc_g_record_03_2__v02	sc_g_record_03_2	sc_g_record_03	2	kerbal_a	center.g_record	auto				0	Fue la nave. Yo solo gritaba.	That was the ship. I only screamed.	calm	chatter	both	any	any	any	any	any	any						
+# lost_crash																											
+sc_lost_crash_01_1	sc_lost_crash_01_1	sc_lost_crash_01	1	mission_control	center.lost_crash	auto				0	Hablemos del golpe. ¿Qué tocaste?	Let's talk about that bump. What did you hit?	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_01_2	sc_lost_crash_01_2	sc_lost_crash_01	2	kerbal_a	center.lost_crash	auto				0	El suelo empezó.	The ground started it.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_01_2__v02	sc_lost_crash_01_2	sc_lost_crash_01	2	kerbal_a	center.lost_crash	auto				0	Algo muy duro y muy quieto.	Something hard that didn't move over.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_02_1	sc_lost_crash_02_1	sc_lost_crash_02	1	mission_control	center.lost_crash	auto				0	{vessel} volvió más corta de lo que salió.	{vessel} came back shorter than it left.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_02_2	sc_lost_crash_02_2	sc_lost_crash_02	2	kerbal_a	center.lost_crash	auto				0	Aparqué con ganas.	I parked with feeling.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_02_2__v02	sc_lost_crash_02_2	sc_lost_crash_02	2	kerbal_a	center.lost_crash	auto				0	Ahora cabe mejor en el hangar.	It fits the hangar better now.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_03_1	sc_lost_crash_03_1	sc_lost_crash_03	1	mission_control	center.lost_crash	auto				0	Los ingenieros llaman a eso contacto. ¿Y tú?	Engineering calls that contact. What do you call it?	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_03_2	sc_lost_crash_03_2	sc_lost_crash_03	2	kerbal_a	center.lost_crash	auto				0	Un ruido muy caro.	An expensive noise.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_03_2__v02	sc_lost_crash_03_2	sc_lost_crash_03	2	kerbal_a	center.lost_crash	auto				0	Un aterrizaje con opiniones.	A landing with opinions.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_04_1	sc_lost_crash_04_1	sc_lost_crash_04	1	mission_control	center.lost_crash	auto			crew>=2	0	¿Quién llevaba los mandos en el golpe?	Who had the controls when you hit something?	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_04_2	sc_lost_crash_04_2	sc_lost_crash_04	2	kerbal_a	center.lost_crash	auto				0	Los dos mirábamos por la ventana.	I was looking out of the window.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_crash_04_3	sc_lost_crash_04_3	sc_lost_crash_04	3	kerbal_b	center.lost_crash	auto				0	Eso explica mucho.	That explains a lot.	calm	chatter	both	any	any	any	any	any	any						
+# lost_heat																											
+sc_lost_heat_01_1	sc_lost_heat_01_1	sc_lost_heat_01	1	mission_control	center.lost_heat	auto				0	Se quemaron piezas de {vessel}. ¿Lo oliste?	Parts of {vessel} burned off. Could you smell it?	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_heat_01_2	sc_lost_heat_01_2	sc_lost_heat_01	2	kerbal_a	center.lost_heat	auto				0	Como tostadas. Tostadas caras.	Like toast. Expensive toast.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_heat_01_2__v02	sc_lost_heat_01_2	sc_lost_heat_01	2	kerbal_a	center.lost_heat	auto				0	Olía a dinero.	It smelled like money.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_heat_02_1	sc_lost_heat_02_1	sc_lost_heat_02	1	mission_control	center.lost_heat	auto				0	Hacía demasiado calor ahí fuera, {kerbal}.	It got too hot out there, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_heat_02_2	sc_lost_heat_02_2	sc_lost_heat_02	2	kerbal_a	center.lost_heat	auto				0	Yo sudaba por dos.	I noticed. So did my eyebrows.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_heat_02_2__v02	sc_lost_heat_02_2	sc_lost_heat_02	2	kerbal_a	center.lost_heat	auto				0	La pintura era nueva.	That was fresh paint, too.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_heat_03_1	sc_lost_heat_03_1	sc_lost_heat_03	1	mission_control	center.lost_heat	auto				0	Los ingenieros quieren hablar de escudos térmicos.	Engineering would like a word about heat shields.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_heat_03_2	sc_lost_heat_03_2	sc_lost_heat_03	2	kerbal_a	center.lost_heat	auto				0	Diles que más. Muchos más.	Tell them more. A lot more.	calm	chatter	both	any	any	any	any	any	any						
+# lost_g																											
+sc_lost_g_01_1	sc_lost_g_01_1	sc_lost_g_01	1	mission_control	center.lost_g	auto				0	La nave se rompió por la fuerza. ¿Giraste muy fuerte?	The load tore pieces off. Did you pull too hard?	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_g_01_2	sc_lost_g_01_2	sc_lost_g_01	2	kerbal_a	center.lost_g	auto				0	Un poco. Con las dos manos.	A little. With both hands.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_g_01_2__v02	sc_lost_g_01_2	sc_lost_g_01	2	kerbal_a	center.lost_g	auto				0	Ella quería ir recta.	It wanted to go straight. I didn't.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_g_02_1	sc_lost_g_02_1	sc_lost_g_02	1	mission_control	center.lost_g	auto				0	{vessel} no estaba hecha para tanta fuerza.	{vessel} wasn't built for that much g.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_g_02_2	sc_lost_g_02_2	sc_lost_g_02	2	kerbal_a	center.lost_g	auto				0	Yo tampoco.	Neither was I.	calm	chatter	both	any	any	any	any	any	any						
+# lost_pressure																											
+sc_lost_pressure_01_1	sc_lost_pressure_01_1	sc_lost_pressure_01	1	mission_control	center.lost_pressure	auto				0	La presión rompió piezas. ¿A qué fondo ibas?	The pressure crushed some parts. Where were you going?	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_pressure_01_2	sc_lost_pressure_01_2	sc_lost_pressure_01	2	kerbal_a	center.lost_pressure	auto				0	Hacia abajo. Con mucho interés.	Down. I was curious.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_pressure_01_2__v02	sc_lost_pressure_01_2	sc_lost_pressure_01	2	kerbal_a	center.lost_pressure	auto				0	La nave crujía. Pensé que cantaba.	It was creaking. I thought it was singing.	calm	chatter	both	any	any	any	any	any	any						
+# lost_launch_part																											
+sc_lost_launch_part_01_1	sc_lost_launch_part_01_1	sc_lost_launch_part_01	1	mission_control	center.lost_launch_part	auto				0	Empezaste a perder piezas en el despegue, {kerbal}.	You were losing parts on the way up, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_launch_part_01_2	sc_lost_launch_part_01_2	sc_lost_launch_part_01	2	kerbal_a	center.lost_launch_part	auto				0	Iba soltando peso.	I was dropping weight.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_launch_part_01_2__v02	sc_lost_launch_part_01_2	sc_lost_launch_part_01	2	kerbal_a	center.lost_launch_part	auto				0	Creía que eran las etapas.	I thought those were the stages.	calm	chatter	both	any	any	any	any	any	any						
+# lost_many																											
+sc_lost_many_01_1	sc_lost_many_01_1	sc_lost_many_01	1	mission_control	center.lost_many	auto				0	Perdiste muchas piezas. ¿Queda alguna original?	You lost a lot of parts. Is anything original left?	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_many_01_2	sc_lost_many_01_2	sc_lost_many_01	2	kerbal_a	center.lost_many	auto				0	Mi asiento. Creo.	My seat. I think.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_many_01_2__v02	sc_lost_many_01_2	sc_lost_many_01	2	kerbal_a	center.lost_many	auto				0	La bocina.	The horn.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_many_02_1	sc_lost_many_02_1	sc_lost_many_02	1	mission_control	center.lost_many	auto				0	La lista de piezas perdidas tiene dos páginas.	The list of missing parts has two pages.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_many_02_2	sc_lost_many_02_2	sc_lost_many_02	2	kerbal_a	center.lost_many	auto				0	Puedo firmar la primera.	I can sign the first one.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_many_02_2__v02	sc_lost_many_02_2	sc_lost_many_02	2	kerbal_a	center.lost_many	auto				0	Imprime por los dos lados.	Print on both sides.	calm	chatter	both	any	any	any	any	any	any						
+# other_ship																											
+sc_other_ship_01_1	sc_other_ship_01_1	sc_other_ship_01	1	mission_control	center.other_ship	auto				0	Saliste en una nave y volviste en {vessel}. Explícate.	You left in one ship and came back in {vessel}. Explain.	calm	chatter	both	any	any	any	any	any	any						
+sc_other_ship_01_2	sc_other_ship_01_2	sc_other_ship_01	2	kerbal_a	center.other_ship	auto				0	Esta tenía mejor vista.	This one had a better view.	calm	chatter	both	any	any	any	any	any	any						
+sc_other_ship_01_2__v02	sc_other_ship_01_2	sc_other_ship_01	2	kerbal_a	center.other_ship	auto				0	Cambié de carril.	I changed lanes.	calm	chatter	both	any	any	any	any	any	any						
+sc_other_ship_02_1	sc_other_ship_02_1	sc_other_ship_02	1	mission_control	center.other_ship	auto				0	Esa no es la nave con la que saliste, {kerbal}.	That's not the ship you left in, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_other_ship_02_2	sc_other_ship_02_2	sc_other_ship_02	2	kerbal_a	center.other_ship	auto				0	Lo sé. No se lo digas a la otra.	I know. Don't tell the other one.	calm	chatter	both	any	any	any	any	any	any						
+sc_other_ship_02_2__v02	sc_other_ship_02_2	sc_other_ship_02	2	kerbal_a	center.other_ship	auto				0	Todas parecen iguales por dentro.	They all look the same inside.	calm	chatter	both	any	any	any	any	any	any						
+sc_other_ship_03_1	sc_other_ship_03_1	sc_other_ship_03	1	mission_control	center.other_ship	auto				0	El formulario solo tiene sitio para una nave.	The form only has room for one ship.	calm	chatter	both	any	any	any	any	any	any						
+sc_other_ship_03_2	sc_other_ship_03_2	sc_other_ship_03	2	kerbal_a	center.other_ship	auto				0	Escribe pequeño.	Write small.	calm	chatter	both	any	any	any	any	any	any						
+sc_other_ship_03_2__v02	sc_other_ship_03_2	sc_other_ship_03	2	kerbal_a	center.other_ship	auto				0	Pon la que volvió.	Put down the one that came back.	calm	chatter	both	any	any	any	any	any	any						
+# goal_done																											
+sc_goal_done_01_1	sc_goal_done_01_1	sc_goal_done_01	1	mission_control	center.goal_done	auto				0	El contrato está cumplido, {kerbal}. Justo lo pedido.	The contract is done, {kerbal}. Just what they asked for.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_done_01_2	sc_goal_done_01_2	sc_goal_done_01	2	kerbal_a	center.goal_done	auto				0	Hasta leí la letra pequeña.	I even read the small print.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_done_01_2__v02	sc_goal_done_01_2	sc_goal_done_01	2	kerbal_a	center.goal_done	auto				0	Que lo escriban en grande.	Tell them it was easy. It wasn't.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_done_02_1	sc_goal_done_02_1	sc_goal_done_02	1	mission_control	center.goal_done	auto				0	El cliente quería eso y lo tiene. ¿Fue difícil?	The client got what they wanted. Was it hard?	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_done_02_2	sc_goal_done_02_2	sc_goal_done_02	2	kerbal_a	center.goal_done	auto				0	Solo la parte del vuelo.	Only the flying part.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_done_02_2__v02	sc_goal_done_02_2	sc_goal_done_02	2	kerbal_a	center.goal_done	auto				0	El papeleo da más miedo.	The paperwork scares me more.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_done_03_1	sc_goal_done_03_1	sc_goal_done_03	1	mission_control	center.goal_done	auto				0	Trabajo encargado, trabajo hecho.	A job ordered, and a job done.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_done_03_2	sc_goal_done_03_2	sc_goal_done_03	2	kerbal_a	center.goal_done	auto				0	Me gusta cuando sale así.	I like it when that happens.	calm	chatter	both	any	any	any	any	any	any						
+# goal_part																											
+sc_goal_part_01_1	sc_goal_part_01_1	sc_goal_part_01	1	mission_control	center.goal_part	auto				0	Una parte del contrato está hecha. ¿Y el resto?	Part of the contract is done. What about the rest?	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_part_01_2	sc_goal_part_01_2	sc_goal_part_01	2	kerbal_a	center.goal_part	auto				0	Es para la próxima.	That's for next time.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_part_01_2__v02	sc_goal_part_01_2	sc_goal_part_01	2	kerbal_a	center.goal_part	auto				0	Dejé un poco para los demás.	I left some for the others.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_part_02_1	sc_goal_part_02_1	sc_goal_part_02	1	mission_control	center.goal_part	auto				0	Puedo marcar algunas casillas del contrato. No todas.	I can tick some boxes on that contract. Not all of them.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_part_02_2	sc_goal_part_02_2	sc_goal_part_02	2	kerbal_a	center.goal_part	auto				0	Las otras son más difíciles.	The other ones are harder.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_part_02_2__v02	sc_goal_part_02_2	sc_goal_part_02	2	kerbal_a	center.goal_part	auto				0	Pasa el bolígrafo.	Hand me the pen.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_part_03_1	sc_goal_part_03_1	sc_goal_part_03	1	mission_control	center.goal_part	auto				0	El cliente pregunta cuándo terminamos el contrato.	The client is asking when the contract gets finished.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_part_03_2	sc_goal_part_03_2	sc_goal_part_03	2	kerbal_a	center.goal_part	auto				0	Tras la comida. De otro día.	After lunch. Some other day.	calm	chatter	both	any	any	any	any	any	any						
+# goal_failed																											
+sc_goal_failed_01_1	sc_goal_failed_01_1	sc_goal_failed_01	1	mission_control	center.goal_failed	auto				0	El contrato no salió, {kerbal}. ¿Qué pasó?	The contract didn't work out, {kerbal}. What happened?	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_failed_01_2	sc_goal_failed_01_2	sc_goal_failed_01	2	kerbal_a	center.goal_failed	auto				0	El plan y yo no nos entendimos.	The plan and I had a disagreement.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_failed_01_2__v02	sc_goal_failed_01_2	sc_goal_failed_01	2	kerbal_a	center.goal_failed	auto				0	Casi todo, en ese orden.	Most things. In that order.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_failed_02_1	sc_goal_failed_02_1	sc_goal_failed_02	1	mission_control	center.goal_failed	auto				0	El cliente está decepcionado. Yo no, {kerbal}.	The client is disappointed. I'm not, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_goal_failed_02_2	sc_goal_failed_02_2	sc_goal_failed_02	2	kerbal_a	center.goal_failed	auto				0	Gracias. Lo intentaré otra vez.	Thanks. I'll try again.	calm	chatter	both	any	any	any	any	any	any						
+# aim_missed																											
+sc_aim_missed_01_1	sc_aim_missed_01_1	sc_aim_missed_01	1	mission_control	center.aim_missed	auto				0	Tenías {body} marcado en el mapa. ¿Cambio de planes?	You had {body} marked on the map. Change of plans?	calm	chatter	both	any	any	any	any	any	any						
+sc_aim_missed_01_2	sc_aim_missed_01_2	sc_aim_missed_01	2	kerbal_a	center.aim_missed	auto				0	Quizá otro día.	Maybe some other day.	calm	chatter	both	any	any	any	any	any	any						
+sc_aim_missed_01_2__v02	sc_aim_missed_01_2	sc_aim_missed_01	2	kerbal_a	center.aim_missed	auto				0	Solo estaba mirando.	I was only looking.	calm	chatter	both	any	any	any	any	any	any						
+sc_aim_missed_02_1	sc_aim_missed_02_1	sc_aim_missed_02	1	mission_control	center.aim_missed	auto				0	¿Ibas a {body}, {kerbal}?	Were you going to {body}, {kerbal}?	calm	chatter	both	any	any	any	any	any	any						
+sc_aim_missed_02_2	sc_aim_missed_02_2	sc_aim_missed_02	2	kerbal_a	center.aim_missed	auto				0	Lo pensé un rato.	I thought about it for a while.	calm	chatter	both	any	any	any	any	any	any						
+sc_aim_missed_02_2__v02	sc_aim_missed_02_2	sc_aim_missed_02	2	kerbal_a	center.aim_missed	auto				0	Si pregunta alguien, no.	If anybody asks, no.	calm	chatter	both	any	any	any	any	any	any						
+sc_aim_missed_03_1	sc_aim_missed_03_1	sc_aim_missed_03	1	mission_control	center.aim_missed	auto				0	En el mapa había una línea hacia {body}.	There was a line to {body} on your map.	calm	chatter	both	any	any	any	any	any	any						
+sc_aim_missed_03_2	sc_aim_missed_03_2	sc_aim_missed_03	2	kerbal_a	center.aim_missed	auto				0	Me gusta dibujar.	I like drawing.	calm	chatter	both	any	any	any	any	any	any						
+# turn																											
+sc_turn_01_1	sc_turn_01_1	sc_turn_01	1	mission_control	center.turn	auto				0	Ahora la otra página del informe.	Now the other page of the report.	calm	chatter	both	any	any	any	any	any	any						
+sc_turn_01_1__v02	sc_turn_01_1	sc_turn_01	1	mission_control	center.turn	auto				0	Bien. Y luego está esto.	Good. And then there's this.	calm	chatter	both	any	any	any	any	any	any						
+sc_turn_02_1	sc_turn_02_1	sc_turn_02	1	mission_control	center.turn	auto				0	Eso era lo bonito. Sigamos.	That was the nice part. Let's go on.	calm	chatter	both	any	any	any	any	any	any						
+sc_turn_02_1__v02	sc_turn_02_1	sc_turn_02	1	mission_control	center.turn	auto				0	Hay una cosa más en mi lista.	There's one more thing on my list.	calm	chatter	both	any	any	any	any	any	any						
+# close_first																											
+sc_close_first_01_1	sc_close_first_01_1	sc_close_first_01	1	mission_control	center.close_first	auto				0	El primero en {body}. No todos pueden decir eso.	First to {body}. Not many can say that.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_first_01_2	sc_close_first_01_2	sc_close_first_01	2	kerbal_a	center.close_first	auto				0	Voy a decirlo mucho.	I'm going to say it a lot.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_first_01_2__v02	sc_close_first_01_2	sc_close_first_01	2	kerbal_a	center.close_first	auto				0	Lo pondré en la puerta.	I'm putting it on my door.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_first_02_1	sc_close_first_02_1	sc_close_first_02	1	mission_control	center.close_first	auto				0	Vete a dormir, {kerbal}. {body} sigue ahí mañana.	Get some sleep, {kerbal}. {body} will still be there tomorrow.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_first_02_2	sc_close_first_02_2	sc_close_first_02	2	kerbal_a	center.close_first	auto				0	Soñaré con el viaje.	I'll dream about it.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_first_02_2__v02	sc_close_first_02_2	sc_close_first_02	2	kerbal_a	center.close_first	auto				0	¿Dormir? ¿Hoy?	Sleep? Today?	calm	chatter	both	any	any	any	any	any	any						
+sc_close_first_03_1	sc_close_first_03_1	sc_close_first_03	1	mission_control	center.close_first	auto				0	Guardo este informe en el cajón bueno. Bien hecho.	This report goes in the good drawer. Well done.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_first_03_2	sc_close_first_03_2	sc_close_first_03	2	kerbal_a	center.close_first	auto				0	¿Tenemos un cajón malo?	There's a bad drawer?	calm	chatter	both	any	any	any	any	any	any						
+# close_record																											
+sc_close_record_01_1	sc_close_record_01_1	sc_close_record_01	1	mission_control	center.close_record	auto				0	Un récord más en el registro. Buen trabajo, {kerbal}.	One more record in the log. Good work, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_record_01_2	sc_close_record_01_2	sc_close_record_01	2	kerbal_a	center.close_record	auto				0	Escríbelo con tinta.	Write it in ink.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_record_01_2__v02	sc_close_record_01_2	sc_close_record_01	2	kerbal_a	center.close_record	auto				0	Que dure al menos una semana.	I hope it lasts a week.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_record_02_1	sc_close_record_02_1	sc_close_record_02	1	mission_control	center.close_record	auto				0	Alguien querrá batir ese récord.	Somebody will want to beat that record.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_record_02_2	sc_close_record_02_2	sc_close_record_02	2	kerbal_a	center.close_record	auto				0	Que vengan.	Let them try.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_record_02_2__v02	sc_close_record_02_2	sc_close_record_02	2	kerbal_a	center.close_record	auto				0	Seguramente yo.	Probably me.	calm	chatter	both	any	any	any	any	any	any						
+# close_rough																											
+sc_close_rough_01_1	sc_close_rough_01_1	sc_close_rough_01	1	mission_control	center.close_rough	auto				0	Arreglamos la nave. Tú descansa, {kerbal}.	We'll fix the ship. You get some rest, {kerbal}.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_rough_01_2	sc_close_rough_01_2	sc_close_rough_01	2	kerbal_a	center.close_rough	auto				0	Que no usen cinta esta vez.	No tape this time, please.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_rough_01_2__v02	sc_close_rough_01_2	sc_close_rough_01	2	kerbal_a	center.close_rough	auto				0	Trato hecho.	Deal.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_rough_02_1	sc_close_rough_02_1	sc_close_rough_02	1	mission_control	center.close_rough	auto				0	Volviste, y eso cuenta más que las piezas.	You came back. That counts for more than parts.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_rough_02_2	sc_close_rough_02_2	sc_close_rough_02	2	kerbal_a	center.close_rough	auto				0	Díselo a contabilidad.	Tell that to accounting.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_rough_02_2__v02	sc_close_rough_02_2	sc_close_rough_02	2	kerbal_a	center.close_rough	auto				0	Gracias. De verdad.	Thanks. I mean it.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_rough_03_1	sc_close_rough_03_1	sc_close_rough_03	1	mission_control	center.close_rough	auto				0	La próxima vez más tranquilo, ¿vale?	A calmer one next time, all right?	calm	chatter	both	any	any	any	any	any	any						
+sc_close_rough_03_2	sc_close_rough_03_2	sc_close_rough_03	2	kerbal_a	center.close_rough	auto				0	Lo prometo a medias.	I promise half of that.	calm	chatter	both	any	any	any	any	any	any						
+# close_part																											
+sc_close_part_01_1	sc_close_part_01_1	sc_close_part_01	1	mission_control	center.close_part	auto				0	El resto del contrato puede esperar. Buen vuelo.	The rest of that contract can wait. Good flight.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_part_01_2	sc_close_part_01_2	sc_close_part_01	2	kerbal_a	center.close_part	auto				0	No se va a ir sin mí.	It won't go anywhere without me.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_part_02_1	sc_close_part_02_1	sc_close_part_02	1	mission_control	center.close_part	auto				0	Ya terminaremos ese contrato. Ve a comer.	We'll finish that contract another time. Go and eat.	calm	chatter	both	any	any	any	any	any	any						
+sc_close_part_02_2	sc_close_part_02_2	sc_close_part_02	2	kerbal_a	center.close_part	auto				0	Comer sí estaba en el plan.	Eating was always the plan.	calm	chatter	both	any	any	any	any	any	any						
+# lost_launch																											
+sc_lost_launch_01_1	sc_lost_launch_01_1	sc_lost_launch_01	1	mission_control	center.lost_launch	auto				0	El vuelo de {vessel} terminó muy pronto hoy.	{vessel} had a very short flight today.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_launch_01_2	sc_lost_launch_01_2	sc_lost_launch_01	2	mission_control	center.lost_launch	auto				0	Vamos a averiguar por qué. Lo debemos.	We will find out why. We owe them that.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_launch_02_1	sc_lost_launch_02_1	sc_lost_launch_02	1	mission_control	center.lost_launch	auto				0	Perdimos {vessel} después del despegue.	We lost {vessel} after liftoff.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_launch_02_2	sc_lost_launch_02_2	sc_lost_launch_02	2	mission_control	center.lost_launch	auto				0	La plataforma queda en silencio esta noche.	The pad stays quiet tonight.	calm	chatter	both	any	any	any	any	any	any						
+# lost_at																											
+sc_lost_at_01_1	sc_lost_at_01_1	sc_lost_at_01	1	mission_control	center.lost_at	auto				0	{vessel} no volverá de {body}.	{vessel} isn't coming back from {body}.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_at_01_2	sc_lost_at_01_2	sc_lost_at_01	2	mission_control	center.lost_at	auto				0	Esta noche miramos hacia {body} un momento.	Tonight we all look towards {body} for a while.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_at_02_1	sc_lost_at_02_1	sc_lost_at_02	1	mission_control	center.lost_at	auto				0	Perdimos la tripulación de {vessel} en {body}.	We lost the crew of {vessel} at {body}.	calm	chatter	both	any	any	any	any	any	any						
+sc_lost_at_02_2	sc_lost_at_02_2	sc_lost_at_02	2	mission_control	center.lost_at	auto				0	Su nombre se queda en el mapa.	Their names stay on the map.	calm	chatter	both	any	any	any	any	any	any						
+# probe_open_first																											
+sc_probe_open_first_01_1	sc_probe_open_first_01_1	sc_probe_open_first_01	1	mission_control	center.probe_open_first	auto				0	{vessel}, todos quieren tocarte. Hiciste historia.	{vessel}, everybody wants to touch you. You made history.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_open_first_01_2	sc_probe_open_first_01_2	sc_probe_open_first_01	2	probe	center.probe_open_first	auto				0		[beeps overwhelmed]	calm	chatter	both	any	any	any	any	any	any	scared					
+sc_probe_open_first_02_1	sc_probe_open_first_02_1	sc_probe_open_first_02	1	mission_control	center.probe_open_first	auto				0	Haced sitio. Llega la sonda famosa.	Make some room. Here comes the famous probe.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_open_first_02_2	sc_probe_open_first_02_2	sc_probe_open_first_02	2	probe	center.probe_open_first	auto				0		[beeps like a star]	calm	chatter	both	any	any	any	any	any	any	proud					
+sc_probe_open_first_03_1	sc_probe_open_first_03_1	sc_probe_open_first_03	1	mission_control	center.probe_open_first	auto				0	El museo ya preguntó por ti, {vessel}.	The museum already asked about you, {vessel}.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_open_first_03_2	sc_probe_open_first_03_2	sc_probe_open_first_03	2	probe	center.probe_open_first	auto				0		[beeps, not old enough]	calm	chatter	both	any	any	any	any	any	any	offended					
+# probe_open_rough																											
+sc_probe_open_rough_01_1	sc_probe_open_rough_01_1	sc_probe_open_rough_01	1	mission_control	center.probe_open_rough	auto				0	Pobre {vessel}. ¿Qué te hicieron?	Poor {vessel}. What did they do to you?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_open_rough_01_2	sc_probe_open_rough_01_2	sc_probe_open_rough_01	2	probe	center.probe_open_rough	auto				0		[beeps with a rattle]	calm	chatter	both	any	any	any	any	any	any	scared					
+sc_probe_open_rough_02_1	sc_probe_open_rough_02_1	sc_probe_open_rough_02	1	mission_control	center.probe_open_rough	auto				0	{vessel} volvió. Casi toda.	{vessel} is back. Most of it.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_open_rough_02_2	sc_probe_open_rough_02_2	sc_probe_open_rough_02	2	probe	center.probe_open_rough	auto				0		[beeps on one antenna]	calm	chatter	both	any	any	any	any	any	any	sleepy					
+# probe_land_first																											
+sc_probe_land_first_01_1	sc_probe_land_first_01_1	sc_probe_land_first_01	1	mission_control	center.probe_land_first	auto				0	Nadie había aterrizado en {body}. Tú fuiste la primera.	Nobody ever landed on {body}. You were the first.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_land_first_01_2	sc_probe_land_first_01_2	sc_probe_land_first_01	2	probe	center.probe_land_first	auto				0		[beeps a fanfare]	calm	chatter	both	any	any	any	any	any	any	proud					
+sc_probe_land_first_02_1	sc_probe_land_first_02_1	sc_probe_land_first_02	1	mission_control	center.probe_land_first	auto				0	La primera en {body}, y sin manos.	First on {body}, and without any hands.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_land_first_02_2	sc_probe_land_first_02_2	sc_probe_land_first_02	2	probe	center.probe_land_first	auto				0		[beeps with joy]	calm	chatter	both	any	any	any	any	any	any	happy					
+sc_probe_land_first_03_1	sc_probe_land_first_03_1	sc_probe_land_first_03	1	mission_control	center.probe_land_first	auto				0	¿Qué se siente al llegar la primera a {body}?	How does it feel to be first on {body}?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_land_first_03_2	sc_probe_land_first_03_2	sc_probe_land_first_03	2	probe	center.probe_land_first	auto				0		[beeps about the quiet]	calm	chatter	both	any	any	any	any	any	any	curious					
+sc_probe_land_first_03_3	sc_probe_land_first_03_3	sc_probe_land_first_03	3	mission_control	center.probe_land_first	auto				0	Nosotros también lloramos.	Yes, we cried too.	calm	chatter	both	any	any	any	any	any	any						
+# probe_land_again																											
+sc_probe_land_again_01_1	sc_probe_land_again_01_1	sc_probe_land_again_01	1	mission_control	center.probe_land_again	auto				0	{body} otra vez. ¿Ya te conocen allí?	{body} again. Do they know our probes there by now?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_land_again_01_2	sc_probe_land_again_01_2	sc_probe_land_again_01	2	probe	center.probe_land_again	auto				0		[beeps like a regular]	calm	chatter	both	any	any	any	any	any	any	bored					
+sc_probe_land_again_02_1	sc_probe_land_again_02_1	sc_probe_land_again_02	1	mission_control	center.probe_land_again	auto				0	Otra sonda en {body}. ¿Viste a las otras?	Another probe on {body}. Did you meet the others?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_land_again_02_2	sc_probe_land_again_02_2	sc_probe_land_again_02	2	probe	center.probe_land_again	auto				0		[beeps hello to them]	calm	chatter	both	any	any	any	any	any	any	happy					
+# probe_orbit_first																											
+sc_probe_orbit_first_01_1	sc_probe_orbit_first_01_1	sc_probe_orbit_first_01	1	mission_control	center.probe_orbit_first	auto				0	La primera vuelta a {body} es tuya, sonda.	The first trip around {body} is yours, probe.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_orbit_first_01_2	sc_probe_orbit_first_01_2	sc_probe_orbit_first_01	2	probe	center.probe_orbit_first	auto				0		[beeps in a circle]	calm	chatter	both	any	any	any	any	any	any	proud					
+sc_probe_orbit_first_02_1	sc_probe_orbit_first_02_1	sc_probe_orbit_first_02	1	mission_control	center.probe_orbit_first	auto				0	Nadie había visto {body} por detrás.	Nobody had ever seen the back of {body}.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_orbit_first_02_2	sc_probe_orbit_first_02_2	sc_probe_orbit_first_02	2	probe	center.probe_orbit_first	auto				0		[beeps a secret]	calm	chatter	both	any	any	any	any	any	any	curious					
+sc_probe_orbit_first_02_3	sc_probe_orbit_first_02_3	sc_probe_orbit_first_02	3	mission_control	center.probe_orbit_first	auto				0	¿Solo eso?	That's all?	calm	chatter	both	any	any	any	any	any	any						
+# probe_orbit_again																											
+sc_probe_orbit_again_01_1	sc_probe_orbit_again_01_1	sc_probe_orbit_again_01	1	mission_control	center.probe_orbit_again	auto				0	Conoces el camino alrededor de {body}.	Going around {body} is an old trick for our probes.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_orbit_again_01_2	sc_probe_orbit_again_01_2	sc_probe_orbit_again_01	2	probe	center.probe_orbit_again	auto				0		[beeps an old tune]	calm	chatter	both	any	any	any	any	any	any	bored					
+# probe_flyby_first																											
+sc_probe_flyby_first_01_1	sc_probe_flyby_first_01_1	sc_probe_flyby_first_01	1	mission_control	center.probe_flyby_first	auto				0	{body} nunca había tenido visita.	{body} never had a visitor before.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_flyby_first_01_2	sc_probe_flyby_first_01_2	sc_probe_flyby_first_01	2	probe	center.probe_flyby_first	auto				0		[beeps politely]	calm	chatter	both	any	any	any	any	any	any	happy					
+sc_probe_flyby_first_02_1	sc_probe_flyby_first_02_1	sc_probe_flyby_first_02	1	mission_control	center.probe_flyby_first	auto				0	Las primeras fotos de {body}. Un poco movidas.	The first pictures of {body}. A little blurry.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_flyby_first_02_2	sc_probe_flyby_first_02_2	sc_probe_flyby_first_02	2	probe	center.probe_flyby_first	auto				0		[beeps about the speed]	calm	chatter	both	any	any	any	any	any	any	offended					
+# probe_flyby_again																											
+sc_probe_flyby_again_01_1	sc_probe_flyby_again_01_1	sc_probe_flyby_again_01	1	mission_control	center.probe_flyby_again	auto				0	Otra vez de paso por {body}.	Past {body} again, just like the last probe.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_flyby_again_01_2	sc_probe_flyby_again_01_2	sc_probe_flyby_again_01	2	probe	center.probe_flyby_again	auto				0		[beeps the same hello]	calm	chatter	both	any	any	any	any	any	any	bored					
+# probe_space_first																											
+sc_probe_space_first_01_1	sc_probe_space_first_01_1	sc_probe_space_first_01	1	mission_control	center.probe_space_first	auto				0	Nuestra primera sonda en el espacio. Y volvió.	Our first probe in space. And it came back.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_space_first_01_2	sc_probe_space_first_01_2	sc_probe_space_first_01	2	probe	center.probe_space_first	auto				0		[beeps the loudest beep]	calm	chatter	both	any	any	any	any	any	any	proud					
+sc_probe_space_first_02_1	sc_probe_space_first_02_1	sc_probe_space_first_02	1	mission_control	center.probe_space_first	auto				0	Eres la primera sonda ahí arriba. ¿Miedo?	You were our first probe up there. Were you scared?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_space_first_02_2	sc_probe_space_first_02_2	sc_probe_space_first_02	2	probe	center.probe_space_first	auto				0		[beeps a tiny yes]	calm	chatter	both	any	any	any	any	any	any	scared					
+# probe_far_record																											
+sc_probe_far_record_01_1	sc_probe_far_record_01_1	sc_probe_far_record_01	1	mission_control	center.probe_far_record	auto				0	Ninguna sonda del registro llegó tan lejos.	No probe in the log ever went that far.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_far_record_01_2	sc_probe_far_record_01_2	sc_probe_far_record_01	2	probe	center.probe_far_record	auto				0		[beeps from far away]	calm	chatter	both	any	any	any	any	any	any	proud					
+sc_probe_far_record_02_1	sc_probe_far_record_02_1	sc_probe_far_record_02	1	mission_control	center.probe_far_record	auto			trip_ratio>=2	0	Más del doble del récord. ¿Te perdiste?	More than twice the old probe record. Were you lost?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_far_record_02_2	sc_probe_far_record_02_2	sc_probe_far_record_02	2	probe	center.probe_far_record	auto				0		[beeps the exact route]	calm	chatter	both	any	any	any	any	any	any	offended					
+# probe_long_record																											
+sc_probe_long_record_01_1	sc_probe_long_record_01_1	sc_probe_long_record_01	1	mission_control	center.probe_long_record	auto				0	Ninguna sonda del registro voló tanto tiempo.	No probe in the log flew that long.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_long_record_01_2	sc_probe_long_record_01_2	sc_probe_long_record_01	2	probe	center.probe_long_record	auto				0		[beeps an old beep]	calm	chatter	both	any	any	any	any	any	any	sleepy					
+sc_probe_long_record_02_1	sc_probe_long_record_02_1	sc_probe_long_record_02	1	mission_control	center.probe_long_record	auto				0	{trip_days} días. Es un récord para una sonda.	{trip_days} days. The log has no probe with more.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_long_record_02_2	sc_probe_long_record_02_2	sc_probe_long_record_02	2	probe	center.probe_long_record	auto				0		[beeps every single day]	calm	chatter	both	any	any	any	any	any	any	proud					
+# probe_g_record																											
+sc_probe_g_record_01_1	sc_probe_g_record_01_1	sc_probe_g_record_01	1	mission_control	center.probe_g_record	auto				0	{trip_g} g. Récord de sonda en el registro.	{trip_g} g. That's a probe record in the log.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_g_record_01_2	sc_probe_g_record_01_2	sc_probe_g_record_01	2	probe	center.probe_g_record	auto				0		[beeps, slightly shorter]	calm	chatter	both	any	any	any	any	any	any	proud					
+sc_probe_g_record_02_1	sc_probe_g_record_02_1	sc_probe_g_record_02	1	mission_control	center.probe_g_record	auto				0	Tu sensor de g pide un descanso. Fue un récord.	Your g meter wants a break. That was a record.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_g_record_02_2	sc_probe_g_record_02_2	sc_probe_g_record_02	2	probe	center.probe_g_record	auto				0		[beeps dizzily]	calm	chatter	both	any	any	any	any	any	any	sleepy					
+# probe_lost_crash																											
+sc_probe_lost_crash_01_1	sc_probe_lost_crash_01_1	sc_probe_lost_crash_01	1	mission_control	center.probe_lost_crash	auto				0	Chocaste con algo. ¿Quién ganó?	You hit something. Who won?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_lost_crash_01_2	sc_probe_lost_crash_01_2	sc_probe_lost_crash_01	2	probe	center.probe_lost_crash	auto				0		[beeps the wrong answer]	calm	chatter	both	any	any	any	any	any	any	offended					
+sc_probe_lost_crash_02_1	sc_probe_lost_crash_02_1	sc_probe_lost_crash_02	1	mission_control	center.probe_lost_crash	auto				0	Ese golpe se oyó hasta en la radio.	We could hear that crunch over the radio.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_lost_crash_02_2	sc_probe_lost_crash_02_2	sc_probe_lost_crash_02	2	probe	center.probe_lost_crash	auto				0		[beeps with a dent]	calm	chatter	both	any	any	any	any	any	any	scared					
+# probe_lost_heat																											
+sc_probe_lost_heat_01_1	sc_probe_lost_heat_01_1	sc_probe_lost_heat_01	1	mission_control	center.probe_lost_heat	auto				0	Volviste un poco tostada.	You came back a little toasted.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_lost_heat_01_2	sc_probe_lost_heat_01_2	sc_probe_lost_heat_01	2	probe	center.probe_lost_heat	auto				0		[beeps and smokes]	calm	chatter	both	any	any	any	any	any	any	curious					
+sc_probe_lost_heat_02_1	sc_probe_lost_heat_02_1	sc_probe_lost_heat_02	1	mission_control	center.probe_lost_heat	auto				0	Se te quemaron piezas. ¿Te dolió?	Some of your parts burned off. Did it hurt?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_lost_heat_02_2	sc_probe_lost_heat_02_2	sc_probe_lost_heat_02	2	probe	center.probe_lost_heat	auto				0		[beeps a hot beep]	calm	chatter	both	any	any	any	any	any	any	scared					
+# probe_lost_g																											
+sc_probe_lost_g_01_1	sc_probe_lost_g_01_1	sc_probe_lost_g_01	1	mission_control	center.probe_lost_g	auto				0	Tanta fuerza te arrancó piezas.	All that g pulled pieces off you.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_lost_g_01_2	sc_probe_lost_g_01_2	sc_probe_lost_g_01	2	probe	center.probe_lost_g	auto				0		[beeps with loose screws]	calm	chatter	both	any	any	any	any	any	any	offended					
+# probe_goal_done																											
+sc_probe_goal_done_01_1	sc_probe_goal_done_01_1	sc_probe_goal_done_01	1	mission_control	center.probe_goal_done	auto				0	Contrato cumplido, y sin una sola queja.	Contract done, and not a single complaint.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_goal_done_01_2	sc_probe_goal_done_01_2	sc_probe_goal_done_01	2	probe	center.probe_goal_done	auto				0		[beeps for a raise]	calm	chatter	both	any	any	any	any	any	any	proud					
+sc_probe_goal_done_02_1	sc_probe_goal_done_02_1	sc_probe_goal_done_02	1	mission_control	center.probe_goal_done	auto				0	El cliente está muy contento contigo.	The client is very happy with you.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_goal_done_02_2	sc_probe_goal_done_02_2	sc_probe_goal_done_02	2	probe	center.probe_goal_done	auto				0		[beeps bashfully]	calm	chatter	both	any	any	any	any	any	any	happy					
+# probe_goal_part																											
+sc_probe_goal_part_01_1	sc_probe_goal_part_01_1	sc_probe_goal_part_01	1	mission_control	center.probe_goal_part	auto				0	Una parte del contrato está hecha. Buen comienzo.	Part of the contract is done. That's a good start.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_goal_part_01_2	sc_probe_goal_part_01_2	sc_probe_goal_part_01	2	probe	center.probe_goal_part	auto				0		[beeps about the rest]	calm	chatter	both	any	any	any	any	any	any	curious					
+# probe_goal_failed																											
+sc_probe_goal_failed_01_1	sc_probe_goal_failed_01_1	sc_probe_goal_failed_01	1	mission_control	center.probe_goal_failed	auto				0	El contrato no salió. No fue culpa tuya.	The contract didn't work out. Not your fault.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_goal_failed_01_2	sc_probe_goal_failed_01_2	sc_probe_goal_failed_01	2	probe	center.probe_goal_failed	auto				0		[beeps a sorry]	calm	chatter	both	any	any	any	any	any	any	scared					
+# probe_aim_missed																											
+sc_probe_aim_missed_01_1	sc_probe_aim_missed_01_1	sc_probe_aim_missed_01	1	mission_control	center.probe_aim_missed	auto				0	{body} estaba en tu mapa. ¿Era ese el plan?	{body} was on your map. Was that the plan?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_aim_missed_01_2	sc_probe_aim_missed_01_2	sc_probe_aim_missed_01	2	probe	center.probe_aim_missed	auto				0		[beeps maybe]	calm	chatter	both	any	any	any	any	any	any	curious					
+sc_probe_aim_missed_02_1	sc_probe_aim_missed_02_1	sc_probe_aim_missed_02	1	mission_control	center.probe_aim_missed	auto				0	¿Ibas a {body}, o solo mirabas?	Were you going to {body}, or just looking?	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_aim_missed_02_2	sc_probe_aim_missed_02_2	sc_probe_aim_missed_02	2	probe	center.probe_aim_missed	auto				0		[beeps at the ceiling]	calm	chatter	both	any	any	any	any	any	any	bored					
+# probe_turn																											
+sc_probe_turn_01_1	sc_probe_turn_01_1	sc_probe_turn_01	1	mission_control	center.probe_turn	auto				0	Bien. Ahora lo demás.	Good. Now for the rest of it.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_turn_01_1__v02	sc_probe_turn_01_1	sc_probe_turn_01	1	mission_control	center.probe_turn	auto				0	Una cosa más, sonda.	One more thing, probe.	calm	chatter	both	any	any	any	any	any	any						
+# probe_close_first																											
+sc_probe_close_first_01_1	sc_probe_close_first_01_1	sc_probe_close_first_01	1	mission_control	center.probe_close_first	auto				0	Vas a tener tu propia vitrina, {vessel}.	You get your own glass case, {vessel}.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_close_first_01_2	sc_probe_close_first_01_2	sc_probe_close_first_01	2	probe	center.probe_close_first	auto				0		[beeps a small bow]	calm	chatter	both	any	any	any	any	any	any	proud					
+sc_probe_close_first_02_1	sc_probe_close_first_02_1	sc_probe_close_first_02	1	mission_control	center.probe_close_first	auto				0	Primera sonda de su clase en {body}. Apagad las luces con cuidado.	{body} will remember you. Lights off, everybody.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_close_first_02_2	sc_probe_close_first_02_2	sc_probe_close_first_02	2	probe	center.probe_close_first	auto				0		[beeps goodnight]	calm	chatter	both	any	any	any	any	any	any	sleepy					
+# probe_close_record																											
+sc_probe_close_record_01_1	sc_probe_close_record_01_1	sc_probe_close_record_01	1	mission_control	center.probe_close_record	auto				0	Un récord para la sonda. Que alguien traiga una medalla.	A record for the probe. Somebody get a medal.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_close_record_01_2	sc_probe_close_record_01_2	sc_probe_close_record_01	2	probe	center.probe_close_record	auto				0		[beeps with a medal]	calm	chatter	both	any	any	any	any	any	any	happy					
+# probe_close_rough																											
+sc_probe_close_rough_01_1	sc_probe_close_rough_01_1	sc_probe_close_rough_01	1	mission_control	center.probe_close_rough	auto				0	Mañana te arreglamos. Prometido.	We'll fix you tomorrow. Promise.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_close_rough_01_2	sc_probe_close_rough_01_2	sc_probe_close_rough_01	2	probe	center.probe_close_rough	auto				0		[beeps hopefully]	calm	chatter	both	any	any	any	any	any	any	happy					
+sc_probe_close_rough_02_1	sc_probe_close_rough_02_1	sc_probe_close_rough_02	1	mission_control	center.probe_close_rough	auto				0	Traed los tornillos y una manta.	Get the screws. And a blanket.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_close_rough_02_2	sc_probe_close_rough_02_2	sc_probe_close_rough_02	2	probe	center.probe_close_rough	auto				0		[beeps under a blanket]	calm	chatter	both	any	any	any	any	any	any	sleepy					
+# probe_close_part																											
+sc_probe_close_part_01_1	sc_probe_close_part_01_1	sc_probe_close_part_01	1	mission_control	center.probe_close_part	auto				0	El resto del contrato, otro día.	The rest of the contract is for another day.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_close_part_01_2	sc_probe_close_part_01_2	sc_probe_close_part_01	2	probe	center.probe_close_part	auto				0		[beeps in agreement]	calm	chatter	both	any	any	any	any	any	any	sleepy					
+# probe_lost_launch																											
+sc_probe_lost_launch_01_1	sc_probe_lost_launch_01_1	sc_probe_lost_launch_01	1	mission_control	center.probe_lost_launch	auto				0	{vessel} se fue justo después del despegue.	{vessel} was gone right after liftoff.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_lost_launch_01_2	sc_probe_lost_launch_01_2	sc_probe_lost_launch_01	2	mission_control	center.probe_lost_launch	auto				0	Apenas tuvo tiempo de pitar.	It hardly had time to beep.	calm	chatter	both	any	any	any	any	any	any						
+# probe_lost_at																											
+sc_probe_lost_at_01_1	sc_probe_lost_at_01_1	sc_probe_lost_at_01	1	mission_control	center.probe_lost_at	auto				0	Perdimos {vessel} en {body}.	We lost {vessel} at {body}.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_lost_at_01_2	sc_probe_lost_at_01_2	sc_probe_lost_at_01	2	mission_control	center.probe_lost_at	auto				0	Llegó muy lejos para algo tan pequeño.	It came a long way for something that small.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_lost_at_02_1	sc_probe_lost_at_02_1	sc_probe_lost_at_02	1	mission_control	center.probe_lost_at	auto				0	{vessel} se queda en {body}.	{vessel} stays at {body}.	calm	chatter	both	any	any	any	any	any	any						
+sc_probe_lost_at_02_2	sc_probe_lost_at_02_2	sc_probe_lost_at_02	2	mission_control	center.probe_lost_at	auto				0	Buena sonda. Que descanse allí.	Good probe. It can rest there.	calm	chatter	both	any	any	any	any	any	any						
+# flyby_crew																											
+sc_flyby_crew_01_1	sc_flyby_crew_01_1	sc_flyby_crew_01	1	mission_control	center.flyby_crew	auto				0	Las sondas ya vieron {body} de cerca. Tú eres el primer kerbal.	Probes saw {body} up close before. You're the first kerbal who did.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_crew_01_2	sc_flyby_crew_01_2	sc_flyby_crew_01	2	kerbal_a	center.flyby_crew	auto				0	Las sondas no aplaudieron. Yo sí.	The probes didn't clap. I did.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_crew_01_2__v02	sc_flyby_crew_01_2	sc_flyby_crew_01	2	kerbal_a	center.flyby_crew	auto				0	¿Puedo verlo otra vez?	Can I see it again?	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_crew_02_1	sc_flyby_crew_02_1	sc_flyby_crew_02	1	mission_control	center.flyby_crew	auto				0	{body} tuvo por fin visita con ojos.	{body} finally had a visitor with eyes.	calm	chatter	both	any	any	any	any	any	any						
+sc_flyby_crew_02_2	sc_flyby_crew_02_2	sc_flyby_crew_02	2	kerbal_a	center.flyby_crew	auto				0	Los tuve abiertos todo el rato.	I kept them open the whole time.	calm	chatter	both	any	any	any	any	any	any						

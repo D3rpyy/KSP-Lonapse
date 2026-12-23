@@ -18,7 +18,8 @@ namespace Lonapse
         public string loadNote = "nothing loaded yet";
 
         const float SettleTime = 5f;    // s in the scene before trips without a recovery are checked
-        float aliveFor;
+        const float SeedTime = 1f;      // s, KSP loads its own progress in the same moment as this log
+        float aliveFor, seedWait;
         bool settled, subscribed;
 
         public const string ProbeKey = "probe:";
@@ -57,7 +58,14 @@ namespace Lonapse
                     Trip t = Trip.FromValues(values);
                     if (t == null) continue;
                     if (t.how == TripEnd.Open) { if (book.Find(t.key) == null) book.open.Add(t); }
-                    else if (book.done.Count < FlightLogBook.MaxDone) book.done.Add(t);
+                    else book.done.Add(t);
+                }
+                ConfigNode h = node.GetNode("HISTORY");
+                if (h != null)
+                {
+                    book.past.Read(h.GetValues("n"));
+                    book.past.Started = true;
+                    book.past.Sure = h.GetValue("sure") == "True";
                 }
                 loadNote = "loaded at " + Trip.Span(Now()) + ": " + book.open.Count + " going on, " + book.done.Count + " finished";
                 Log.Info("Flight log: " + loadNote + " (" + HighLogic.LoadedScene + ")");
@@ -71,6 +79,10 @@ namespace Lonapse
             {
                 foreach (Trip t in book.open) Write(node, t);
                 foreach (Trip t in book.done) Write(node, t);
+                if (!book.past.Started) return;
+                ConfigNode h = node.AddNode("HISTORY");
+                h.AddValue("sure", book.past.Sure ? "True" : "False");
+                foreach (string v in book.past.ToValues()) h.AddValue("n", v);
             }
             catch (Exception e) { Log.Exception("FlightLogModule.OnSave", e); }
         }
@@ -88,12 +100,67 @@ namespace Lonapse
 
         private void Update()
         {
+            if (!book.past.Started && (seedWait += Mathf.Min(Time.unscaledDeltaTime, 0.1f)) > SeedTime)
+            {
+                try { Seed(); }
+                catch (Exception e) { Log.Exception("FlightLogModule.Seed", e); }
+            }
             if (settled || HighLogic.LoadedSceneIsFlight) return;
             aliveFor += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
             if (aliveFor < SettleTime) return;
             settled = true;
             try { Settle(); }
             catch (Exception e) { Log.Exception("FlightLogModule.Settle", e); }
+        }
+
+        /// <summary>The head start of a save that is older than this log. KSP remembers per world what a crew and a probe did,
+        /// and per kerbal where they were. It does not say how often.</summary>
+        void Seed()
+        {
+            FlightHistory h = book.past;
+            h.Started = true;
+            ProgressTracking p = ProgressTracking.Instance;
+            h.Sure = p != null;
+            if (p == null) { Log.Info("Flight log: no progress in this game, so nothing counts as a first"); return; }
+            Seed(h, "space", "", p.reachSpace);
+            foreach (CelestialBody b in FlightGlobals.Bodies)
+            {
+                KSPAchievements.CelestialBodySubtree t = p.GetBodyTree(b);
+                if (t == null) continue;
+                string name = Names.OfBody(b);
+                Seed(h, "arrive", name, t.flyBy);
+                Seed(h, "orbit", name, t.orbit);
+                Seed(h, "land", name, t.landing);
+                Seed(h, "land", name, t.splashdown);
+                Seed(h, "flag", name, t.flagPlant);
+                Seed(h, "eva_ground", name, t.surfaceEVA);
+                Seed(h, "eva_space", "", t.spacewalk);
+                Seed(h, "dock", "", t.docking);
+            }
+            Game g = HighLogic.CurrentGame;
+            if (g != null && g.CrewRoster != null)
+                foreach (ProtoCrewMember pcm in g.CrewRoster.Crew)
+                {
+                    if (pcm == null || pcm.careerLog == null) continue;
+                    foreach (FlightLog.Entry e in pcm.careerLog.Entries)
+                    {
+                        CelestialBody b = string.IsNullOrEmpty(e.target) ? null : FlightGlobals.GetBodyByName(e.target);
+                        if (b == null) continue;
+                        string what = e.type == "Land" ? "land" : e.type == "Orbit" ? "orbit" : e.type == "Flyby" ? "arrive" : e.type == "PlantFlag" ? "flag" : null;
+                        if (what != null) h.Seed(FlightHistory.Kerbal + pcm.name, what, Names.OfBody(b));
+                        if (e.type == "Orbit" || e.type == "Suborbit" || e.type == "Flyby") h.Seed(FlightHistory.Kerbal + pcm.name, "space", "");
+                    }
+                }
+            Log.Info("Flight log: the history starts with " + h.Size + " things from KSP's own progress");
+        }
+
+        static void Seed(FlightHistory h, string what, string body, ProgressNode n)
+        {
+            if (n == null || !n.IsReached) return;
+            bool crew = n.IsCompleteManned, probe = n.IsCompleteUnmanned;
+            // reached, and KSP does not say by whom
+            if (crew || !probe) h.Seed(FlightHistory.Crew, what, body);
+            if (probe || !crew) h.Seed(FlightHistory.Probe, what, body);
         }
 
         /// <summary>Trips that ended while nobody looked, like a ship that burned up out of range.</summary>

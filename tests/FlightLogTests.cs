@@ -101,7 +101,7 @@ static class FlightLogTests
         b.Begin("Val", "Val", false, "x", 0, false);
         b.Finish("Val", 10, TripEnd.Home, null);
         check(b.open.Count == 0 && b.done.Count == 0, "flight log: a cleared launch site asks for no debrief", null);
-        for (int i = 0; i < 30; i++) { b.Begin("k" + i, "k", false, "x", i, false); b.Finish("k" + i, i, TripEnd.Recovered, "g"); }
+        for (int i = 0; i < 30; i++) { b.Begin("k" + i, "k", false, "x", i, false); b.Finish("k" + i, i, TripEnd.Recovered, "g" + i); }
         check(b.done.Count == FlightLogBook.MaxDone && b.done[b.done.Count - 1].key == "k29", "flight log: only the newest finished trips stay", null);
         Trip t = b.Begin("long", "long", false, "x", 0, false);
         for (int i = 0; i < 500; i++) t.Note(i, "land", "Mun", true);
