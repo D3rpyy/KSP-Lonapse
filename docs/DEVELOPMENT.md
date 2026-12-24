@@ -538,6 +538,8 @@ them, and at most 3 exchanges about the same trouble. The radio amount does not 
 
 Most small talk was written for a ship, so `RoverWords` leaves out lines about flying in a rover and lines about a window or a cabin in an
 open command seat. Calls about the flight itself are never left out. In a command seat the intercom always sounds like the suit radio.
+Somebody who is thrown out of the seat gets one exchange (`rover_fall`), and one when they climb back in (`rover_seat`). `SeatFalls` counts
+two who go off together as one fall, with 40 s between two exchanges and at most 6 per flight. Stepping out on purpose gets none.
 KSP couples a kerbal to a seat like a ship to a port, so `SeatedKerbal.Is` keeps the docking sounds and lines away from it.
 
 What a rover did is in the save with the flight log, for the last 40 rovers. The distance starts at zero for a rover that is older than

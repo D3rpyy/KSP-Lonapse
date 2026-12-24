@@ -268,3 +268,15 @@ rovb_talk_b13_1	rovb_talk_b13_1	rovb_talk_b13	1	mission_control	flight.probe_rov
 rovb_talk_b13_2	rovb_talk_b13_2	rovb_talk_b13	2	probe	flight.probe_rover_talk	radio				0		[beeps already counting]	none	chatter	both	any	any	any	any	any	any	proud						
 rovb_talk_b14_1	rovb_talk_b14_1	rovb_talk_b14	1	probe	flight.probe_rover_talk	radio				0		[beeps a question]	none	chatter	both	any	any	any	any	any	any	curious						
 rovb_talk_b14_2	rovb_talk_b14_2	rovb_talk_b14	2	mission_control	flight.probe_rover_talk	radio				0	No, sonda, no puedes llevarte la piedra.	No, probe, you can't keep the rock.	none	chatter	m	any	any	any	any	any	any							
+																												
+# probe_rover_fall																												
+rovb_fall_b01_1	rovb_fall_b01_1	rovb_fall_b01	1	probe	flight.probe_rover_fall	radio				0		[beeps in alarm]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_fall_b01_2	rovb_fall_b01_2	rovb_fall_b01	2	mission_control	flight.probe_rover_fall	radio				0	Sonda, has perdido a tu pasajero. Para, por favor.	Probe, you lost your passenger. Stop, please.	none	chatter	m	any	any	any	any	any	any							
+rovb_fall_b02_1	rovb_fall_b02_1	rovb_fall_b02	1	mission_control	flight.probe_rover_fall	radio				0	Sonda, había alguien en ese asiento.	Probe, there was somebody in that seat.	none	chatter	m	any	any	any	any	any	any							
+rovb_fall_b02_2	rovb_fall_b02_2	rovb_fall_b02	2	probe	flight.probe_rover_fall	radio				0		[beeps guiltily]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_fall_b03_1	rovb_fall_b03_1	rovb_fall_b03	1	probe	flight.probe_rover_fall	radio				0		[beeps innocently]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_fall_b03_2	rovb_fall_b03_2	rovb_fall_b03	2	mission_control	flight.probe_rover_fall	radio				0	Lo hemos visto. Espera a que vuelva a subir.	We saw it. Wait until they climb back on.	none	chatter	m	any	any	any	any	any	any							
+rovb_fall_b04_1	rovb_fall_b04_1	rovb_fall_b04	1	mission_control	flight.probe_rover_fall	radio				0	Todos bien en el suelo, sonda. Quédate quieta.	Everybody's fine on the ground, probe. Stay put.	none	chatter	m	any	any	any	any	any	any							
+rovb_fall_b04_2	rovb_fall_b04_2	rovb_fall_b04	2	probe	flight.probe_rover_fall	radio				0		[beeps in relief]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_fall_b05_1	rovb_fall_b05_1	rovb_fall_b05	1	probe	flight.probe_rover_fall	radio				0		[beeps looking back]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_fall_b05_2	rovb_fall_b05_2	rovb_fall_b05	2	mission_control	flight.probe_rover_fall	radio				0	Sí, siguen ahí. Más despacio la próxima vez.	Yes, still there. Slower next time.	none	chatter	m	any	any	any	any	any	any							

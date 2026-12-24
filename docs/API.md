@@ -464,6 +464,8 @@ Probe dialogue:
   probe rover, the same as the ones of a crew below.
 - `flight.rover_go`, `rover_wheel`, `rover_fixed`, `rover_rolled`, `rover_upright`, `rover_mark`, `rover_arrive` and `rover_back` are a crew that
   drives. Scenes on the `radio` need a signal. Scenes on the `intercom` are for two kerbals, or for one when they have a single line.
+- `flight.rover_fall` is somebody who was thrown out of a command seat. `kerbal_a` is the one who fell. `fell` is how many went off together
+  and `falls` which fall of this flight it is. `rover_seat` is getting back in. A probe rover has `probe_rover_fall`.
 - `flight.rover_bump`, `rover_jump`, `rover_slope`, `rover_fast`, `rover_slide` and `rover_talk` are always on the `intercom`.
 - These work in `when` and as a variable in the rover events: `drive_km` (the distance that was reached, for `rover_mark`), `jump_s` (whole seconds of the
   last jump) and `wheels_broken`. `rover_said` is 1, 2 or 3 for the first, second and third time about the same trouble, `uphill` is 1 or

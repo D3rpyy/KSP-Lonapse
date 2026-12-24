@@ -483,6 +483,7 @@ namespace Lonapse
             GameEvents.onVesselCrewWasModified.Add(OnVesselCrewWasModified);
             GameEvents.onVesselWasModified.Add(OnVesselWasModified);
             GameEvents.onPartUndock.Add(OnPartUndock);
+            GameEvents.onCommandSeatInteractionEnter.Add(OnSeat);
             GameEvents.onPartDeCouple.Add(OnPartDeCouple);
             GameEvents.onVesselGoOffRails.Add(OnVesselGoOffRails);
             GameEvents.onCrewOnEva.Add(OnCrewMoved);
@@ -512,6 +513,7 @@ namespace Lonapse
             GameEvents.onVesselCrewWasModified.Remove(OnVesselCrewWasModified);
             GameEvents.onVesselWasModified.Remove(OnVesselWasModified);
             GameEvents.onPartUndock.Remove(OnPartUndock);
+            GameEvents.onCommandSeatInteractionEnter.Remove(OnSeat);
             GameEvents.onPartDeCouple.Remove(OnPartDeCouple);
             GameEvents.onVesselGoOffRails.Remove(OnVesselGoOffRails);
             GameEvents.onCrewOnEva.Remove(OnCrewMoved);
@@ -580,6 +582,18 @@ namespace Lonapse
             }
             catch (Exception e) { Log.Exception("OnPartUndock", e); }
         }
+        /// <summary>A kerbal gets in or out of a command seat. KSP has its own event for stepping out, anything else threw it out.</summary>
+        private void OnSeat(KerbalEVA eva, bool enter)
+        {
+            try
+            {
+                if (!started || director == null || eva == null || eva.part == null || eva.part.protoModuleCrew == null || eva.part.protoModuleCrew.Count == 0) return;
+                bool fell = !enter && !ReferenceEquals(eva.fsm.LastEvent, eva.On_seatDeboard);
+                if (enter || fell) director.NoteSeat(eva.part, eva.part.protoModuleCrew[0].name, fell);
+            }
+            catch (Exception e) { Log.Exception("OnSeat", e); }
+        }
+
         private void OnCrewMoved(GameEvents.FromToAction<Part, Part> a) { roster.dirty = true; }
 
         /// <summary>A kerbal goes out: the hatch opens.</summary>
@@ -1014,6 +1028,8 @@ namespace Lonapse
         private void PollEvaFall()
         {
             if (!evaMode || !sample.valid) { evaFallPending = false; return; }
+            // the talk about falling off the rover is about the same fall
+            if (director.SeatFallTalk) { evaFallPending = false; return; }
             float now = Time.unscaledTime;
             Tuning tu = settings.tuning;
             if (sample.evaRagdoll)

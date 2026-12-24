@@ -137,7 +137,7 @@ namespace Lonapse
             if (watch.Driving && !wasDriving) { driveNoted = false; FindPlaces(v); places.Start(record, near, fresh); placeLeft = PlaceTime; }
             if (!watch.Driving && wasDriving && watch.IsRover && watch.Drive >= RoverWatch.StartDrive)
                 Log.Info("Rover: end of a drive of " + (watch.Drive / 1000).ToString("0.00") + " km, top speed " + watch.TopSpeed.ToString("0.0") + " m/s, longest jump "
-                         + watch.LongestJump.ToString("0.0") + " s, steepest ground " + watch.Steepest.ToString("0") + " degrees, " + (record.driven / 1000).ToString("0.0") + " km in all");
+                         + watch.LongestJump.ToString("0.0") + " s, steepest ground " + watch.Steepest.ToString("0") + " degrees, roughest " + watch.Roughest.ToString("0.0") + ", " + (record.driven / 1000).ToString("0.0") + " km in all");
             wasDriving = watch.Driving;
             if (watch.IsRover && watch.Driving)
             {

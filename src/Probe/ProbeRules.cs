@@ -127,7 +127,7 @@ namespace Lonapse
                 // Flight events
                 case Touchdown: return HappyMood;
                 case Splashdown: return "curious";
-                case "probe_mayday": case "probe_rover_wheel": case "probe_rover_rolled": return ScaredMood;
+                case "probe_mayday": case "probe_rover_wheel": case "probe_rover_fall": case "probe_rover_rolled": return ScaredMood;
                 case "probe_rover_go": case "probe_rover_fixed": case "probe_rover_upright": case "probe_rover_back": return HappyMood;
                 case "probe_rover_mark": return "proud";
                 case "probe_rover_arrive": case "probe_rover_talk": return "curious";

@@ -88,6 +88,8 @@ namespace Lonapse
         void RoverValues(Dictionary<string, double> nums)
         {
             RoverReader r = host.rover;
+            nums["fell"] = seatFalls.Off.Count;
+            nums["falls"] = seatFalls.Count;
             if (r == null) return;
             RoverWatch w = r.watch;
             nums["rover"] = w.IsRover ? 1 : 0;
@@ -99,6 +101,67 @@ namespace Lonapse
             nums["rover_said"] = roverPace.Said + 1;
             nums["uphill"] = w.Uphill ? 1 : 0;
             nums["arrive_kind"] = roverPlace;
+        }
+
+        readonly SeatFalls seatFalls = new SeatFalls();
+        public bool SeatFallTalk { get { return host.settings.roverTalk && seatFalls.Recent(clock); } }
+
+        /// <summary>From the addon: somebody fell off a command seat, or got in one.</summary>
+        public void NoteSeat(Part kerbal, string name, bool fell)
+        {
+            if (lastRover == null || !lastRover.loaded || (lastRover.CoMD - (Vector3d)kerbal.transform.position).sqrMagnitude > 100 * 100) return;
+            if (fell)
+            {
+                seatFalls.Fell(name, clock);
+                Log.Info("Rover: " + name + " fell off, fall " + seatFalls.Count + ", roughest so far " + (host.rover != null ? host.rover.watch.Roughest : 0).ToString("0.0"));
+            }
+            else if (seatFalls.BackIn(name) && host.settings.roverTalk && !host.probeMode) { boarded = name; seatAt = clock; }
+        }
+        float seatAt = -1f;
+
+        void FallTick(bool hold, bool on)
+        {
+            // the roster and the active vessel need a moment after somebody got in
+            if (seatAt >= 0f && clock - seatAt > 2f)
+            {
+                seatAt = -1f;
+                if (on && !host.evaMode && roverEvent == null) RoverSoon("rover_seat", RoverMoment.None);
+            }
+            if (!seatFalls.Due(clock) || !on || hold || AftermathOn || Somber || host.railsWarp || !TakeoffAirFree || RadioAudible || airEventPrio > 0) return;
+            if (SayFall()) { seatFalls.Spoke(clock); holdoff = Math.Max(holdoff, 6f); }
+        }
+
+        /// <summary>kerbal_a is always the one who fell, kerbal_b fell too or is still in the seat.</summary>
+        bool SayFall()
+        {
+            if (host.probeMode) return SayEvent("rover_fall", ReadWay.Probe);
+            if (!host.CanStartAudio || !host.settings.radioEnabled || radioSilent) return false;
+            KerbalVoice a = null, b = null, own = host.roster.Own;
+            foreach (string name in seatFalls.Off)
+            {
+                KerbalVoice k = host.roster.Find(name);
+                if (k == null || !CanChat(k)) continue;
+                if (a == null) a = k;
+                else if (ReferenceEquals(k, own)) { b = a; a = k; }
+                else if (b == null) b = k;
+            }
+            if (a == null) return false;
+            if (b == null && lastRover != null)
+            {
+                Predicate<KerbalVoice> seated = k => k != null && !k.onEva && k.vesselId == lastRover.id && !ReferenceEquals(k, a) && CanChat(k);
+                b = host.roster.voices.Find(seated) ?? host.roster.radio.Find(seated);
+            }
+            rtNumbersAt = -100f;
+            PhraseScene sc = null;
+            bool control = ReadSignal && host.roster.voices.Contains(a) && (b == null || rng.NextDouble() < 0.4);
+            if (control) sc = PickScene("rover_fall", null, x => x.McLines > 0);
+            if (sc == null && b != null) sc = PickScene("rover_fall", null, x => x.McLines == 0 && HasPartner(x));
+            if (sc == null) sc = PickScene("rover_fall", null, x => x.McLines == 0 && x.Lines.Count == 1);
+            if (sc == null) return false;
+            List<PhraseEntry> l = PlayLines(sc);
+            bool ok = HasPartner(sc) ? l.Count > 0 && QueueRadioChat(a, b, l) : EnqueueRadioScene(sc, a, 0f);
+            Log.Info("Rover talk: rover_fall " + sc.Id + (ok ? " queued" : " not queued"));
+            return ok;
         }
 
         void RoverSoon(string ev, RoverMoment m)
@@ -115,6 +178,7 @@ namespace Lonapse
             Vessel v = ActiveVessel;
             if (r == null || v == null) return;
             bool on = host.probeMode ? host.settings.probeRover : host.settings.roverTalk;
+            FallTick(hold, on);
             if (r.FixedOutside)
             {
                 r.FixedOutside = false;

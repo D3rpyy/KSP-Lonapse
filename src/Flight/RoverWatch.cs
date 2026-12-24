@@ -76,7 +76,7 @@ namespace Lonapse
         /// <summary>km that are worth a word, each once per rover.</summary>
         public static readonly double[] Marks = { 1, 5, 10, 25, 50, 100 };
 
-        public double FastSpeed = 8, FastTime = 5, JumpTime = 0.7, SlopeAngle = 20, BumpRough = 9, IdleTime = 600;
+        public double FastSpeed = 8, FastTime = 5, JumpTime = 0.7, SlopeAngle = 20, BumpRough = 5, IdleTime = 600;
 
         public RoverRecord Record { get; private set; }
         /// <summary>It counts as a rover now.</summary>
@@ -86,6 +86,8 @@ namespace Lonapse
         public double Drive { get; private set; }
         public double TopSpeed { get; private set; }
         public double LongestJump { get; private set; }
+        /// <summary>The roughest moment of this drive. It goes to the log, so the limit for a bump can be tuned on real drives.</summary>
+        public double Roughest { get; private set; }
         public double Steepest { get; private set; }
         public double LastJump { get; private set; }
         /// <summary>The mark of the last RoverMoment.Mark, in km.</summary>
@@ -104,7 +106,7 @@ namespace Lonapse
         {
             Record = record ?? new RoverRecord();
             IsRover = Driving = Rolled = said = known = slopeDone = bumped = hasUp = hasAhead = false;
-            Drive = TopSpeed = LongestJump = Steepest = LastJump = LastMark = 0;
+            Drive = TopSpeed = LongestJump = Roughest = Steepest = LastJump = LastMark = 0;
             learned = still = thrustUp = airTime = jump = settled = fast = steep = slide = rolled = upright = idle = 0;
             Broken = Math.Max(0, Record.broken);
             Wheels = lastWheels = 0;
@@ -177,7 +179,7 @@ namespace Lonapse
                 if (rolls && i.speed > Moves && i.speed < 200 && !Rolled)
                 {
                     double step = i.speed * dt;
-                    if (!Driving) { Driving = true; Drive = TopSpeed = LongestJump = Steepest = 0; }
+                    if (!Driving) { Driving = true; Drive = TopSpeed = LongestJump = Roughest = Steepest = 0; }
                     Drive += step;
                     if (IsRover) Record.driven += step;
                     TopSpeed = Math.Max(TopSpeed, i.speed);
@@ -246,6 +248,7 @@ namespace Lonapse
                 if (j >= JumpLimit(i.gravity)) { LastJump = j; bumped = true; return RoverMoment.Jump; }
             }
             if (!i.down) return RoverMoment.None;
+            if (Driving) Roughest = Math.Max(Roughest, i.rough);
             bool shaken = i.rough >= BumpRough && i.speed > BumpSpeed;
             if (!shaken) bumped = false;
             else if (!bumped) { bumped = true; return RoverMoment.Bump; }
@@ -305,6 +308,49 @@ namespace Lonapse
         public bool Again(double now) { return againAt >= 0 && now >= againAt; }
         /// <summary>It is solved, so the next time it is news again.</summary>
         public void Solved() { About = RoverMoment.None; Said = 0; againAt = -1; }
+    }
+
+    /// <summary>Somebody was thrown out of a command seat. A few seconds decide how many went off together, and then there is
+    /// one exchange about it. Getting back in the seat gets one too.</summary>
+    public sealed class SeatFalls
+    {
+        public const double Wait = 1.5, Late = 25, Pause = 40;     // s: the first words, too old to talk about, between two exchanges
+        public const int Most = 6;                                 // exchanges per flight, after that it is no news any more
+        readonly List<string> off = new List<string>();
+        readonly HashSet<string> down = new HashSet<string>();
+        double since = -1, spokeAt = double.NegativeInfinity;
+        int said;
+        /// <summary>The ones of this fall.</summary>
+        public List<string> Off { get { return off; } }
+        /// <summary>Which fall of this flight it is.</summary>
+        public int Count { get; private set; }
+
+        public void Fell(string name, double now)
+        {
+            down.Add(name);
+            if (since < 0 || now - since > Late) { off.Clear(); since = now; Count++; }
+            if (!off.Contains(name)) off.Add(name);
+        }
+
+        /// <summary>True when this kerbal fell off before. Climbing in for the first time is nothing special.</summary>
+        public bool BackIn(string name)
+        {
+            if (!down.Remove(name)) return false;
+            Done();
+            return said <= Most;
+        }
+
+        public bool Waiting { get { return since >= 0; } }
+        /// <summary>There are words due. A fall that waited too long, or came right after the last one, is dropped.</summary>
+        public bool Due(double now)
+        {
+            if (since < 0) return false;
+            if (now - since > Late || said >= Most || since - spokeAt < Pause) { Done(); return false; }
+            return now - since >= Wait;
+        }
+        public void Spoke(double now) { said++; spokeAt = now; Done(); }
+        public bool Recent(double now) { return Waiting || now - spokeAt < Pause; }
+        void Done() { since = -1; }
     }
 
     /// <summary>A flag, ship or base on the ground close to the rover.</summary>

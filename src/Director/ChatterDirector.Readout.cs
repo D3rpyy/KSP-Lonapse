@@ -334,7 +334,7 @@ namespace Lonapse
             if (way == ReadWay.Probe) return SayProbe(ev);
             // Mission Control is about to say so in its own exchange, or somebody just did
             if (ev == "orbit_done" && ((way == ReadWay.Control && orbitAt > 0f) || OrbitSaidNow)) return false;
-            if (ev == "eva_in") BoardedSpeaks();
+            if (ev == "eva_in" || ev == "rover_seat") BoardedSpeaks();
             if (host.evaMode)
             {
                 if (ev == "eva_out" && only == null)

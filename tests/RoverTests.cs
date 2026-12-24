@@ -163,16 +163,31 @@ static class RoverTests
         Func<string, int> of = k => { int n; return count.TryGetValue(k, out n) ? n : 0; };
         string few = "";
         foreach (string m in new[] { "bump", "jump", "slope", "fast", "slide", "talk" }) foreach (string who in new[] { "pair", "one" }) if (of("rover_" + m + " any " + who) < 7) few += m + " " + who + "; ";
-        foreach (string m in new[] { "go", "wheel", "fixed", "rolled", "upright", "mark", "arrive", "back" })
+        foreach (string m in new[] { "go", "wheel", "fixed", "rolled", "upright", "mark", "arrive", "back", "fall", "seat" })
         {
             foreach (string who in new[] { "pair", "one", "control", "lonecontrol" }) if (of("rover_" + m + " any " + who) < 3) few += m + " " + who + "; ";
-            if (of("probe_rover_" + m + " any probe") < 4) few += "probe " + m + "; ";
+            if (m != "seat" && of("probe_rover_" + m + " any probe") < 4) few += "probe " + m + "; ";
         }
         foreach (string topic in new[] { "fast", "air", "tilt", "bump", "slide", "idle" }) if (of("probe_rover " + topic + " probe") < 8) few += "probe " + topic + "; ";
         foreach (string m in new[] { "rover_wheel", "rover_rolled" }) foreach (string w in new[] { "rover_said=1", "rover_said>=2" }) foreach (string who in new[] { "pair", "control" }) if (of(m + " " + who + " " + w) < 3) few += m + " " + who + " " + w + "; ";
         foreach (string w in new[] { "uphill=0", "uphill=1" }) foreach (string who in new[] { "pair", "one" }) if (of("rover_slope " + who + " " + w) < 4) few += "slope " + who + " " + w + "; ";
         foreach (string who in new[] { "pair", "one", "control" }) if (of("rover_mark " + who + " drive_km=1") < 1) few += "first km " + who + "; ";
         check(few == "", "lines: every moment has them for two, for one, with Mission Control and for a probe", few);
+
+        // ---- falling off ----
+        var f = new SeatFalls();
+        f.Fell("Bob", 100); f.Fell("Bill", 101);
+        bool soon = f.Due(101), due = f.Due(101.6);
+        check(!soon && due && f.Off.Count == 2 && f.Count == 1, "fall: two who go off together are one fall", "" + f.Off.Count);
+        f.Spoke(103);
+        f.Fell("Bob", 120);
+        check(!f.Due(122) && !f.Waiting && f.Recent(122) && f.Count == 2, "fall: right after the last talk it stays quiet", "");
+        check(!f.BackIn("Jeb") && f.BackIn("Bob") && !f.BackIn("Bob"), "fall: only somebody who fell off comes back", "");
+        f.Fell("Bob", 200);
+        check(f.Due(224) && !f.Due(226) && !f.Waiting, "fall: with no free air it is dropped in the end", "");
+        int talks = 0;
+        for (int n = 0; n < 30; n++) { f.Fell("Bob", 1000 + n * 100); if (f.Due(1002 + n * 100)) { talks++; f.Spoke(1002 + n * 100); } }
+        check(talks == SeatFalls.Most - 1, "fall: there is a maximum", "" + talks);
 
         // ---- small talk that was written for a ship ----
         foreach (string s in new[] { "Control, this ship flies itself. I'm almost offended.", "It doesn't work up here. It's the air.", "I'm down. I'll check the ship.", "{other}, how's the little ship?" })
