@@ -186,6 +186,34 @@ namespace Lonapse
         public double after;      // s before they notice. Longer after a good landing, that comes first
     }
 
+    /// <summary>What is in reach of a crew that lost its ship, from bad to good.</summary>
+    public enum Haven { None, Dark, Shelter, Ride }
+
+    /// <summary>Whether another ship or a base is any help.</summary>
+    public static class HavenRules
+    {
+        public const double Range = 10000;     // m
+        public const double SpaceSpeed = 30;   // m/s, in space a ship that rushes by is no help
+
+        /// <summary>room: free places in a cabin. A command seat is no place to live in, and nobody is left behind.</summary>
+        public static Haven Judge(int room, int need, bool flies, bool power)
+        {
+            if (room < Math.Max(1, need)) return Haven.None;
+            return flies ? Haven.Ride : power ? Haven.Shelter : Haven.Dark;
+        }
+
+        public static bool Better(Haven a, double distA, Haven b, double distB)
+        {
+            return a != Haven.None && (a != b ? a > b : distA < distB);
+        }
+
+        /// <summary>Whether it can leave the ground. push in kN, mass in t. Whether the fuel lasts until home is not known.</summary>
+        public static bool Flies(double push, double mass, double gravity) { return push > 0 && push > mass * gravity; }
+
+        /// <summary>A last drop is no fuel, and no power.</summary>
+        public static bool Filled(double amount, double max) { return max > 0 && amount > 0.01 * max; }
+    }
+
     public enum StrandCall { None, Open, Talk, Bridge }
 
     /// <summary>No way to come back. First the crash gets its talk, when there was one. Then they talk about the rescue, and

@@ -58,9 +58,11 @@ namespace Lonapse
         {
             if (down)
             {
+                uint before = wreckCraft;
                 wreckCraft = CraftOf(ActiveVessel);
                 wreckCrew.Clear();
                 if (host.events != null) host.events.crewLoss.CopyKnown(wreckCrew);
+                NoteWreck(before);
             }
             if (host.probeMode)
             {
@@ -188,6 +190,7 @@ namespace Lonapse
             }
             KerbalVoice pilot, other;
             bool cabin = CockpitPair(out pilot, out other) && host.settings.intercomEnabled && !host.evaMode;
+            if (wreck && HavenLine(pilot, other, cabin)) return true;
             string ev = wreck ? "after_wreck" : aftermath.Kind == AftermathKind.Damage ? "after_damage" : "after_loss";
             PhraseScene sc = null;
             if ((wreck || aftermath.Kind == AftermathKind.Loss) && host.settings.radioEnabled &&

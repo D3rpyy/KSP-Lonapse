@@ -466,6 +466,9 @@ Probe dialogue:
   drives. Scenes on the `radio` need a signal. Scenes on the `intercom` are for two kerbals, or for one when they have a single line.
 - `flight.rover_fall` is somebody who was thrown out of a command seat. `kerbal_a` is the one who fell. `fell` is how many went off together
   and `falls` which fall of this flight it is. `rover_seat` is getting back in. A probe rover has `probe_rover_fall`.
+- `flight.haven_ride`, `haven_base` and `haven_dark` are a crew that lost its ship with something else in reach. `haven_in_ride`, `haven_in` and
+  `haven_in_dark` are for getting inside. `haven` is 0 for nothing, 1 for a cabin without power, 2 with power and 3 for a ship that can fly.
+  `haven_km` is the distance, 0 below 1 km. `haven_base` is 1 for a base and `wreck_rover` is 1 when they lost a rover.
 - `flight.rover_bump`, `rover_jump`, `rover_slope`, `rover_fast`, `rover_slide` and `rover_talk` are always on the `intercom`.
 - These work in `when` and as a variable in the rover events: `drive_km` (the distance that was reached, for `rover_mark`), `jump_s` (whole seconds of the
   last jump) and `wheels_broken`. `rover_said` is 1, 2 or 3 for the first, second and third time about the same trouble, `uphill` is 1 or

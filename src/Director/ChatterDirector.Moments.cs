@@ -42,6 +42,7 @@ namespace Lonapse
             nums["after_burn"] = AfterBurn ? 1 : 0;
             nums["from_pad"] = fromPad ? 1 : 0;
             RoverValues(nums);
+            HavenValues(nums);
             FlightSample s = host.sample;
             nums["has_air"] = s.valid && s.atmDepth > 0 ? 1 : 0;
             nums["in_air"] = s.valid && s.atmDepth > 0 && s.alt < s.atmDepth ? 1 : 0;

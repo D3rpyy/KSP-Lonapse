@@ -334,7 +334,7 @@ namespace Lonapse
             if (way == ReadWay.Probe) return SayProbe(ev);
             // Mission Control is about to say so in its own exchange, or somebody just did
             if (ev == "orbit_done" && ((way == ReadWay.Control && orbitAt > 0f) || OrbitSaidNow)) return false;
-            if (ev == "eva_in" || ev == "rover_seat") BoardedSpeaks();
+            if (ev == "eva_in" || ev == "rover_seat" || ev.StartsWith("haven_in", StringComparison.Ordinal)) BoardedSpeaks();
             if (host.evaMode)
             {
                 if (ev == "eva_out" && only == null)
@@ -1161,6 +1161,7 @@ namespace Lonapse
         public void NoteHatch(bool outside, string who)
         {
             boarded = who;
+            if (!outside) boardedAt = clock;
             if (!host.settings.readNumbers || !host.settings.readEva) return;
             readTalk = ReadWords.Ev(outside ? "eva_out" : "eva_in");
             readTalkAt = clock + (outside ? 2f : 1.5f);   // after the sound of the hatch

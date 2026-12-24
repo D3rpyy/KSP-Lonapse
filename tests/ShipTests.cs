@@ -29,6 +29,7 @@ static class ShipTests
         Pumping();
         Events();
         Stranded();
+        Havens();
         Source();
         Console.WriteLine("Result: " + passed + " passed, " + failed + " failed");
         return failed == 0 ? 0 : 1;
@@ -412,6 +413,37 @@ static class ShipTests
         w.HadEngines = true;
         Check(!w.Counts(true, false, false, true, false) && !w.Counts(false, true, false, false, true) && w.Counts(false, true, true, false, true) && !w.Counts(false, false, false, true, true),
               "stranded: not a station, a rover that drives or a probe on the ground");
+    }
+
+    // ---------------- where a crew without a ship can go ----------------
+
+    static void Havens()
+    {
+        Check(HavenRules.Judge(2, 2, true, false) == Haven.Ride && HavenRules.Judge(4, 2, false, true) == Haven.Shelter
+              && HavenRules.Judge(4, 2, false, false) == Haven.Dark, "haven: a ship that flies, a cabin with power and a dark one");
+        Check(HavenRules.Judge(1, 2, true, true) == Haven.None && HavenRules.Judge(0, 0, true, true) == Haven.None,
+              "haven: a full base or a ship that leaves somebody behind is no help");
+        Check(HavenRules.Better(Haven.Ride, 9000, Haven.Shelter, 100) && !HavenRules.Better(Haven.Dark, 100, Haven.Shelter, 9000)
+              && HavenRules.Better(Haven.Shelter, 100, Haven.Shelter, 200) && !HavenRules.Better(Haven.None, 1, Haven.None, 2),
+              "haven: the best place wins, then the nearest");
+        Check(HavenRules.Flies(60, 5, 1.63) && !HavenRules.Flies(2, 5, 1.63) && !HavenRules.Flies(0, 5, 0) && HavenRules.Flies(2, 5, 0),
+              "haven: an ion engine does not lift a ship off the Mun");
+        Check(HavenRules.Filled(50, 100) && !HavenRules.Filled(0.5, 100) && !HavenRules.Filled(0, 0), "haven: the last drop is no fuel and no power");
+        var seen = new Dictionary<string, HashSet<string>>();
+        foreach (string row in File.ReadAllLines("GameData/Lonapse/Phrases/Crew/haven.tsv"))
+        {
+            string[] c = row.Split('\t');
+            // rows with a condition do not count, they can all be off
+            if (c.Length < 13 || !c[5].StartsWith("flight.haven_") || c[8] != "") continue;
+            string who = c[5] + c[2][c[2].Length - 3];
+            if (!seen.ContainsKey(who)) seen[who] = new HashSet<string>();
+            seen[who].Add(c[2]);
+        }
+        string few = "";
+        foreach (string e in new[] { "ride", "base", "dark", "in_ride", "in", "in_dark" })
+            foreach (char w in "cps")
+                if (!seen.ContainsKey("flight.haven_" + e + w) || seen["flight.haven_" + e + w].Count < 3) few += e + " " + w + ", ";
+        Check(few == "", "haven: always something to say, with Mission Control, with two and alone", few);
     }
 
     // ---------------- our own source ----------------

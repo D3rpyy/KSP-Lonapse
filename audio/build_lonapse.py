@@ -185,7 +185,7 @@ NUMBER_SLOTS = ["alt_km", "climb_ms", "pe_km", "ap_km", "speed", "fuel", "day", 
                 "sci_left", "sci_first", "con_sci", "con_rep", "sunrises", "eva_mins", "ship_m", "near_hull", "jet", "on_eva", "pair_m",
                 "is_station", "is_base", "pair_parked", "pair_target", "pair_station", "pair_base",
                 "link", "apart", "a_eva", "b_eva", "has_solar", "has_rcs", "has_legs", "is_tourist",
-                "temp_c", "press_kpa", "grav_g", "sci_flight", "exp_runs", "exp_count", "data_sent", "resource_pct", "splashed", "wreck", "home_tower", "from_pad", "after_burn", "slope", "touch_ms", "bounces", "engine_out", "no_engine", "list_again", "stranded", "tower_air", "near_field", "off_runway", "fuel_call", "fast_call", "sunlit", "heat_shield", "air_hot", "eva_thrusting", "eva_grounded", "eva_first", "eva_program_first", "eva_wonder", "has_air", "in_air", "has_chute", "main_chute", "chute_out", "engine_on", "plane", "tips", "late_call", "screamed", "sci_new", "sci_sit", "arrival_base", "trip_g", "trip_min", "trip_days", "trip_ratio", "rover", "drive_km", "jump_s", "wheels_broken", "rover_said", "uphill", "arrive_kind", "fell", "falls", "trip_km"]
+                "temp_c", "press_kpa", "grav_g", "sci_flight", "exp_runs", "exp_count", "data_sent", "resource_pct", "splashed", "wreck", "home_tower", "from_pad", "after_burn", "slope", "touch_ms", "bounces", "engine_out", "no_engine", "list_again", "haven", "haven_base", "haven_km", "wreck_rover", "stranded", "tower_air", "near_field", "off_runway", "fuel_call", "fast_call", "sunlit", "heat_shield", "air_hot", "eva_thrusting", "eva_grounded", "eva_first", "eva_program_first", "eva_wonder", "has_air", "in_air", "has_chute", "main_chute", "chute_out", "engine_on", "plane", "tips", "late_call", "screamed", "sci_new", "sci_sit", "arrival_base", "trip_g", "trip_min", "trip_days", "trip_ratio", "rover", "drive_km", "jump_s", "wheels_broken", "rover_said", "uphill", "arrive_kind", "fell", "falls", "trip_km"]
 NAME_SLOTS = ["here", "vessel", "body", "exp", "target", "next", "biome", "flag", "my_ship", "their_ship", "device", "contract", "exp_list", "probe", "resource", "home", "base", "resident"]
 RUNTIME_PERSONS = ["other", "self", "kerbal"]
 # On every flight, also without the runtime voice (Slots.Flight)
@@ -254,7 +254,7 @@ EVENTS = ["chatter", "staging", "chute_semi", "chute_drogue", "chute_full", "bla
           "control_handoff", "tower_checkin", "tower_departure", "tower_transfer",
           "plane_checkin", "plane_takeoff", "plane_approach", "plane_go_around", "plane_touch_go", "plane_landed",
           "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
-          "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
+          "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
           "rocket_ready", "rocket_ready_alone", "rocket_poll", "rocket_clear", "rocket_mach", "rocket_maxq", "rocket_space",
           # the crew reads the numbers, the probe events are the same calls without a crew
           "land_open", "land_open_alone", "land_done", "land_abort", "land_abort_alone", "land_again", "land_again_alone", "land_party", "land_party_alone", "land_home", "land_home_alone", "land_leave", "land_leave_alone", "land_body",
@@ -308,7 +308,7 @@ NEW_EVENTS = READOUT_PROBE_EVENTS + ["land_open", "land_open_alone", "land_done"
               "control_handoff", "tower_checkin", "tower_departure", "tower_transfer",
               "plane_checkin", "plane_takeoff", "plane_approach", "plane_go_around", "plane_touch_go", "plane_landed",
               "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
-          "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
+          "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
           "rocket_ready", "rocket_ready_alone", "rocket_poll", "rocket_clear", "rocket_mach", "rocket_maxq", "rocket_space",
               "launch_pad", "liftoff", "orbit_reached", "fuel_low", "reentry_heat", "welcome_home", "vessel_lost", "soi_enter", "science", "part_lost", "power_low", "power_ok", "signal_lost", "signal_back", "crew_lost",
               "probe_chat", "probe_sleepy", "probe_hail", "probe_stress", "probe_say_again", "probe_milestone",

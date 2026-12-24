@@ -542,6 +542,13 @@ Somebody who is thrown out of the seat gets one exchange (`rover_fall`), and one
 two who go off together as one fall, with 40 s between two exchanges and at most 6 per flight. Stepping out on purpose gets none.
 KSP couples a kerbal to a seat like a ship to a port, so `SeatedKerbal.Is` keeps the docking sounds and lines away from it.
 
+A crew that lost its ship on another world looks for a place to go (`ChatterDirector.Haven.cs`, the rules are `HavenRules`). It takes the
+best one within 10 km that has room for all of them. A ship that can take off is a way home, so nobody calls for a rescue. A cabin with
+electricity is a place to wait (`haven_base`), one without gets lines about the power (`haven_dark`). Climbing in gives one more line
+(`haven_in_ride`, `haven_in`, `haven_in_dark`). KSP does not load ships that far away, so those are read from the saved game. Not checked are
+the fuel for the whole trip home, closed tanks, boosters, food and life support mods. A probe has no use for a cabin and keeps the old rule,
+any ship within 500 m is help. This is not tested in the game yet.
+
 What a rover did is in the save with the flight log, for the last 40 rovers. The distance starts at zero for a rover that is older than
 this log, so the lines say "on the counter" and never that it is everything it ever drove. The debrief can talk about the drive, a
 broken wheel and a rollover. "Back" is only said when the log knows where the drive began.
