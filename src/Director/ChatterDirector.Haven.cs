@@ -12,6 +12,7 @@ namespace Lonapse
         const double PieceTime = 5;          // s before the crash. A ship that shows up later is a piece of the wreck
 
         Haven haven;
+        bool ownFlies;                       // the crashed ship can still leave, so nobody needs another one
         bool havenBase, havenTug;            // the place is a base, and a ship that can fly is close but has no room
         double havenDist;
         float havenAt = -100f;
@@ -75,7 +76,7 @@ namespace Lonapse
             havenAt = clock;
             Haven was = haven;
             haven = Haven.None;
-            havenBase = havenTug = false;
+            havenBase = havenTug = ownFlies = false;
             havenDist = double.PositiveInfinity;
             try { LookForHaven(v); }
             catch (Exception e) { haven = Haven.None; Log.Exception("HavenNow", e); }
@@ -87,6 +88,7 @@ namespace Lonapse
         {
             if (v.mainBody == null) return;
             bool ground = NearGround(v);
+            if (!v.isEVA && ReadRefuge(v, ground).flies) { ownFlies = true; return; }
             int need = CrewInNeed(v);
             Vector3d here = v.GetWorldPos3D();
             List<Vessel> all = FlightGlobals.Vessels;
@@ -102,8 +104,17 @@ namespace Lonapse
                 double d = Vector3d.Distance(there, here);
                 if (!(d <= HavenRules.Range)) continue;
                 if (!ground && (o.obt_velocity - v.obt_velocity).magnitude > HavenRules.SpaceSpeed) continue;
-                if (PieceOfWreck(o)) continue;
+                bool piece = PieceOfWreck(o);
+                if (piece && !(v.isEVA && o.id == wreckShip && InWreck(v))) continue;
                 Refuge r = ReadRefuge(o, ground);
+                if (piece)
+                {
+                    // they climbed out of a ship that lost a few parts and still works
+                    if (!r.flies || r.room < need) continue;
+                    ownFlies = true;
+                    haven = Haven.None;
+                    return;
+                }
                 if (r.flies && d <= ShipRange) havenTug = true;
                 Haven h = HavenRules.Judge(r.room, need, r.flies, r.power);
                 if (!HavenRules.Better(h, d, haven, havenDist)) continue;
@@ -137,14 +148,13 @@ namespace Lonapse
             tankMax.Clear();
             tankEngines.Clear();
             double mass = 0;
-            int seats = 0, crew;
+            int room = 0;
             if (o.loaded)
             {
-                crew = o.GetCrewCount();
                 foreach (Part p in o.parts)
                 {
                     if (p == null) continue;
-                    seats += p.CrewCapacity;
+                    if (Cabin(p)) room += p.CrewCapacity - p.protoModuleCrew.Count;
                     mass += p.mass;
                     foreach (PartResource r in p.Resources) mass += Tank(r.resourceName, r.amount, r.maxAmount, r.info);
                     EnginesOf(p);
@@ -153,7 +163,6 @@ namespace Lonapse
             else
             {
                 if (o.protoVessel == null) return new Refuge();
-                crew = o.protoVessel.GetVesselCrew().Count;
                 foreach (ProtoPartSnapshot p in o.protoVessel.protoPartSnapshots)
                 {
                     if (p == null) continue;
@@ -161,7 +170,7 @@ namespace Lonapse
                     foreach (ProtoPartResourceSnapshot r in p.resources) mass += Tank(r.resourceName, r.amount, r.maxAmount, r.definition);
                     Part prefab = p.partInfo != null ? p.partInfo.partPrefab : null;
                     if (prefab == null) continue;
-                    seats += prefab.CrewCapacity;
+                    if (Cabin(prefab)) room += prefab.CrewCapacity - p.protoModuleCrew.Count;
                     EnginesOf(prefab);
                 }
             }
@@ -171,9 +180,17 @@ namespace Lonapse
                 if (!FlightSampler.Solid(e) && (air || !FlightSampler.BreathesAir(e)) && HasFuel(e)) push += e.maxThrust;
             return new Refuge
             {
-                room = seats - crew, power = Filled("ElectricCharge"),
+                room = room, power = Filled("ElectricCharge"),
                 flies = HavenRules.Flies(push, mass, ground ? o.mainBody.GeeASL * PhysicsGlobals.GravitationalAcceleration : 0),
             };
+        }
+
+        /// <summary>KSP gives a command seat room for one kerbal, like a cabin. It has no walls and no air.</summary>
+        static bool Cabin(Part p)
+        {
+            if (p.CrewCapacity <= 0) return false;
+            foreach (PartModule m in p.Modules) if (m is KerbalSeat) return false;
+            return true;
         }
 
         double Tank(string name, double amount, double max, PartResourceDefinition info)

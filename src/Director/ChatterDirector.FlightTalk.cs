@@ -353,7 +353,7 @@ namespace Lonapse
                 i.counts = true;
                 i.canMove = v.evaController != null && v.evaController.OnALadder;
                 // after a crash only a ship that can leave is a way home. Without one, somebody next to any ship is just out for a walk
-                i.helpNear = wreck && down ? place == Haven.Ride
+                i.helpNear = wreck && down ? place == Haven.Ride || ownFlies
                     : (ship != null && (down || s.evaPropFrac > 0.02 || far < 30)) || (place != Haven.None && (down || s.evaPropFrac > 0.02));
             }
             else
