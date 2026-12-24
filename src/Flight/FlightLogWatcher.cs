@@ -280,7 +280,7 @@ namespace Lonapse
         }
 
         void OnContractDone(Contracts.Contract c) { Goal(c, "done"); }
-        void OnContractFailed(Contracts.Contract c) { Goal(c, "failed"); }
+        void OnContractFailed(Contracts.Contract c) { if (c != null) Goal(c, ContractIdentity.Cancelled(c) ? "cancelled" : "failed"); }
 
         void Goal(Contracts.Contract c, string state)
         {

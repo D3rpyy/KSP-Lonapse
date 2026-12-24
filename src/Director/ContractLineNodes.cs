@@ -8,6 +8,10 @@ namespace Lonapse
 {
     public static class ContractIdentity
     {
+        /// <summary>KSP also sends the event for a failed contract when the player cancels one. That is a choice, so nobody
+        /// says that it failed.</summary>
+        public static bool Cancelled(Contracts.Contract c) { return c.ContractState == Contracts.Contract.State.Cancelled; }
+
         /// <summary>The names a line can use for a contract, most specific first: its guid (a line of the player), its
         /// Contract Configurator type, its class name, and last the player's lines for every contract. When the player
         /// lets those beat the packs, they come right after the guid.</summary>

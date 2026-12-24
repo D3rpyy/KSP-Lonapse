@@ -406,13 +406,14 @@ namespace Lonapse
             Contracts.ContractSystem all = Contracts.ContractSystem.Instance;
             if (all == null) return;
             foreach (Trip t in job.Trips)
-                foreach (TripGoal g in t.goals)
+                foreach (TripGoal g in t.goals.ToArray())
                 {
                     if (g.state.Length > 0) continue;
                     Predicate<Contracts.Contract> same = x => x != null && x.ContractGuid.ToString("N") == g.id;
                     Contracts.Contract c = all.Contracts.Find(same) ?? all.ContractsFinished.Find(same);
                     if (c == null) continue;
-                    if (c.ContractState == Contracts.Contract.State.Completed) g.state = "done";
+                    if (ContractIdentity.Cancelled(c)) t.Goal(g.id, 0, 0, "cancelled");
+                    else if (c.ContractState == Contracts.Contract.State.Completed) g.state = "done";
                     else if (c.ContractState == Contracts.Contract.State.Failed || c.ContractState == Contracts.Contract.State.DeadlineExpired) g.state = "failed";
                 }
         }
@@ -431,7 +432,9 @@ namespace Lonapse
 
         void OnFailed(Contracts.Contract c)
         {
-            if (c != null) Contract(c, false, Math.Abs(c.FundsFailure), 0, Math.Abs(c.ReputationFailure));
+            if (c == null) return;
+            if (!ContractIdentity.Cancelled(c)) Contract(c, false, Math.Abs(c.FundsFailure), 0, Math.Abs(c.ReputationFailure));
+            else if (LonapseContractLines.Current != null) LonapseContractLines.Current.Remove(c.ContractGuid);
         }
 
         void Contract(Contracts.Contract c, bool completed, double funds, double sci, double rep)

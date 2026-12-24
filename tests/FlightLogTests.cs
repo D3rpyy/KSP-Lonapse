@@ -25,6 +25,12 @@ static class FlightLogTests
 
     public static void Run(Action<bool, string, string> check)
     {
+        // a contract the player cancelled is no failure and no plan
+        var gave = new Trip();
+        gave.Goal("a", 1, 3, "");
+        gave.Goal("b", 1, 2, "");
+        gave.Goal("a", 1, 3, "cancelled");
+        check(gave.goals.Count == 1 && gave.goals[0].id == "b", "flight log: a cancelled contract leaves the trip", gave.goals.Count.ToString());
         var ground = new TripState { body = "Kerbin", landed = true };
         var air = new TripState { body = "Kerbin", height = 5000 };
         var space = new TripState { body = "Kerbin", height = 90000, space = true };

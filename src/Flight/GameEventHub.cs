@@ -378,8 +378,11 @@ namespace Lonapse
             try
             {
                 if (!Enabled || c == null || !HighLogic.LoadedSceneIsFlight || host.director == null) return;
-                Felt("contract_failed");
-                host.director.RuntimeContract(false, Math.Abs(c.FundsFailure), 0, Math.Abs(c.ReputationFailure), ContractIdentity.Keys(c));
+                if (!ContractIdentity.Cancelled(c))
+                {
+                    Felt("contract_failed");
+                    host.director.RuntimeContract(false, Math.Abs(c.FundsFailure), 0, Math.Abs(c.ReputationFailure), ContractIdentity.Keys(c));
+                }
                 if (LonapseContractLines.Current != null) LonapseContractLines.Current.Remove(c.ContractGuid);
             }
             catch (Exception e) { Log.Exception("GameEventHub.OnContractFailed", e); }

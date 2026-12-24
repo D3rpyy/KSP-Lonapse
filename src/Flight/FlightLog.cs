@@ -102,6 +102,8 @@ namespace Lonapse
 
         public void Goal(string id, int done, int total, string state)
         {
+            // the player gave this one up, so a debrief does not ask about it
+            if (state == "cancelled") { goals.RemoveAll(x => x.id == id); return; }
             TripGoal g = goals.Find(x => x.id == id);
             if (g == null) goals.Add(g = new TripGoal { id = id });
             g.done = done;
