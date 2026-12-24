@@ -1095,7 +1095,7 @@ namespace Lonapse
         {
             try
             {
-                if (!started || p == null) return;
+                if (!started || p == null || GameEventHub.IsClamp(p)) return;
                 Vessel pv = p.vessel;
                 if (pv != null && ReferenceEquals(pv, FlightGlobals.ActiveVessel))
                 {
