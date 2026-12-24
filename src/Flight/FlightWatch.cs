@@ -225,6 +225,9 @@ namespace Lonapse
 
         public void Reset() { came = false; downFor = 0; }
 
+        /// <summary>It came from far away and did not stand still yet.</summary>
+        public bool Coming { get { return came; } }
+
         /// <summary>It is at another world now, so it did not start here.</summary>
         public void OtherBody() { came = true; }
 

@@ -552,7 +552,7 @@ any ship within 500 m is help.
 
 A ship that comes in from above 1000 m or from another world and lands within 1 km of kerbals without a way home gets one exchange
 (`rescue`, or `probe_rescue` for a ship without a crew). When the player is already with somebody who waits, a ship without a crew gets
-`rescue_empty` from Mission Control. It needs a free seat and an engine that works.
+`rescue_empty` from Mission Control. That also works when the player switches before the ship stands still (`TakeArrival`). It needs a free seat and an engine that works.
 Without that engine it is a place to wait, and they get `haven_base` or `haven_dark` instead.
 That one also comes when a cabin already stands within 10 km, for a kerbal who did not climb out of a cabin since the scene was loaded.
 After a load a stranded kerbal starts worried (`start_stuck` in moods.tsv), or focused with a cabin with power in reach (`roof`). Nobody is greeted twice in a

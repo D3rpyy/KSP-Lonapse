@@ -437,7 +437,9 @@ static class ShipTests
         for (int i = 0; i < 40; i++) if (a.Update(i > 10, i < 5 ? 5000 : 50, 1)) landings++;
         Check(landings == 1, "rescue: a ship from high up arrives once", landings);
         a.OtherBody();
+        Check(a.Coming, "rescue: a ship on its way is still coming in", null);
         Check(!a.Update(false, 7, 1) && !a.Update(true, 0, 1) && !a.Update(true, 0, 1) && a.Update(true, 0, 1), "rescue: from another world, and it has to stand still");
+        Check(!a.Coming, "rescue: it is no longer coming in once it stands still", null);
         var seen = new Dictionary<string, HashSet<string>>();
         foreach (string row in File.ReadAllLines("GameData/Lonapse/Phrases/Crew/haven.tsv"))
         {

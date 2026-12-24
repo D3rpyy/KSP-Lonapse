@@ -321,10 +321,10 @@ namespace Lonapse
         // ---------------- somebody comes to pick them up ----------------
 
         const float RescueLate = 60f;        // s after the landing in which the greeting still fits
-        readonly ArrivalWatch arrival = new ArrivalWatch();
+        ArrivalWatch arrival = new ArrivalWatch(), leftArrival = new ArrivalWatch();
         readonly HashSet<string> rescueCrew = new HashSet<string>(), rescueGreeted = new HashSet<string>(), roofGreeted = new HashSet<string>();
         string rescueEvent = "rescue";       // or haven_base and haven_dark, for a cabin that can not leave
-        Vessel arrivalShip, rescueShip;
+        Vessel arrivalShip, leftShip, rescueShip;   // leftShip was coming in when the player took another ship
         CelestialBody arrivalWorld;
         int rescueRoom;
         float rescueAt = -1000f;
@@ -336,14 +336,13 @@ namespace Lonapse
             if (v == null || v.mainBody == null || host.railsWarp || host.sample.packed) return;
             if (!v.isEVA)
             {
-                if (!ReferenceEquals(v, arrivalShip)) { arrivalShip = v; arrivalWorld = v.mainBody; arrival.Reset(); }
+                if (!ReferenceEquals(v, arrivalShip)) TakeArrival(v);
                 if (!ReferenceEquals(v.mainBody, arrivalWorld)) { arrivalWorld = v.mainBody; arrival.OtherBody(); }
-                if (arrival.Update(v.LandedOrSplashed, FlightSampler.Height(v), dt) && !v.mainBody.isHomeWorld)
-                {
-                    try { LookForCrew(v); }
-                    catch (Exception e) { rescueShip = null; Log.Exception("LookForCrew", e); }
-                }
+                Arrives(v, arrival, dt);
             }
+            // the player often switches to the ones who wait before the ship stands still
+            else if (arrival.Coming) Arrives(arrivalShip, arrival, dt);
+            if (leftArrival.Coming) Arrives(leftShip, leftArrival, dt);
             if (rescueShip == null) RoofStands(v);
             if (rescueShip == null) return;
             if (clock - rescueAt > RescueLate || clock < rescueAt || !rescueShip.LandedOrSplashed) { rescueShip = null; return; }
@@ -369,6 +368,35 @@ namespace Lonapse
                 foreach (KerbalVoice k in host.roster.radio) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
             }
             rescueShip = null;
+        }
+
+        void Arrives(Vessel ship, ArrivalWatch watch, float dt)
+        {
+            if (ship == null || ship.mainBody == null) { watch.Reset(); return; }
+            if (!watch.Update(ship.LandedOrSplashed, FlightSampler.Height(ship), dt) || ship.mainBody.isHomeWorld) return;
+            try { LookForCrew(ship); }
+            catch (Exception e) { rescueShip = null; Log.Exception("LookForCrew", e); }
+        }
+
+        /// <summary>The player flies another ship now. One that was still coming in keeps its watch.</summary>
+        void TakeArrival(Vessel v)
+        {
+            bool back = ReferenceEquals(v, leftShip);
+            if (back || arrival.Coming)
+            {
+                ArrivalWatch was = arrival;
+                arrival = leftArrival;
+                leftArrival = was;
+                leftShip = arrivalShip;
+            }
+            if (!back) arrival.Reset();
+            arrivalShip = v;
+            arrivalWorld = v.mainBody;
+        }
+
+        bool ComingIn(Vessel ship)
+        {
+            return ship != null && (arrival.Coming && ReferenceEquals(ship, arrivalShip) || leftArrival.Coming && ReferenceEquals(ship, leftShip));
         }
 
         readonly HashSet<string> leftCabin = new HashSet<string>();   // who climbed out of a cabin since the scene was loaded
@@ -417,9 +445,10 @@ namespace Lonapse
                     if (own.cabin || own.flies) return null;
                 }
                 Haven h = HavenNow(v);
+                bool rescue = h == Haven.Ride && ComingIn(havenShip);   // it only just came down, so the greeting is still to come
                 // the next look is for the active vessel again
                 havenAt = -100f;
-                return ownFlies || h == Haven.Ride ? null : h == Haven.Shelter ? "roof" : "start_stuck";
+                return rescue && !ownFlies ? "start_stuck" : ownFlies || h == Haven.Ride ? null : h == Haven.Shelter ? "roof" : "start_stuck";
             }
             catch (Exception e) { Log.Exception("StuckMood", e); return null; }
         }
