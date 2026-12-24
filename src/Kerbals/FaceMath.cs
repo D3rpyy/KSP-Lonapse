@@ -88,6 +88,16 @@ namespace Lonapse
         }
 
         /// <summary>
+        /// True while the stress is too high for a smile. Then the mood on the face becomes a worried one. Before, the stress only
+        /// took the smile off the mouth, so in a wild plane the mouth stayed straight for minutes and only the eyes had a feeling.
+        /// It stays on until the kerbal is calm, or the face would flicker around the limit.
+        /// </summary>
+        public static bool Strained(bool was, float stress, float tenseAt, float panicAt)
+        {
+            return was ? stress > tenseAt : StressCap(stress, tenseAt, panicAt) <= 0f;
+        }
+
+        /// <summary>
         /// The mood a listener moves to: the speaker's line mood at ListenerScale, but a listener is never more scared
         /// than its own stress allows. A calm kerbal no longer takes over the fear of a panicking one. A happy line
         /// still makes a listener smile. Stress is the listener's own, tenseAt and panicAt its own thresholds.

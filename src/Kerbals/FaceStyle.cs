@@ -50,7 +50,8 @@ namespace Lonapse
             MouthPose m = all[variant % all.Length];
             float most = kind == MouthKind.Wide ? 1f : kind == MouthKind.Talk ? 0.55f : 0.8f;
             m.expression = Math.Max(-most, Math.Min(most, m.expression * Show));
-            if (badass && (e == Emotion.Worried || e == Emotion.Scared)) m.expression *= 0.5f;
+            // a worried mouth is small already, with half of it nothing was left to see
+            if (badass && (e == Emotion.Worried || e == Emotion.Scared)) m.expression *= e == Emotion.Worried ? 0.75f : 0.5f;
             return m;
         }
 

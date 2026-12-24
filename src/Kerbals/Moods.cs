@@ -354,6 +354,9 @@ namespace Lonapse
         public const double Close = 60;
         /// <summary>A descent is on when the ground is less than this many seconds away, and the ship is this high at the start.</summary>
         public const double DescentTime = 120, DescentHigh = 10000, DescentLow = 25;
+        /// <summary>A plane goes up and down all the time and flies low for minutes. Only the last part before the runway counts, or the
+        /// pilot is focused for the whole flight and the mouth stays straight.</summary>
+        public const double PlaneTime = 40, PlaneHigh = 300, PlaneFlare = 30;
         /// <summary>The descent comes again so often, so the feeling stays until the ground and ends soon after it.</summary>
         const float DescentAgain = 3f;
         float off, descentWait, entryWait;
@@ -365,11 +368,11 @@ namespace Lonapse
         public void Reset() { off = descentWait = entryWait = 0f; chute = nodes = -1; last = -1; descent = false; }
 
         /// <summary>height in m above the ground and vs in m/s, up is positive.</summary>
-        public void Fall(float dt, bool onGround, double height, double vs, List<string> into)
+        public void Fall(float dt, bool onGround, double height, double vs, List<string> into, bool plane = false)
         {
-            bool down = !onGround && vs < -1 && height < DescentHigh && height < -vs * DescentTime;
-            // a lander that hovers close to the ground is still landing
-            if (descent) descent = !onGround && (down || vs < 2 && height < 500);
+            bool down = !onGround && vs < -1 && height < (plane ? PlaneHigh : DescentHigh) && height < -vs * (plane ? PlaneTime : DescentTime);
+            // a lander that hovers close to the ground is still landing, and so is a plane that flares
+            if (descent) descent = !onGround && (down || vs < 2 && height < (plane ? PlaneFlare : 500));
             else if (down && height > DescentLow && vs < -2) { descent = true; descentWait = 0f; }
             if (!descent || (descentWait -= dt) > 0f) return;
             descentWait = DescentAgain;

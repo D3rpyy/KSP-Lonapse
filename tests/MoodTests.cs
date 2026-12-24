@@ -138,6 +138,28 @@ static class MoodTests
         int low = falls.Count;
         for (float t = 0; t < 9f; t += 0.5f) f.Fall(0.5f, true, 0, 0, falls);
         check(high == 0 && low >= 22 && low <= 25 && falls.Count == low, "moods: a descent counts from two minutes above the ground, also while it hovers", high + " " + low + " " + falls.Count);
+        // stress takes the smile away, and then the mouth must show something else
+        var pilot = new FaceStyle("Lee");
+        string flat = "";
+        for (float sk = 0f; sk <= 0.9f; sk += 0.01f)
+            foreach (Emotion e in new[] { Emotion.Happy, Emotion.Excited, Emotion.Relieved })
+            {
+                Emotion on = FaceMath.Strained(false, sk, 0.2f, 0.62f) ? Emotion.Worried : e;
+                float cap = FaceMath.StressCap(sk, 0.2f, 0.62f);
+                for (int n = 0; n < FaceStyle.Count(on); n++)
+                    if (cap <= 0f && Math.Min(cap, pilot.Mouth(on, MouthKind.Quiet, n, true, true).expression) > -0.14f) flat += sk.ToString("0.00") + " " + e + " ";
+            }
+        check(flat == "", "moods: a badass under stress has no blank mouth", flat);
+        check(FaceMath.Strained(true, 0.25f, 0.2f, 0.62f) && !FaceMath.Strained(false, 0.25f, 0.2f, 0.62f) && !FaceMath.Strained(true, 0.19f, 0.2f, 0.62f),
+              "moods: the worried face of stress stays until they are calm", null);
+        // a plane that dips and flies low, and then its real landing
+        falls.Clear();
+        f.Reset();
+        for (float t = 0; t < 120f; t += 0.5f) f.Fall(0.5f, false, 700 + 60 * Math.Cos(t / 9), -7 * Math.Sin(t / 9), falls, true);
+        for (float t = 0; t < 60f; t += 0.5f) f.Fall(0.5f, false, 150, Math.Sin(t), falls, true);
+        int dips = falls.Count;
+        for (float t = 0; t < 45f; t += 0.5f) f.Fall(0.5f, false, 225 - 5 * t, -5, falls, true);
+        check(dips == 0 && falls.Count >= 9, "moods: a plane that dips or flies low does not land yet, and its landing counts", dips + " " + falls.Count);
         falls.Clear();
         f.Entry(0.5f, false, false, false, falls);
         for (float t = 0; t < 9f; t += 0.5f) f.Entry(0.5f, true, false, false, falls);
