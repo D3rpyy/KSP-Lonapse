@@ -599,6 +599,8 @@ namespace Lonapse
         /// <summary>A kerbal goes out: the hatch opens.</summary>
         private void OnHatchExit(GameEvents.FromToAction<Part, Part> a)
         {
+            try { if (started && a.to != null && a.to.vessel != null) director.LeftCabin(a.to.vessel.vesselName); }
+            catch (Exception e) { Log.Exception("LeftCabin", e); }
             try { if (started && InvolvesActive(a)) { PlaySfx("sfx/hatch_open", settings.hatchSfx, settings.hatchVolume); director.NoteHatch(true, null); } }
             catch (Exception e) { Log.Exception("OnHatchExit", e); }
         }

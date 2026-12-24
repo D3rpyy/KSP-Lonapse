@@ -16,7 +16,7 @@ namespace Lonapse
         bool havenBase, havenTug;            // the place is a base, and a ship that can fly is close but has no room
         double havenDist;
         float havenAt = -100f;
-        Vessel havenFor;
+        Vessel havenFor, havenShip;
 
         readonly Dictionary<Guid, float> shipsSeen = new Dictionary<Guid, float>();
         float shipsSeenAt = -100f, wreckAt = -1000f;
@@ -78,6 +78,7 @@ namespace Lonapse
             haven = Haven.None;
             havenBase = havenTug = ownFlies = false;
             havenDist = double.PositiveInfinity;
+            havenShip = null;
             try { LookForHaven(v); }
             catch (Exception e) { haven = Haven.None; Log.Exception("HavenNow", e); }
             if (haven != was) Log.Info("Haven: " + haven + (haven != Haven.None ? (havenBase ? ", a base" : "") + " at " + (havenDist / 1000).ToString("0.0") + " km" : ""));
@@ -121,6 +122,7 @@ namespace Lonapse
                 if (!HavenRules.Better(h, d, haven, havenDist)) continue;
                 haven = h;
                 havenDist = d;
+                havenShip = o;
                 havenBase = o.vesselType == VesselType.Base;
             }
         }
@@ -342,6 +344,7 @@ namespace Lonapse
                     catch (Exception e) { rescueShip = null; Log.Exception("LookForCrew", e); }
                 }
             }
+            if (rescueShip == null) RoofStands(v);
             if (rescueShip == null) return;
             if (clock - rescueAt > RescueLate || clock < rescueAt || !rescueShip.LandedOrSplashed) { rescueShip = null; return; }
             if (hold || !TakeoffAirFree || RadioAudible || airEventPrio > 0 || pendingEvents.Count > 0 || readRendering > 0) return;
@@ -353,12 +356,68 @@ namespace Lonapse
             // climbing in gets a line as well
             stuckCrew.UnionWith(rescueCrew);
             if (stuckShip == rescueShip.id) stuckShip = Guid.Empty;
+            if (host.face != null && rescueEvent == "haven_base")
+            {
+                foreach (KerbalVoice k in host.roster.voices) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "roof");
+                foreach (KerbalVoice k in host.roster.radio) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "roof");
+            }
             if (host.face != null && ride)
             {
                 foreach (KerbalVoice k in host.roster.voices) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
                 foreach (KerbalVoice k in host.roster.radio) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
             }
             rescueShip = null;
+        }
+
+        readonly HashSet<string> leftCabin = new HashSet<string>();   // who climbed out of a cabin since the scene was loaded
+        Vessel outside;
+        float outsideAt;
+
+        public void LeftCabin(string who) { if (who != null) leftCabin.Add(who); }
+
+        /// <summary>A base that already stands there is enough too. Who came out of a cabin a moment ago knows about it and is only
+        /// out for a walk. After a load that is not known, so the crew of a base can get this once.</summary>
+        void RoofStands(Vessel v)
+        {
+            if (!ReferenceEquals(v, outside)) { outside = v; outsideAt = clock; }
+            if (!v.isEVA || clock - outsideAt < 5f || !v.LandedOrSplashed || v.mainBody.isHomeWorld || InWreck(v)) return;
+            KerbalVoice own = host.roster.Own;
+            if (own == null || roofGreeted.Contains(own.name) || leftCabin.Contains(own.name)) return;
+            Haven h = HavenNow(v);
+            if ((h != Haven.Shelter && h != Haven.Dark) || havenShip == null) return;
+            rescueCrew.Clear();
+            rescueCrew.Add(own.name);
+            // who stands next to this one hears it as well
+            foreach (KerbalVoice k in host.roster.radio)
+            {
+                if (k == null || !k.onEva || leftCabin.Contains(k.name)) continue;
+                Vessel o = VesselOf(k);
+                if (o != null && Vector3d.Distance(o.GetWorldPos3D(), v.GetWorldPos3D()) <= ArrivalWatch.Near) rescueCrew.Add(k.name);
+            }
+            rescueEvent = HavenEvent(h);
+            rescueShip = havenShip;
+            rescueAt = clock;
+            Log.Info("Rescue: " + rescueCrew.Count + " outside with only a cabin in reach, " + rescueEvent);
+        }
+
+        /// <summary>The feeling to start with after a load for somebody who can not get home, or null.</summary>
+        public string StuckMood(KerbalVoice k)
+        {
+            Vessel v = VesselOf(k);
+            if (v == null || v.mainBody == null || v.mainBody.isHomeWorld || !v.LandedOrSplashed || leftCabin.Contains(k.name)) return null;
+            try
+            {
+                if (!v.isEVA)
+                {
+                    Refuge own = ReadRefuge(v, true);
+                    if (own.cabin || own.flies) return null;
+                }
+                Haven h = HavenNow(v);
+                // the next look is for the active vessel again
+                havenAt = -100f;
+                return ownFlies || h == Haven.Ride ? null : h == Haven.Shelter ? "roof" : "start_stuck";
+            }
+            catch (Exception e) { Log.Exception("StuckMood", e); return null; }
         }
 
         void LookForCrew(Vessel v)

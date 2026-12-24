@@ -16,6 +16,11 @@ start_pad	nervous	worried	0.5	90	launch
 start_ground		happy	0.55	150	
 start_air		focused	0.55	60	
 start_space		happy	0.5	120	
+# start_stuck is standing on another world without a ship that flies. roof is a cabin with power in reach, then they are only stuck.					
+start_stuck		worried	0.6	300	roof
+start_stuck	badass	doubtful	0.55	120	roof
+start_stuck	badass	focused	0.5	300	roof
+roof		focused	0.7	200	
 launch		excited	0.85	25	
 launch		focused	0.5	90	
 launch	nervous	scared	0.6	20	

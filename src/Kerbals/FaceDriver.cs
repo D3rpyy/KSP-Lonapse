@@ -379,6 +379,8 @@ namespace Lonapse
         {
             if (v == null || !host.sample.valid || !started.Add(k.name) || moods.Of(k.name).Shown != Emotion.None) return;
             FlightSample s = host.sample;
+            string stuck = host.director != null ? host.director.StuckMood(k) : null;
+            if (stuck != null) { moods.Happened(k.name, stuck, PersonaOf(k)); return; }
             moods.Happened(k.name, v.situation == Vessel.Situations.PRELAUNCH ? "start_pad" : s.landed ? "start_ground" : s.atmDensity > 0 ? "start_air" : "start_space", PersonaOf(k));
         }
 

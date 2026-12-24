@@ -30,7 +30,7 @@ namespace Lonapse
         /// <summary>Everything the mod reports. A row for another name would never do anything.</summary>
         public static readonly string[] Events = { "launch", "space", "orbit", "arrive", "land", "splash", "dock", "eva", "board", "flag", "experiment",
             "engine_start", "staging", "node_plan", "node_close", "descent", "tipped", "entry", "chute", "stranded", "rescued", "comatose", "revived",
-            "start_pad", "start_ground", "start_air", "start_space",
+            "start_pad", "start_ground", "start_air", "start_space", "start_stuck", "roof",
             "part_lost", "crash", "crew_lost", "power_low", "power_ok", "signal_lost", "signal_back", "contract_done", "contract_failed",
             "jump", "rolled", "upright", "wheel", "wheel_fixed",
             "calm_again", "woke_up", "quiet", "long_quiet" };
