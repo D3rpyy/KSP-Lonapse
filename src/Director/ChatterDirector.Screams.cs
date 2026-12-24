@@ -341,7 +341,7 @@ namespace Lonapse
             float gs = host.stress.gStrain;
             // the profile of the kerbal, and a little different every time because there are only a few recordings
             float pitch = CrewPlaybackPitch(k, k.Pitch, k.sk, gs, true) * U(0.96f, 1.04f);
-            c.SetPreset(!radio, tu, cfg.intercomRadioFx, k.isFemale);
+            c.SetPreset(!radio, tu, SuitRadio(k), k.isFemale);
             c.Play(clip, DcMath.CrewVolume(1f) * DcMath.PanicClipGain * (small ? GaspGain : gain), pitch, screams.Holding && ScreamPose.Held(kind), 0f);
             c.recordedPanic = true;
             c.scream = kind;

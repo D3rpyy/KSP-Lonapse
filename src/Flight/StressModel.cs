@@ -235,7 +235,7 @@ namespace Lonapse
             // On EVA the jetpack propellant is handled by the Eva component, so Fuel stays 0 there (no double count).
             comp[Fuel] = (!s.eva && s.throttle > tu.fuelThrottle && !s.landed) ? DcMath.Ramp(tu.fuelLow - s.fuelFrac, 0, tu.fuelLow) : 0f;
             if (fuelFear > 0f && !s.eva && !s.landed) { comp[Fuel] = 1f; weight[Fuel] = Math.Max(weight[Fuel], DcMath.Clamp01(fuelFear)); }
-            comp[Rover] = (s.rover && !suppressG) ? RoverComponent((float)s.srfSpeed, s.roverRough, s.roverAirTime, s.roverTilt, tu) : 0f;
+            comp[Rover] = (s.rover && !s.roverCalm && !suppressG) ? RoverComponent((float)s.srfSpeed, s.roverRough, s.roverAirTime, s.roverTilt, tu) : 0f;
             comp[Eva] = (s.eva && !s.packed)
                 ? EvaComponent(s.evaPropFrac, s.evaThrusting, s.evaEcFrac, s.crewDist, tu.evaLowProp, tu.evaLowEC, tu.evaFarDist)
                 : 0f;

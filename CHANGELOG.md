@@ -1,5 +1,51 @@
 # Changelog
 
+## 1.3.0
+
+Kerbals finally now have eyelids! Lonapse uses this to convey more emotion to the Kerbals animations when delivering lines. Lonapse now also talks at the Space Center and in your rovers. Your settings stay as they are when you update.
+
+### New
+
+- **Debriefs at the Space Center.** Recover a flight and the crew talks with Mission Control about how it went. They pick what was special about it, like a first landing, a new record, the parts you lost or the contract you flew for. Lonapse compares it with the earlier flights in your save, and in an older save it starts from what KSP remembers. Probes get their own debriefs.
+
+- **Contract results at the Space Center.** Mission Control also tells you about a contract that finishes or fails outside a flight, like when you recover a ship. Your own contract lines work there too.
+
+- **Crewed rovers.** The crew talks about the drive, with bumps, jumps, slopes, broken wheels, rollovers and the distance on the counter.
+
+- **Eyelids and eyelashes.** Kerbals blink, squint into the sun and at high G, open their eyes wide when they get scared and shut them when they pass out or are about to crash. The kerbals in the main menu blink too. You can switch off the eyelids, the blinking and the eyelashes separately.
+
+- **Emotions and moods.** Every line has an emotion that shows in the eyes and the mouth, and the others react to it. What happens in a flight also leaves a mood for a while. Crew can get bored on a long coast, focus up on a landing and mourn a lost kerbal by looking very sad. Every kerbal shows it in their own way based on their stats from the Astronaut Complex. Probes pick beeps that fit their mood. There are 10 emotions in total.
+
+- **Safe havens** A crew that lost its ship on another world looks for another ship that can fly or a base within 10 km. This must have electricity and enough available seats for the Kerbal to join. If there is no base/ship or it has no electricity, the Kerbals wil look worried or sad and ask about a rescue.
+
+- **Greetings from your own stations and bases.** Arrive at a world where you already have a crew or a probe and Mission Control passes on their greeting. There are 120 scenes for crews and probes. Thanks to 10restart (#30).
+
+- **Settings at the Space Center.** The antenna button also works there, so you don't need a flight to change something.
+
+### Changed
+
+- The settings window has a new look with the tabs at the left, clearer names and an explanation of the option under your mouse.
+- The launch calls of a rocket and the V1 and rotate calls of a plane now have their own switch.
+- Kerbals in command seats talk over their suit radio instead of a cabin intercom.
+- The Debug tab can switch off the Lonapse lines in `KSP.log`. Warnings and errors still show.
+
+### Fixed
+
+- A ship that bobs in the water could get the splashdown lines more than once.
+- The crew talked about the heat at the top of the atmosphere, long before the ship got hot.
+- A kerbal who got in or out of a command seat could trigger the docking and undocking lines.
+- A rocket with a capsule and a plane cockpit could be treated as a plane, with the tower on the radio.
+- Launch clamps that disappeared from a ship counted as lost parts.
+- Every new probe called its landing the first one on that world, also when you had been there many times.
+- A kerbal on their own could still talk about "we" in some lines.
+- Subtitles at a custom position still moved out of the way of the flight UI.
+- The crew and Mission Control now also celebrate a landing or splashdown at home. Probes do too.
+
+### For modders
+
+- Tables can have an optional `emotion` column at the end to choose the face of a line. Without it Lonapse picks one. See `docs/API.md`.
+- There are new events for rovers, stranded crews and rescues. They are listed in `docs/API.md`.
+
 ## 1.2.2
 
 This patch fixes long silences after crashes and crew losses, gives kerbals more to say on EVA and adds more ways to celebrate a successful landing.

@@ -1058,10 +1058,10 @@ rd_land_abort_alone_s30_1	rd_land_abort_alone_s30_1	rd_land_abort_alone_s30	1	ke
 rd_land_abort_alone_s30_1__v02	rd_land_abort_alone_s30_1	rd_land_abort_alone_s30	1	kerbal_a	flight.land_abort_alone	intercom				0	Hasta luego, suelo.	See you later, ground.	calm	chatter	both	any	any	any	any	any	any							
 																												
 # land_party																												
-rd_land_party_p01_1	rd_land_party_p01_1	rd_land_party_p01	1	kerbal_a	flight.land_party	intercom				0	¡Lo hicimos!	We did it!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p01_1__v02	rd_land_party_p01_1	rd_land_party_p01	1	kerbal_a	flight.land_party	intercom				0	¡Estamos abajo!	We're down!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p01_2	rd_land_party_p01_2	rd_land_party_p01	2	kerbal_b	flight.land_party	intercom				0	¡Y de pie!	And standing up!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p01_2__v02	rd_land_party_p01_2	rd_land_party_p01	2	kerbal_b	flight.land_party	intercom				0	¡Y en una pieza!	And in one piece!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p01_1	rd_land_party_p01_1	rd_land_party_p01	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¡Lo hicimos!	We did it!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p01_1__v02	rd_land_party_p01_1	rd_land_party_p01	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¡Estamos abajo!	We're down!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p01_2	rd_land_party_p01_2	rd_land_party_p01	2	kerbal_b	flight.land_party	intercom			splashed=0	0	¡Y de pie!	And standing up!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p01_2__v02	rd_land_party_p01_2	rd_land_party_p01	2	kerbal_b	flight.land_party	intercom			splashed=0	0	¡Y en una pieza!	And in one piece!	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p02_1	rd_land_party_p02_1	rd_land_party_p02	1	kerbal_a	flight.land_party	intercom				0	Choca esos guantes.	High five. With gloves.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p02_1__v02	rd_land_party_p02_1	rd_land_party_p02	1	kerbal_a	flight.land_party	intercom				0	Dame ese guante. ¡Choca!	Give me that glove. High five!	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p02_2	rd_land_party_p02_2	rd_land_party_p02	2	kerbal_b	flight.land_party	intercom				0	¡Ay! Más flojo.	Ow! Softer.	calm	chatter	both	any	any	any	any	any	any							
@@ -1078,10 +1078,10 @@ rd_land_party_p05_1	rd_land_party_p05_1	rd_land_party_p05	1	kerbal_a	flight.land
 rd_land_party_p05_1__v02	rd_land_party_p05_1	rd_land_party_p05	1	kerbal_a	flight.land_party	intercom				0	Hoy toca la comida buena.	Today we eat the good food.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p05_2	rd_land_party_p05_2	rd_land_party_p05	2	kerbal_b	flight.land_party	intercom				0	¿Tenemos comida buena?	We have good food?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p05_2__v02	rd_land_party_p05_2	rd_land_party_p05	2	kerbal_b	flight.land_party	intercom				0	¿La del tubo azul?	The blue tube?	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p06_1	rd_land_party_p06_1	rd_land_party_p06	1	kerbal_a	flight.land_party	intercom			has_legs=1	0	Un brindis.	A toast.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p06_1__v02	rd_land_party_p06_1	rd_land_party_p06	1	kerbal_a	flight.land_party	intercom			has_legs=1	0	Levanta tu tubo. Brindamos.	Raise your tube. Cheers.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p06_2	rd_land_party_p06_2	rd_land_party_p06	2	kerbal_b	flight.land_party	intercom			has_legs=1	0	Por el suelo.	To the ground.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p06_2__v02	rd_land_party_p06_2	rd_land_party_p06	2	kerbal_b	flight.land_party	intercom			has_legs=1	0	Por las patas. Aguantaron.	To the legs. They held.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p06_1	rd_land_party_p06_1	rd_land_party_p06	1	kerbal_a	flight.land_party	intercom			has_legs=1 splashed=0	0	Un brindis.	A toast.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p06_1__v02	rd_land_party_p06_1	rd_land_party_p06	1	kerbal_a	flight.land_party	intercom			has_legs=1 splashed=0	0	Levanta tu tubo. Brindamos.	Raise your tube. Cheers.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p06_2	rd_land_party_p06_2	rd_land_party_p06	2	kerbal_b	flight.land_party	intercom			has_legs=1 splashed=0	0	Por el suelo.	To the ground.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p06_2__v02	rd_land_party_p06_2	rd_land_party_p06	2	kerbal_b	flight.land_party	intercom			has_legs=1 splashed=0	0	Por las patas. Aguantaron.	To the legs. They held.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p07_1	rd_land_party_p07_1	rd_land_party_p07	1	kerbal_a	flight.land_party	intercom				0	¡Baile de la victoria!	Victory dance!	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p07_1__v02	rd_land_party_p07_1	rd_land_party_p07	1	kerbal_a	flight.land_party	intercom				0	Toca bailar.	Time to dance.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p07_2	rd_land_party_p07_2	rd_land_party_p07	2	kerbal_b	flight.land_party	intercom				0	Con el cinturón puesto.	With my seat belt on.	calm	chatter	both	any	any	any	any	any	any							
@@ -1106,10 +1106,10 @@ rd_land_party_p12_1	rd_land_party_p12_1	rd_land_party_p12	1	kerbal_a	flight.land
 rd_land_party_p12_1__v02	rd_land_party_p12_1	rd_land_party_p12	1	kerbal_a	flight.land_party	intercom				0	Mi madre no se lo va a creer.	My mother won't believe this.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p12_2	rd_land_party_p12_2	rd_land_party_p12	2	kerbal_b	flight.land_party	intercom				0	Dile que comes bien.	Tell her you're eating well.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p12_2__v02	rd_land_party_p12_2	rd_land_party_p12	2	kerbal_b	flight.land_party	intercom				0	Dile que yo también volé.	Tell her I flew too.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p13_1	rd_land_party_p13_1	rd_land_party_p13	1	kerbal_a	flight.land_party	intercom				0	¡Abajo, abajo, abajo!	Down, down, down!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p13_1__v02	rd_land_party_p13_1	rd_land_party_p13	1	kerbal_a	flight.land_party	intercom				0	¡Suelo, suelo, suelo!	Ground, ground, ground!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p13_2	rd_land_party_p13_2	rd_land_party_p13	2	kerbal_b	flight.land_party	intercom				0	¡Qué palabra tan bonita!	What a lovely word!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p13_2__v02	rd_land_party_p13_2	rd_land_party_p13	2	kerbal_b	flight.land_party	intercom				0	Dilo otra vez.	Say it again.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p13_1	rd_land_party_p13_1	rd_land_party_p13	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¡Abajo, abajo, abajo!	Down, down, down!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p13_1__v02	rd_land_party_p13_1	rd_land_party_p13	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¡Suelo, suelo, suelo!	Ground, ground, ground!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p13_2	rd_land_party_p13_2	rd_land_party_p13	2	kerbal_b	flight.land_party	intercom			splashed=0	0	¡Qué palabra tan bonita!	What a lovely word!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p13_2__v02	rd_land_party_p13_2	rd_land_party_p13	2	kerbal_b	flight.land_party	intercom			splashed=0	0	Dilo otra vez.	Say it again.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p14_1	rd_land_party_p14_1	rd_land_party_p14	1	kerbal_a	flight.land_party	intercom				0	¿Podemos respirar ya?	Can we breathe now?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p14_1__v02	rd_land_party_p14_1	rd_land_party_p14	1	kerbal_a	flight.land_party	intercom				0	¿Ya se puede respirar?	Is breathing allowed again?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p14_2	rd_land_party_p14_2	rd_land_party_p14	2	kerbal_b	flight.land_party	intercom				0	Sí. Uno, dos, tres.	Yes. One, two, three.	calm	chatter	both	any	any	any	any	any	any							
@@ -1154,18 +1154,18 @@ rd_land_party_p24_1	rd_land_party_p24_1	rd_land_party_p24	1	kerbal_a	flight.land
 rd_land_party_p24_1__v02	rd_land_party_p24_1	rd_land_party_p24	1	kerbal_a	flight.land_party	intercom				0	No puedo parar de sonreír.	I can't stop smiling.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p24_2	rd_land_party_p24_2	rd_land_party_p24	2	kerbal_b	flight.land_party	intercom				0	Se te empaña la visera.	You're fogging up the visor.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p24_2__v02	rd_land_party_p24_2	rd_land_party_p24	2	kerbal_b	flight.land_party	intercom				0	Ya lo veo. Da un poco de miedo.	I can see. It's a little scary.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p25_1	rd_land_party_p25_1	rd_land_party_p25	1	kerbal_a	flight.land_party	intercom			at_home=0	0	Ahora toca plantar una bandera.	Now we plant a flag.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p25_1__v02	rd_land_party_p25_1	rd_land_party_p25	1	kerbal_a	flight.land_party	intercom			at_home=0	0	¿Quién lleva la bandera?	Who has the flag?	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p25_2	rd_land_party_p25_2	rd_land_party_p25	2	kerbal_b	flight.land_party	intercom			at_home=0	0	Creí que la llevabas tú.	I thought you had it.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p25_2__v02	rd_land_party_p25_2	rd_land_party_p25	2	kerbal_b	flight.land_party	intercom			at_home=0	0	Está debajo de los calcetines.	It's under the socks.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p25_1	rd_land_party_p25_1	rd_land_party_p25	1	kerbal_a	flight.land_party	intercom			at_home=0 splashed=0	0	Ahora toca plantar una bandera.	Now we plant a flag.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p25_1__v02	rd_land_party_p25_1	rd_land_party_p25	1	kerbal_a	flight.land_party	intercom			at_home=0 splashed=0	0	¿Quién lleva la bandera?	Who has the flag?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p25_2	rd_land_party_p25_2	rd_land_party_p25	2	kerbal_b	flight.land_party	intercom			at_home=0 splashed=0	0	Creí que la llevabas tú.	I thought you had it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p25_2__v02	rd_land_party_p25_2	rd_land_party_p25	2	kerbal_b	flight.land_party	intercom			at_home=0 splashed=0	0	Está debajo de los calcetines.	It's under the socks.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p26_1	rd_land_party_p26_1	rd_land_party_p26	1	kerbal_a	flight.land_party	intercom				0	Apunta. Aterrizaje perfecto.	Write it down. Perfect landing.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p26_1__v02	rd_land_party_p26_1	rd_land_party_p26	1	kerbal_a	flight.land_party	intercom				0	Escribe en el diario que fue perfecto.	Put in the log that it was perfect.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p26_2	rd_land_party_p26_2	rd_land_party_p26	2	kerbal_b	flight.land_party	intercom				0	¿Con letra bonita?	In nice handwriting?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p26_2__v02	rd_land_party_p26_2	rd_land_party_p26	2	kerbal_b	flight.land_party	intercom				0	Perfecto, con dos erratas.	Perfect, with two typos.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p27_1	rd_land_party_p27_1	rd_land_party_p27	1	kerbal_a	flight.land_party	intercom				0	El suelo no se mueve. Me encanta.	The ground isn't moving. I love it.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p27_1__v02	rd_land_party_p27_1	rd_land_party_p27	1	kerbal_a	flight.land_party	intercom				0	Qué quieto está todo.	Everything's so still.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p27_2	rd_land_party_p27_2	rd_land_party_p27	2	kerbal_b	flight.land_party	intercom				0	Dale tiempo.	Give it time.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p27_2__v02	rd_land_party_p27_2	rd_land_party_p27	2	kerbal_b	flight.land_party	intercom				0	No digas eso muy alto.	Don't say that too loud.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p27_1	rd_land_party_p27_1	rd_land_party_p27	1	kerbal_a	flight.land_party	intercom			splashed=0	0	El suelo no se mueve. Me encanta.	The ground isn't moving. I love it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p27_1__v02	rd_land_party_p27_1	rd_land_party_p27	1	kerbal_a	flight.land_party	intercom			splashed=0	0	Qué quieto está todo.	Everything's so still.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p27_2	rd_land_party_p27_2	rd_land_party_p27	2	kerbal_b	flight.land_party	intercom			splashed=0	0	Dale tiempo.	Give it time.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p27_2__v02	rd_land_party_p27_2	rd_land_party_p27	2	kerbal_b	flight.land_party	intercom			splashed=0	0	No digas eso muy alto.	Don't say that too loud.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p28_1	rd_land_party_p28_1	rd_land_party_p28	1	kerbal_a	flight.land_party	intercom				0	¿Ese ruido era yo riendo?	Was that noise me laughing?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p28_1__v02	rd_land_party_p28_1	rd_land_party_p28	1	kerbal_a	flight.land_party	intercom				0	Me ha dado la risa.	I've got the giggles.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p28_2	rd_land_party_p28_2	rd_land_party_p28	2	kerbal_b	flight.land_party	intercom				0	Pensé que era una alarma.	I thought it was an alarm.	calm	chatter	both	any	any	any	any	any	any							
@@ -1190,10 +1190,10 @@ rd_land_party_p33_1	rd_land_party_p33_1	rd_land_party_p33	1	kerbal_a	flight.land
 rd_land_party_p33_1__v02	rd_land_party_p33_1	rd_land_party_p33	1	kerbal_a	flight.land_party	intercom				0	¿Oyes esos aplausos?	Hear that applause?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p33_2	rd_land_party_p33_2	rd_land_party_p33	2	kerbal_b	flight.land_party	intercom				0	Mis rodillas.	My knees.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p33_2__v02	rd_land_party_p33_2	rd_land_party_p33	2	kerbal_b	flight.land_party	intercom				0	Yo, con los pies.	Me, with my feet.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p34_1	rd_land_party_p34_1	rd_land_party_p34	1	kerbal_a	flight.land_party	intercom				0	¡Mira por tu lado!	Look out your side!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p34_1__v02	rd_land_party_p34_1	rd_land_party_p34	1	kerbal_a	flight.land_party	intercom				0	¿Qué ves por ahí?	What's out your window?	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p34_2	rd_land_party_p34_2	rd_land_party_p34	2	kerbal_b	flight.land_party	intercom				0	El mejor sitio para aparcar.	The best parking spot.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p34_2__v02	rd_land_party_p34_2	rd_land_party_p34	2	kerbal_b	flight.land_party	intercom				0	Una vista de premio.	An award-winning view.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p34_1	rd_land_party_p34_1	rd_land_party_p34	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¡Mira por tu lado!	Look out your side!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p34_1__v02	rd_land_party_p34_1	rd_land_party_p34	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¿Qué ves por ahí?	What's out your window?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p34_2	rd_land_party_p34_2	rd_land_party_p34	2	kerbal_b	flight.land_party	intercom			splashed=0	0	El mejor sitio para aparcar.	The best parking spot.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p34_2__v02	rd_land_party_p34_2	rd_land_party_p34	2	kerbal_b	flight.land_party	intercom			splashed=0	0	Una vista de premio.	An award-winning view.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p35_1	rd_land_party_p35_1	rd_land_party_p35	1	kerbal_a	flight.land_party	intercom				0	¡El pastel sobrevivió!	The cake survived!	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p35_1__v02	rd_land_party_p35_1	rd_land_party_p35	1	kerbal_a	flight.land_party	intercom				0	El pastel sigue entero.	The cake's still whole.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p35_2	rd_land_party_p35_2	rd_land_party_p35	2	kerbal_b	flight.land_party	intercom				0	Dame diez segundos.	Give me ten seconds.	calm	chatter	both	any	any	any	any	any	any							
@@ -1246,10 +1246,10 @@ rd_land_party_p47_1	rd_land_party_p47_1	rd_land_party_p47	1	kerbal_a	flight.land
 rd_land_party_p47_1__v02	rd_land_party_p47_1	rd_land_party_p47	1	kerbal_a	flight.land_party	intercom				0	¿Puedes hablar?	Can you talk?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p47_2	rd_land_party_p47_2	rd_land_party_p47	2	kerbal_b	flight.land_party	intercom				0	Solo para gritar de alegría.	Only to cheer.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p47_2__v02	rd_land_party_p47_2	rd_land_party_p47	2	kerbal_b	flight.land_party	intercom				0	Para pedir postre, sí.	Enough to ask for dessert.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p48_1	rd_land_party_p48_1	rd_land_party_p48	1	kerbal_a	flight.land_party	intercom				0	Voy a marcar el sitio.	I'll mark the spot.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p48_1__v02	rd_land_party_p48_1	rd_land_party_p48	1	kerbal_a	flight.land_party	intercom				0	¿Le ponemos nombre al sitio?	Shall we name this spot?	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p48_2	rd_land_party_p48_2	rd_land_party_p48	2	kerbal_b	flight.land_party	intercom				0	Ponle Plaza del Éxito.	Call it Victory Square.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p48_2__v02	rd_land_party_p48_2	rd_land_party_p48	2	kerbal_b	flight.land_party	intercom				0	Aquí empieza la avenida.	The avenue starts here.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p48_1	rd_land_party_p48_1	rd_land_party_p48	1	kerbal_a	flight.land_party	intercom			splashed=0	0	Voy a marcar el sitio.	I'll mark the spot.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p48_1__v02	rd_land_party_p48_1	rd_land_party_p48	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¿Le ponemos nombre al sitio?	Shall we name this spot?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p48_2	rd_land_party_p48_2	rd_land_party_p48	2	kerbal_b	flight.land_party	intercom			splashed=0	0	Ponle Plaza del Éxito.	Call it Victory Square.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p48_2__v02	rd_land_party_p48_2	rd_land_party_p48	2	kerbal_b	flight.land_party	intercom			splashed=0	0	Aquí empieza la avenida.	The avenue starts here.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p49_1	rd_land_party_p49_1	rd_land_party_p49	1	kerbal_a	flight.land_party	intercom				0	¿Te acuerdas del despegue?	Remember liftoff?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p49_1__v02	rd_land_party_p49_1	rd_land_party_p49	1	kerbal_a	flight.land_party	intercom				0	¡Qué lejos queda la rampa!	The pad seems so far away!	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p49_2	rd_land_party_p49_2	rd_land_party_p49	2	kerbal_b	flight.land_party	intercom				0	Y mira dónde estamos.	And look where we are.	calm	chatter	both	any	any	any	any	any	any							
@@ -1282,14 +1282,14 @@ rd_land_party_p56_1	rd_land_party_p56_1	rd_land_party_p56	1	kerbal_a	flight.land
 rd_land_party_p56_1__v02	rd_land_party_p56_1	rd_land_party_p56	1	kerbal_a	flight.land_party	intercom				0	¿Qué tal quedó el vídeo?	How's the footage?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p56_2	rd_land_party_p56_2	rd_land_party_p56	2	kerbal_b	flight.land_party	intercom				0	Tu cara ocupa media pantalla.	Your face fills half the screen.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p56_2__v02	rd_land_party_p56_2	rd_land_party_p56	2	kerbal_b	flight.land_party	intercom				0	Se oye mi corazón.	You can hear my heartbeat.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p57_1	rd_land_party_p57_1	rd_land_party_p57	1	kerbal_a	flight.land_party	intercom				0	¡Por fin quietos!	Finally still!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p57_1__v02	rd_land_party_p57_1	rd_land_party_p57	1	kerbal_a	flight.land_party	intercom				0	¡Se acabó el vaivén!	No more rocking!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p57_2	rd_land_party_p57_2	rd_land_party_p57	2	kerbal_b	flight.land_party	intercom				0	Ahora me mareo.	Now I'm dizzy.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p57_2__v02	rd_land_party_p57_2	rd_land_party_p57	2	kerbal_b	flight.land_party	intercom				0	Me gusta este ritmo.	I like this pace.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p58_1	rd_land_party_p58_1	rd_land_party_p58	1	kerbal_a	flight.land_party	intercom				0	¿Trajiste la bandera?	Did you bring the flag?	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p58_1__v02	rd_land_party_p58_1	rd_land_party_p58	1	kerbal_a	flight.land_party	intercom				0	¿Dónde pusiste la bandera?	Where'd you put the flag?	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p58_2	rd_land_party_p58_2	rd_land_party_p58	2	kerbal_b	flight.land_party	intercom				0	En el bolsillo grande.	In the big pocket.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_p58_2__v02	rd_land_party_p58_2	rd_land_party_p58	2	kerbal_b	flight.land_party	intercom				0	La tengo aquí mismo.	I've got it right here.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p57_1	rd_land_party_p57_1	rd_land_party_p57	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¡Por fin quietos!	Finally still!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p57_1__v02	rd_land_party_p57_1	rd_land_party_p57	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¡Se acabó el vaivén!	No more rocking!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p57_2	rd_land_party_p57_2	rd_land_party_p57	2	kerbal_b	flight.land_party	intercom			splashed=0	0	Ahora me mareo.	Now I'm dizzy.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p57_2__v02	rd_land_party_p57_2	rd_land_party_p57	2	kerbal_b	flight.land_party	intercom			splashed=0	0	Me gusta este ritmo.	I like this pace.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p58_1	rd_land_party_p58_1	rd_land_party_p58	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¿Trajiste la bandera?	Did you bring the flag?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p58_1__v02	rd_land_party_p58_1	rd_land_party_p58	1	kerbal_a	flight.land_party	intercom			splashed=0	0	¿Dónde pusiste la bandera?	Where'd you put the flag?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p58_2	rd_land_party_p58_2	rd_land_party_p58	2	kerbal_b	flight.land_party	intercom			splashed=0	0	En el bolsillo grande.	In the big pocket.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_p58_2__v02	rd_land_party_p58_2	rd_land_party_p58	2	kerbal_b	flight.land_party	intercom			splashed=0	0	La tengo aquí mismo.	I've got it right here.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p59_1	rd_land_party_p59_1	rd_land_party_p59	1	kerbal_a	flight.land_party	intercom				0	¿Cómo lo celebramos?	How do we celebrate?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p59_1__v02	rd_land_party_p59_1	rd_land_party_p59	1	kerbal_a	flight.land_party	intercom				0	¿Tienes algún plan para la fiesta?	Got any party plans?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p59_2	rd_land_party_p59_2	rd_land_party_p59	2	kerbal_b	flight.land_party	intercom				0	Bailamos sentados.	We dance sitting down.	calm	chatter	both	any	any	any	any	any	any							
@@ -1298,10 +1298,10 @@ rd_land_party_p60_1	rd_land_party_p60_1	rd_land_party_p60	1	kerbal_a	flight.land
 rd_land_party_p60_1__v02	rd_land_party_p60_1	rd_land_party_p60	1	kerbal_a	flight.land_party	intercom				0	Cumplimos nuestra promesa.	We kept our promise.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p60_2	rd_land_party_p60_2	rd_land_party_p60	2	kerbal_b	flight.land_party	intercom				0	A casa le va a encantar.	They'll love that back home.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_p60_2__v02	rd_land_party_p60_2	rd_land_party_p60	2	kerbal_b	flight.land_party	intercom				0	Eso va en la postal.	That's going on the postcard.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c01_1	rd_land_party_c01_1	rd_land_party_c01	1	kerbal_a	flight.land_party	radio				0	¡Control, he aterrizado de pie!	Control, I landed standing up!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c01_1__v02	rd_land_party_c01_1	rd_land_party_c01	1	kerbal_a	flight.land_party	radio				0	¡Control, abajo y de pie!	Control, down and upright!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c01_2	rd_land_party_c01_2	rd_land_party_c01	2	mission_control	flight.land_party	radio				0	¡Aquí vuelan los papeles!	Papers are flying here!	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c01_2__v02	rd_land_party_c01_2	rd_land_party_c01	2	mission_control	flight.land_party	radio				0	¡La sala entera grita!	The whole room is cheering!	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c01_1	rd_land_party_c01_1	rd_land_party_c01	1	kerbal_a	flight.land_party	radio			splashed=0	0	¡Control, he aterrizado de pie!	Control, I landed standing up!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c01_1__v02	rd_land_party_c01_1	rd_land_party_c01	1	kerbal_a	flight.land_party	radio			splashed=0	0	¡Control, abajo y de pie!	Control, down and upright!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c01_2	rd_land_party_c01_2	rd_land_party_c01	2	mission_control	flight.land_party	radio			splashed=0	0	¡Aquí vuelan los papeles!	Papers are flying here!	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c01_2__v02	rd_land_party_c01_2	rd_land_party_c01	2	mission_control	flight.land_party	radio			splashed=0	0	¡La sala entera grita!	The whole room is cheering!	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c02_1	rd_land_party_c02_1	rd_land_party_c02	1	kerbal_a	flight.land_party	radio				0	¿Se oyen aplausos, Control?	Is that applause, Control?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c02_1__v02	rd_land_party_c02_1	rd_land_party_c02	1	kerbal_a	flight.land_party	radio				0	Control, ¿eso son aplausos?	Control, do I hear clapping?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c02_2	rd_land_party_c02_2	rd_land_party_c02	2	mission_control	flight.land_party	radio				0	Sí. Y alguien lloró.	Yes. And someone cried.	calm	chatter	m	any	any	any	any	any	any							
@@ -1318,18 +1318,18 @@ rd_land_party_c05_1	rd_land_party_c05_1	rd_land_party_c05	1	kerbal_a	flight.land
 rd_land_party_c05_1__v02	rd_land_party_c05_1	rd_land_party_c05	1	kerbal_a	flight.land_party	radio				0	¿Qué nota tengo, Control?	What's my score, Control?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c05_2	rd_land_party_c05_2	rd_land_party_c05	2	mission_control	flight.land_party	radio				0	Un nueve. El diez es para la nave.	A nine. The ten goes to the ship.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c05_2__v02	rd_land_party_c05_2	rd_land_party_c05	2	mission_control	flight.land_party	radio				0	Diez. El jurado está llorando.	Ten. The judges are in tears.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c06_1	rd_land_party_c06_1	rd_land_party_c06	1	kerbal_a	flight.land_party	radio				0	He aterrizado justo donde quería.	I landed right where I wanted.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c06_1__v02	rd_land_party_c06_1	rd_land_party_c06	1	kerbal_a	flight.land_party	radio				0	Este era el sitio exacto.	This was the exact spot.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c06_2	rd_land_party_c06_2	rd_land_party_c06	2	mission_control	flight.land_party	radio				0	No preguntaremos.	We won't ask.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c06_2__v02	rd_land_party_c06_2	rd_land_party_c06	2	mission_control	flight.land_party	radio				0	Qué casualidad. Enhorabuena.	What a coincidence. Congratulations.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c06_1	rd_land_party_c06_1	rd_land_party_c06	1	kerbal_a	flight.land_party	radio			splashed=0	0	He aterrizado justo donde quería.	I landed right where I wanted.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c06_1__v02	rd_land_party_c06_1	rd_land_party_c06	1	kerbal_a	flight.land_party	radio			splashed=0	0	Este era el sitio exacto.	This was the exact spot.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c06_2	rd_land_party_c06_2	rd_land_party_c06	2	mission_control	flight.land_party	radio			splashed=0	0	No preguntaremos.	We won't ask.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c06_2__v02	rd_land_party_c06_2	rd_land_party_c06	2	mission_control	flight.land_party	radio			splashed=0	0	Qué casualidad. Enhorabuena.	What a coincidence. Congratulations.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c07_1	rd_land_party_c07_1	rd_land_party_c07	1	kerbal_a	flight.land_party	radio				0	¿Alguien lo ha grabado?	Did anyone record that?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c07_1__v02	rd_land_party_c07_1	rd_land_party_c07	1	kerbal_a	flight.land_party	radio				0	Decidme que lo habéis grabado.	Tell me you recorded it.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c07_2	rd_land_party_c07_2	rd_land_party_c07	2	mission_control	flight.land_party	radio				0	Olvidamos quitar la tapa.	We left the lens cap on.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c07_2__v02	rd_land_party_c07_2	rd_land_party_c07	2	mission_control	flight.land_party	radio				0	Sí. Ya lo vimos seis veces.	Yes. We've watched it six times.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c08_1	rd_land_party_c08_1	rd_land_party_c08	1	kerbal_a	flight.land_party	radio			has_legs=1	0	Las patas aguantan, Control.	The legs are holding, Control.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c08_1__v02	rd_land_party_c08_1	rd_land_party_c08	1	kerbal_a	flight.land_party	radio			has_legs=1	0	Control, las patas están enteras.	Control, the legs are in one piece.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c08_2	rd_land_party_c08_2	rd_land_party_c08	2	mission_control	flight.land_party	radio			has_legs=1	0	El ingeniero se ha desmayado.	The engineer fainted.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c08_2__v02	rd_land_party_c08_2	rd_land_party_c08	2	mission_control	flight.land_party	radio			has_legs=1	0	El que las hizo invita a todos.	Whoever built them is buying drinks.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c08_1	rd_land_party_c08_1	rd_land_party_c08	1	kerbal_a	flight.land_party	radio			has_legs=1 splashed=0	0	Las patas aguantan, Control.	The legs are holding, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c08_1__v02	rd_land_party_c08_1	rd_land_party_c08	1	kerbal_a	flight.land_party	radio			has_legs=1 splashed=0	0	Control, las patas están enteras.	Control, the legs are in one piece.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c08_2	rd_land_party_c08_2	rd_land_party_c08	2	mission_control	flight.land_party	radio			has_legs=1 splashed=0	0	El ingeniero se ha desmayado.	The engineer fainted.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c08_2__v02	rd_land_party_c08_2	rd_land_party_c08	2	mission_control	flight.land_party	radio			has_legs=1 splashed=0	0	El que las hizo invita a todos.	Whoever built them is buying drinks.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c09_1	rd_land_party_c09_1	rd_land_party_c09	1	kerbal_a	flight.land_party	radio				0	Saludo al público, Control.	I'm waving to the crowd, Control.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c09_1__v02	rd_land_party_c09_1	rd_land_party_c09	1	kerbal_a	flight.land_party	radio				0	Hago una reverencia. Con cinturón.	I'm taking a bow. With my belt on.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c09_2	rd_land_party_c09_2	rd_land_party_c09	2	mission_control	flight.land_party	radio				0	El público somos nosotros. Bravo.	We're the crowd. Bravo.	calm	chatter	m	any	any	any	any	any	any							
@@ -1446,10 +1446,10 @@ rd_land_party_c37_1	rd_land_party_c37_1	rd_land_party_c37	1	kerbal_a	flight.land
 rd_land_party_c37_1__v02	rd_land_party_c37_1	rd_land_party_c37	1	kerbal_a	flight.land_party	radio				0	¿Captaron el momento?	Did you catch the moment?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c37_2	rd_land_party_c37_2	rd_land_party_c37	2	mission_control	flight.land_party	radio				0	Ya está en la pared.	It's on the wall already.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c37_2__v02	rd_land_party_c37_2	rd_land_party_c37	2	mission_control	flight.land_party	radio				0	Va por la portada.	It's going on the front page.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c38_1	rd_land_party_c38_1	rd_land_party_c38	1	kerbal_a	flight.land_party	radio				0	¡Control, cero rebotes!	Control, zero bounces!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c38_1__v02	rd_land_party_c38_1	rd_land_party_c38	1	kerbal_a	flight.land_party	radio				0	¡Control, me quedé a la primera!	Control, stuck it first time!	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c38_2	rd_land_party_c38_2	rd_land_party_c38	2	mission_control	flight.land_party	radio				0	El equipo de estructuras te adora.	Structures loves you.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c38_2__v02	rd_land_party_c38_2	rd_land_party_c38	2	mission_control	flight.land_party	radio				0	Así se cuida la nave.	That's how you treat a ship.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c38_1	rd_land_party_c38_1	rd_land_party_c38	1	kerbal_a	flight.land_party	radio			splashed=0	0	¡Control, cero rebotes!	Control, zero bounces!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c38_1__v02	rd_land_party_c38_1	rd_land_party_c38	1	kerbal_a	flight.land_party	radio			splashed=0	0	¡Control, me quedé a la primera!	Control, stuck it first time!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c38_2	rd_land_party_c38_2	rd_land_party_c38	2	mission_control	flight.land_party	radio			splashed=0	0	El equipo de estructuras te adora.	Structures loves you.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c38_2__v02	rd_land_party_c38_2	rd_land_party_c38	2	mission_control	flight.land_party	radio			splashed=0	0	Así se cuida la nave.	That's how you treat a ship.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c39_1	rd_land_party_c39_1	rd_land_party_c39	1	kerbal_a	flight.land_party	radio				0	¿Puedo llorar ya, Control?	Can I cry now, Control?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c39_1__v02	rd_land_party_c39_1	rd_land_party_c39	1	kerbal_a	flight.land_party	radio				0	Control, se me saltan las lágrimas.	Control, I'm tearing up.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c39_2	rd_land_party_c39_2	rd_land_party_c39	2	mission_control	flight.land_party	radio				0	Aquí ya empezamos.	We already started here.	calm	chatter	m	any	any	any	any	any	any							
@@ -1494,10 +1494,10 @@ rd_land_party_c49_1	rd_land_party_c49_1	rd_land_party_c49	1	kerbal_a	flight.land
 rd_land_party_c49_1__v02	rd_land_party_c49_1	rd_land_party_c49	1	kerbal_a	flight.land_party	radio				0	¡Por Control y por la nave!	To Control and the ship!	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c49_2	rd_land_party_c49_2	rd_land_party_c49	2	mission_control	flight.land_party	radio				0	Tazas arriba.	Mugs up.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c49_2__v02	rd_land_party_c49_2	rd_land_party_c49	2	mission_control	flight.land_party	radio				0	Chocamos las tazas desde aquí.	Clinking mugs from here.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c50_1	rd_land_party_c50_1	rd_land_party_c50	1	kerbal_a	flight.land_party	radio				0	Control, miren esa precisión.	Control, look at that precision.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c50_1__v02	rd_land_party_c50_1	rd_land_party_c50	1	kerbal_a	flight.land_party	radio				0	Justo donde quería, Control.	Right where I wanted, Control.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c50_2	rd_land_party_c50_2	rd_land_party_c50	2	mission_control	flight.land_party	radio				0	Marcamos el punto en verde.	We've marked the spot in green.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c50_2__v02	rd_land_party_c50_2	rd_land_party_c50	2	mission_control	flight.land_party	radio				0	Bonita puntería.	Nice aim.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c50_1	rd_land_party_c50_1	rd_land_party_c50	1	kerbal_a	flight.land_party	radio			splashed=0	0	Control, miren esa precisión.	Control, look at that precision.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c50_1__v02	rd_land_party_c50_1	rd_land_party_c50	1	kerbal_a	flight.land_party	radio			splashed=0	0	Justo donde quería, Control.	Right where I wanted, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c50_2	rd_land_party_c50_2	rd_land_party_c50	2	mission_control	flight.land_party	radio			splashed=0	0	Marcamos el punto en verde.	We've marked the spot in green.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c50_2__v02	rd_land_party_c50_2	rd_land_party_c50	2	mission_control	flight.land_party	radio			splashed=0	0	Bonita puntería.	Nice aim.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c51_1	rd_land_party_c51_1	rd_land_party_c51	1	kerbal_a	flight.land_party	radio				0	Control, ¡vaya viaje!	Control, what a ride!	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c51_1__v02	rd_land_party_c51_1	rd_land_party_c51	1	kerbal_a	flight.land_party	radio				0	Control, menudo trayecto.	Control, quite a journey.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c51_2	rd_land_party_c51_2	rd_land_party_c51	2	mission_control	flight.land_party	radio				0	Y qué manera de terminarlo.	And what a way to finish it.	calm	chatter	m	any	any	any	any	any	any							
@@ -1526,10 +1526,10 @@ rd_land_party_c57_1	rd_land_party_c57_1	rd_land_party_c57	1	kerbal_a	flight.land
 rd_land_party_c57_1__v02	rd_land_party_c57_1	rd_land_party_c57	1	kerbal_a	flight.land_party	radio				0	Control, no sé qué decir.	Control, I don't know what to say.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c57_2	rd_land_party_c57_2	rd_land_party_c57	2	mission_control	flight.land_party	radio				0	La telemetría lo dice todo.	Telemetry says it all.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c57_2__v02	rd_land_party_c57_2	rd_land_party_c57	2	mission_control	flight.land_party	radio				0	Con esa risa nos basta.	That laugh says enough.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c58_1	rd_land_party_c58_1	rd_land_party_c58	1	kerbal_a	flight.land_party	radio				0	¿Puedo bautizar el sitio?	Can I name this spot?	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c58_1__v02	rd_land_party_c58_1	rd_land_party_c58	1	kerbal_a	flight.land_party	radio				0	Tengo un nombre para el lugar.	I've got a name for this place.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_c58_2	rd_land_party_c58_2	rd_land_party_c58	2	mission_control	flight.land_party	radio				0	Adelante, mapa abierto.	Go ahead, map's open.	calm	chatter	m	any	any	any	any	any	any							
-rd_land_party_c58_2__v02	rd_land_party_c58_2	rd_land_party_c58	2	mission_control	flight.land_party	radio				0	Que quepa en la etiqueta.	Make it fit on the label.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c58_1	rd_land_party_c58_1	rd_land_party_c58	1	kerbal_a	flight.land_party	radio			splashed=0	0	¿Puedo bautizar el sitio?	Can I name this spot?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c58_1__v02	rd_land_party_c58_1	rd_land_party_c58	1	kerbal_a	flight.land_party	radio			splashed=0	0	Tengo un nombre para el lugar.	I've got a name for this place.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_c58_2	rd_land_party_c58_2	rd_land_party_c58	2	mission_control	flight.land_party	radio			splashed=0	0	Adelante, mapa abierto.	Go ahead, map's open.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_party_c58_2__v02	rd_land_party_c58_2	rd_land_party_c58	2	mission_control	flight.land_party	radio			splashed=0	0	Que quepa en la etiqueta.	Make it fit on the label.	calm	chatter	m	any	any	any	any	any	any							
 rd_land_party_c59_1	rd_land_party_c59_1	rd_land_party_c59	1	kerbal_a	flight.land_party	radio				0	Control, ¿hay alguien bailando?	Control, is anyone dancing?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c59_1__v02	rd_land_party_c59_1	rd_land_party_c59	1	kerbal_a	flight.land_party	radio				0	¿Ya empezó el baile, Control?	Has the dancing started, Control?	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_c59_2	rd_land_party_c59_2	rd_land_party_c59	2	mission_control	flight.land_party	radio				0	Hasta el de comunicaciones.	Even the radio operator.	calm	chatter	m	any	any	any	any	any	any							
@@ -1564,8 +1564,8 @@ rd_land_party_alone_s11_1	rd_land_party_alone_s11_1	rd_land_party_alone_s11	1	ke
 rd_land_party_alone_s11_1__v02	rd_land_party_alone_s11_1	rd_land_party_alone_s11	1	kerbal_a	flight.land_party_alone	intercom				0	Subo al podio. Es mi asiento.	Stepping onto the podium. It's my seat.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s12_1	rd_land_party_alone_s12_1	rd_land_party_alone_s12	1	kerbal_a	flight.land_party_alone	intercom				0	Esto lo contaré toda la vida.	I'll tell this story all my life.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s12_1__v02	rd_land_party_alone_s12_1	rd_land_party_alone_s12	1	kerbal_a	flight.land_party_alone	intercom				0	En casa lo contaré con más humo.	I'll tell it with more smoke at home.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_alone_s13_1	rd_land_party_alone_s13_1	rd_land_party_alone_s13	1	kerbal_a	flight.land_party_alone	intercom				0	Abajo. De pie. Y con los dos zapatos.	Down. Upright. And both shoes on.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_alone_s13_1__v02	rd_land_party_alone_s13_1	rd_land_party_alone_s13	1	kerbal_a	flight.land_party_alone	intercom				0	Dos zapatos, dos piernas, un suelo.	Two shoes, two legs, one ground.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_alone_s13_1	rd_land_party_alone_s13_1	rd_land_party_alone_s13	1	kerbal_a	flight.land_party_alone	intercom			splashed=0	0	Abajo. De pie. Y con los dos zapatos.	Down. Upright. And both shoes on.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_alone_s13_1__v02	rd_land_party_alone_s13_1	rd_land_party_alone_s13	1	kerbal_a	flight.land_party_alone	intercom			splashed=0	0	Dos zapatos, dos piernas, un suelo.	Two shoes, two legs, one ground.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s14_1	rd_land_party_alone_s14_1	rd_land_party_alone_s14	1	kerbal_a	flight.land_party_alone	intercom				0	Nadie me va a pedir el seguro.	Nobody needs the insurance.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s14_1__v02	rd_land_party_alone_s14_1	rd_land_party_alone_s14	1	kerbal_a	flight.land_party_alone	intercom				0	Guardo los papeles del seguro.	I can put the insurance papers away.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s15_1	rd_land_party_alone_s15_1	rd_land_party_alone_s15	1	kerbal_a	flight.land_party_alone	intercom				0	Música, por favor. Tarará.	Music, please. Ta-da-da.	calm	chatter	both	any	any	any	any	any	any							
@@ -1584,8 +1584,8 @@ rd_land_party_alone_s21_1	rd_land_party_alone_s21_1	rd_land_party_alone_s21	1	ke
 rd_land_party_alone_s21_1__v02	rd_land_party_alone_s21_1	rd_land_party_alone_s21	1	kerbal_a	flight.land_party_alone	intercom				0	Foto de grupo. Grupo de uno.	Group photo. Group of one.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s22_1	rd_land_party_alone_s22_1	rd_land_party_alone_s22	1	kerbal_a	flight.land_party_alone	intercom				0	He ganado la apuesta. Me pago mañana.	I won the bet. I'll pay myself tomorrow.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s22_1__v02	rd_land_party_alone_s22_1	rd_land_party_alone_s22	1	kerbal_a	flight.land_party_alone	intercom				0	Me debo una cena.	I owe myself a dinner.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_alone_s23_1	rd_land_party_alone_s23_1	rd_land_party_alone_s23	1	kerbal_a	flight.land_party_alone	intercom				0	Suelo, qué guapo eres.	Ground, you're gorgeous.	calm	chatter	both	any	any	any	any	any	any							
-rd_land_party_alone_s23_1__v02	rd_land_party_alone_s23_1	rd_land_party_alone_s23	1	kerbal_a	flight.land_party_alone	intercom				0	Hola, suelo. Encantos, los tuyos.	Hello, ground. You're so charming.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_alone_s23_1	rd_land_party_alone_s23_1	rd_land_party_alone_s23	1	kerbal_a	flight.land_party_alone	intercom			splashed=0	0	Suelo, qué guapo eres.	Ground, you're gorgeous.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_party_alone_s23_1__v02	rd_land_party_alone_s23_1	rd_land_party_alone_s23	1	kerbal_a	flight.land_party_alone	intercom			splashed=0	0	Hola, suelo. Encantos, los tuyos.	Hello, ground. You're so charming.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s24_1	rd_land_party_alone_s24_1	rd_land_party_alone_s24	1	kerbal_a	flight.land_party_alone	intercom				0	Fiesta hasta las nueve. Luego, ciencia.	Party until nine. Then science.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s24_1__v02	rd_land_party_alone_s24_1	rd_land_party_alone_s24	1	kerbal_a	flight.land_party_alone	intercom				0	Cinco minutos de fiesta. Empiezan ya.	Five minutes of party. Starting now.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s25_1	rd_land_party_alone_s25_1	rd_land_party_alone_s25	1	kerbal_a	flight.land_party_alone	intercom				0	Firmo un autógrafo. Para mí.	Signing an autograph. For me.	calm	chatter	both	any	any	any	any	any	any							
@@ -1660,6 +1660,310 @@ rd_land_party_alone_s59_1	rd_land_party_alone_s59_1	rd_land_party_alone_s59	1	ke
 rd_land_party_alone_s59_1__v02	rd_land_party_alone_s59_1	rd_land_party_alone_s59	1	kerbal_a	flight.land_party_alone	intercom				0	Qué suerte poder volar hasta aquí.	Lucky me, flying all the way here.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s60_1	rd_land_party_alone_s60_1	rd_land_party_alone_s60	1	kerbal_a	flight.land_party_alone	intercom				0	Libro de a bordo, hoy ganamos.	Ship's log, we won today.	calm	chatter	both	any	any	any	any	any	any							
 rd_land_party_alone_s60_1__v02	rd_land_party_alone_s60_1	rd_land_party_alone_s60	1	kerbal_a	flight.land_party_alone	intercom				0	Una estrella dorada en el diario.	A gold star in the logbook.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# land_home																												
+rd_land_home_p01_1	rd_land_home_p01_1	rd_land_home_p01	1	kerbal_a	flight.land_home	intercom				0	¡Estamos en casa!	We're home!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p01_1__v02	rd_land_home_p01_1	rd_land_home_p01	1	kerbal_a	flight.land_home	intercom				0	¡En casa, en casa!	Home, home, home!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p01_2	rd_land_home_p01_2	rd_land_home_p01	2	kerbal_b	flight.land_home	intercom				0	¡Pido la ducha!	I call the shower!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p01_2__v02	rd_land_home_p01_2	rd_land_home_p01	2	kerbal_b	flight.land_home	intercom				0	¡Yo primero en la ducha!	Me first in the shower!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p02_1	rd_land_home_p02_1	rd_land_home_p02	1	kerbal_a	flight.land_home	intercom				0	Huele a casa.	Smells like home.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p02_1__v02	rd_land_home_p02_1	rd_land_home_p02	1	kerbal_a	flight.land_home	intercom				0	Ya huelo la cena.	I can smell dinner.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p02_2	rd_land_home_p02_2	rd_land_home_p02	2	kerbal_b	flight.land_home	intercom				0	Es tu calcetín.	That's your sock.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p02_2__v02	rd_land_home_p02_2	rd_land_home_p02	2	kerbal_b	flight.land_home	intercom				0	Son los cables.	That's the wiring.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p03_1	rd_land_home_p03_1	rd_land_home_p03	1	kerbal_a	flight.land_home	intercom				0	¿Tienes las llaves de casa?	Got your house keys?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p03_1__v02	rd_land_home_p03_1	rd_land_home_p03	1	kerbal_a	flight.land_home	intercom				0	¿Dónde están mis llaves?	Where are my house keys?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p03_2	rd_land_home_p03_2	rd_land_home_p03	2	kerbal_b	flight.land_home	intercom				0	En la lavadora, creo.	In the wash, I think.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p03_2__v02	rd_land_home_p03_2	rd_land_home_p03	2	kerbal_b	flight.land_home	intercom				0	Pregúntale a tu perro.	Ask your dog.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p04_1	rd_land_home_p04_1	rd_land_home_p04	1	kerbal_a	flight.land_home	intercom				0	Esta noche duermo en mi cama.	Tonight I sleep in my own bed.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p04_1__v02	rd_land_home_p04_1	rd_land_home_p04	1	kerbal_a	flight.land_home	intercom				0	Mi cama. Mi almohada.	My bed. My pillow.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p04_2	rd_land_home_p04_2	rd_land_home_p04	2	kerbal_b	flight.land_home	intercom				0	Yo no me muevo de aquí.	I'm not moving from here.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p04_2__v02	rd_land_home_p04_2	rd_land_home_p04	2	kerbal_b	flight.land_home	intercom				0	Yo ya estoy dormido.	I'm asleep already.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p05_1	rd_land_home_p05_1	rd_land_home_p05	1	kerbal_a	flight.land_home	intercom				0	Hicimos el viaje entero.	We did the whole trip.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p05_1__v02	rd_land_home_p05_1	rd_land_home_p05	1	kerbal_a	flight.land_home	intercom				0	Ida y vuelta. Completo.	There and back. All of it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p05_2	rd_land_home_p05_2	rd_land_home_p05	2	kerbal_b	flight.land_home	intercom				0	Pido un sello en el pasaporte.	I want a stamp in my passport.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p05_2__v02	rd_land_home_p05_2	rd_land_home_p05	2	kerbal_b	flight.land_home	intercom				0	¿Dan puntos por eso?	Do we get points for that?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p06_1	rd_land_home_p06_1	rd_land_home_p06	1	kerbal_a	flight.land_home	intercom				0	¡Choca! Volvimos.	High five! We're back.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p06_1__v02	rd_land_home_p06_1	rd_land_home_p06	1	kerbal_a	flight.land_home	intercom				0	¡Volvimos! Esa mano.	We're back! Give me that hand.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p06_2	rd_land_home_p06_2	rd_land_home_p06	2	kerbal_b	flight.land_home	intercom				0	¡Au! Todavía con guantes.	Ow! Gloves are still on.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p06_2__v02	rd_land_home_p06_2	rd_land_home_p06	2	kerbal_b	flight.land_home	intercom				0	Fallaste. Otra vez.	You missed. Again.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p07_1	rd_land_home_p07_1	rd_land_home_p07	1	kerbal_a	flight.land_home	intercom				0	Trajimos la nave de vuelta.	We brought the ship back.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p07_1__v02	rd_land_home_p07_1	rd_land_home_p07	1	kerbal_a	flight.land_home	intercom				0	La nave volvió con nosotros.	The ship came back with us.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p07_2	rd_land_home_p07_2	rd_land_home_p07	2	kerbal_b	flight.land_home	intercom				0	Casi toda.	Most of it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p07_2__v02	rd_land_home_p07_2	rd_land_home_p07	2	kerbal_b	flight.land_home	intercom				0	Los trozos importantes.	The important bits.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p08_1	rd_land_home_p08_1	rd_land_home_p08	1	kerbal_a	flight.land_home	intercom				0	Llama a tu madre.	Call your mother.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p08_1__v02	rd_land_home_p08_1	rd_land_home_p08	1	kerbal_a	flight.land_home	intercom				0	Tu madre espera una llamada.	Your mother wants a call.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p08_2	rd_land_home_p08_2	rd_land_home_p08	2	kerbal_b	flight.land_home	intercom				0	Ya sabe que llegamos.	She already knows we're back.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p08_2__v02	rd_land_home_p08_2	rd_land_home_p08	2	kerbal_b	flight.land_home	intercom				0	Ella llamó primero.	She called first.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p09_1	rd_land_home_p09_1	rd_land_home_p09	1	kerbal_a	flight.land_home	intercom				0	¿Qué comemos primero?	What do we eat first?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p09_1__v02	rd_land_home_p09_1	rd_land_home_p09	1	kerbal_a	flight.land_home	intercom				0	Comida de verdad, por fin.	Real food, finally.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p09_2	rd_land_home_p09_2	rd_land_home_p09	2	kerbal_b	flight.land_home	intercom				0	Algo que no salga de un tubo.	Something not from a tube.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p09_2__v02	rd_land_home_p09_2	rd_land_home_p09	2	kerbal_b	flight.land_home	intercom				0	Con plato. Y tenedor.	On a plate. With a fork.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p10_1	rd_land_home_p10_1	rd_land_home_p10	1	kerbal_a	flight.land_home	intercom				0	¡Misión cumplida!	Mission complete!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p10_1__v02	rd_land_home_p10_1	rd_land_home_p10	1	kerbal_a	flight.land_home	intercom				0	¡Cumplimos la misión!	We finished the mission!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p10_2	rd_land_home_p10_2	rd_land_home_p10	2	kerbal_b	flight.land_home	intercom				0	¿Quién hace el papeleo?	Who does the paperwork?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p10_2__v02	rd_land_home_p10_2	rd_land_home_p10	2	kerbal_b	flight.land_home	intercom				0	Ahora empieza el papeleo.	Now the paperwork starts.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p11_1	rd_land_home_p11_1	rd_land_home_p11	1	kerbal_a	flight.land_home	intercom				0	Reconozco ese cielo.	I know that sky.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p11_1__v02	rd_land_home_p11_1	rd_land_home_p11	1	kerbal_a	flight.land_home	intercom				0	Mira. Nuestro cielo.	Look. Our own sky.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p11_2	rd_land_home_p11_2	rd_land_home_p11	2	kerbal_b	flight.land_home	intercom				0	Es el de siempre. Me encanta.	Same old one. I love it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p11_2__v02	rd_land_home_p11_2	rd_land_home_p11	2	kerbal_b	flight.land_home	intercom				0	Lo echaba de menos.	I missed it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p12_1	rd_land_home_p12_1	rd_land_home_p12	1	kerbal_a	flight.land_home	intercom				0	¿Regaste mis plantas?	Did you water my plants?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p12_1__v02	rd_land_home_p12_1	rd_land_home_p12	1	kerbal_a	flight.land_home	intercom				0	Mis plantas me esperan.	My plants are waiting for me.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p12_2	rd_land_home_p12_2	rd_land_home_p12	2	kerbal_b	flight.land_home	intercom				0	Estaba contigo aquí.	I was in here with you.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p12_2__v02	rd_land_home_p12_2	rd_land_home_p12	2	kerbal_b	flight.land_home	intercom				0	¿Desde la nave?	From the ship?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p13_1	rd_land_home_p13_1	rd_land_home_p13	1	kerbal_a	flight.land_home	intercom				0	Me tiemblan las piernas.	My legs are wobbly.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p13_1__v02	rd_land_home_p13_1	rd_land_home_p13	1	kerbal_a	flight.land_home	intercom				0	No siento las piernas.	I can't feel my legs.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p13_2	rd_land_home_p13_2	rd_land_home_p13	2	kerbal_b	flight.land_home	intercom				0	Es la felicidad.	That's happiness.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p13_2__v02	rd_land_home_p13_2	rd_land_home_p13	2	kerbal_b	flight.land_home	intercom				0	Es el asiento.	That's the seat.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p14_1	rd_land_home_p14_1	rd_land_home_p14	1	kerbal_a	flight.land_home	intercom				0	¡Tres hurras por volver!	Three cheers for coming back!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p14_1__v02	rd_land_home_p14_1	rd_land_home_p14	1	kerbal_a	flight.land_home	intercom				0	¡Hurra por casa!	Hurrah for home!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p14_2	rd_land_home_p14_2	rd_land_home_p14	2	kerbal_b	flight.land_home	intercom				0	¡Hurra! ¡Y otra!	Hurrah! And another!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p14_2__v02	rd_land_home_p14_2	rd_land_home_p14	2	kerbal_b	flight.land_home	intercom				0	¡Hurra! Ahora, a comer.	Hurrah! Now, food.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p15_1	rd_land_home_p15_1	rd_land_home_p15	1	kerbal_a	flight.land_home	intercom				0	¿Repetimos mañana?	Same again tomorrow?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p15_1__v02	rd_land_home_p15_1	rd_land_home_p15	1	kerbal_a	flight.land_home	intercom				0	¿Cuándo volamos otra vez?	When do we fly again?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p15_2	rd_land_home_p15_2	rd_land_home_p15	2	kerbal_b	flight.land_home	intercom				0	Déjame quitarme el casco.	Let me take my helmet off first.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p15_2__v02	rd_land_home_p15_2	rd_land_home_p15	2	kerbal_b	flight.land_home	intercom				0	Pregúntame tras la siesta.	Ask me after a nap.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p16_1	rd_land_home_p16_1	rd_land_home_p16	1	kerbal_a	flight.land_home	intercom				0	Sabía que volveríamos.	I knew we'd make it back.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p16_1__v02	rd_land_home_p16_1	rd_land_home_p16	1	kerbal_a	flight.land_home	intercom				0	Nunca lo dudé.	I never doubted it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p16_2	rd_land_home_p16_2	rd_land_home_p16	2	kerbal_b	flight.land_home	intercom				0	Escribiste un testamento.	You wrote a will.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p16_2__v02	rd_land_home_p16_2	rd_land_home_p16	2	kerbal_b	flight.land_home	intercom				0	Te oí rezar.	I heard you praying.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p17_1	rd_land_home_p17_1	rd_land_home_p17	1	kerbal_a	flight.land_home	intercom				0	Quiero una foto del equipo.	I want a team photo.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p17_1__v02	rd_land_home_p17_1	rd_land_home_p17	1	kerbal_a	flight.land_home	intercom				0	Foto de llegada. Sonríe.	Homecoming photo. Smile.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p17_2	rd_land_home_p17_2	rd_land_home_p17	2	kerbal_b	flight.land_home	intercom				0	Espera, mi pelo.	Wait, my hair.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p17_2__v02	rd_land_home_p17_2	rd_land_home_p17	2	kerbal_b	flight.land_home	intercom				0	Llevo el casco puesto.	I've got my helmet on.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p18_1	rd_land_home_p18_1	rd_land_home_p18	1	kerbal_a	flight.land_home	intercom				0	Que nadie toque nada.	Nobody touch anything.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p18_1__v02	rd_land_home_p18_1	rd_land_home_p18	1	kerbal_a	flight.land_home	intercom				0	Manos quietas. Ya llegamos.	Hands off. We've made it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p18_2	rd_land_home_p18_2	rd_land_home_p18	2	kerbal_b	flight.land_home	intercom				0	Solo toco el botón de música.	Just the music button.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p18_2__v02	rd_land_home_p18_2	rd_land_home_p18	2	kerbal_b	flight.land_home	intercom				0	Ya toqué algo.	I already touched something.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p19_1	rd_land_home_p19_1	rd_land_home_p19	1	kerbal_a	flight.land_home	intercom				0	Buen vuelo, colega.	Good flight, partner.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p19_1__v02	rd_land_home_p19_1	rd_land_home_p19	1	kerbal_a	flight.land_home	intercom				0	Volaría contigo otra vez.	I'd fly with you again.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p19_2	rd_land_home_p19_2	rd_land_home_p19	2	kerbal_b	flight.land_home	intercom				0	Tú tampoco estuviste mal.	You weren't bad either.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p19_2__v02	rd_land_home_p19_2	rd_land_home_p19	2	kerbal_b	flight.land_home	intercom				0	Te invito a cenar.	Dinner's on me.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p20_1	rd_land_home_p20_1	rd_land_home_p20	1	kerbal_a	flight.land_home	intercom				0	Me debes un helado.	You owe me an ice cream.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p20_1__v02	rd_land_home_p20_1	rd_land_home_p20	1	kerbal_a	flight.land_home	intercom				0	Dijiste helado al volver.	You said ice cream when we're back.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p20_2	rd_land_home_p20_2	rd_land_home_p20	2	kerbal_b	flight.land_home	intercom				0	De dos bolas.	Two scoops.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p20_2__v02	rd_land_home_p20_2	rd_land_home_p20	2	kerbal_b	flight.land_home	intercom				0	Un trato es un trato.	A deal is a deal.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p21_1	rd_land_home_p21_1	rd_land_home_p21	1	kerbal_a	flight.land_home	intercom				0	¿Oyes eso? Aplausos.	Hear that? Applause.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p21_1__v02	rd_land_home_p21_1	rd_land_home_p21	1	kerbal_a	flight.land_home	intercom				0	Creo que aplauden.	I think they're clapping.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p21_2	rd_land_home_p21_2	rd_land_home_p21	2	kerbal_b	flight.land_home	intercom				0	Es la radio.	That's the static.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p21_2__v02	rd_land_home_p21_2	rd_land_home_p21	2	kerbal_b	flight.land_home	intercom				0	Que sigan.	Let them go on.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p22_1	rd_land_home_p22_1	rd_land_home_p22	1	kerbal_a	flight.land_home	intercom				0	Lo contaré en la cena.	I'm telling this at dinner.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p22_1__v02	rd_land_home_p22_1	rd_land_home_p22	1	kerbal_a	flight.land_home	intercom				0	Tengo una historia nueva.	I've got a new story.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p22_2	rd_land_home_p22_2	rd_land_home_p22	2	kerbal_b	flight.land_home	intercom				0	Hazme más valiente.	Make me braver in it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p22_2__v02	rd_land_home_p22_2	rd_land_home_p22	2	kerbal_b	flight.land_home	intercom				0	Quita la parte del grito.	Leave out the screaming.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p23_1	rd_land_home_p23_1	rd_land_home_p23	1	kerbal_a	flight.land_home	intercom				0	Vuelta a casa. Sin arañazos.	Home again. Not a scratch.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p23_1__v02	rd_land_home_p23_1	rd_land_home_p23	1	kerbal_a	flight.land_home	intercom				0	Entero. Lo comprobé.	In one piece. I checked.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p23_2	rd_land_home_p23_2	rd_land_home_p23	2	kerbal_b	flight.land_home	intercom				0	¿Y la nave?	And the ship?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p23_2__v02	rd_land_home_p23_2	rd_land_home_p23	2	kerbal_b	flight.land_home	intercom				0	Cuenta los dedos.	Count your fingers.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p24_1	rd_land_home_p24_1	rd_land_home_p24	1	kerbal_a	flight.land_home	intercom				0	¡Otra en el diario!	One more for the logbook!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p24_1__v02	rd_land_home_p24_1	rd_land_home_p24	1	kerbal_a	flight.land_home	intercom				0	Apunta. Volvimos.	Write it down. We came back.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p24_2	rd_land_home_p24_2	rd_land_home_p24	2	kerbal_b	flight.land_home	intercom				0	Con letra bonita.	In nice handwriting.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p24_2__v02	rd_land_home_p24_2	rd_land_home_p24	2	kerbal_b	flight.land_home	intercom				0	Lo subrayé dos veces.	I underlined it twice.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p25_1	rd_land_home_p25_1	rd_land_home_p25	1	kerbal_a	flight.land_home	intercom				0	Mi café sigue en la mesa.	My coffee's still on my desk.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p25_1__v02	rd_land_home_p25_1	rd_land_home_p25	1	kerbal_a	flight.land_home	intercom				0	Dejé un café a medias.	I left half a coffee.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p25_2	rd_land_home_p25_2	rd_land_home_p25	2	kerbal_b	flight.land_home	intercom				0	Ya estará vivo.	It'll be alive by now.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p25_2__v02	rd_land_home_p25_2	rd_land_home_p25	2	kerbal_b	flight.land_home	intercom				0	No lo bebas.	Don't drink it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p26_1	rd_land_home_p26_1	rd_land_home_p26	1	kerbal_a	flight.land_home	intercom				0	¿Quién abre la puerta?	Who opens the door?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p26_1__v02	rd_land_home_p26_1	rd_land_home_p26	1	kerbal_a	flight.land_home	intercom				0	¿Salimos ya?	Can we get out now?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p26_2	rd_land_home_p26_2	rd_land_home_p26	2	kerbal_b	flight.land_home	intercom				0	Espera a la banda de música.	Wait for the marching band.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p26_2__v02	rd_land_home_p26_2	rd_land_home_p26	2	kerbal_b	flight.land_home	intercom				0	Primero el pelo.	Hair first.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p27_1	rd_land_home_p27_1	rd_land_home_p27	1	kerbal_a	flight.land_home	intercom				0	Me pesa todo.	Everything feels heavy.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p27_1__v02	rd_land_home_p27_1	rd_land_home_p27	1	kerbal_a	flight.land_home	intercom				0	Mis brazos pesan mucho.	My arms weigh a ton.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p27_2	rd_land_home_p27_2	rd_land_home_p27	2	kerbal_b	flight.land_home	intercom				0	Fue el postre.	That was dessert.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p27_2__v02	rd_land_home_p27_2	rd_land_home_p27	2	kerbal_b	flight.land_home	intercom				0	Bienvenido a casa.	Welcome home.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p28_1	rd_land_home_p28_1	rd_land_home_p28	1	kerbal_a	flight.land_home	intercom				0	¡Lo logramos, los dos!	We did it, you and me!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p28_1__v02	rd_land_home_p28_1	rd_land_home_p28	1	kerbal_a	flight.land_home	intercom				0	¡Qué equipo!	What a team!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p28_2	rd_land_home_p28_2	rd_land_home_p28	2	kerbal_b	flight.land_home	intercom				0	Y la nave. Dale las gracias.	And the ship. Say thanks.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p28_2__v02	rd_land_home_p28_2	rd_land_home_p28	2	kerbal_b	flight.land_home	intercom				0	Que no se te suba.	Don't let it go to your head.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p29_1	rd_land_home_p29_1	rd_land_home_p29	1	kerbal_a	flight.land_home	intercom				0	Extraño ya la vista.	I miss the view already.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p29_1__v02	rd_land_home_p29_1	rd_land_home_p29	1	kerbal_a	flight.land_home	intercom				0	Era bonito allá arriba.	It was pretty up there.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p29_2	rd_land_home_p29_2	rd_land_home_p29	2	kerbal_b	flight.land_home	intercom				0	Aquí hay pizza.	There's pizza here.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p29_2__v02	rd_land_home_p29_2	rd_land_home_p29	2	kerbal_b	flight.land_home	intercom				0	Y aquí hay baños.	And here there are bathrooms.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p30_1	rd_land_home_p30_1	rd_land_home_p30	1	kerbal_a	flight.land_home	intercom				0	Suelta ya los mandos.	You can let go of the stick now.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p30_1__v02	rd_land_home_p30_1	rd_land_home_p30	1	kerbal_a	flight.land_home	intercom				0	Ya puedes soltar eso.	You can let go of that.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p30_2	rd_land_home_p30_2	rd_land_home_p30	2	kerbal_b	flight.land_home	intercom				0	Un minuto más.	One more minute.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_p30_2__v02	rd_land_home_p30_2	rd_land_home_p30	2	kerbal_b	flight.land_home	intercom				0	Mis dedos no quieren.	My fingers won't.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c01_1	rd_land_home_c01_1	rd_land_home_c01	1	kerbal_a	flight.land_home	radio				0	¡Control, estoy en casa!	Control, I'm home!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c01_1__v02	rd_land_home_c01_1	rd_land_home_c01	1	kerbal_a	flight.land_home	radio				0	¡Control, ya volví!	Control, I'm back!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c01_2	rd_land_home_c01_2	rd_land_home_c01	2	mission_control	flight.land_home	radio				0	¡Te oímos hasta sin radio!	We can hear you without the radio!	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c01_2__v02	rd_land_home_c01_2	rd_land_home_c01	2	mission_control	flight.land_home	radio				0	¡La sala entera grita!	The whole room is yelling!	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c02_1	rd_land_home_c02_1	rd_land_home_c02	1	kerbal_a	flight.land_home	radio				0	¿Hay pastel, Control?	Is there cake, Control?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c02_1__v02	rd_land_home_c02_1	rd_land_home_c02	1	kerbal_a	flight.land_home	radio				0	Prometieron pastel.	You promised cake.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c02_2	rd_land_home_c02_2	rd_land_home_c02	2	mission_control	flight.land_home	radio				0	Con tu nombre. Mal escrito.	With your name on it. Spelled wrong.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c02_2__v02	rd_land_home_c02_2	rd_land_home_c02	2	mission_control	flight.land_home	radio				0	Queda un trozo. Corre.	One piece left. Run.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c03_1	rd_land_home_c03_1	rd_land_home_c03	1	kerbal_a	flight.land_home	radio				0	Misión cumplida, Control.	Mission complete, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c03_1__v02	rd_land_home_c03_1	rd_land_home_c03	1	kerbal_a	flight.land_home	radio				0	Control, misión terminada.	Control, that's the mission done.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c03_2	rd_land_home_c03_2	rd_land_home_c03	2	mission_control	flight.land_home	radio				0	Confirmado. ¡Qué trabajo!	Confirmed. What a job!	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c03_2__v02	rd_land_home_c03_2	rd_land_home_c03	2	mission_control	flight.land_home	radio				0	Lo celebramos ya.	We're celebrating already.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c04_1	rd_land_home_c04_1	rd_land_home_c04	1	kerbal_a	flight.land_home	radio				0	Control, ¿me echaron de menos?	Control, did you miss me?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c04_1__v02	rd_land_home_c04_1	rd_land_home_c04	1	kerbal_a	flight.land_home	radio				0	¿Pensaron en mí?	Did you think of me?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c04_2	rd_land_home_c04_2	rd_land_home_c04	2	mission_control	flight.land_home	radio				0	Tu silla sí.	Your chair did.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c04_2__v02	rd_land_home_c04_2	rd_land_home_c04	2	mission_control	flight.land_home	radio				0	Cada cinco minutos.	Every five minutes.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c05_1	rd_land_home_c05_1	rd_land_home_c05	1	kerbal_a	flight.land_home	radio				0	Traje la nave de vuelta.	I brought the ship back.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c05_1__v02	rd_land_home_c05_1	rd_land_home_c05	1	kerbal_a	flight.land_home	radio				0	Aquí tienen su nave.	Here's your ship back.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c05_2	rd_land_home_c05_2	rd_land_home_c05	2	mission_control	flight.land_home	radio				0	Los ingenieros están llorando.	The engineers are crying.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c05_2__v02	rd_land_home_c05_2	rd_land_home_c05	2	mission_control	flight.land_home	radio				0	¿Y le pusiste gasolina?	Did you fill it up?	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c06_1	rd_land_home_c06_1	rd_land_home_c06	1	kerbal_a	flight.land_home	radio				0	Control, quiero mi cama.	Control, I want my bed.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c06_1__v02	rd_land_home_c06_1	rd_land_home_c06	1	kerbal_a	flight.land_home	radio				0	Una siesta, Control.	A nap, please, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c06_2	rd_land_home_c06_2	rd_land_home_c06	2	mission_control	flight.land_home	radio				0	Primero los abrazos.	Hugs first.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c06_2__v02	rd_land_home_c06_2	rd_land_home_c06	2	mission_control	flight.land_home	radio				0	Hay una con lazo.	There's one with a bow on it.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c07_1	rd_land_home_c07_1	rd_land_home_c07	1	kerbal_a	flight.land_home	radio				0	¿Se oyen aplausos, Control?	Is that clapping, Control?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c07_1__v02	rd_land_home_c07_1	rd_land_home_c07	1	kerbal_a	flight.land_home	radio				0	¿Qué es ese ruido?	What's that noise?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c07_2	rd_land_home_c07_2	rd_land_home_c07	2	mission_control	flight.land_home	radio				0	Y un tambor. No sé por qué.	And a drum. No idea why.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c07_2__v02	rd_land_home_c07_2	rd_land_home_c07	2	mission_control	flight.land_home	radio				0	Alguien trajo una trompeta.	Somebody brought a trumpet.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c08_1	rd_land_home_c08_1	rd_land_home_c08	1	kerbal_a	flight.land_home	radio				0	Control, ¿qué hay de cenar?	Control, what's for dinner?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c08_1__v02	rd_land_home_c08_1	rd_land_home_c08	1	kerbal_a	flight.land_home	radio				0	Tengo hambre, Control.	I'm hungry, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c08_2	rd_land_home_c08_2	rd_land_home_c08	2	mission_control	flight.land_home	radio				0	Lo que tú quieras.	Whatever you want.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c08_2__v02	rd_land_home_c08_2	rd_land_home_c08	2	mission_control	flight.land_home	radio				0	Nada de tubos hoy.	No tubes today.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c09_1	rd_land_home_c09_1	rd_land_home_c09	1	kerbal_a	flight.land_home	radio				0	Control, gracias por todo.	Control, thanks for everything.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c09_1__v02	rd_land_home_c09_1	rd_land_home_c09	1	kerbal_a	flight.land_home	radio				0	Gracias por traerme, Control.	Thanks for getting me back, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c09_2	rd_land_home_c09_2	rd_land_home_c09	2	mission_control	flight.land_home	radio				0	Tú hiciste lo difícil.	You did the hard part.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c09_2__v02	rd_land_home_c09_2	rd_land_home_c09	2	mission_control	flight.land_home	radio				0	Fue un placer.	It was a pleasure.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c10_1	rd_land_home_c10_1	rd_land_home_c10	1	kerbal_a	flight.land_home	radio				0	¿Puedo ir otra vez?	Can I go again?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c10_1__v02	rd_land_home_c10_1	rd_land_home_c10	1	kerbal_a	flight.land_home	radio				0	¿Cuándo es el próximo vuelo?	When's the next flight?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c10_2	rd_land_home_c10_2	rd_land_home_c10	2	mission_control	flight.land_home	radio				0	Sal primero de la nave.	Get out of the ship first.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c10_2__v02	rd_land_home_c10_2	rd_land_home_c10	2	mission_control	flight.land_home	radio				0	Dejen secar la pintura.	Let the paint dry first.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c11_1	rd_land_home_c11_1	rd_land_home_c11	1	kerbal_a	flight.land_home	radio				0	Control, toqué tierra patria.	Control, I'm back where I started.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c11_1__v02	rd_land_home_c11_1	rd_land_home_c11	1	kerbal_a	flight.land_home	radio				0	Control, vuelta completa.	Control, full circle.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c11_2	rd_land_home_c11_2	rd_land_home_c11	2	mission_control	flight.land_home	radio				0	Por el camino largo.	The long way around.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c11_2__v02	rd_land_home_c11_2	rd_land_home_c11	2	mission_control	flight.land_home	radio				0	Con mejores fotos.	With better pictures.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c12_1	rd_land_home_c12_1	rd_land_home_c12	1	kerbal_a	flight.land_home	radio				0	¿Quién ganó la apuesta?	Who won the bet?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c12_1__v02	rd_land_home_c12_1	rd_land_home_c12	1	kerbal_a	flight.land_home	radio				0	¿Apostaron por mí?	Did you bet on me?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c12_2	rd_land_home_c12_2	rd_land_home_c12	2	mission_control	flight.land_home	radio				0	Quien apostó por ti.	Whoever bet on you.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c12_2__v02	rd_land_home_c12_2	rd_land_home_c12	2	mission_control	flight.land_home	radio				0	Todos menos uno.	Everybody but one.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c13_1	rd_land_home_c13_1	rd_land_home_c13	1	kerbal_a	flight.land_home	radio				0	Control, ¿mi familia lo sabe?	Control, does my family know?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c13_1__v02	rd_land_home_c13_1	rd_land_home_c13	1	kerbal_a	flight.land_home	radio				0	Avisen a mi casa.	Tell them at home.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c13_2	rd_land_home_c13_2	rd_land_home_c13	2	mission_control	flight.land_home	radio				0	Están saltando en el pasillo.	They're jumping in the hallway.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c13_2__v02	rd_land_home_c13_2	rd_land_home_c13	2	mission_control	flight.land_home	radio				0	Ya vienen. Con globos.	They're coming. With balloons.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c14_1	rd_land_home_c14_1	rd_land_home_c14	1	kerbal_a	flight.land_home	radio				0	Pueden respirar ya, Control.	You can breathe now, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c14_1__v02	rd_land_home_c14_1	rd_land_home_c14	1	kerbal_a	flight.land_home	radio				0	Ya pueden sentarse.	You can sit down now.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c14_2	rd_land_home_c14_2	rd_land_home_c14	2	mission_control	flight.land_home	radio				0	Eso intentamos.	We're trying to.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c14_2__v02	rd_land_home_c14_2	rd_land_home_c14	2	mission_control	flight.land_home	radio				0	Rompimos dos sillas.	We broke two chairs.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c15_1	rd_land_home_c15_1	rd_land_home_c15	1	kerbal_a	flight.land_home	radio				0	Control, ¿salgo en las noticias?	Control, am I on the news?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c15_1__v02	rd_land_home_c15_1	rd_land_home_c15	1	kerbal_a	flight.land_home	radio				0	¿Soy famoso ya?	Am I famous yet?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c15_2	rd_land_home_c15_2	rd_land_home_c15	2	mission_control	flight.land_home	radio				0	Después del tiempo.	Right after the weather.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c15_2__v02	rd_land_home_c15_2	rd_land_home_c15	2	mission_control	flight.land_home	radio				0	En la portada. Con casco.	Front page. With the helmet.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c16_1	rd_land_home_c16_1	rd_land_home_c16	1	kerbal_a	flight.land_home	radio				0	Control, ¿qué nota me dan?	Control, how did I do?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c16_1__v02	rd_land_home_c16_1	rd_land_home_c16	1	kerbal_a	flight.land_home	radio				0	Quiero mi nota.	I want my grade.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c16_2	rd_land_home_c16_2	rd_land_home_c16	2	mission_control	flight.land_home	radio				0	Volviste. Es un diez.	You came back. That's a ten.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c16_2__v02	rd_land_home_c16_2	rd_land_home_c16	2	mission_control	flight.land_home	radio				0	Sobresaliente. Y una galleta.	Top marks. And a cookie.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c17_1	rd_land_home_c17_1	rd_land_home_c17	1	kerbal_a	flight.land_home	radio				0	No perdí ni el lápiz.	I didn't even lose my pencil.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c17_1__v02	rd_land_home_c17_1	rd_land_home_c17	1	kerbal_a	flight.land_home	radio				0	Tengo todo conmigo.	I've got everything with me.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c17_2	rd_land_home_c17_2	rd_land_home_c17	2	mission_control	flight.land_home	radio				0	Apunten eso en grande.	Write that down in big letters.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c17_2__v02	rd_land_home_c17_2	rd_land_home_c17	2	mission_control	flight.land_home	radio				0	Impresionante.	Impressive.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c18_1	rd_land_home_c18_1	rd_land_home_c18	1	kerbal_a	flight.land_home	radio				0	Control, estoy sonriendo.	Control, I'm smiling.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c18_1__v02	rd_land_home_c18_1	rd_land_home_c18	1	kerbal_a	flight.land_home	radio				0	No puedo dejar de reír.	I can't stop laughing.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c18_2	rd_land_home_c18_2	rd_land_home_c18	2	mission_control	flight.land_home	radio				0	Aquí también. Todos.	Same here. All of us.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c18_2__v02	rd_land_home_c18_2	rd_land_home_c18	2	mission_control	flight.land_home	radio				0	Se contagia por radio.	It spreads over the radio.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c19_1	rd_land_home_c19_1	rd_land_home_c19	1	kerbal_a	flight.land_home	radio				0	¿Guardaron mi taza?	Did you keep my mug?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c19_1__v02	rd_land_home_c19_1	rd_land_home_c19	1	kerbal_a	flight.land_home	radio				0	Mi taza, Control. ¿Está bien?	My mug, Control. Is it okay?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c19_2	rd_land_home_c19_2	rd_land_home_c19	2	mission_control	flight.land_home	radio				0	Limpia y llena.	Clean and full.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c19_2__v02	rd_land_home_c19_2	rd_land_home_c19	2	mission_control	flight.land_home	radio				0	La usamos de florero.	We used it as a vase.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c20_1	rd_land_home_c20_1	rd_land_home_c20	1	kerbal_a	flight.land_home	radio				0	Una canción, Control.	A song please, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c20_1__v02	rd_land_home_c20_1	rd_land_home_c20	1	kerbal_a	flight.land_home	radio				0	Pongan música.	Put some music on.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c20_2	rd_land_home_c20_2	rd_land_home_c20	2	mission_control	flight.land_home	radio				0	El jefe está cantando. Perdón.	The boss is singing. Sorry.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c20_2__v02	rd_land_home_c20_2	rd_land_home_c20	2	mission_control	flight.land_home	radio				0	Tu favorita. Tres veces.	Your favorite. Three times.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c21_1	rd_land_home_c21_1	rd_land_home_c21	1	kerbal_a	flight.land_home	radio				0	Control, ¡qué viaje!	Control, what a ride!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c21_1__v02	rd_land_home_c21_1	rd_land_home_c21	1	kerbal_a	flight.land_home	radio				0	Lo recordaré siempre.	I'll always remember this one.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c21_2	rd_land_home_c21_2	rd_land_home_c21	2	mission_control	flight.land_home	radio				0	Queremos oírlo todo.	We want to hear everything.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c21_2__v02	rd_land_home_c21_2	rd_land_home_c21	2	mission_control	flight.land_home	radio				0	Cuéntalo con dibujos.	Tell it with drawings.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c22_1	rd_land_home_c22_1	rd_land_home_c22	1	kerbal_a	flight.land_home	radio				0	Me quito el casco, Control.	Helmet's coming off, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c22_1__v02	rd_land_home_c22_1	rd_land_home_c22	1	kerbal_a	flight.land_home	radio				0	Aire de casa, Control.	Home air, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c22_2	rd_land_home_c22_2	rd_land_home_c22	2	mission_control	flight.land_home	radio				0	Cuidado con el pelo.	Mind the hair.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c22_2__v02	rd_land_home_c22_2	rd_land_home_c22	2	mission_control	flight.land_home	radio				0	Disfrútalo.	Enjoy it.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c23_1	rd_land_home_c23_1	rd_land_home_c23	1	kerbal_a	flight.land_home	radio				0	Llegué, y no fue suerte.	I made it, and it wasn't luck.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c23_1__v02	rd_land_home_c23_1	rd_land_home_c23	1	kerbal_a	flight.land_home	radio				0	Lo hice a propósito.	I did that on purpose.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c23_2	rd_land_home_c23_2	rd_land_home_c23	2	mission_control	flight.land_home	radio				0	Un poco de suerte.	A little bit of luck.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c23_2__v02	rd_land_home_c23_2	rd_land_home_c23	2	mission_control	flight.land_home	radio				0	Lo pondremos en el informe.	That goes in the report.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c24_1	rd_land_home_c24_1	rd_land_home_c24	1	kerbal_a	flight.land_home	radio				0	¿Me firman el diario?	Will you sign my logbook?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c24_1__v02	rd_land_home_c24_1	rd_land_home_c24	1	kerbal_a	flight.land_home	radio				0	Una firma, Control.	I need a signature, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c24_2	rd_land_home_c24_2	rd_land_home_c24	2	mission_control	flight.land_home	radio				0	Todos quieren firmar.	Everybody wants to sign.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c24_2__v02	rd_land_home_c24_2	rd_land_home_c24	2	mission_control	flight.land_home	radio				0	Con tinta dorada.	In gold ink.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c25_1	rd_land_home_c25_1	rd_land_home_c25	1	kerbal_a	flight.land_home	radio				0	Control, ¿día libre mañana?	Control, day off tomorrow?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c25_1__v02	rd_land_home_c25_1	rd_land_home_c25	1	kerbal_a	flight.land_home	radio				0	Pido vacaciones.	I'd like a vacation.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c25_2	rd_land_home_c25_2	rd_land_home_c25	2	mission_control	flight.land_home	radio				0	Por la mañana, sí.	In the morning, yes.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c25_2__v02	rd_land_home_c25_2	rd_land_home_c25	2	mission_control	flight.land_home	radio				0	Te damos una hora.	You can have an hour.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c26_1	rd_land_home_c26_1	rd_land_home_c26	1	kerbal_a	flight.land_home	radio				0	Dile al mecánico que lo quiero.	Tell the mechanic I love them.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c26_1__v02	rd_land_home_c26_1	rd_land_home_c26	1	kerbal_a	flight.land_home	radio				0	Gracias a los mecánicos.	Thanks to the mechanics.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c26_2	rd_land_home_c26_2	rd_land_home_c26	2	mission_control	flight.land_home	radio				0	Se puso rojo entero.	You made somebody blush.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c26_2__v02	rd_land_home_c26_2	rd_land_home_c26	2	mission_control	flight.land_home	radio				0	Saludan con las llaves.	They're waving their wrenches.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c27_1	rd_land_home_c27_1	rd_land_home_c27	1	kerbal_a	flight.land_home	radio				0	Control, la nave se portó bien.	Control, the ship behaved.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c27_1__v02	rd_land_home_c27_1	rd_land_home_c27	1	kerbal_a	flight.land_home	radio				0	Buena nave, Control.	Good ship, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c27_2	rd_land_home_c27_2	rd_land_home_c27	2	mission_control	flight.land_home	radio				0	Le daremos un baño.	We'll give it a wash.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c27_2__v02	rd_land_home_c27_2	rd_land_home_c27	2	mission_control	flight.land_home	radio				0	Le daremos una palmada.	We'll give it a pat.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c28_1	rd_land_home_c28_1	rd_land_home_c28	1	kerbal_a	flight.land_home	radio				0	¿Está encendida la cafetera?	Is the coffee on?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c28_1__v02	rd_land_home_c28_1	rd_land_home_c28	1	kerbal_a	flight.land_home	radio				0	Café, Control. Por favor.	Coffee, Control. Please.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c28_2	rd_land_home_c28_2	rd_land_home_c28	2	mission_control	flight.land_home	radio				0	Desde que despegaste.	Since you took off.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c28_2__v02	rd_land_home_c28_2	rd_land_home_c28	2	mission_control	flight.land_home	radio				0	Fuerte. Como tú.	Strong. Like you.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c29_1	rd_land_home_c29_1	rd_land_home_c29	1	kerbal_a	flight.land_home	radio				0	Control, ¿me oyen reír?	Control, can you hear me laugh?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c29_1__v02	rd_land_home_c29_1	rd_land_home_c29	1	kerbal_a	flight.land_home	radio				0	Estoy gritando de alegría.	I'm yelling for joy.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c29_2	rd_land_home_c29_2	rd_land_home_c29	2	mission_control	flight.land_home	radio				0	Hasta el aparcamiento.	All the way to the parking lot.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c29_2__v02	rd_land_home_c29_2	rd_land_home_c29	2	mission_control	flight.land_home	radio				0	Bajamos el volumen.	We turned the volume down.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c30_1	rd_land_home_c30_1	rd_land_home_c30	1	kerbal_a	flight.land_home	radio				0	Hogar, dulce hogar, Control.	Home sweet home, Control.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c30_1__v02	rd_land_home_c30_1	rd_land_home_c30	1	kerbal_a	flight.land_home	radio				0	No hay nada como casa.	There's no place like home.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_c30_2	rd_land_home_c30_2	rd_land_home_c30	2	mission_control	flight.land_home	radio				0	Limpiamos un poco.	We tidied up a bit.	calm	chatter	m	any	any	any	any	any	any							
+rd_land_home_c30_2__v02	rd_land_home_c30_2	rd_land_home_c30	2	mission_control	flight.land_home	radio				0	La luz está encendida.	We left the light on.	calm	chatter	m	any	any	any	any	any	any							
+																												
+# land_home_alone																												
+rd_land_home_alone_s01_1	rd_land_home_alone_s01_1	rd_land_home_alone_s01	1	kerbal_a	flight.land_home_alone	intercom				0	¡En casa! ¡Por fin!	Home! Finally!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s01_1__v02	rd_land_home_alone_s01_1	rd_land_home_alone_s01	1	kerbal_a	flight.land_home_alone	intercom				0	¡Ya estoy en casa!	I'm home!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s02_1	rd_land_home_alone_s02_1	rd_land_home_alone_s02	1	kerbal_a	flight.land_home_alone	intercom				0	Hola, casa. ¿Me extrañaste?	Hello, home. Miss me?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s02_1__v02	rd_land_home_alone_s02_1	rd_land_home_alone_s02	1	kerbal_a	flight.land_home_alone	intercom				0	Hola, casa. Soy yo.	Hello, home. It's me.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s03_1	rd_land_home_alone_s03_1	rd_land_home_alone_s03	1	kerbal_a	flight.land_home_alone	intercom				0	Esta noche, mi cama.	My own bed tonight.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s03_1__v02	rd_land_home_alone_s03_1	rd_land_home_alone_s03	1	kerbal_a	flight.land_home_alone	intercom				0	Cama, allá voy.	Bed, here I come.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s04_1	rd_land_home_alone_s04_1	rd_land_home_alone_s04	1	kerbal_a	flight.land_home_alone	intercom				0	Ida y vuelta. Todo yo.	There and back. All me.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s04_1__v02	rd_land_home_alone_s04_1	rd_land_home_alone_s04	1	kerbal_a	flight.land_home_alone	intercom				0	Salí y volví. Fácil.	I left and I came back. Easy.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s05_1	rd_land_home_alone_s05_1	rd_land_home_alone_s05	1	kerbal_a	flight.land_home_alone	intercom				0	Primero una ducha. Una larga.	Shower first. A long one.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s05_1__v02	rd_land_home_alone_s05_1	rd_land_home_alone_s05	1	kerbal_a	flight.land_home_alone	intercom				0	Ducha, comida, siesta.	Shower, food, nap.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s06_1	rd_land_home_alone_s06_1	rd_land_home_alone_s06	1	kerbal_a	flight.land_home_alone	intercom				0	Nave, me trajiste a casa.	Ship, you got me home.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s06_1__v02	rd_land_home_alone_s06_1	rd_land_home_alone_s06	1	kerbal_a	flight.land_home_alone	intercom				0	Gracias por traerme, nave.	Thanks for the ride home, ship.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s07_1	rd_land_home_alone_s07_1	rd_land_home_alone_s07	1	kerbal_a	flight.land_home_alone	intercom				0	Comida de verdad. Con plato.	Real food. On a plate.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s07_1__v02	rd_land_home_alone_s07_1	rd_land_home_alone_s07	1	kerbal_a	flight.land_home_alone	intercom				0	Cena que no flota ni gotea.	Dinner without a tube.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s08_1	rd_land_home_alone_s08_1	rd_land_home_alone_s08	1	kerbal_a	flight.land_home_alone	intercom				0	Misión cumplida. Bien hecho, yo.	Mission complete. Well done, me.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s08_1__v02	rd_land_home_alone_s08_1	rd_land_home_alone_s08	1	kerbal_a	flight.land_home_alone	intercom				0	Cumplido. Me felicito.	Done. I congratulate myself.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s09_1	rd_land_home_alone_s09_1	rd_land_home_alone_s09	1	kerbal_a	flight.land_home_alone	intercom				0	Mamá, ya volví.	Mom, I'm back.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s09_1__v02	rd_land_home_alone_s09_1	rd_land_home_alone_s09	1	kerbal_a	flight.land_home_alone	intercom				0	Mamá, pon la mesa.	Mom, set the table.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s10_1	rd_land_home_alone_s10_1	rd_land_home_alone_s10	1	kerbal_a	flight.land_home_alone	intercom				0	¿Dónde puse las llaves?	Where did I put my house keys?	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s10_1__v02	rd_land_home_alone_s10_1	rd_land_home_alone_s10	1	kerbal_a	flight.land_home_alone	intercom				0	Las llaves. Oh, no.	My house keys. Oh no.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s11_1	rd_land_home_alone_s11_1	rd_land_home_alone_s11	1	kerbal_a	flight.land_home_alone	intercom				0	Mi héroe favorito volvió. Yo.	My favorite hero is back. Me.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s11_1__v02	rd_land_home_alone_s11_1	rd_land_home_alone_s11	1	kerbal_a	flight.land_home_alone	intercom				0	Ha vuelto la leyenda. Yo.	The legend returns. That's me.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s12_1	rd_land_home_alone_s12_1	rd_land_home_alone_s12	1	kerbal_a	flight.land_home_alone	intercom				0	Tengo una historia para la cena.	I have a story for dinner.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s12_1__v02	rd_land_home_alone_s12_1	rd_land_home_alone_s12	1	kerbal_a	flight.land_home_alone	intercom				0	Esto lo cuento cien veces.	I'm telling this a hundred times.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s13_1	rd_land_home_alone_s13_1	rd_land_home_alone_s13	1	kerbal_a	flight.land_home_alone	intercom				0	Baile de bienvenida. Uno, dos.	Welcome home dance. One, two.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s13_1__v02	rd_land_home_alone_s13_1	rd_land_home_alone_s13	1	kerbal_a	flight.land_home_alone	intercom				0	Un bailecito. Nadie mira.	A little dance. Nobody's watching.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s14_1	rd_land_home_alone_s14_1	rd_land_home_alone_s14	1	kerbal_a	flight.land_home_alone	intercom				0	Mis plantas. ¡Tengo que regarlas!	My plants! I have to water them!	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s14_1__v02	rd_land_home_alone_s14_1	rd_land_home_alone_s14	1	kerbal_a	flight.land_home_alone	intercom				0	Ojalá vivan mis plantas.	I hope my plants made it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s15_1	rd_land_home_alone_s15_1	rd_land_home_alone_s15	1	kerbal_a	flight.land_home_alone	intercom				0	Diez dedos. Volvieron todos.	Ten fingers. All back home.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s15_1__v02	rd_land_home_alone_s15_1	rd_land_home_alone_s15	1	kerbal_a	flight.land_home_alone	intercom				0	Los dos zapatos volvieron.	Both shoes came home.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s16_1	rd_land_home_alone_s16_1	rd_land_home_alone_s16	1	kerbal_a	flight.land_home_alone	intercom				0	Ya puedo soltar los mandos.	I can let go of the stick now.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s16_1__v02	rd_land_home_alone_s16_1	rd_land_home_alone_s16	1	kerbal_a	flight.land_home_alone	intercom				0	Suelta, mano. Ya llegamos.	Let go, hand. It's over.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s17_1	rd_land_home_alone_s17_1	rd_land_home_alone_s17	1	kerbal_a	flight.land_home_alone	intercom				0	Aplausos para mí. Gracias.	Applause for me. Thank you.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s17_1__v02	rd_land_home_alone_s17_1	rd_land_home_alone_s17	1	kerbal_a	flight.land_home_alone	intercom				0	Una reverencia. Au, el cinturón.	Taking a bow. Ow, the belt.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s18_1	rd_land_home_alone_s18_1	rd_land_home_alone_s18	1	kerbal_a	flight.land_home_alone	intercom				0	Lo hice. Lo hice de verdad.	I did it. I really did it.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s18_1__v02	rd_land_home_alone_s18_1	rd_land_home_alone_s18	1	kerbal_a	flight.land_home_alone	intercom				0	No fue un sueño.	It wasn't a dream.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s19_1	rd_land_home_alone_s19_1	rd_land_home_alone_s19	1	kerbal_a	flight.land_home_alone	intercom				0	Mañana día libre. Lo decido yo.	Day off tomorrow. I decided.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s19_1__v02	rd_land_home_alone_s19_1	rd_land_home_alone_s19	1	kerbal_a	flight.land_home_alone	intercom				0	Mañana no me despierten.	Nobody wake me tomorrow.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s20_1	rd_land_home_alone_s20_1	rd_land_home_alone_s20	1	kerbal_a	flight.land_home_alone	intercom				0	Diario. Volví. Punto final.	Logbook. I came back. The end.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s20_1__v02	rd_land_home_alone_s20_1	rd_land_home_alone_s20	1	kerbal_a	flight.land_home_alone	intercom				0	Última línea del diario. Volví.	Last line in the logbook. Back home.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s21_1	rd_land_home_alone_s21_1	rd_land_home_alone_s21	1	kerbal_a	flight.land_home_alone	intercom				0	Mi cielo de siempre.	My good old sky.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s21_1__v02	rd_land_home_alone_s21_1	rd_land_home_alone_s21	1	kerbal_a	flight.land_home_alone	intercom				0	Hola, cielo conocido.	Hello, sky I know.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s22_1	rd_land_home_alone_s22_1	rd_land_home_alone_s22	1	kerbal_a	flight.land_home_alone	intercom				0	Cero arañazos. Casi.	Zero scratches. Almost.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s22_1__v02	rd_land_home_alone_s22_1	rd_land_home_alone_s22	1	kerbal_a	flight.land_home_alone	intercom				0	Entero. Más o menos.	In one piece. More or less.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s23_1	rd_land_home_alone_s23_1	rd_land_home_alone_s23	1	kerbal_a	flight.land_home_alone	intercom				0	Hogar, dulce hogar.	Home sweet home.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s23_1__v02	rd_land_home_alone_s23_1	rd_land_home_alone_s23	1	kerbal_a	flight.land_home_alone	intercom				0	Ningún sitio como este.	No place like this one.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s24_1	rd_land_home_alone_s24_1	rd_land_home_alone_s24	1	kerbal_a	flight.land_home_alone	intercom				0	Quiero un helado.	I want an ice cream.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s24_1__v02	rd_land_home_alone_s24_1	rd_land_home_alone_s24	1	kerbal_a	flight.land_home_alone	intercom				0	Me gané un helado.	I earned an ice cream.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s25_1	rd_land_home_alone_s25_1	rd_land_home_alone_s25	1	kerbal_a	flight.land_home_alone	intercom				0	Eso merece un pastel.	That deserves a cake.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s25_1__v02	rd_land_home_alone_s25_1	rd_land_home_alone_s25	1	kerbal_a	flight.land_home_alone	intercom				0	Pastel. Dos trozos.	Cake. Two slices.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s26_1	rd_land_home_alone_s26_1	rd_land_home_alone_s26	1	kerbal_a	flight.land_home_alone	intercom				0	Que alguien avise a la prensa.	Somebody call the newspaper.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s26_1__v02	rd_land_home_alone_s26_1	rd_land_home_alone_s26	1	kerbal_a	flight.land_home_alone	intercom				0	Ya imagino la portada.	I can see the front page.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s27_1	rd_land_home_alone_s27_1	rd_land_home_alone_s27	1	kerbal_a	flight.land_home_alone	intercom				0	¿Otra vez? Quizá mañana.	Again? Maybe tomorrow.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s27_1__v02	rd_land_home_alone_s27_1	rd_land_home_alone_s27	1	kerbal_a	flight.land_home_alone	intercom				0	Ya quiero volver a volar.	I want to fly again already.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s28_1	rd_land_home_alone_s28_1	rd_land_home_alone_s28	1	kerbal_a	flight.land_home_alone	intercom				0	Y nadie tuvo que rescatarme.	And nobody had to rescue me.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s28_1__v02	rd_land_home_alone_s28_1	rd_land_home_alone_s28	1	kerbal_a	flight.land_home_alone	intercom				0	Volví sin ayuda. Casi.	Got back without help. Almost.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s29_1	rd_land_home_alone_s29_1	rd_land_home_alone_s29	1	kerbal_a	flight.land_home_alone	intercom				0	Una sonrisa enorme. Me duele.	Such a big smile. It hurts.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s29_1__v02	rd_land_home_alone_s29_1	rd_land_home_alone_s29	1	kerbal_a	flight.land_home_alone	intercom				0	No puedo dejar de sonreír.	I can't stop smiling.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s30_1	rd_land_home_alone_s30_1	rd_land_home_alone_s30	1	kerbal_a	flight.land_home_alone	intercom				0	Sofá, prepárate.	Couch, get ready.	calm	chatter	both	any	any	any	any	any	any							
+rd_land_home_alone_s30_1__v02	rd_land_home_alone_s30_1	rd_land_home_alone_s30	1	kerbal_a	flight.land_home_alone	intercom				0	El sofá me espera.	The couch is waiting for me.	calm	chatter	both	any	any	any	any	any	any							
 																												
 # land_leave																												
 rd_land_leave_p01_1	rd_land_leave_p01_1	rd_land_leave_p01	1	kerbal_b	flight.land_leave	intercom				0	Y arriba otra vez.	And up again.	calm	chatter	both	any	any	any	any	any	any							

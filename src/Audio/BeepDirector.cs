@@ -241,6 +241,7 @@ namespace Lonapse
             descentActive = false;
             descentTimer = 0f;
             host.beep[0].FadeOutOnce(0.08f); // no blip after the wheels touched
+            if (splash && !host.director.FirstSplash()) return;   // it bobs in the water
             float now = Time.unscaledTime;
             if (now - lastLandingTime < Tu.landingDebounce) return;
             lastLandingTime = now;

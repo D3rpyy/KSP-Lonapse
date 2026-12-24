@@ -96,13 +96,13 @@ namespace Lonapse
                 GUI.enabled = !changed && saved[0].Length > 0;
                 if (GUILayout.Button("Test"))
                 {
-                    host.director.RuntimeContract(true, c.FundsCompletion, c.ScienceCompletion, c.ReputationCompletion, ContractIdentity.Keys(c));
+                    host.TryContract(true, c.FundsCompletion, c.ScienceCompletion, c.ReputationCompletion, ContractIdentity.Keys(c));
                     try { ScreenMessages.PostScreenMessage("Lonapse: Mission Control says the line of " + c.Title, 3f); } catch (Exception) { }
                 }
                 GUI.enabled = !changed && saved[1].Length > 0;
                 if (GUILayout.Button("Test fail"))
                 {
-                    host.director.RuntimeContract(false, Math.Abs(c.FundsFailure), 0, Math.Abs(c.ReputationFailure), ContractIdentity.Keys(c));
+                    host.TryContract(false, Math.Abs(c.FundsFailure), 0, Math.Abs(c.ReputationFailure), ContractIdentity.Keys(c));
                     try { ScreenMessages.PostScreenMessage("Lonapse: Mission Control says the failed line of " + c.Title + " (only a test)", 3f); } catch (Exception) { }
                 }
                 GUI.enabled = saved[0].Length > 0 || saved[1].Length > 0;
@@ -175,13 +175,13 @@ namespace Lonapse
             GUI.enabled = !changed && saved[0].Length > 0;
             if (GUILayout.Button("Test"))
             {
-                host.director.RuntimeContract(true, ExampleFunds, ExampleScience, ExampleRep, keys);
+                host.TryContract(true, ExampleFunds, ExampleScience, ExampleRep, keys);
                 try { ScreenMessages.PostScreenMessage("Lonapse: Mission Control says your line for every contract, with made up rewards", 3f); } catch (Exception) { }
             }
             GUI.enabled = !changed && saved[1].Length > 0;
             if (GUILayout.Button("Test fail"))
             {
-                host.director.RuntimeContract(false, ExampleFunds, 0, ExampleRep, keys);
+                host.TryContract(false, ExampleFunds, 0, ExampleRep, keys);
                 try { ScreenMessages.PostScreenMessage("Lonapse: Mission Control says your failed line for every contract, with made up costs", 3f); } catch (Exception) { }
             }
             GUI.enabled = saved[0].Length > 0 || saved[1].Length > 0;

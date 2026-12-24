@@ -50,7 +50,8 @@ namespace Lonapse
             MouthPose m = all[variant % all.Length];
             float most = kind == MouthKind.Wide ? 1f : kind == MouthKind.Talk ? 0.55f : 0.8f;
             m.expression = Math.Max(-most, Math.Min(most, m.expression * Show));
-            if (badass && (e == Emotion.Worried || e == Emotion.Scared)) m.expression *= 0.5f;
+            // a worried mouth is small already, with half of it nothing was left to see
+            if (badass && (e == Emotion.Worried || e == Emotion.Scared)) m.expression *= e == Emotion.Worried ? 0.75f : 0.5f;
             return m;
         }
 
@@ -93,10 +94,10 @@ namespace Lonapse
             talkIn[i] = new[] { P(.25f, 0, 0), P(.3f, 0, .5f), P(.2f, 0, .2f), P(.35f, 0, .2f) };
             quietOut[i] = new[] { P(.25f, 0, 0), P(.35f, 0, .6f), P(.3f, .2f, 0), P(.2f, 0, 1) };
 
-            i = (int)Emotion.Doubtful;      // crooked. Outside there is no crooked one
-            quietIn[i] = new[] { P(.4f, 1, .1f), P(.4f, 1, .9f), P(-.15f, 0, 0) };
+            i = (int)Emotion.Doubtful;      // crooked. Outside there is no crooked one. A straight mouth is for bored
+            quietIn[i] = new[] { P(.4f, 1, .1f), P(.4f, 1, .9f), P(.28f, 1, .1f) };
             talkIn[i] = new[] { P(.12f, 0, 0), P(-.05f, 0, .4f), P(-.15f, 0, 0) };
-            quietOut[i] = new[] { P(.2f, 0, 0), P(-.2f, 1, 1), P(-.15f, 0, 0) };
+            quietOut[i] = new[] { P(.2f, 0, 0), P(-.2f, 1, 1), P(.14f, 0, .5f) };
             talkOut[i] = new[] { P(.12f, 0, 0), P(-.05f, 0, 0), P(-.15f, 0, 0) };
 
             i = (int)Emotion.Focused;       // straight or a slight grin. A mood shows about half of it

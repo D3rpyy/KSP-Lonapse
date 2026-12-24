@@ -210,8 +210,9 @@ namespace Lonapse
         public float probeCalloutMcChance = 0.35f, probeCalloutMcGap = 20f;
         // "say again?": only below this signal, with this chance per scene, at most once per sayAgainCooldown s
         public float sayAgainSignal = 0.35f, sayAgainChance = 0.35f, sayAgainCooldown = 120f;
-        // rover moments: fast above roverFastSpeed m/s for roverFastSec s, air time above roverAirSec s, tilt above
-        // roverTiltDeg, idle after roverIdleSec s standing still. At most one per roverMomentCooldown s.
+        // rover moments: fast above roverFastSpeed m/s for roverFastSec s, up to twice that with more gravity. A jump of
+        // roverAirSec s, longer with less gravity. Ground steeper than two thirds of roverTiltDeg. Idle after roverIdleSec s
+        // standing still. At most one per roverMomentCooldown s.
         public float roverFastSpeed = 8f, roverFastSec = 5f, roverAirSec = 0.7f, roverTiltDeg = 30f, roverIdleSec = 600f;
         public float roverMomentCooldown = 180f;
         // data transmission: at most one data beep per dataBeepGap s while an antenna sends, dataBeepMax per send
@@ -452,6 +453,7 @@ namespace Lonapse
         public float voiceBoostDb = 6f;             // 0..12
         public bool voiceCompressor = true;         // voice clarity: presence EQ and compressor
         public bool throttleCallouts = true;        // callouts at full throttle and cut-off
+        public bool roverTalk = true;               // the crew of a rover talks about the drive
         public bool roverStress = true;             // rough rover driving adds stress
         public string stationStyle = "auto";        // auto | check | exchange
         public string radioProfile = "auto";        // auto | station | ship | eva
@@ -541,6 +543,8 @@ namespace Lonapse
         public bool armFlail = true;                // arms go up and wave in a scream
         public bool eyelids = true;                 // kerbals blink and close their eyes
         public bool eyelashes = true;               // only with eyelids
+        public bool debriefs = true;                // the talk at the Space Center after a flight
+        public bool centerContracts = true;         // Mission Control on a contract that ends at the Space Center
         public bool blinking = true;                // only with eyelids. Off: the eyes stay open, but still react
         public bool flightLogWindow = false;        // the readout of the flight log, for testing
         public bool headTurn = true;                // listeners turn their head to the speaker
@@ -575,7 +579,7 @@ namespace Lonapse
         public bool probeSayAgain = true;           // "say again?" when the signal is weak
         public bool probeCrewChats = true;          // a probe core on a crewed vessel beeps and the crew answers
         public bool probeMilestones = true;         // mission days, first orbit, first landing per body
-        public bool probeRover = true;              // rover moments (fast, air time, tilt, idle)
+        public bool probeRover = true;              // a probe rover and Mission Control talk about the drive
         public bool probeTransmit = true;           // data beeps while an antenna sends science
         public bool probeSleep = true;              // drowsy and asleep probe on low electric charge
         public Tuning tuning = new Tuning();
@@ -975,6 +979,7 @@ namespace Lonapse
                 n.TryGetValue("voiceBoostDb", ref s.voiceBoostDb);
                 n.TryGetValue("voiceCompressor", ref s.voiceCompressor);
                 n.TryGetValue("throttleCallouts", ref s.throttleCallouts);
+                n.TryGetValue("roverTalk", ref s.roverTalk);
                 n.TryGetValue("roverStress", ref s.roverStress);
                 n.TryGetValue("stationStyle", ref s.stationStyle);
                 n.TryGetValue("radioProfile", ref s.radioProfile);
@@ -1025,6 +1030,8 @@ namespace Lonapse
                 n.TryGetValue("armFlail", ref s.armFlail);
                 n.TryGetValue("eyelids", ref s.eyelids);
                 n.TryGetValue("eyelashes", ref s.eyelashes);
+                n.TryGetValue("debriefs", ref s.debriefs);
+                n.TryGetValue("centerContracts", ref s.centerContracts);
                 n.TryGetValue("blinking", ref s.blinking);
                 n.TryGetValue("flightLogWindow", ref s.flightLogWindow);
                 n.TryGetValue("subtitleSpeaker", ref s.subtitleSpeaker);
@@ -1177,6 +1184,7 @@ namespace Lonapse
                 n.AddValue("voiceBoostDb", F(voiceBoostDb));
                 n.AddValue("voiceCompressor", voiceCompressor);
                 n.AddValue("throttleCallouts", throttleCallouts);
+                n.AddValue("roverTalk", roverTalk);
                 n.AddValue("roverStress", roverStress);
                 n.AddValue("stationStyle", stationStyle);
                 n.AddValue("radioProfile", radioProfile);
@@ -1226,6 +1234,8 @@ namespace Lonapse
                 n.AddValue("armFlail", armFlail);
                 n.AddValue("eyelids", eyelids);
                 n.AddValue("eyelashes", eyelashes);
+                n.AddValue("debriefs", debriefs);
+                n.AddValue("centerContracts", centerContracts);
                 n.AddValue("blinking", blinking);
                 n.AddValue("flightLogWindow", flightLogWindow);
                 n.AddValue("subtitleSpeaker", subtitleSpeaker);

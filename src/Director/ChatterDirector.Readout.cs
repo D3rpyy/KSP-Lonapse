@@ -334,7 +334,7 @@ namespace Lonapse
             if (way == ReadWay.Probe) return SayProbe(ev);
             // Mission Control is about to say so in its own exchange, or somebody just did
             if (ev == "orbit_done" && ((way == ReadWay.Control && orbitAt > 0f) || OrbitSaidNow)) return false;
-            if (ev == "eva_in") BoardedSpeaks();
+            if (ev == "eva_in" || ev == "rover_seat" || ev.StartsWith("haven_in", StringComparison.Ordinal)) BoardedSpeaks();
             if (host.evaMode)
             {
                 if (ev == "eva_out" && only == null)
@@ -445,7 +445,7 @@ namespace Lonapse
             {
                 // the words would come too late, so there is one before it starts and after that only beeps
                 if (ev == "land_open" || ev == "land_again" || ev == "burn_open") name = "probe_" + ev.Substring(0, 4) + "_far";
-                else if (ev != "land_done" && ev != "land_slope_done" && ev != "land_late_done" && ev != "land_tipped" && ev != "fuel_out" && ev != "fuel_out_last" && !ev.StartsWith("stranded", StringComparison.Ordinal) && ev != "land_party" && ev != "land_leave" && ev != "land_body" && ev != "tanks_move" && !ev.StartsWith("refuel", StringComparison.Ordinal) && ev != "entry_back" && ev != "burn_done") { ProbeMood(ProbeRules.FallbackMood("probe_" + ev)); return true; }
+                else if (!ev.StartsWith("rover_", StringComparison.Ordinal) && ev != "land_done" && ev != "land_slope_done" && ev != "land_late_done" && ev != "land_tipped" && ev != "fuel_out" && ev != "fuel_out_last" && !ev.StartsWith("stranded", StringComparison.Ordinal) && ev != "land_party" && ev != "land_home" && ev != "land_leave" && ev != "land_body" && ev != "tanks_move" && !ev.StartsWith("refuel", StringComparison.Ordinal) && ev != "entry_back" && ev != "burn_done") { ProbeMood(ProbeRules.FallbackMood("probe_" + ev)); return true; }
             }
             if (Array.IndexOf(PhraseTable.Events, name) < 0) { ProbeMood(ProbeRules.FallbackMood(name)); return true; }
             PhraseScene sc = PickProbe(name, x => ProbeRules.SceneFits(ProbeRules.ShapeOf(x), false, true));
@@ -1161,6 +1161,7 @@ namespace Lonapse
         public void NoteHatch(bool outside, string who)
         {
             boarded = who;
+            if (!outside) boardedAt = clock;
             if (!host.settings.readNumbers || !host.settings.readEva) return;
             readTalk = ReadWords.Ev(outside ? "eva_out" : "eva_in");
             readTalkAt = clock + (outside ? 2f : 1.5f);   // after the sound of the hatch

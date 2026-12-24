@@ -25,6 +25,12 @@ static class FlightLogTests
 
     public static void Run(Action<bool, string, string> check)
     {
+        // a contract the player cancelled is no failure and no plan
+        var gave = new Trip();
+        gave.Goal("a", 1, 3, "");
+        gave.Goal("b", 1, 2, "");
+        gave.Goal("a", 1, 3, "cancelled");
+        check(gave.goals.Count == 1 && gave.goals[0].id == "b", "flight log: a cancelled contract leaves the trip", gave.goals.Count.ToString());
         var ground = new TripState { body = "Kerbin", landed = true };
         var air = new TripState { body = "Kerbin", height = 5000 };
         var space = new TripState { body = "Kerbin", height = 90000, space = true };
@@ -101,7 +107,7 @@ static class FlightLogTests
         b.Begin("Val", "Val", false, "x", 0, false);
         b.Finish("Val", 10, TripEnd.Home, null);
         check(b.open.Count == 0 && b.done.Count == 0, "flight log: a cleared launch site asks for no debrief", null);
-        for (int i = 0; i < 30; i++) { b.Begin("k" + i, "k", false, "x", i, false); b.Finish("k" + i, i, TripEnd.Recovered, "g"); }
+        for (int i = 0; i < 30; i++) { b.Begin("k" + i, "k", false, "x", i, false); b.Finish("k" + i, i, TripEnd.Recovered, "g" + i); }
         check(b.done.Count == FlightLogBook.MaxDone && b.done[b.done.Count - 1].key == "k29", "flight log: only the newest finished trips stay", null);
         Trip t = b.Begin("long", "long", false, "x", 0, false);
         for (int i = 0; i < 500; i++) t.Note(i, "land", "Mun", true);

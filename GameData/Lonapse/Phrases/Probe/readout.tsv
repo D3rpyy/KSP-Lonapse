@@ -589,6 +589,98 @@ rd_land_party_b30_1	rd_land_party_b30_1	rd_land_party_b30	1	mission_control	flig
 rd_land_party_b30_1__v02	rd_land_party_b30_1	rd_land_party_b30	1	mission_control	flight.probe_land_party	radio				0	Ni piloto, ni manos. Y perfecto.	No pilot, no hands. And perfect.	none	chatter	m	any	any	any	any	any	any						
 rd_land_party_b30_2	rd_land_party_b30_2	rd_land_party_b30	2	probe	flight.probe_land_party	radio				0		[beeps innocently]	none	chatter	both	any	any	any	any	any	any	happy					
 																											
+# probe_land_home																											
+rd_land_home_b01_1	rd_land_home_b01_1	rd_land_home_b01	1	probe	flight.probe_land_home	radio				0		[beeps for joy]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b01_2	rd_land_home_b01_2	rd_land_home_b01	2	mission_control	flight.probe_land_home	radio				0	¡Bienvenida a casa, sonda!	Welcome home, probe!	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b01_2__v02	rd_land_home_b01_2	rd_land_home_b01	2	mission_control	flight.probe_land_home	radio				0	¡Volviste, sonda!	You came back, probe!	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b02_1	rd_land_home_b02_1	rd_land_home_b02	1	mission_control	flight.probe_land_home	radio				0	Fuiste y volviste, sonda.	You went and you came back, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b02_1__v02	rd_land_home_b02_1	rd_land_home_b02	1	mission_control	flight.probe_land_home	radio				0	Ida y vuelta, sonda. Perfecto.	There and back, probe. Perfect.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b02_2	rd_land_home_b02_2	rd_land_home_b02	2	probe	flight.probe_land_home	radio				0		[beeps with pride]	none	chatter	both	any	any	any	any	any	any	proud					
+rd_land_home_b03_1	rd_land_home_b03_1	rd_land_home_b03	1	probe	flight.probe_land_home	radio				0		[beeps missing its hangar]	none	chatter	both	any	any	any	any	any	any	curious					
+rd_land_home_b03_2	rd_land_home_b03_2	rd_land_home_b03	2	mission_control	flight.probe_land_home	radio				0	Tu hangar sigue ahí, sonda.	Your hangar's still there, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b03_2__v02	rd_land_home_b03_2	rd_land_home_b03	2	mission_control	flight.probe_land_home	radio				0	Ya casi, sonda. Vamos a por ti.	Nearly, probe. We're coming for you.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b04_1	rd_land_home_b04_1	rd_land_home_b04	1	mission_control	flight.probe_land_home	radio				0	¿Quién ha vuelto? ¡Tú!	Who's back? You are!	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b04_1__v02	rd_land_home_b04_1	rd_land_home_b04	1	mission_control	flight.probe_land_home	radio				0	¡Mira quién volvió a casa!	Look who came home!	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b04_2	rd_land_home_b04_2	rd_land_home_b04	2	probe	flight.probe_land_home	radio				0		[beeps like a puppy]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b05_1	rd_land_home_b05_1	rd_land_home_b05	1	probe	flight.probe_land_home	radio				0		[beeps showing off]	none	chatter	both	any	any	any	any	any	any	proud					
+rd_land_home_b05_2	rd_land_home_b05_2	rd_land_home_b05	2	mission_control	flight.probe_land_home	radio				0	Sí, sonda. Te vio todo el mundo.	Yes, probe. Everybody saw you.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b05_2__v02	rd_land_home_b05_2	rd_land_home_b05	2	mission_control	flight.probe_land_home	radio				0	Presumida. Te lo ganaste.	Show-off. You earned it.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b06_1	rd_land_home_b06_1	rd_land_home_b06	1	mission_control	flight.probe_land_home	radio				0	Hay batería nueva para ti.	There's a fresh battery for you.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b06_1__v02	rd_land_home_b06_1	rd_land_home_b06	1	mission_control	flight.probe_land_home	radio				0	Hoy, corriente gratis.	Free power for you today.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b06_2	rd_land_home_b06_2	rd_land_home_b06	2	probe	flight.probe_land_home	radio				0		[beeps excitedly]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b07_1	rd_land_home_b07_1	rd_land_home_b07	1	probe	flight.probe_land_home	radio				0		[beeps with a sigh]	none	chatter	both	any	any	any	any	any	any	sleepy					
+rd_land_home_b07_2	rd_land_home_b07_2	rd_land_home_b07	2	mission_control	flight.probe_land_home	radio				0	Descansa, sonda. Estás en casa.	Rest, probe. You're home.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b07_2__v02	rd_land_home_b07_2	rd_land_home_b07	2	mission_control	flight.probe_land_home	radio				0	Ya pasó, sonda. Buen trabajo.	All done, probe. Good job.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b08_1	rd_land_home_b08_1	rd_land_home_b08	1	mission_control	flight.probe_land_home	radio				0	Tus ingenieros están bailando.	Your engineers are dancing.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b08_1__v02	rd_land_home_b08_1	rd_land_home_b08	1	mission_control	flight.probe_land_home	radio				0	El jefe abrazó a la impresora.	The boss hugged the printer.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b08_2	rd_land_home_b08_2	rd_land_home_b08	2	probe	flight.probe_land_home	radio				0		[beeps in surprise]	none	chatter	both	any	any	any	any	any	any	curious					
+rd_land_home_b09_1	rd_land_home_b09_1	rd_land_home_b09	1	probe	flight.probe_land_home	radio				0		[beeps a victory tune]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b09_2	rd_land_home_b09_2	rd_land_home_b09	2	mission_control	flight.probe_land_home	radio				0	Desafinado y precioso, sonda.	Off key and beautiful, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b09_2__v02	rd_land_home_b09_2	rd_land_home_b09	2	mission_control	flight.probe_land_home	radio				0	Otra vez, sonda. Más fuerte.	Again, probe. Louder.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b10_1	rd_land_home_b10_1	rd_land_home_b10	1	mission_control	flight.probe_land_home	radio				0	Pocas sondas vuelven. Tú sí.	Not many probes come back. You did.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b10_1__v02	rd_land_home_b10_1	rd_land_home_b10	1	mission_control	flight.probe_land_home	radio				0	Nunca te rendiste. Nosotros tampoco.	You never gave up. Neither did we.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b10_2	rd_land_home_b10_2	rd_land_home_b10	2	probe	flight.probe_land_home	radio				0		[beeps modestly]	none	chatter	both	any	any	any	any	any	any	proud					
+rd_land_home_b11_1	rd_land_home_b11_1	rd_land_home_b11	1	probe	flight.probe_land_home	radio				0		[beeps asking for cake]	none	chatter	both	any	any	any	any	any	any	curious					
+rd_land_home_b11_2	rd_land_home_b11_2	rd_land_home_b11	2	mission_control	flight.probe_land_home	radio				0	No tienes boca, sonda.	You don't have a mouth, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b11_2__v02	rd_land_home_b11_2	rd_land_home_b11	2	mission_control	flight.probe_land_home	radio				0	Te guardamos una vela.	We saved you a candle.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b12_1	rd_land_home_b12_1	rd_land_home_b12	1	mission_control	flight.probe_land_home	radio				0	Bajamos la luz, sonda. Duerme.	We'll dim the lights, probe. Sleep.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b12_1__v02	rd_land_home_b12_1	rd_land_home_b12	1	mission_control	flight.probe_land_home	radio				0	Modo siesta, sonda. Es una orden.	Nap mode, probe. That's an order.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b12_2	rd_land_home_b12_2	rd_land_home_b12	2	probe	flight.probe_land_home	radio				0		[beeps softly]	none	chatter	both	any	any	any	any	any	any	sleepy					
+rd_land_home_b13_1	rd_land_home_b13_1	rd_land_home_b13	1	probe	flight.probe_land_home	radio				0		[beeps hello to all]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b13_2	rd_land_home_b13_2	rd_land_home_b13	2	mission_control	flight.probe_land_home	radio				0	Todos te saludan, sonda.	Everybody says hello, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b13_2__v02	rd_land_home_b13_2	rd_land_home_b13	2	mission_control	flight.probe_land_home	radio				0	Hola, hola. Uno por uno.	Hello, hello. One at a time.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b14_1	rd_land_home_b14_1	rd_land_home_b14	1	mission_control	flight.probe_land_home	radio				0	Misión cumplida, sonda.	Mission complete, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b14_1__v02	rd_land_home_b14_1	rd_land_home_b14	1	mission_control	flight.probe_land_home	radio				0	Lo hiciste todo, sonda.	You did it all, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b14_2	rd_land_home_b14_2	rd_land_home_b14	2	probe	flight.probe_land_home	radio				0		[beeps standing tall]	none	chatter	both	any	any	any	any	any	any	proud					
+rd_land_home_b15_1	rd_land_home_b15_1	rd_land_home_b15	1	probe	flight.probe_land_home	radio				0		[beeps about its scratches]	none	chatter	both	any	any	any	any	any	any	curious					
+rd_land_home_b15_2	rd_land_home_b15_2	rd_land_home_b15	2	mission_control	flight.probe_land_home	radio				0	Tenemos pintura, sonda.	We have paint, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b15_2__v02	rd_land_home_b15_2	rd_land_home_b15	2	mission_control	flight.probe_land_home	radio				0	Te quedan bien, sonda.	They suit you, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b16_1	rd_land_home_b16_1	rd_land_home_b16	1	mission_control	flight.probe_land_home	radio				0	Te toca un baño, sonda.	It's bath time, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b16_1__v02	rd_land_home_b16_1	rd_land_home_b16	1	mission_control	flight.probe_land_home	radio				0	Primero, un trapo húmedo.	First, a good wipe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b16_2	rd_land_home_b16_2	rd_land_home_b16	2	probe	flight.probe_land_home	radio				0		[beeps giggling]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b17_1	rd_land_home_b17_1	rd_land_home_b17	1	probe	flight.probe_land_home	radio				0		[beeps faster and faster]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b17_2	rd_land_home_b17_2	rd_land_home_b17	2	mission_control	flight.probe_land_home	radio				0	Tranquila, sonda. Hay fiesta para rato.	Easy, probe. The party goes on.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b17_2__v02	rd_land_home_b17_2	rd_land_home_b17	2	mission_control	flight.probe_land_home	radio				0	Respira, sonda. O lo que hagas.	Breathe, probe. Or whatever you do.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b18_1	rd_land_home_b18_1	rd_land_home_b18	1	mission_control	flight.probe_land_home	radio				0	Foto para la pared, sonda.	One for the wall, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b18_1__v02	rd_land_home_b18_1	rd_land_home_b18	1	mission_control	flight.probe_land_home	radio				0	Sonríe, sonda. Con las luces.	Smile, probe. Use your lights.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b18_2	rd_land_home_b18_2	rd_land_home_b18	2	probe	flight.probe_land_home	radio				0		[beeps posing]	none	chatter	both	any	any	any	any	any	any	proud					
+rd_land_home_b19_1	rd_land_home_b19_1	rd_land_home_b19	1	probe	flight.probe_land_home	radio				0		[beeps contentedly]	none	chatter	both	any	any	any	any	any	any	sleepy					
+rd_land_home_b19_2	rd_land_home_b19_2	rd_land_home_b19	2	mission_control	flight.probe_land_home	radio				0	Nosotros también, sonda.	So are we, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b19_2__v02	rd_land_home_b19_2	rd_land_home_b19	2	mission_control	flight.probe_land_home	radio				0	Así suena la felicidad.	That's what happy sounds like.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b20_1	rd_land_home_b20_1	rd_land_home_b20	1	mission_control	flight.probe_land_home	radio				0	Sí, sonda. Esto es casa.	Yes, probe. This is home.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b20_1__v02	rd_land_home_b20_1	rd_land_home_b20	1	mission_control	flight.probe_land_home	radio				0	De verdad, sonda. Llegaste.	Really, probe. You made it.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b20_2	rd_land_home_b20_2	rd_land_home_b20	2	probe	flight.probe_land_home	radio				0		[beeps doubtfully]	none	chatter	both	any	any	any	any	any	any	curious					
+rd_land_home_b21_1	rd_land_home_b21_1	rd_land_home_b21	1	probe	flight.probe_land_home	radio				0		[beeps reading its report]	none	chatter	both	any	any	any	any	any	any	proud					
+rd_land_home_b21_2	rd_land_home_b21_2	rd_land_home_b21	2	mission_control	flight.probe_land_home	radio				0	Sin faltas. Bien, sonda.	No mistakes. Nice, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b21_2__v02	rd_land_home_b21_2	rd_land_home_b21	2	mission_control	flight.probe_land_home	radio				0	Lo enmarcamos, sonda.	We're framing that, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b22_1	rd_land_home_b22_1	rd_land_home_b22	1	mission_control	flight.probe_land_home	radio				0	Eres la favorita hoy.	You're today's favorite.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b22_1__v02	rd_land_home_b22_1	rd_land_home_b22	1	mission_control	flight.probe_land_home	radio				0	Todos quieren llevarte.	Everybody wants to carry you.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b22_2	rd_land_home_b22_2	rd_land_home_b22	2	probe	flight.probe_land_home	radio				0		[beeps in circles]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b23_1	rd_land_home_b23_1	rd_land_home_b23	1	probe	flight.probe_land_home	radio				0		[beeps asking who won]	none	chatter	both	any	any	any	any	any	any	curious					
+rd_land_home_b23_2	rd_land_home_b23_2	rd_land_home_b23	2	mission_control	flight.probe_land_home	radio				0	Tú, sonda. Ganaste tú.	You did, probe. You won.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b23_2__v02	rd_land_home_b23_2	rd_land_home_b23	2	mission_control	flight.probe_land_home	radio				0	Los que creyeron en ti.	Everybody who believed in you.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b24_1	rd_land_home_b24_1	rd_land_home_b24	1	mission_control	flight.probe_land_home	radio				0	Globos para la sonda.	Balloons for the probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b24_1__v02	rd_land_home_b24_1	rd_land_home_b24	1	mission_control	flight.probe_land_home	radio				0	Alguien trajo un gorro de fiesta.	Somebody brought a party hat.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b24_2	rd_land_home_b24_2	rd_land_home_b24	2	probe	flight.probe_land_home	radio				0		[beeps with a hiccup]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b25_1	rd_land_home_b25_1	rd_land_home_b25	1	probe	flight.probe_land_home	radio				0		[beeps almost whistling]	none	chatter	both	any	any	any	any	any	any	happy					
+rd_land_home_b25_2	rd_land_home_b25_2	rd_land_home_b25	2	mission_control	flight.probe_land_home	radio				0	Casi, sonda. Casi.	Almost, probe. Almost.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b25_2__v02	rd_land_home_b25_2	rd_land_home_b25	2	mission_control	flight.probe_land_home	radio				0	Nosotros silbamos por ti.	We'll do the whistling.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b26_1	rd_land_home_b26_1	rd_land_home_b26	1	mission_control	flight.probe_land_home	radio				0	Gracias, sonda. De todos.	Thank you, probe. From all of us.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b26_1__v02	rd_land_home_b26_1	rd_land_home_b26	1	mission_control	flight.probe_land_home	radio				0	Qué gran trabajo, sonda.	What a great job, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b26_2	rd_land_home_b26_2	rd_land_home_b26	2	probe	flight.probe_land_home	radio				0		[beeps politely]	none	chatter	both	any	any	any	any	any	any	proud					
+rd_land_home_b27_1	rd_land_home_b27_1	rd_land_home_b27	1	probe	flight.probe_land_home	radio				0		[beeps asking for more]	none	chatter	both	any	any	any	any	any	any	curious					
+rd_land_home_b27_2	rd_land_home_b27_2	rd_land_home_b27	2	mission_control	flight.probe_land_home	radio				0	Mañana, sonda. Quizá.	Tomorrow, probe. Maybe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b27_2__v02	rd_land_home_b27_2	rd_land_home_b27	2	mission_control	flight.probe_land_home	radio				0	Primero te revisamos, sonda.	We check you over first, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b28_1	rd_land_home_b28_1	rd_land_home_b28	1	mission_control	flight.probe_land_home	radio				0	Buen viaje, pequeña.	Good trip, little one.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b28_1__v02	rd_land_home_b28_1	rd_land_home_b28	1	mission_control	flight.probe_land_home	radio				0	Viaje largo, sonda. Descansa.	Quite a trip, probe. Rest.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b28_2	rd_land_home_b28_2	rd_land_home_b28	2	probe	flight.probe_land_home	radio				0		[beeps drowsily]	none	chatter	both	any	any	any	any	any	any	sleepy					
+rd_land_home_b29_1	rd_land_home_b29_1	rd_land_home_b29	1	probe	flight.probe_land_home	radio				0		[beeps like a fanfare]	none	chatter	both	any	any	any	any	any	any	proud					
+rd_land_home_b29_2	rd_land_home_b29_2	rd_land_home_b29	2	mission_control	flight.probe_land_home	radio				0	¡Tachán! Aplausos, por favor.	Ta-da! Applause, please.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b29_2__v02	rd_land_home_b29_2	rd_land_home_b29	2	mission_control	flight.probe_land_home	radio				0	La banda somos nosotros, sonda.	We're the band, probe.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b30_1	rd_land_home_b30_1	rd_land_home_b30	1	mission_control	flight.probe_land_home	radio				0	Ese ruido es nuevo. Lo miramos.	That rattle is new. We'll look at it.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b30_1__v02	rd_land_home_b30_1	rd_land_home_b30	1	mission_control	flight.probe_land_home	radio				0	Suena a tornillo feliz.	Sounds like a happy screw.	none	chatter	m	any	any	any	any	any	any						
+rd_land_home_b30_2	rd_land_home_b30_2	rd_land_home_b30	2	probe	flight.probe_land_home	radio				0		[beeps and rattles]	none	chatter	both	any	any	any	any	any	any	happy					
+																											
 # probe_land_leave																											
 rd_land_leave_b01_1	rd_land_leave_b01_1	rd_land_leave_b01	1	probe	flight.probe_land_leave	radio				0		[beeps taking off]	none	chatter	both	any	any	any	any	any	any	happy					
 rd_land_leave_b01_2	rd_land_leave_b01_2	rd_land_leave_b01	2	mission_control	flight.probe_land_leave	radio				0	Arriba, sonda. Buen despegue.	Up you go, probe. Good liftoff.	none	chatter	m	any	any	any	any	any	any						

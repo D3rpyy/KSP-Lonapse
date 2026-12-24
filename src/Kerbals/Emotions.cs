@@ -32,8 +32,15 @@ namespace Lonapse
             Add(Emotion.Scared, "fuel_out_last");
             Add(Emotion.Worried, "after_wreck after_split after_damage stranded stranded_open signal_lost power_low part_lost crash fuel_low fuel_short " +
                                  "fuel_out fuel_out_fall eva_low eva_empty eva_far engine_out");
+            // the road shows what they think of it by itself
+            Add(Emotion.Worried, "rover_wheel rover_rolled");
+            Add(Emotion.Excited, "rover_jump");
+            Add(Emotion.Focused, "rover_slope rover_slide");
+            Add(Emotion.Happy, "rover_go rover_mark rover_arrive rover_back");
+            Add(Emotion.Relieved, "rover_fixed rover_upright rover_seat haven_ride haven_base haven_in_ride haven_in rescue rescue_empty");
+            Add(Emotion.Doubtful, "rover_fall haven_dark haven_in_dark");
             Add(Emotion.Relieved, "relief scare_over touchdown land_done land_late_done land_slope_done signal_back power_ok mayday_down entry_ease entry_chute_safe chute_full eva_in eva_fall dock_good");
-            Add(Emotion.Happy, "land_party welcome_home docked burn_done refuel_done sci_done land_body orbit_done rocket_space landing_rating contract_done contract_funds sunrise " +
+            Add(Emotion.Happy, "land_party land_home welcome_home docked burn_done refuel_done sci_done land_body orbit_done rocket_space landing_rating contract_done contract_funds sunrise " +
                                "rocket_clear flag eva_feet science science_pts sci_sample sci_value");
             Add(Emotion.Excited, "liftoff orbit_reached soi_enter splashdown");
             Add(Emotion.Bored, "warp");
@@ -165,9 +172,9 @@ namespace Lonapse
                 case Emotion.Happy: return new LidPose(0.2f, 0f, 0f);
                 case Emotion.Excited: return new LidPose(0f, 0f, 0f);
                 case Emotion.Relieved: return t < 0.9f ? new LidPose(1f, 1f, 0f) : new LidPose(0.5f, 0.04f, -0.25f);    // a long blink
-                case Emotion.Doubtful: return new LidPose(0.65f, 0.2f, -0.12f);    // with the inner corners down it looks annoyed
+                case Emotion.Doubtful: return new LidPose(0.64f, 0.2f, -0.1f);    // with the inner corners down it looks annoyed
                 case Emotion.Focused: return new LidPose(0.38f, 0.14f, 0.12f);
-                case Emotion.Bored: return new LidPose(0.62f, 0f, -0.28f);   // low and flat lids look angry, soft ones look tired
+                case Emotion.Bored: return new LidPose(0.76f, 0f, -0.28f);   // low and flat lids look angry, soft ones look tired. Lower than doubtful, or they look the same
                 case Emotion.Worried: return new LidPose(0.3f, 0f, -1f);
                 case Emotion.Scared: return new LidPose(0f, 0f, 0f);
                 case Emotion.Sad: return new LidPose(0.58f, 0f, -0.9f);
@@ -177,11 +184,11 @@ namespace Lonapse
         }
 
         /// <summary>What the other eye of a doubtful kerbal has more than the narrow one. It is lowered too, or it looks like one lid
-        /// got stuck.</summary>
-        public static readonly LidPose Skew = new LidPose(-0.15f, -0.05f, -0.2f);
+        /// got stuck. With a small difference it looks bored: -0.45 was one eye and -0.15 was bored.</summary>
+        public static readonly LidPose Skew = new LidPose(-0.3f, -0.1f, -0.15f);
 
         /// <summary>Degrees that a doubtful head leans to one side.</summary>
-        public const float DoubtTilt = 8f;
+        public const float DoubtTilt = 11f;
 
         /// <summary>Times the normal seconds between two blinks.</summary>
         public static float BlinkGap(Emotion e)

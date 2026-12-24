@@ -1,5 +1,5 @@
-// Pure watchers for probe mode. Milestones (mission days, first orbit and first landing per body), rover
-// moments (fast, air time, tilt, idle) and the data beeps while an antenna sends. No Unity or KSP references, so they
+// Pure watchers for probe mode. Milestones (mission days, first orbit and first landing per body)
+// and the data beeps while an antenna sends. No Unity or KSP references, so they
 // compile under DC_OFFLINE_TEST and the tests cover them. LonapseAddon feeds them, the director plays what they return.
 using System;
 using System.Collections.Generic;
@@ -76,36 +76,6 @@ namespace Lonapse
             HashSet<string> set;
             if (!done.TryGetValue(vesselId, out set)) { set = new HashSet<string>(); done[vesselId] = set; }
             return set.Add(BodyKey(Landing, body)) && NewFact(vesselId + ":milestone:" + BodyKey(Landing, body));
-        }
-    }
-
-    /// <summary>Rover moments of a probe rover: fast, air, tilt or idle (ProbeRover topics). One shared cooldown.</summary>
-    public class RoverMoments
-    {
-        public float fastTime, idleTime, cooldown;
-        private bool airDone, tiltDone;
-
-        public void Reset() { fastTime = idleTime = cooldown = 0f; airDone = tiltDone = false; }
-
-        /// <summary>Per frame. Returns fast, air, tilt, idle or null.</summary>
-        public string Update(float dt, bool rover, bool landed, float speed, float airTime, float tiltDeg, Tuning tu)
-        {
-            if (float.IsNaN(dt) || dt < 0f) dt = 0f;
-            if (cooldown > 0f) cooldown -= dt;
-            if (!rover) { fastTime = idleTime = 0f; airDone = tiltDone = false; return null; }
-            fastTime = speed > tu.roverFastSpeed ? fastTime + dt : 0f;
-            idleTime = landed && speed < 0.3f ? idleTime + dt : 0f;
-            // air and tilt count once per jump or per tip-over
-            if (airTime < tu.roverAirSec * 0.5f) airDone = false;
-            if (tiltDeg < tu.roverTiltDeg * 0.6f) tiltDone = false;
-            string hit = null;
-            if (!airDone && airTime >= tu.roverAirSec) { airDone = true; hit = "air"; }
-            else if (!tiltDone && landed && tiltDeg >= tu.roverTiltDeg) { tiltDone = true; hit = "tilt"; }
-            else if (fastTime >= tu.roverFastSec) { fastTime = 0f; hit = "fast"; }
-            else if (idleTime >= tu.roverIdleSec) { idleTime = 0f; hit = "idle"; }
-            if (hit == null || cooldown > 0f) return null;
-            cooldown = tu.roverMomentCooldown;
-            return hit;
         }
     }
 

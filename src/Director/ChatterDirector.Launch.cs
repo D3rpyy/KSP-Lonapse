@@ -120,7 +120,8 @@ namespace Lonapse
             // after liftoff: once, when the radio is free, dropped after LiftoffMaxWait
             if (!liftoffDone && liftoffAt >= 0f && clock >= liftoffAt)
             {
-                if (clock - liftoffAt > LiftoffMaxWait) { liftoffDone = true; Log.Info("Liftoff exchange dropped: no free radio"); }
+                if (v.LandedOrSplashed) { liftoffDone = true; Log.Info("Liftoff exchange dropped: it is on the ground again"); }
+                else if (clock - liftoffAt > LiftoffMaxWait) { liftoffDone = true; Log.Info("Liftoff exchange dropped: no free radio"); }
                 else if (LaunchAirFree) { liftoffDone = true; PlayLaunchScene("liftoff", 0f); }
                 if (liftoffDone) liftoffSaid.Add(v.id);
             }
@@ -200,11 +201,13 @@ namespace Lonapse
             try { home = FlightGlobals.GetHomeBody(); } catch (Exception) { return; }
             if (body == null || home == null) return;
             bool atHome = ReferenceEquals(body, home);
+            // the altitude can jump while the scene loads, so on the pad it says nothing
+            if (sit == Vessel.Situations.PRELAUNCH) return;
             if (!atHome || sit == Vessel.Situations.ORBITING || sit == Vessel.Situations.ESCAPING
                 || (body.atmosphere && v.altitude > body.atmosphereDepth))
                 spaceSeen.Add(v.id);
             if (homeSaid.Contains(v.id) || InWreck(v)) return;
-            bool down = sit == Vessel.Situations.LANDED || sit == Vessel.Situations.SPLASHED;
+            bool down = sit == Vessel.Situations.LANDED || sit == Vessel.Situations.SPLASHED || water.Afloat;
             double speed;
             try { speed = v.srfSpeed; } catch (Exception) { speed = double.NaN; }
             if (!PacingRules.HomeRest(spaceSeen.Contains(v.id), atHome, down, speed, HomeRestSpeed)) { homeRest = 0f; return; }

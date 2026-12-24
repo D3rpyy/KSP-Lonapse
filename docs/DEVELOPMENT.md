@@ -100,6 +100,7 @@ GameData/Lonapse/
   Phrases/choices.tsv       (shared paired Spanish and English fragments)
   Phrases/Crew/*.tsv        (crew and Mission Control dialogue)
   Phrases/Probe/*.tsv       (probe dialogue, linesets and contextual exchanges)
+  Phrases/SpaceCenter/*.tsv (debriefs and contract results at the Space Center)
   Patches/*.cfg             (Module Manager patches: ModuleLonapse on the stock cores, optional MM)
   PluginData/Runtime/       (runtime voice: windows/, linux/, voices/, LICENSES/)
   PluginData/settings.cfg   (written by the plugin on first start)
@@ -206,9 +207,14 @@ cause a burst of calls.
 
 ## Settings
 
-Click the antenna button on the toolbar in flight or map view. The tabs are at the left, and the options of a tab are
+Click the antenna button on the toolbar at the Space Center, in flight or in map view. The tabs are at the left, and the options of a tab are
 grouped in cards. The bar at the bottom explains the option under the mouse. A card with a `+` starts closed and holds
 the fine tuning.
+
+`LonapseAddon` shows the window in a flight and `SpaceCenterTalk` at the Space Center, both through
+[ISettingsHost](../src/UI/SettingsHost.cs). Without a flight the voice of one probe, the countdown button and the tests for lines and
+faces are not there. Code that runs at the Space Center takes its settings from `SpaceCenterTalk.Live()`. A second copy would undo a
+change when it saves.
 
 - **General**: on or off, mute, English or loñapsE, who talks (radio, intercom, beeps, nearby kerbals), how much they
   talk, time warp, the launch countdown with its hotkey, which lines they pick, and a button that puts the fine tuning
@@ -280,8 +286,9 @@ These keys are not all in the window, but you can edit them in the file:
 | `probePlanTalk` | `True` | Probe mode: MC tells the probe about a new maneuver node and the burn warning |
 | `probeStressTalk` | `True` | Probe mode: under stress MC calms the probe about the main cause (heat, spin, g, fuel, ...) |
 | `probeSayAgain` | `True` | Probe mode: below `sayAgainSignal` (0.35) MC sometimes asks "say again?" and the probe beeps again (`sayAgainChance` 0.35, `sayAgainCooldown` 120 s) |
-| `probeMilestones` | `True` | Probe mode: mission day 1, 10, 100 and 365, first orbit and first landing per body. Remembered per session only |
-| `probeRover` | `True` | Probe mode: probe rover moments (fast, air time, tilt, idle), one per `roverMomentCooldown` (180 s) |
+| `probeMilestones` | `True` | Probe mode: mission day 1, 10, 100 and 365, first orbit per body and the first landing on a body. Kept in the save. The days and orbits count per probe. A landing is only a first when no crew and no other probe of this save landed there |
+| `roverTalk` | `True` | The crew talks about driving a rover ("Driving a rover" in the window) |
+| `probeRover` | `True` | Probe mode: the same moments for a probe rover. `roverMomentCooldown` (180 s) is the pause between two moments on the road, also for a crew |
 | `probeTransmit` | `True` | Probe mode: data stream beeps while an antenna sends science (`dataBeepGap` 12 s, at most `dataBeepMax` 4 per send) |
 | `planChatter` | `True` | Pre-planning exchange after a node change, warning before a burn |
 | `fuelTalk` | `True` | Talk about fuel that goes to another docked ship or another tank |
@@ -401,9 +408,9 @@ column. The jokes while the crew is stranded have `none`, so the worry of the mo
 | happy | open, a little lid from above | happy |
 | excited | wide open, big pupils | happy |
 | relieved | one long blink, then soft | relieved |
-| doubtful | both eyes narrow, one more than the other, the inner corners go up a bit, and the head leans to one side when they do not talk | nothing |
+| doubtful | one eye narrow, the other a third down, the inner corners go up a bit, and the head leans to one side when they do not talk | nothing |
 | focused | level lids a third down, few blinks | focused |
-| bored | heavy upper lids, slow blinks | nothing |
+| bored | both upper lids three quarters down, slow blinks | nothing |
 | worried | outer corners far down, smaller pupils, fast blinks | worried |
 | scared | wide open, tiny pupils, fast blinks | worried |
 | sad | low and sad, slow blinks | sad |
@@ -461,6 +468,104 @@ or a quickload then takes the log back together with the rest of the game.
 Only a recovery or a death finishes a trip for a debrief. Going to the Space Center does not. When KSP clears the launch site for a new
 launch the trip ends without one. From the Space Center itself KSP sends the same event for both, so there it counts as a recovery.
 A probe that docks gets another vessel id sometimes, and then its trip ends as gone.
+
+### Talk at the Space Center
+
+[SpaceCenterTalk.cs](../src/Director/SpaceCenterTalk.cs) plays the debriefs and the contract results. `LonapseAddon` only exists in a
+flight, so this addon has its own voice channels and subtitles. It looks in the flight log once a second and never starts because
+the player arrives at the Space Center. A flight that still goes on has no finished trip, and a trip that was talked about has `told`
+in the save. KSP saves at the recovery, before the talk, so the heard flights are also in `PluginData/played.txt`. Otherwise a player who
+quits after the talk hears it again.
+
+[Debrief.cs](../src/Director/Debrief.cs) is pure code. It decides which flight is next, what of it is worth talking about, and picks
+the lines. A talk has at most two topics, ten lines and one number. Everybody who came home in one recovery shares one talk. A probe
+without a crew gets topics of its own (`probe_...`). When somebody of the crew died, the talk is only about them. A loss without a
+recovery gets two lines of Mission Control, and it waits as long as crew mates still fly.
+
+`Judge` gives everything that happened a score:
+
+- How new it is. The first time ever counts for more than the first crew after a probe, and that for more than the first time for one
+  kerbal. After that it counts for less every time.
+- How big it is. g, distance from home and flight time are compared with the player's own flights. A record needs three flights to
+  compare with. There are no names or sizes of worlds in the rules, so modded systems work the same way. OPM and RSS are not tested.
+- What it cost, like lost parts and fainting. What goes wrong on every flight counts for less.
+- The plan. Contract goals are the only plan the log really knows. A world that was a target or the end of a maneuver is a guess, so
+  Mission Control only asks about it. Without both there is no plan to talk about.
+  A contract that was not met or a target nobody reached is the last pick, after everything they did do.
+
+The highest score is the main topic. The second one is drawn by score, with a better chance for another side of the flight.
+
+[FlightHistory.cs](../src/Flight/FlightHistory.cs) keeps the counts and bests, in the same save node as the log. The last flights stay in
+the list, and older ones only count in the history. A flight is compared with the ones before it, so a talk that plays again says the
+same.
+
+An older save gets a head start from KSP's `ProgressTracking` and the careers of the kerbals. That says if something happened and not how
+often. These rules keep the talk true in such a save:
+
+- KSP misses things, like the flyby of a world where a ship landed. `Hinted` finds those, and then nobody calls it a first or old news.
+- Without progress, or when the kerbals did more than the progress knows, nothing is called a first.
+- A distance record has to beat the farthest world somebody was at, and a time record the age of the save at the head start. g is not
+  known at all, so that record waits for ten flights.
+- Crew that was already on the way gets the first part of the flight from KSP's own log of that kerbal. A probe has no such log. Without
+  anything to tell, Mission Control says that the notes start halfway (`late`).
+
+KSP says why a part broke before it dies for heat, g and pressure, and after it for a crash. The log handles both. Ships that nobody was
+flying are not watched, so the log only knows that they are gone.
+
+The lines are in `Phrases/SpaceCenter/debrief.tsv`, in the same format as the other tables. The trigger is `center.` and a topic of
+`Debrief.Topics`. A topic without a fitting scene falls back to a more general one. A scene only plays when every line in it can be
+filled in, so a line with `kerbal_b` needs a second kerbal. `trip_g`, `trip_min`, `trip_days` and `trip_ratio` (times the old record) only
+have a value here.
+
+To test it, open the flight log window with its switch in the Debug tab. At the Space Center it has a button that plays the last debrief again.
+The window also lists the scores of the last recovered flight.
+
+## Rovers
+
+[RoverWatch.cs](../src/Flight/RoverWatch.cs) is pure code. It knows when a ship is a rover, measures the drive and says when something
+happened. [RoverReader.cs](../src/Flight/RoverReader.cs) reads the ship for it, and `ChatterDirector.Rover.cs` picks the lines.
+
+A ship of the type Rover always counts. A Ship, Lander or Probe counts after 100 m on motor wheels without an engine, until it takes off.
+Landing legs are not wheels here, and planes keep their own rules. A drive starts after 50 m and ends after a minute without moving.
+
+- Setting off, a broken wheel, a repair, a rollover, the distance (1, 5, 10, 25, 50 and 100 km) and arriving go to Mission Control when
+  there is a signal. Without one the crew says it to each other, or the driver says it alone.
+- Bumps, jumps, slopes, speed and sliding stay in the cabin. So does the small talk.
+- A probe has the same moments with beeps and Mission Control. A bump or a jump is a topic of `probe_rover`, the rest has its own event.
+
+`RoverPace` keeps it from getting too much. There are at most 6 moments on the road per drive with a pause of `roverMomentCooldown` between
+them, and at most 3 exchanges about the same trouble. The radio amount does not change that. Nothing new starts in time warp.
+
+Most small talk was written for a ship, so `RoverWords` leaves out lines about flying in a rover and lines about a window or a cabin in an
+open command seat. Calls about the flight itself are never left out. In a command seat the intercom always sounds like the suit radio.
+Somebody who is thrown out of the seat gets one exchange (`rover_fall`), and one when they climb back in (`rover_seat`). `SeatFalls` counts
+two who go off together as one fall, with 40 s between two exchanges and at most 6 per flight. Stepping out on purpose gets none.
+KSP couples a kerbal to a seat like a ship to a port, so `SeatedKerbal.Is` keeps the docking sounds and lines away from it.
+
+A crew that lost its ship on another world looks for a place to go (`ChatterDirector.Haven.cs`, the rules are `HavenRules`). It takes the
+best one within 10 km that has room for all of them. A ship that can take off is a way home, so nobody calls for a rescue. When their own ship lost parts but can still
+take off, there is no talk about another place at all. A cabin with
+electricity is a place to wait (`haven_base`), one without gets lines about the power (`haven_dark`). Climbing in gives one more line
+(`haven_in_ride`, `haven_in`, `haven_in_dark`). KSP does not load ships that far away, so those are read from the saved game. Not checked are
+the fuel for the whole trip home, closed tanks, boosters, food and life support mods. Command seats do not count as room. A probe has no use for a cabin and keeps the old rule,
+any ship within 500 m is help.
+
+A ship that comes in from above 1000 m or from another world and lands within 1 km of kerbals without a way home gets one exchange
+(`rescue`, or `probe_rescue` for a ship without a crew). When the player is already with somebody who waits, a ship without a crew gets
+`rescue_empty` from Mission Control. That also works when the player switches before the ship stands still (`TakeArrival`). It needs a free seat and an engine that works.
+Without that engine it is a place to wait, and they get `haven_base` or `haven_dark` instead.
+That one also comes when a cabin already stands within 10 km, for a kerbal who did not climb out of a cabin since the scene was loaded.
+After a load a stranded kerbal starts worried (`start_stuck` in moods.tsv), or focused with a cabin with power in reach (`roof`). Nobody is greeted twice in a
+flight, and kerbals with another ship that flies within 10 km or out for a walk at their base are not greeted. In the game I have seen the greeting of a
+ship with a crew and the lines about a base with and without power. The greeting of a ship without a crew is not tested yet.
+
+What a rover did is in the save with the flight log, for the last 40 rovers. The distance starts at zero for a rover that is older than
+this log, so the lines say "on the counter" and never that it is everything it ever drove. The debrief can talk about the drive, a
+broken wheel and a rollover. "Back" is only said when the log knows where the drive began.
+
+The Debug tab shows what the watch sees under the flight log, and every moment is in KSP.log with the speed, the slope and how rough it
+was. The limits for a bump, a slide and too fast are guesses until I have driven enough. Wheels of other mods, robotic parts and a
+rover that is carried by another ship are not tested.
 
 ## Hotkeys
 
@@ -747,12 +852,16 @@ plays it.
 ### After the landing and the next takeoff
 
 [GroundWatch.cs](../src/Flight/GroundWatch.cs) says when a ship has landed (it was above 200 m and stands still for 5 s) and when it left
-(it stood there for 10 s, is 80 m up and its path goes higher than 2 km). Falling again makes it a hop, and a jump in height is a teleport. [ChatterDirector.Ground.cs](../src/Director/ChatterDirector.Ground.cs) plays `land_party` and
-`land_leave`. Both also work with the numbers off.
+(it stood there for 10 s, is 80 m up and its path goes higher than 2 km). Falling again makes it a hop, and a jump in height is a teleport. [ChatterDirector.Ground.cs](../src/Director/ChatterDirector.Ground.cs) plays `land_party`,
+`land_home` and `land_leave`. Both also work with the numbers off.
 
 - A first landing on a body gets three celebrations, or two with a radio amount under 0.75x. A later one gets one. A higher radio amount
   does not add any. They are at least 12 s apart, the last one starts within 48 s of the first, and a takeoff, a crash or a ship that falls
   over ends them. With two aboard every second one is for Mission Control.
+- At home the lines are `land_home`, also in the water and under a parachute. There are two at most. After a trip to space they wait for
+  the welcome home. Home is the home body of the game, so the lines never say Kerbin.
+- A ship that bobs in the water is flying and splashed in turns for KSP. `WaterWatch` keeps it in the water until it is 25 m up or 10 s in
+  the air, so a splashdown is said once. Lines about solid ground have `splashed=0`.
 - After the first landing of a ship on another body Mission Control names it with `land_body`, before the celebrations and in place of
   the first one. That also goes for planes, rovers and a splashdown. It waits up to 10 minutes for a signal, and it is left out when a
   line of Mission Control after the touch had the name in it. A ship that fell over or crashed gets none.
@@ -910,6 +1019,8 @@ The offline tests pass and the plugin compiles against the KSP 1.12.5 DLLs. I pl
 these yet:
 
 - RemoteTech.
+- Rough driving with a rover, see [Rovers](#rovers).
+- Debriefs with OPM, RSS or another planet pack.
 - The crew that reads the numbers. Open questions are whether the numbers come in time on a slower computer, whether left, right, up
   and down fit while docking, and whether a number every 2.5 s is too busy.
 

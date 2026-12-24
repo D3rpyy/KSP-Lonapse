@@ -35,6 +35,12 @@ namespace Lonapse
             Switch(ref s.beepsEnabled, "Telemetry beeps");
             EndCard();
 
+            Card("At the Space Center");
+            Switch(ref s.debriefs, "Debriefs", "After a recovery the crew and Mission Control talk about what happened on that flight. A probe gets a talk of its own. "
+                   + "Going back while a flight is still going on starts nothing.");
+            Switch(ref s.centerContracts, "Contract results", "Mission Control says it when a contract is finished or fails while you are at the Space Center, like after a recovery.");
+            EndCard();
+
             Card("How much they talk");
             s.rateMultiplier = Mathf.Round(Row("Radio amount", s.rateMultiplier, 0.25f, 4f, s.rateMultiplier, "0.0#'x'", "How often the crew, the probe and Mission Control talk. 2x is twice as often.") * 20f) / 20f;
             // TUNING/tQuiet, the mean gap at stress 0 before the rate multiplier
@@ -46,7 +52,7 @@ namespace Lonapse
             {
                 tu.stationMcMin = tu.stationMcMax = checkGap;
                 host.settingsDirty = true;
-                if (host.director != null) host.director.ResetStationCheckTimer();
+                if (Director != null) Director.ResetStationCheckTimer();
             }
             EndCard();
 
@@ -60,15 +66,15 @@ namespace Lonapse
 
             Card("Launch countdown");
             GUILayout.BeginHorizontal();
-            bool onPad = FlightGlobals.ActiveVessel != null && FlightGlobals.ActiveVessel.situation == Vessel.Situations.PRELAUNCH;
-            bool running = host.countdown != null && host.countdown.Running;
+            bool onPad = flight != null && FlightGlobals.ActiveVessel != null && FlightGlobals.ActiveVessel.situation == Vessel.Situations.PRELAUNCH;
+            bool running = Countdown != null && Countdown.Running;
             GUILayout.Label(capturing ? "Press a key" : KeyText(), GUILayout.Width(NameWidth));
             if (GUILayout.Button(capturing ? "Cancel" : "Change key")) capturing = !capturing;
-            GUI.enabled = host.countdown != null && (running || onPad);
+            GUI.enabled = Countdown != null && (running || onPad);
             if (GUILayout.Button(running ? "Stop" : "Start now"))
             {
-                if (running) host.countdown.Stop();
-                else host.countdown.Start(FlightGlobals.ActiveVessel);
+                if (running) Countdown.Stop();
+                else Countdown.Start(FlightGlobals.ActiveVessel);
             }
             GUI.enabled = true;
             GUILayout.EndHorizontal();
@@ -191,6 +197,7 @@ namespace Lonapse
             Switch(ref s.launchCalls, "Launch calls", "The checklist on the pad, Mach 1 and max Q in a rocket. The calls of a plane are in the Planes tab.");
             Switch(ref s.groundTalk, "Landing on and leaving a planet or moon");
             Switch(ref s.fuelTalk, "Refueling and moving fuel");
+            Switch(ref s.roverTalk, "Driving a rover", "Bumps, jumps, broken wheels and small talk on the way. A probe rover has its own switch in the Probes tab.");
             EndCard();
 
             Card("Callouts");
@@ -245,7 +252,7 @@ namespace Lonapse
             Card("Faces and bodies");
             bool mouths = s.mouthAnimation;
             Switch(ref s.mouthAnimation, "Mouths move while they talk");
-            if (mouths != s.mouthAnimation && host.mouth != null) host.mouth.Invalidate();
+            if (mouths != s.mouthAnimation && Mouth != null) Mouth.Invalidate();
             Switch(ref s.faceExpressions, "Expressions", "Faces show what they feel, from what they say and from what happens in the flight.");
             Switch(ref s.eyelids, "Eyelids", "The eyes go along with what a kerbal feels, and they can close.");
             GUI.enabled = s.eyelids;
@@ -375,7 +382,7 @@ namespace Lonapse
 
         private void DrawMods(Settings s)
         {
-            ChatterDirector d = host.director;
+            ChatterDirector d = Director;
             Card("Mods with lines for Lonapse");
             if (PhraseClips.modTemplateCounts.Count == 0)
                 Hint("No other mod ships lines for Lonapse. A mod puts them in GameData/<Mod>/Lonapse/*.tsv (docs/API.md).");
@@ -432,11 +439,14 @@ namespace Lonapse
                 modTestEvent = Cycle("Event", modTestEvent, modEventIds);
             }
             else GUILayout.Label("No mod events loaded.");
+            GUI.enabled = d != null;
             if (GUILayout.Button("Test mod event") && d != null && modEventIds.Length > 0)
             {
                 try { modTestStatus = d.TestModEvent(modTestEvent); }
                 catch (Exception e) { modTestStatus = "error: " + e.Message; Log.Exception("TestModEvent", e); }
             }
+            GUI.enabled = true;
+            if (d == null) Hint("An event can only be tested during a flight.");
             GUILayout.Label(string.IsNullOrEmpty(modTestStatus) ? " " : modTestStatus);
             EndCard();
             Card("Last mod events");

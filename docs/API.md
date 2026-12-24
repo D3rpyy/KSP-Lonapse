@@ -358,7 +358,8 @@ Flight actions:
   `Phrases/Crew/readout.tsv`. The numbers themselves are made in the code. On the `intercom`, `kerbal_a` flies and `kerbal_b` reads. A
   scene on the `radio` with `mission_control` is for a kerbal alone, and the events that end in `_alone` are for one without a signal or with a long light delay.
   On EVA the crew uses the `radio` and `kerbal_a` is the one outside. The same names with `probe_` in front are for a probe.
-  `land_again` takes the place of `land_open` when the ship landed on that body before. `land_party` is the celebration after a landing
+  `land_again` takes the place of `land_open` when the ship landed on that body before. `land_party` is the celebration after a landing,
+  `land_home` the one on the home body,
   and `land_leave` the talk after leaving a planet or moon again. Two kerbals talk over the radio with an open microphone while there is
   a signal, so the `intercom` in these rows only says that both are aboard. `from_pad=1` is a flight that began on the pad or a runway.
   `land_body` is Mission Control after the first landing on a body, its first line has to have `{body}` in it.
@@ -458,7 +459,23 @@ Probe dialogue:
 - `flight.probe_stress` is a probe stress response.
 - `flight.probe_say_again` is a repeat request on a weak signal.
 - `flight.probe_milestone` is a probe milestone response.
-- `flight.probe_rover` is a probe rover-driving response.
+- `flight.probe_rover` is a probe rover on the road. The topic is `fast`, `air`, `tilt`, `bump`, `slide` or `idle`.
+- `flight.probe_rover_go`, `_wheel`, `_fixed`, `_rolled`, `_upright`, `_mark`, `_arrive`, `_back` and `_talk` are the other moments of a
+  probe rover, the same as the ones of a crew below.
+- `flight.rover_go`, `rover_wheel`, `rover_fixed`, `rover_rolled`, `rover_upright`, `rover_mark`, `rover_arrive` and `rover_back` are a crew that
+  drives. Scenes on the `radio` need a signal. Scenes on the `intercom` are for two kerbals, or for one when they have a single line.
+- `flight.rover_fall` is somebody who was thrown out of a command seat. `kerbal_a` is the one who fell. `fell` is how many went off together
+  and `falls` which fall of this flight it is. `rover_seat` is getting back in. A probe rover has `probe_rover_fall`.
+- `flight.haven_ride`, `haven_base` and `haven_dark` are a crew that lost its ship with something else in reach. `haven_in_ride`, `haven_in` and
+  `haven_in_dark` are for getting inside. `haven` is 0 for nothing, 1 for a cabin without power, 2 with power and 3 for a ship that can fly.
+  `haven_km` is the distance, 0 below 1 km. `haven_base` is 1 for a base and `wreck_rover` is 1 when they lost a rover.
+- `flight.rescue` is a ship that lands next to kerbals without a way home. `kerbal_a` is its pilot and `kerbal_b` somebody who waits.
+  `rescue_crew` is how many wait, `rescue_room` the free seats and `rescue_fits` is 1 when all of them fit. A ship without a crew has
+  `probe_rescue`, and `rescue_empty` when the player is with somebody who waits.
+- `flight.rover_bump`, `rover_jump`, `rover_slope`, `rover_fast`, `rover_slide` and `rover_talk` are always on the `intercom`.
+- These work in `when` and as a variable in the rover events: `drive_km` (the distance that was reached, for `rover_mark`), `jump_s` (whole seconds of the
+  last jump) and `wheels_broken`. `rover_said` is 1, 2 or 3 for the first, second and third time about the same trouble, `uphill` is 1 or
+  0, and `arrive_kind` is 1 for a ship, 2 for a base and 3 for a flag. `trip_km` is the distance of a drive in a debrief.
 - `flight.probe_data` is a science data transmission response.
 - `flight.probe_blackout` is a lone probe beep in a reentry blackout. Nothing gets through the plasma, so it has
   only `probe` rows, one per scene. The probe beeps every 8 to 15 seconds while the blackout lasts.
@@ -669,7 +686,7 @@ they show up under the pack's folder in the Mods tab and can be muted there. Bad
 under `[Lonapse] Contract lines`. Module Manager patches work on these nodes like on any other.
 
 Players can also give one of their own contracts a line for when it's finished and one for when it fails, when
-they accept it in Mission Control or in the Contracts tab of the Lonapse window during a flight. Those lines beat
+they accept it in Mission Control or in the Contracts tab of the Lonapse window. Those lines beat
 the pack's lines and are saved with the game. In a failed line `<funds>` and `<rep>` are what failing costs.
 Contracts that accept themselves are not asked about.
 

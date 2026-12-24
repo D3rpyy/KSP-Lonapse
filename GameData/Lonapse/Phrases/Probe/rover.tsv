@@ -1,0 +1,282 @@
+id	line	scene	seq	speaker	trigger	channel	on	to	when	prefer	spanish	english	band	type	gender	phase	cause	job	trait	topic	core	beep	body	who	cooldown	priority	registration	emotion
+# A probe rover on its drive with Mission Control. Topics of probe_rover are what happens on the road.																												
+																												
+# probe_rover fast																												
+rovb_road_fast_b01_1	rovb_road_fast_b01_1	rovb_road_fast_b01	1	probe	flight.probe_rover	radio				0		[beeps gleefully]	calm	chatter	both	any	any	any	any	fast	any	happy						
+rovb_road_fast_b01_2	rovb_road_fast_b01_2	rovb_road_fast_b01	2	mission_control	flight.probe_rover	radio				0	Sonda, eso es más rápido de lo que habíamos hablado.	Probe, that's faster than we agreed on.	calm	chatter	m	any	any	any	any	fast	any							
+rovb_road_fast_b02_1	rovb_road_fast_b02_1	rovb_road_fast_b02	1	mission_control	flight.probe_rover	radio				0	Sonda, ¿por qué se mueve tanto la imagen?	Probe, why is the picture shaking like that?	calm	chatter	m	any	any	any	any	fast	any							
+rovb_road_fast_b02_2	rovb_road_fast_b02_2	rovb_road_fast_b02	2	probe	flight.probe_rover	radio				0		[beeps excitedly]	calm	chatter	both	any	any	any	any	fast	any	happy						
+rovb_road_fast_b03_1	rovb_road_fast_b03_1	rovb_road_fast_b03	1	probe	flight.probe_rover	radio				0		[beeps at full speed]	calm	chatter	both	any	any	any	any	fast	any	happy						
+rovb_road_fast_b03_2	rovb_road_fast_b03_2	rovb_road_fast_b03	2	mission_control	flight.probe_rover	radio				0	Aquí tenemos el mapa abierto. Vas a salirte.	We have the map open here. You're about to drive off it.	calm	chatter	m	any	any	any	any	fast	any							
+rovb_road_fast_b04_1	rovb_road_fast_b04_1	rovb_road_fast_b04	1	mission_control	flight.probe_rover	radio				0	Frenos, sonda. Los tienes. Los pusimos.	Brakes, probe. You have those. We put them in.	calm	chatter	m	any	any	any	any	fast	any							
+rovb_road_fast_b04_2	rovb_road_fast_b04_2	rovb_road_fast_b04	2	probe	flight.probe_rover	radio				0		[beeps reluctantly]	calm	chatter	both	any	any	any	any	fast	any	bored						
+rovb_road_fast_b05_1	rovb_road_fast_b05_1	rovb_road_fast_b05	1	probe	flight.probe_rover	radio				0		[beeps like an engine]	calm	chatter	both	any	any	any	any	fast	any	happy						
+rovb_road_fast_b05_2	rovb_road_fast_b05_2	rovb_road_fast_b05	2	mission_control	flight.probe_rover	radio				0	Hacer el ruido no te hace más rápida.	Making the noise doesn't make you faster.	calm	chatter	m	any	any	any	any	fast	any							
+rovb_road_fast_b06_1	rovb_road_fast_b06_1	rovb_road_fast_b06	1	mission_control	flight.probe_rover	radio				0	¿Hay alguien persiguiéndote, sonda?	Is somebody chasing you, probe?	calm	chatter	m	any	any	any	any	fast	any							
+rovb_road_fast_b06_2	rovb_road_fast_b06_2	rovb_road_fast_b06	2	probe	flight.probe_rover	radio				0		[beeps innocently]	calm	chatter	both	any	any	any	any	fast	any	curious						
+rovb_road_fast_b07_1	rovb_road_fast_b07_1	rovb_road_fast_b07	1	probe	flight.probe_rover	radio				0		[beeps breathlessly]	calm	chatter	both	any	any	any	any	fast	any	happy						
+rovb_road_fast_b07_2	rovb_road_fast_b07_2	rovb_road_fast_b07	2	mission_control	flight.probe_rover	radio				0	Respira. O lo que hagas tú.	Take a breath. Or whatever you do.	calm	chatter	m	any	any	any	any	fast	any							
+rovb_road_fast_b08_1	rovb_road_fast_b08_1	rovb_road_fast_b08	1	mission_control	flight.probe_rover	radio				0	Más despacio. Las piedras no se mueven, pero tú sí.	Slower. The rocks don't move, but you do.	calm	chatter	m	any	any	any	any	fast	any							
+rovb_road_fast_b08_2	rovb_road_fast_b08_2	rovb_road_fast_b08	2	probe	flight.probe_rover	radio				0		[beeps confidently]	calm	chatter	both	any	any	any	any	fast	any	proud						
+																												
+# probe_rover air																												
+rovb_road_air_b01_1	rovb_road_air_b01_1	rovb_road_air_b01	1	probe	flight.probe_rover	radio				0		[beeps in surprise]	calm	chatter	both	any	any	any	any	air	any	scared						
+rovb_road_air_b01_2	rovb_road_air_b01_2	rovb_road_air_b01	2	mission_control	flight.probe_rover	radio				0	Sonda, hemos perdido el suelo un momento.	Probe, we lost the ground there for a moment.	calm	chatter	m	any	any	any	any	air	any							
+rovb_road_air_b02_1	rovb_road_air_b02_1	rovb_road_air_b02	1	mission_control	flight.probe_rover	radio				0	Eso era un salto, sonda. Eres un rover.	That was a jump, probe. You're a rover.	calm	chatter	m	any	any	any	any	air	any							
+rovb_road_air_b02_2	rovb_road_air_b02_2	rovb_road_air_b02	2	probe	flight.probe_rover	radio				0		[beeps proudly]	calm	chatter	both	any	any	any	any	air	any	proud						
+rovb_road_air_b03_1	rovb_road_air_b03_1	rovb_road_air_b03	1	probe	flight.probe_rover	radio				0		[beeps weightlessly]	calm	chatter	both	any	any	any	any	air	any	happy						
+rovb_road_air_b03_2	rovb_road_air_b03_2	rovb_road_air_b03	2	mission_control	flight.probe_rover	radio				0	Las ruedas otra vez abajo. Gracias.	Wheels down again. Thank you.	calm	chatter	m	any	any	any	any	air	any							
+rovb_road_air_b04_1	rovb_road_air_b04_1	rovb_road_air_b04	1	mission_control	flight.probe_rover	radio				0	¿Aterrizaje? No había ninguno en el plan.	A landing? There wasn't one in the plan.	calm	chatter	m	any	any	any	any	air	any							
+rovb_road_air_b04_2	rovb_road_air_b04_2	rovb_road_air_b04	2	probe	flight.probe_rover	radio				0		[beeps with a thud]	calm	chatter	both	any	any	any	any	air	any	scared						
+rovb_road_air_b05_1	rovb_road_air_b05_1	rovb_road_air_b05	1	probe	flight.probe_rover	radio				0		[beeps triumphantly]	calm	chatter	both	any	any	any	any	air	any	proud						
+rovb_road_air_b05_2	rovb_road_air_b05_2	rovb_road_air_b05	2	mission_control	flight.probe_rover	radio				0	Sí, muy alto. Ahora por el suelo, por favor.	Yes, very high. Now along the ground, please.	calm	chatter	m	any	any	any	any	air	any							
+rovb_road_air_b06_1	rovb_road_air_b06_1	rovb_road_air_b06	1	mission_control	flight.probe_rover	radio				0	Sonda, la próxima colina se rodea.	Probe, the next hill is one to drive around.	calm	chatter	m	any	any	any	any	air	any							
+rovb_road_air_b06_2	rovb_road_air_b06_2	rovb_road_air_b06	2	probe	flight.probe_rover	radio				0		[beeps disappointedly]	calm	chatter	both	any	any	any	any	air	any	offended						
+rovb_road_air_b07_1	rovb_road_air_b07_1	rovb_road_air_b07	1	probe	flight.probe_rover	radio				0		[beeps dizzily]	calm	chatter	both	any	any	any	any	air	any	scared						
+rovb_road_air_b07_2	rovb_road_air_b07_2	rovb_road_air_b07	2	mission_control	flight.probe_rover	radio				0	Todas las ruedas responden. No tientes a la suerte.	All wheels are answering. Don't push your luck.	calm	chatter	m	any	any	any	any	air	any							
+rovb_road_air_b08_1	rovb_road_air_b08_1	rovb_road_air_b08	1	mission_control	flight.probe_rover	radio				0	Bonito salto. No se lo digas a los ingenieros.	Nice jump. Don't tell the engineers.	calm	chatter	m	any	any	any	any	air	any							
+rovb_road_air_b08_2	rovb_road_air_b08_2	rovb_road_air_b08	2	probe	flight.probe_rover	radio				0		[beeps secretively]	calm	chatter	both	any	any	any	any	air	any	happy						
+																												
+# probe_rover tilt																												
+rovb_road_tilt_b01_1	rovb_road_tilt_b01_1	rovb_road_tilt_b01	1	probe	flight.probe_rover	radio				0		[beeps carefully]	calm	chatter	both	any	any	any	any	tilt	any	curious						
+rovb_road_tilt_b01_2	rovb_road_tilt_b01_2	rovb_road_tilt_b01	2	mission_control	flight.probe_rover	radio				0	Despacio, sonda. Eso es muy empinado.	Slowly, probe. That's very steep.	calm	chatter	m	any	any	any	any	tilt	any							
+rovb_road_tilt_b02_1	rovb_road_tilt_b02_1	rovb_road_tilt_b02	1	mission_control	flight.probe_rover	radio				0	Sonda, desde aquí esa cuesta parecía más suave.	Probe, that hill looked gentler from here.	calm	chatter	m	any	any	any	any	tilt	any							
+rovb_road_tilt_b02_2	rovb_road_tilt_b02_2	rovb_road_tilt_b02	2	probe	flight.probe_rover	radio				0		[beeps accusingly]	calm	chatter	both	any	any	any	any	tilt	any	offended						
+rovb_road_tilt_b03_1	rovb_road_tilt_b03_1	rovb_road_tilt_b03	1	probe	flight.probe_rover	radio				0		[beeps with effort]	calm	chatter	both	any	any	any	any	tilt	any	scared						
+rovb_road_tilt_b03_2	rovb_road_tilt_b03_2	rovb_road_tilt_b03	2	mission_control	flight.probe_rover	radio				0	Sigue así. Sin paradas ni giros.	Keep going like that. No stops, no turns.	calm	chatter	m	any	any	any	any	tilt	any							
+rovb_road_tilt_b04_1	rovb_road_tilt_b04_1	rovb_road_tilt_b04	1	mission_control	flight.probe_rover	radio				0	No mires abajo, sonda.	Don't look down, probe.	calm	chatter	m	any	any	any	any	tilt	any							
+rovb_road_tilt_b04_2	rovb_road_tilt_b04_2	rovb_road_tilt_b04	2	probe	flight.probe_rover	radio				0		[beeps looking down]	calm	chatter	both	any	any	any	any	tilt	any	scared						
+rovb_road_tilt_b05_1	rovb_road_tilt_b05_1	rovb_road_tilt_b05	1	probe	flight.probe_rover	radio				0		[beeps uneasily]	calm	chatter	both	any	any	any	any	tilt	any	scared						
+rovb_road_tilt_b05_2	rovb_road_tilt_b05_2	rovb_road_tilt_b05	2	mission_control	flight.probe_rover	radio				0	Tranquila. Tenemos los ojos en tu inclinación.	Easy. We're watching your angle.	calm	chatter	m	any	any	any	any	tilt	any							
+rovb_road_tilt_b06_1	rovb_road_tilt_b06_1	rovb_road_tilt_b06	1	mission_control	flight.probe_rover	radio				0	Si resbala, gira cuesta abajo, sonda.	If it slips, turn downhill, probe.	calm	chatter	m	any	any	any	any	tilt	any							
+rovb_road_tilt_b06_2	rovb_road_tilt_b06_2	rovb_road_tilt_b06	2	probe	flight.probe_rover	radio				0		[beeps attentively]	calm	chatter	both	any	any	any	any	tilt	any	curious						
+rovb_road_tilt_b07_1	rovb_road_tilt_b07_1	rovb_road_tilt_b07	1	probe	flight.probe_rover	radio				0		[beeps nervously again]	calm	chatter	both	any	any	any	any	tilt	any	scared						
+rovb_road_tilt_b07_2	rovb_road_tilt_b07_2	rovb_road_tilt_b07	2	mission_control	flight.probe_rover	radio				0	Lo sabemos. A nosotros tampoco nos gusta.	We know. We don't like it either.	calm	chatter	m	any	any	any	any	tilt	any							
+rovb_road_tilt_b08_1	rovb_road_tilt_b08_1	rovb_road_tilt_b08	1	mission_control	flight.probe_rover	radio				0	Con calma en esa cuesta. No podemos ir a recogerte.	Easy on that slope. We can't come and pick you up.	calm	chatter	m	any	any	any	any	tilt	any							
+rovb_road_tilt_b08_2	rovb_road_tilt_b08_2	rovb_road_tilt_b08	2	probe	flight.probe_rover	radio				0		[beeps very quietly]	calm	chatter	both	any	any	any	any	tilt	any	scared						
+																												
+# probe_rover bump																												
+rovb_road_bump_b01_1	rovb_road_bump_b01_1	rovb_road_bump_b01	1	probe	flight.probe_rover	radio				0		[beeps with a jolt]	calm	chatter	both	any	any	any	any	bump	any	scared						
+rovb_road_bump_b01_2	rovb_road_bump_b01_2	rovb_road_bump_b01	2	mission_control	flight.probe_rover	radio				0	Lo hemos visto en todos los medidores, sonda.	We saw that on every gauge, probe.	calm	chatter	m	any	any	any	any	bump	any							
+rovb_road_bump_b02_1	rovb_road_bump_b02_1	rovb_road_bump_b02	1	mission_control	flight.probe_rover	radio				0	¿Qué has golpeado, sonda?	What did you hit, probe?	calm	chatter	m	any	any	any	any	bump	any							
+rovb_road_bump_b02_2	rovb_road_bump_b02_2	rovb_road_bump_b02	2	probe	flight.probe_rover	radio				0		[beeps indignantly]	calm	chatter	both	any	any	any	any	bump	any	offended						
+rovb_road_bump_b03_1	rovb_road_bump_b03_1	rovb_road_bump_b03	1	probe	flight.probe_rover	radio				0		[beeps painfully]	calm	chatter	both	any	any	any	any	bump	any	offended						
+rovb_road_bump_b03_2	rovb_road_bump_b03_2	rovb_road_bump_b03	2	mission_control	flight.probe_rover	radio				0	Ay. Eso ha dolido hasta aquí.	Ouch. We felt that all the way over here.	calm	chatter	m	any	any	any	any	bump	any							
+rovb_road_bump_b04_1	rovb_road_bump_b04_1	rovb_road_bump_b04	1	mission_control	flight.probe_rover	radio				0	Hay sitio a los lados, sonda.	There's room on both sides of those, probe.	calm	chatter	m	any	any	any	any	bump	any							
+rovb_road_bump_b04_2	rovb_road_bump_b04_2	rovb_road_bump_b04	2	probe	flight.probe_rover	radio				0		[beeps apologetically]	calm	chatter	both	any	any	any	any	bump	any	bored						
+rovb_road_bump_b05_1	rovb_road_bump_b05_1	rovb_road_bump_b05	1	probe	flight.probe_rover	radio				0		[beeps rattling]	calm	chatter	both	any	any	any	any	bump	any	scared						
+rovb_road_bump_b05_2	rovb_road_bump_b05_2	rovb_road_bump_b05	2	mission_control	flight.probe_rover	radio				0	¿Era eso un tornillo suelto? Mejor no contestes.	Was that a loose screw? Don't answer that.	calm	chatter	m	any	any	any	any	bump	any							
+rovb_road_bump_b06_1	rovb_road_bump_b06_1	rovb_road_bump_b06	1	mission_control	flight.probe_rover	radio				0	Buena suspensión. La hemos pagado nosotros.	Good suspension. We paid for that.	calm	chatter	m	any	any	any	any	bump	any							
+rovb_road_bump_b06_2	rovb_road_bump_b06_2	rovb_road_bump_b06	2	probe	flight.probe_rover	radio				0		[beeps gratefully]	calm	chatter	both	any	any	any	any	bump	any	happy						
+rovb_road_bump_b07_1	rovb_road_bump_b07_1	rovb_road_bump_b07	1	probe	flight.probe_rover	radio				0		[beeps grumpily]	calm	chatter	both	any	any	any	any	bump	any	offended						
+rovb_road_bump_b07_2	rovb_road_bump_b07_2	rovb_road_bump_b07	2	mission_control	flight.probe_rover	radio				0	No es culpa nuestra. El suelo ya estaba ahí.	That's not on us. The ground was there first.	calm	chatter	m	any	any	any	any	bump	any							
+rovb_road_bump_b08_1	rovb_road_bump_b08_1	rovb_road_bump_b08	1	mission_control	flight.probe_rover	radio				0	Cuidado con los baches, sonda. No eres de goma.	Mind the bumps, probe. You're not made of rubber.	calm	chatter	m	any	any	any	any	bump	any							
+rovb_road_bump_b08_2	rovb_road_bump_b08_2	rovb_road_bump_b08	2	probe	flight.probe_rover	radio				0		[beeps stiffly]	calm	chatter	both	any	any	any	any	bump	any	bored						
+																												
+# probe_rover slide																												
+rovb_road_slide_b01_1	rovb_road_slide_b01_1	rovb_road_slide_b01	1	probe	flight.probe_rover	radio				0		[beeps sideways again]	calm	chatter	both	any	any	any	any	slide	any	scared						
+rovb_road_slide_b01_2	rovb_road_slide_b01_2	rovb_road_slide_b01	2	mission_control	flight.probe_rover	radio				0	Sonda, el frente es la otra dirección.	Probe, the front is the other way.	calm	chatter	m	any	any	any	any	slide	any							
+rovb_road_slide_b02_1	rovb_road_slide_b02_1	rovb_road_slide_b02	1	mission_control	flight.probe_rover	radio				0	Estás resbalando. Suelta el gas, sonda.	You're sliding. Off the throttle, probe.	calm	chatter	m	any	any	any	any	slide	any							
+rovb_road_slide_b02_2	rovb_road_slide_b02_2	rovb_road_slide_b02	2	probe	flight.probe_rover	radio				0		[beeps in a panic]	calm	chatter	both	any	any	any	any	slide	any	scared						
+rovb_road_slide_b03_1	rovb_road_slide_b03_1	rovb_road_slide_b03	1	probe	flight.probe_rover	radio				0		[beeps slipping around]	calm	chatter	both	any	any	any	any	slide	any	scared						
+rovb_road_slide_b03_2	rovb_road_slide_b03_2	rovb_road_slide_b03	2	mission_control	flight.probe_rover	radio				0	Dirección recta. Así. Muy bien.	Steer straight. Like that. Very good.	calm	chatter	m	any	any	any	any	slide	any							
+rovb_road_slide_b04_1	rovb_road_slide_b04_1	rovb_road_slide_b04	1	mission_control	flight.probe_rover	radio				0	Bonito derrape. No lo repitas.	Pretty drift. Don't do it again.	calm	chatter	m	any	any	any	any	slide	any							
+rovb_road_slide_b04_2	rovb_road_slide_b04_2	rovb_road_slide_b04	2	probe	flight.probe_rover	radio				0		[beeps smugly]	calm	chatter	both	any	any	any	any	slide	any	proud						
+rovb_road_slide_b05_1	rovb_road_slide_b05_1	rovb_road_slide_b05	1	probe	flight.probe_rover	radio				0		[beeps spinning]	calm	chatter	both	any	any	any	any	slide	any	scared						
+rovb_road_slide_b05_2	rovb_road_slide_b05_2	rovb_road_slide_b05	2	mission_control	flight.probe_rover	radio				0	Nuestra brújula también da vueltas, sonda.	Our compass is spinning too, probe.	calm	chatter	m	any	any	any	any	slide	any							
+rovb_road_slide_b06_1	rovb_road_slide_b06_1	rovb_road_slide_b06	1	mission_control	flight.probe_rover	radio				0	Más despacio en las curvas, sonda.	Slower in the corners, probe.	calm	chatter	m	any	any	any	any	slide	any							
+rovb_road_slide_b06_2	rovb_road_slide_b06_2	rovb_road_slide_b06	2	probe	flight.probe_rover	radio				0		[beeps obediently]	calm	chatter	both	any	any	any	any	slide	any	curious						
+rovb_road_slide_b07_1	rovb_road_slide_b07_1	rovb_road_slide_b07	1	probe	flight.probe_rover	radio				0		[beeps gracefully]	calm	chatter	both	any	any	any	any	slide	any	proud						
+rovb_road_slide_b07_2	rovb_road_slide_b07_2	rovb_road_slide_b07	2	mission_control	flight.probe_rover	radio				0	Eso no era una curva. Eso era suerte.	That wasn't a corner. That was luck.	calm	chatter	m	any	any	any	any	slide	any							
+rovb_road_slide_b08_1	rovb_road_slide_b08_1	rovb_road_slide_b08	1	mission_control	flight.probe_rover	radio				0	Agarre bajo. Toma las curvas con calma.	Low grip. Take the turns gently.	calm	chatter	m	any	any	any	any	slide	any							
+rovb_road_slide_b08_2	rovb_road_slide_b08_2	rovb_road_slide_b08	2	probe	flight.probe_rover	radio				0		[beeps cautiously]	calm	chatter	both	any	any	any	any	slide	any	curious						
+																												
+# probe_rover idle																												
+rovb_road_idle_b01_1	rovb_road_idle_b01_1	rovb_road_idle_b01	1	probe	flight.probe_rover	radio				0		[beeps expectantly]	calm	chatter	both	any	any	any	any	idle	any	bored						
+rovb_road_idle_b01_2	rovb_road_idle_b01_2	rovb_road_idle_b01	2	mission_control	flight.probe_rover	radio				0	Paciencia, sonda. Estamos mirando el mapa.	Patience, probe. We're looking at the map.	calm	chatter	m	any	any	any	any	idle	any							
+rovb_road_idle_b02_1	rovb_road_idle_b02_1	rovb_road_idle_b02	1	mission_control	flight.probe_rover	radio				0	Sonda, sigues aparcada. Es solo para saber.	Probe, you're still parked. Just checking.	calm	chatter	m	any	any	any	any	idle	any							
+rovb_road_idle_b02_2	rovb_road_idle_b02_2	rovb_road_idle_b02	2	probe	flight.probe_rover	radio				0		[beeps flatly]	calm	chatter	both	any	any	any	any	idle	any	bored						
+rovb_road_idle_b03_1	rovb_road_idle_b03_1	rovb_road_idle_b03	1	probe	flight.probe_rover	radio				0		[beeps tapping]	calm	chatter	both	any	any	any	any	idle	any	bored						
+rovb_road_idle_b03_2	rovb_road_idle_b03_2	rovb_road_idle_b03	2	mission_control	flight.probe_rover	radio				0	Sí, ya sabemos que tienes ruedas.	Yes, we know you have wheels.	calm	chatter	m	any	any	any	any	idle	any							
+rovb_road_idle_b04_1	rovb_road_idle_b04_1	rovb_road_idle_b04	1	mission_control	flight.probe_rover	radio				0	Descansa las ruedas, sonda.	Rest those wheels, probe.	calm	chatter	m	any	any	any	any	idle	any							
+rovb_road_idle_b04_2	rovb_road_idle_b04_2	rovb_road_idle_b04	2	probe	flight.probe_rover	radio				0		[beeps lazily]	calm	chatter	both	any	any	any	any	idle	any	sleepy						
+rovb_road_idle_b05_1	rovb_road_idle_b05_1	rovb_road_idle_b05	1	probe	flight.probe_rover	radio				0		[beeps with a sigh]	calm	chatter	both	any	any	any	any	idle	any	bored						
+rovb_road_idle_b05_2	rovb_road_idle_b05_2	rovb_road_idle_b05	2	mission_control	flight.probe_rover	radio				0	Nadie te ha olvidado. Es la hora de comer.	Nobody forgot you. It's lunch time.	calm	chatter	m	any	any	any	any	idle	any							
+rovb_road_idle_b06_1	rovb_road_idle_b06_1	rovb_road_idle_b06	1	mission_control	flight.probe_rover	radio				0	¿Has contado las piedras de ahí, sonda?	Have you counted the rocks out there, probe?	calm	chatter	m	any	any	any	any	idle	any							
+rovb_road_idle_b06_2	rovb_road_idle_b06_2	rovb_road_idle_b06	2	probe	flight.probe_rover	radio				0		[beeps a big number]	calm	chatter	both	any	any	any	any	idle	any	bored						
+rovb_road_idle_b07_1	rovb_road_idle_b07_1	rovb_road_idle_b07	1	probe	flight.probe_rover	radio				0		[beeps hopefully]	calm	chatter	both	any	any	any	any	idle	any	curious						
+rovb_road_idle_b07_2	rovb_road_idle_b07_2	rovb_road_idle_b07	2	mission_control	flight.probe_rover	radio				0	Todavía no. Pronto.	Not yet. Soon.	calm	chatter	m	any	any	any	any	idle	any							
+rovb_road_idle_b08_1	rovb_road_idle_b08_1	rovb_road_idle_b08	1	mission_control	flight.probe_rover	radio				0	Es el sitio mejor aparcado de la misión.	Best parking spot of the mission so far.	calm	chatter	m	any	any	any	any	idle	any							
+rovb_road_idle_b08_2	rovb_road_idle_b08_2	rovb_road_idle_b08	2	probe	flight.probe_rover	radio				0		[beeps unimpressed]	calm	chatter	both	any	any	any	any	idle	any	bored						
+																												
+# probe_rover_go																												
+rovb_go_b01_1	rovb_go_b01_1	rovb_go_b01	1	probe	flight.probe_rover_go	radio				0		[beeps eagerly]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_go_b01_2	rovb_go_b01_2	rovb_go_b01	2	mission_control	flight.probe_rover_go	radio				0	Adelante, sonda. Despacio al principio.	Go ahead, probe. Slowly at first.	none	chatter	m	any	any	any	any	any	any							
+rovb_go_b02_1	rovb_go_b02_1	rovb_go_b02	1	mission_control	flight.probe_rover_go	radio				0	Sonda, te vemos moverte. Buen viaje.	Probe, we see you moving. Have a good drive.	none	chatter	m	any	any	any	any	any	any							
+rovb_go_b02_2	rovb_go_b02_2	rovb_go_b02	2	probe	flight.probe_rover_go	radio				0		[beeps cheerfully]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_go_b03_1	rovb_go_b03_1	rovb_go_b03	1	probe	flight.probe_rover_go	radio				0		[beeps revving up]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_go_b03_2	rovb_go_b03_2	rovb_go_b03	2	mission_control	flight.probe_rover_go	radio				0	Ruedas en marcha. Bien, sonda.	Wheels are turning. Nice, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_go_b04_1	rovb_go_b04_1	rovb_go_b04	1	mission_control	flight.probe_rover_go	radio				0	Sal con calma, sonda. No hay tráfico.	Pull out gently, probe. No traffic today.	none	chatter	m	any	any	any	any	any	any							
+rovb_go_b04_2	rovb_go_b04_2	rovb_go_b04	2	probe	flight.probe_rover_go	radio				0		[beeps brightly]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_go_b05_1	rovb_go_b05_1	rovb_go_b05	1	probe	flight.probe_rover_go	radio				0		[beeps rolling along]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_go_b05_2	rovb_go_b05_2	rovb_go_b05	2	mission_control	flight.probe_rover_go	radio				0	Ahí va. Que alguien ponga música.	There it goes. Somebody put some music on.	none	chatter	m	any	any	any	any	any	any							
+rovb_go_b06_1	rovb_go_b06_1	rovb_go_b06	1	mission_control	flight.probe_rover_go	radio				0	Es toda tuya, sonda. Elige un camino.	It's all yours, probe. Pick a way.	none	chatter	m	any	any	any	any	any	any							
+rovb_go_b06_2	rovb_go_b06_2	rovb_go_b06	2	probe	flight.probe_rover_go	radio				0		[beeps decisively]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_go_b07_1	rovb_go_b07_1	rovb_go_b07	1	probe	flight.probe_rover_go	radio				0		[beeps impatiently now]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_go_b07_2	rovb_go_b07_2	rovb_go_b07	2	mission_control	flight.probe_rover_go	radio				0	Freno fuera. Ya puedes ir.	Brake's off. Now you can go.	none	chatter	m	any	any	any	any	any	any							
+rovb_go_b08_1	rovb_go_b08_1	rovb_go_b08	1	mission_control	flight.probe_rover_go	radio				0	{vessel} está en camino. Suerte, sonda.	{vessel} is on its way. Good luck, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_go_b08_2	rovb_go_b08_2	rovb_go_b08	2	probe	flight.probe_rover_go	radio				0		[beeps bravely]	none	chatter	both	any	any	any	any	any	any	proud						
+																												
+# probe_rover_wheel																												
+rovb_wheel_b01_1	rovb_wheel_b01_1	rovb_wheel_b01	1	probe	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken=1	0		[beeps painfully]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_wheel_b01_2	rovb_wheel_b01_2	rovb_wheel_b01	2	mission_control	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken=1	0	Lo vemos, sonda. Una rueda está rota. Para.	We see it, probe. A wheel is broken. Stop there.	none	chatter	m	any	any	any	any	any	any							
+rovb_wheel_b02_1	rovb_wheel_b02_1	rovb_wheel_b02	1	mission_control	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken=1	0	Sonda, hemos perdido una rueda. Frena despacio.	Probe, one wheel is out. Brake slowly.	none	chatter	m	any	any	any	any	any	any							
+rovb_wheel_b02_2	rovb_wheel_b02_2	rovb_wheel_b02	2	probe	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken=1	0		[beeps sadly]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_wheel_b03_1	rovb_wheel_b03_1	rovb_wheel_b03	1	probe	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken=1	0		[beeps limping]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_wheel_b03_2	rovb_wheel_b03_2	rovb_wheel_b03	2	mission_control	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken=1	0	Es la rueda, no tú. Despacio ahora.	It's the wheel, not you. Slowly now.	none	chatter	m	any	any	any	any	any	any							
+rovb_wheel_b04_1	rovb_wheel_b04_1	rovb_wheel_b04	1	probe	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken>=2	0		[beeps in alarm]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_wheel_b04_2	rovb_wheel_b04_2	rovb_wheel_b04	2	mission_control	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken>=2	0	{wheels_broken} ruedas rotas. Para, sonda.	{wheels_broken} broken wheels. Stop, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_wheel_b05_1	rovb_wheel_b05_1	rovb_wheel_b05	1	mission_control	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken>=2	0	Sonda, más de una rueda está rota. Quédate ahí.	Probe, more than one wheel is broken. Stay there.	none	chatter	m	any	any	any	any	any	any							
+rovb_wheel_b05_2	rovb_wheel_b05_2	rovb_wheel_b05	2	probe	flight.probe_rover_wheel	radio			rover_said=1 wheels_broken>=2	0		[beeps in distress]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_wheel_b06_1	rovb_wheel_b06_1	rovb_wheel_b06	1	mission_control	flight.probe_rover_wheel	radio			rover_said>=2	0	Esa rueda sigue rota, sonda. Usa las otras con cuidado.	That wheel is still broken, probe. Be careful with the others.	none	chatter	m	any	any	any	any	any	any							
+rovb_wheel_b06_2	rovb_wheel_b06_2	rovb_wheel_b06	2	probe	flight.probe_rover_wheel	radio			rover_said>=2	0		[beeps bravely]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_wheel_b07_1	rovb_wheel_b07_1	rovb_wheel_b07	1	probe	flight.probe_rover_wheel	radio			rover_said>=2	0		[beeps scraping]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_wheel_b07_2	rovb_wheel_b07_2	rovb_wheel_b07	2	mission_control	flight.probe_rover_wheel	radio			rover_said>=2	0	Lo oímos. Lejos no, y despacio.	We hear it. Not far, and not fast.	none	chatter	m	any	any	any	any	any	any							
+rovb_wheel_b08_1	rovb_wheel_b08_1	rovb_wheel_b08	1	mission_control	flight.probe_rover_wheel	radio			rover_said>=2	0	¿Cómo te mueves con esa rueda, sonda?	How do you move with that wheel, probe?	none	chatter	m	any	any	any	any	any	any							
+rovb_wheel_b08_2	rovb_wheel_b08_2	rovb_wheel_b08	2	probe	flight.probe_rover_wheel	radio			rover_said>=2	0		[beeps lopsidedly]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_wheel_b09_1	rovb_wheel_b09_1	rovb_wheel_b09	1	probe	flight.probe_rover_wheel	radio			rover_said>=2	0		[beeps wearily]	none	chatter	both	any	any	any	any	any	any	bored						
+rovb_wheel_b09_2	rovb_wheel_b09_2	rovb_wheel_b09	2	mission_control	flight.probe_rover_wheel	radio			rover_said>=2	0	Lo estás haciendo bien con lo que te queda.	You're doing well with what's left.	none	chatter	m	any	any	any	any	any	any							
+																												
+# probe_rover_fixed																												
+rovb_fixed_b01_1	rovb_fixed_b01_1	rovb_fixed_b01	1	probe	flight.probe_rover_fixed	radio				0		[beeps in relief]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_fixed_b01_2	rovb_fixed_b01_2	rovb_fixed_b01	2	mission_control	flight.probe_rover_fixed	radio				0	¡Rueda arreglada! Alguien ha sido muy amable.	Wheel fixed! Somebody was very kind to you.	none	chatter	m	any	any	any	any	any	any							
+rovb_fixed_b02_1	rovb_fixed_b02_1	rovb_fixed_b02	1	mission_control	flight.probe_rover_fixed	radio				0	La rueda vuelve a girar, sonda.	That wheel is turning again, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_fixed_b02_2	rovb_fixed_b02_2	rovb_fixed_b02	2	probe	flight.probe_rover_fixed	radio				0		[beeps joyfully]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_fixed_b03_1	rovb_fixed_b03_1	rovb_fixed_b03	1	probe	flight.probe_rover_fixed	radio				0		[beeps testing the wheel]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_fixed_b03_2	rovb_fixed_b03_2	rovb_fixed_b03	2	mission_control	flight.probe_rover_fixed	radio				0	Todo en verde. Como nueva.	All green. Good as new.	none	chatter	m	any	any	any	any	any	any							
+rovb_fixed_b04_1	rovb_fixed_b04_1	rovb_fixed_b04	1	mission_control	flight.probe_rover_fixed	radio				0	Reparada, sonda. Da las gracias.	Repaired, probe. Say thank you.	none	chatter	m	any	any	any	any	any	any							
+rovb_fixed_b04_2	rovb_fixed_b04_2	rovb_fixed_b04	2	probe	flight.probe_rover_fixed	radio				0		[beeps thankfully]	none	chatter	both	any	any	any	any	any	any	happy						
+																												
+# probe_rover_rolled																												
+rovb_rolled_b01_1	rovb_rolled_b01_1	rovb_rolled_b01	1	probe	flight.probe_rover_rolled	radio			rover_said=1	0		[beeps upside down]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_rolled_b01_2	rovb_rolled_b01_2	rovb_rolled_b01	2	mission_control	flight.probe_rover_rolled	radio			rover_said=1	0	Sonda, has volcado. Danos un momento.	Probe, you rolled over. Give us a moment.	none	chatter	m	any	any	any	any	any	any							
+rovb_rolled_b02_1	rovb_rolled_b02_1	rovb_rolled_b02	1	mission_control	flight.probe_rover_rolled	radio			rover_said=1	0	Sonda, el horizonte está del revés.	Probe, the horizon is upside down.	none	chatter	m	any	any	any	any	any	any							
+rovb_rolled_b02_2	rovb_rolled_b02_2	rovb_rolled_b02	2	probe	flight.probe_rover_rolled	radio			rover_said=1	0		[beeps miserably]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_rolled_b03_1	rovb_rolled_b03_1	rovb_rolled_b03	1	probe	flight.probe_rover_rolled	radio			rover_said=1	0		[beeps in alarm]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_rolled_b03_2	rovb_rolled_b03_2	rovb_rolled_b03	2	mission_control	flight.probe_rover_rolled	radio			rover_said=1	0	Hemos visto el vuelco. Aún te oímos, y eso es bueno.	We saw it roll. We can still hear you, and that's good.	none	chatter	m	any	any	any	any	any	any							
+rovb_rolled_b04_1	rovb_rolled_b04_1	rovb_rolled_b04	1	mission_control	flight.probe_rover_rolled	radio			rover_said=1	0	Ruedas sin contacto. Quieta, sonda.	Wheels have no contact. Hold still, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_rolled_b04_2	rovb_rolled_b04_2	rovb_rolled_b04	2	probe	flight.probe_rover_rolled	radio			rover_said=1	0		[beeps weakly]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_rolled_b05_1	rovb_rolled_b05_1	rovb_rolled_b05	1	probe	flight.probe_rover_rolled	radio			rover_said=1	0		[beeps dizzily]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_rolled_b05_2	rovb_rolled_b05_2	rovb_rolled_b05	2	mission_control	flight.probe_rover_rolled	radio			rover_said=1	0	No es tu culpa. Buscamos la manera.	Not your fault. We're finding a way.	none	chatter	m	any	any	any	any	any	any							
+rovb_rolled_b06_1	rovb_rolled_b06_1	rovb_rolled_b06	1	mission_control	flight.probe_rover_rolled	radio			rover_said>=2	0	Seguimos aquí, sonda. No te hemos dejado sola.	Still here, probe. We haven't left you alone.	none	chatter	m	any	any	any	any	any	any							
+rovb_rolled_b06_2	rovb_rolled_b06_2	rovb_rolled_b06	2	probe	flight.probe_rover_rolled	radio			rover_said>=2	0		[beeps softly]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_rolled_b07_1	rovb_rolled_b07_1	rovb_rolled_b07	1	probe	flight.probe_rover_rolled	radio			rover_said>=2	0		[beeps pleading]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_rolled_b07_2	rovb_rolled_b07_2	rovb_rolled_b07	2	mission_control	flight.probe_rover_rolled	radio			rover_said>=2	0	Lo intentamos otra vez. Agárrate.	Trying again. Hang on.	none	chatter	m	any	any	any	any	any	any							
+rovb_rolled_b08_1	rovb_rolled_b08_1	rovb_rolled_b08	1	mission_control	flight.probe_rover_rolled	radio			rover_said>=2	0	Aún volcada. Hay más ideas en la pizarra.	Still over. There are more ideas on the board.	none	chatter	m	any	any	any	any	any	any							
+rovb_rolled_b08_2	rovb_rolled_b08_2	rovb_rolled_b08	2	probe	flight.probe_rover_rolled	radio			rover_said>=2	0		[beeps patiently]	none	chatter	both	any	any	any	any	any	any	bored						
+rovb_rolled_b09_1	rovb_rolled_b09_1	rovb_rolled_b09	1	probe	flight.probe_rover_rolled	radio			rover_said>=2	0		[beeps quietly]	none	chatter	both	any	any	any	any	any	any	sleepy						
+rovb_rolled_b09_2	rovb_rolled_b09_2	rovb_rolled_b09	2	mission_control	flight.probe_rover_rolled	radio			rover_said>=2	0	Te oímos. Un intento más.	We hear you. One more try.	none	chatter	m	any	any	any	any	any	any							
+																												
+# probe_rover_upright																												
+rovb_upright_b01_1	rovb_upright_b01_1	rovb_upright_b01	1	probe	flight.probe_rover_upright	radio				0		[beeps joyfully]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_upright_b01_2	rovb_upright_b01_2	rovb_upright_b01	2	mission_control	flight.probe_rover_upright	radio				0	¡De pie, sonda! Aquí todos aplauden.	You're upright, probe! Everybody here is clapping.	none	chatter	m	any	any	any	any	any	any							
+rovb_upright_b02_1	rovb_upright_b02_1	rovb_upright_b02	1	mission_control	flight.probe_rover_upright	radio				0	Ruedas en el suelo. Bien hecho, sonda.	Wheels on the ground. Well done, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_upright_b02_2	rovb_upright_b02_2	rovb_upright_b02	2	probe	flight.probe_rover_upright	radio				0		[beeps proudly]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_upright_b03_1	rovb_upright_b03_1	rovb_upright_b03	1	probe	flight.probe_rover_upright	radio				0		[beeps in relief]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_upright_b03_2	rovb_upright_b03_2	rovb_upright_b03	2	mission_control	flight.probe_rover_upright	radio				0	Nosotros también, sonda. Nosotros también.	Us too, probe. Us too.	none	chatter	m	any	any	any	any	any	any							
+rovb_upright_b04_1	rovb_upright_b04_1	rovb_upright_b04	1	mission_control	flight.probe_rover_upright	radio				0	El horizonte está derecho otra vez.	The horizon is level again.	none	chatter	m	any	any	any	any	any	any							
+rovb_upright_b04_2	rovb_upright_b04_2	rovb_upright_b04	2	probe	flight.probe_rover_upright	radio				0		[beeps happily]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_upright_b05_1	rovb_upright_b05_1	rovb_upright_b05	1	probe	flight.probe_rover_upright	radio				0		[beeps shaking it off]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_upright_b05_2	rovb_upright_b05_2	rovb_upright_b05	2	mission_control	flight.probe_rover_upright	radio				0	Eso es. Y ahora, más despacio.	That's it. And now, slower.	none	chatter	m	any	any	any	any	any	any							
+rovb_upright_b06_1	rovb_upright_b06_1	rovb_upright_b06	1	mission_control	flight.probe_rover_upright	radio				0	Todo donde debe estar. Probamos las ruedas con calma.	Everything's where it should be. Try the wheels gently.	none	chatter	m	any	any	any	any	any	any							
+rovb_upright_b06_2	rovb_upright_b06_2	rovb_upright_b06	2	probe	flight.probe_rover_upright	radio				0		[beeps carefully]	none	chatter	both	any	any	any	any	any	any	curious						
+																												
+# probe_rover_mark																												
+rovb_mark_b01_1	rovb_mark_b01_1	rovb_mark_b01	1	probe	flight.probe_rover_mark	radio			drive_km=1	0		[beeps proudly]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_mark_b01_2	rovb_mark_b01_2	rovb_mark_b01	2	mission_control	flight.probe_rover_mark	radio			drive_km=1	0	¡Un kilómetro, sonda! Muy lejos para unas ruedas tan pequeñas.	One kilometer, probe! That's a long way for wheels your size.	none	chatter	m	any	any	any	any	any	any							
+rovb_mark_b02_1	rovb_mark_b02_1	rovb_mark_b02	1	mission_control	flight.probe_rover_mark	radio			drive_km=1	0	Primer kilómetro en el contador, sonda.	First kilometer on the counter, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_mark_b02_2	rovb_mark_b02_2	rovb_mark_b02	2	probe	flight.probe_rover_mark	radio			drive_km=1	0		[beeps excitedly]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_mark_b03_1	rovb_mark_b03_1	rovb_mark_b03	1	mission_control	flight.probe_rover_mark	radio			drive_km>=5	0	Sonda, el contador dice {drive_km} kilómetros.	Probe, the counter says {drive_km} kilometers.	none	chatter	m	any	any	any	any	any	any							
+rovb_mark_b03_2	rovb_mark_b03_2	rovb_mark_b03	2	probe	flight.probe_rover_mark	radio			drive_km>=5	0		[beeps triumphantly]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_mark_b04_1	rovb_mark_b04_1	rovb_mark_b04	1	probe	flight.probe_rover_mark	radio			drive_km>=5	0		[beeps counting along]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_mark_b04_2	rovb_mark_b04_2	rovb_mark_b04	2	mission_control	flight.probe_rover_mark	radio			drive_km>=5	0	Sí, {drive_km} kilómetros. Nosotros también contamos.	Yes, {drive_km} kilometers. We're counting too.	none	chatter	m	any	any	any	any	any	any							
+rovb_mark_b05_1	rovb_mark_b05_1	rovb_mark_b05	1	mission_control	flight.probe_rover_mark	radio			drive_km>=5	0	{drive_km} kilómetros, sonda. Y sin quejarte.	{drive_km} kilometers, probe. And not one complaint.	none	chatter	m	any	any	any	any	any	any							
+rovb_mark_b05_2	rovb_mark_b05_2	rovb_mark_b05	2	probe	flight.probe_rover_mark	radio			drive_km>=5	0		[beeps a small complaint]	none	chatter	both	any	any	any	any	any	any	offended						
+rovb_mark_b06_1	rovb_mark_b06_1	rovb_mark_b06	1	probe	flight.probe_rover_mark	radio			drive_km>=10	0		[beeps tirelessly]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_mark_b06_2	rovb_mark_b06_2	rovb_mark_b06	2	mission_control	flight.probe_rover_mark	radio			drive_km>=10	0	{drive_km} kilómetros. Los ingenieros presumen de ti.	{drive_km} kilometers. The engineers are bragging about you.	none	chatter	m	any	any	any	any	any	any							
+rovb_mark_b07_1	rovb_mark_b07_1	rovb_mark_b07	1	mission_control	flight.probe_rover_mark	radio			drive_km>=25	0	¡{drive_km} kilómetros! Hay tarta en la sala, sonda.	{drive_km} kilometers! There's cake in the control room, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_mark_b07_2	rovb_mark_b07_2	rovb_mark_b07	2	probe	flight.probe_rover_mark	radio			drive_km>=25	0		[beeps jealously]	none	chatter	both	any	any	any	any	any	any	offended						
+																												
+# probe_rover_arrive																												
+rovb_arrive_b01_1	rovb_arrive_b01_1	rovb_arrive_b01	1	probe	flight.probe_rover_arrive	radio			arrive_kind=3	0		[beeps curiously]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_arrive_b01_2	rovb_arrive_b01_2	rovb_arrive_b01	2	mission_control	flight.probe_rover_arrive	radio			arrive_kind=3	0	Esa es la bandera, sonda. No la toques.	That's the flag, probe. Don't touch it.	none	chatter	m	any	any	any	any	any	any							
+rovb_arrive_b02_1	rovb_arrive_b02_1	rovb_arrive_b02	1	mission_control	flight.probe_rover_arrive	radio			arrive_kind=3	0	Has llegado a la bandera. Buena conducción.	You reached the flag. Good driving.	none	chatter	m	any	any	any	any	any	any							
+rovb_arrive_b02_2	rovb_arrive_b02_2	rovb_arrive_b02	2	probe	flight.probe_rover_arrive	radio			arrive_kind=3	0		[beeps respectfully]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_arrive_b03_1	rovb_arrive_b03_1	rovb_arrive_b03	1	probe	flight.probe_rover_arrive	radio			arrive_kind=2	0		[beeps politely]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_arrive_b03_2	rovb_arrive_b03_2	rovb_arrive_b03	2	mission_control	flight.probe_rover_arrive	radio			arrive_kind=2	0	Esa es la base. Aparca con cuidado.	That's the base. Park carefully.	none	chatter	m	any	any	any	any	any	any							
+rovb_arrive_b04_1	rovb_arrive_b04_1	rovb_arrive_b04	1	mission_control	flight.probe_rover_arrive	radio			arrive_kind=2	0	La base está justo delante, sonda. Frena.	The base is right ahead, probe. Brake.	none	chatter	m	any	any	any	any	any	any							
+rovb_arrive_b04_2	rovb_arrive_b04_2	rovb_arrive_b04	2	probe	flight.probe_rover_arrive	radio			arrive_kind=2	0		[beeps excitedly]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_arrive_b05_1	rovb_arrive_b05_1	rovb_arrive_b05	1	probe	flight.probe_rover_arrive	radio			arrive_kind=1	0		[beeps a greeting]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_arrive_b05_2	rovb_arrive_b05_2	rovb_arrive_b05	2	mission_control	flight.probe_rover_arrive	radio			arrive_kind=1	0	Di hola a la otra nave, sonda.	Say hello to the other ship, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_arrive_b06_1	rovb_arrive_b06_1	rovb_arrive_b06	1	mission_control	flight.probe_rover_arrive	radio			arrive_kind=1	0	Estás junto a la nave. No la rayes, sonda.	You're right next to the ship. No scratches, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_arrive_b06_2	rovb_arrive_b06_2	rovb_arrive_b06	2	probe	flight.probe_rover_arrive	radio			arrive_kind=1	0		[beeps innocently]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_arrive_b07_1	rovb_arrive_b07_1	rovb_arrive_b07	1	mission_control	flight.probe_rover_arrive	radio				0	Hemos llegado, sonda. Freno puesto.	That's the place, probe. Brake on.	none	chatter	m	any	any	any	any	any	any							
+rovb_arrive_b07_2	rovb_arrive_b07_2	rovb_arrive_b07	2	probe	flight.probe_rover_arrive	radio				0		[beeps contentedly]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_arrive_b08_1	rovb_arrive_b08_1	rovb_arrive_b08	1	probe	flight.probe_rover_arrive	radio				0		[beeps expectantly]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_arrive_b08_2	rovb_arrive_b08_2	rovb_arrive_b08	2	mission_control	flight.probe_rover_arrive	radio				0	Sí, aquí es. Buen trabajo.	Yes, this is it. Good work.	none	chatter	m	any	any	any	any	any	any							
+																												
+# probe_rover_back																												
+rovb_back_b01_1	rovb_back_b01_1	rovb_back_b01	1	probe	flight.probe_rover_back	radio				0		[beeps happily]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_back_b01_2	rovb_back_b01_2	rovb_back_b01	2	mission_control	flight.probe_rover_back	radio				0	De vuelta donde empezaste. Bienvenida, sonda.	Back where you started. Welcome back, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_back_b02_1	rovb_back_b02_1	rovb_back_b02	1	mission_control	flight.probe_rover_back	radio				0	Has encontrado el camino de vuelta, sonda.	You found the way back, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_back_b02_2	rovb_back_b02_2	rovb_back_b02	2	probe	flight.probe_rover_back	radio				0		[beeps smugly]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_back_b03_1	rovb_back_b03_1	rovb_back_b03	1	probe	flight.probe_rover_back	radio				0		[beeps tiredly]	none	chatter	both	any	any	any	any	any	any	sleepy						
+rovb_back_b03_2	rovb_back_b03_2	rovb_back_b03	2	mission_control	flight.probe_rover_back	radio				0	Descansa, sonda. Ha sido un buen viaje.	Get some rest, probe. That was a good drive.	none	chatter	m	any	any	any	any	any	any							
+rovb_back_b04_1	rovb_back_b04_1	rovb_back_b04	1	mission_control	flight.probe_rover_back	radio				0	Tus propias huellas te han traído a casa.	Your own tracks led you back.	none	chatter	m	any	any	any	any	any	any							
+rovb_back_b04_2	rovb_back_b04_2	rovb_back_b04	2	probe	flight.probe_rover_back	radio				0		[beeps cleverly]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_back_b05_1	rovb_back_b05_1	rovb_back_b05	1	probe	flight.probe_rover_back	radio				0		[beeps in relief]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_back_b05_2	rovb_back_b05_2	rovb_back_b05	2	mission_control	flight.probe_rover_back	radio				0	Sigue ahí, sonda. Nadie se fue sin ti.	Still there, probe. Nobody left without you.	none	chatter	m	any	any	any	any	any	any							
+rovb_back_b06_1	rovb_back_b06_1	rovb_back_b06	1	mission_control	flight.probe_rover_back	radio				0	Vuelta completa. Ni una rayada. ¿Verdad?	Full round trip. Not a scratch on you. Right?	none	chatter	m	any	any	any	any	any	any							
+rovb_back_b06_2	rovb_back_b06_2	rovb_back_b06	2	probe	flight.probe_rover_back	radio				0		[beeps evasively]	none	chatter	both	any	any	any	any	any	any	curious						
+																												
+# probe_rover_talk																												
+rovb_talk_b01_1	rovb_talk_b01_1	rovb_talk_b01	1	mission_control	flight.probe_rover_talk	radio				0	¿Qué ves, sonda?	What do you see, probe?	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b01_2	rovb_talk_b01_2	rovb_talk_b01	2	probe	flight.probe_rover_talk	radio				0		[beeps at length]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_talk_b02_1	rovb_talk_b02_1	rovb_talk_b02	1	probe	flight.probe_rover_talk	radio				0		[beeps humming]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_talk_b02_2	rovb_talk_b02_2	rovb_talk_b02	2	mission_control	flight.probe_rover_talk	radio				0	Alguien está de buen humor.	Somebody's in a good mood.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b03_1	rovb_talk_b03_1	rovb_talk_b03	1	mission_control	flight.probe_rover_talk	radio				0	Tus huellas se ven bien desde aquí.	Your tracks look good from here.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b03_2	rovb_talk_b03_2	rovb_talk_b03	2	probe	flight.probe_rover_talk	radio				0		[beeps shyly]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_talk_b04_1	rovb_talk_b04_1	rovb_talk_b04	1	probe	flight.probe_rover_talk	radio				0		[beeps at a rock]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_talk_b04_2	rovb_talk_b04_2	rovb_talk_b04	2	mission_control	flight.probe_rover_talk	radio				0	Sí, es una piedra. Sigue adelante.	Yes, that's a rock. Drive on.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b05_1	rovb_talk_b05_1	rovb_talk_b05	1	mission_control	flight.probe_rover_talk	radio				0	Un poco a la izquierda, sonda. La otra izquierda.	A bit to the left, probe. Your other left.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b05_2	rovb_talk_b05_2	rovb_talk_b05	2	probe	flight.probe_rover_talk	radio				0		[beeps confused]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_talk_b06_1	rovb_talk_b06_1	rovb_talk_b06	1	probe	flight.probe_rover_talk	radio				0		[beeps about directions]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_talk_b06_2	rovb_talk_b06_2	rovb_talk_b06	2	mission_control	flight.probe_rover_talk	radio				0	Nuestro mapa dice recto. Más o menos.	Our map says straight on. More or less.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b07_1	rovb_talk_b07_1	rovb_talk_b07	1	mission_control	flight.probe_rover_talk	radio				0	¿Cómo están las ruedas, sonda?	How are the wheels, probe?	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b07_2	rovb_talk_b07_2	rovb_talk_b07	2	probe	flight.probe_rover_talk	radio				0		[beeps one by one]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_talk_b08_1	rovb_talk_b08_1	rovb_talk_b08	1	probe	flight.probe_rover_talk	radio				0		[beeps contentedly]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_talk_b08_2	rovb_talk_b08_2	rovb_talk_b08	2	mission_control	flight.probe_rover_talk	radio				0	A nosotros también nos gusta este tramo.	We like this stretch too.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b09_1	rovb_talk_b09_1	rovb_talk_b09	1	mission_control	flight.probe_rover_talk	radio				0	Alguien aquí quiere saber si falta mucho.	Somebody here wants to know if we're there yet.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b09_2	rovb_talk_b09_2	rovb_talk_b09	2	probe	flight.probe_rover_talk	radio				0		[beeps wearily]	none	chatter	both	any	any	any	any	any	any	bored						
+rovb_talk_b10_1	rovb_talk_b10_1	rovb_talk_b10	1	probe	flight.probe_rover_talk	radio				0		[beeps singing softly]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_talk_b10_2	rovb_talk_b10_2	rovb_talk_b10	2	mission_control	flight.probe_rover_talk	radio				0	Canción de carretera. Clásica.	A driving song. A classic.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b11_1	rovb_talk_b11_1	rovb_talk_b11	1	mission_control	flight.probe_rover_talk	radio				0	Lo haces mejor que yo en mi coche, sonda.	You're a better driver than I am, probe.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b11_2	rovb_talk_b11_2	rovb_talk_b11	2	probe	flight.probe_rover_talk	radio				0		[beeps modestly]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_talk_b12_1	rovb_talk_b12_1	rovb_talk_b12	1	probe	flight.probe_rover_talk	radio				0		[beeps pointing]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_talk_b12_2	rovb_talk_b12_2	rovb_talk_b12	2	mission_control	flight.probe_rover_talk	radio				0	Ya lo vemos. Bonita vista.	We see it. Nice view.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b13_1	rovb_talk_b13_1	rovb_talk_b13	1	mission_control	flight.probe_rover_talk	radio				0	Si te aburres, cuenta las vueltas de las ruedas.	If you get bored, count the wheel turns.	none	chatter	m	any	any	any	any	any	any							
+rovb_talk_b13_2	rovb_talk_b13_2	rovb_talk_b13	2	probe	flight.probe_rover_talk	radio				0		[beeps already counting]	none	chatter	both	any	any	any	any	any	any	proud						
+rovb_talk_b14_1	rovb_talk_b14_1	rovb_talk_b14	1	probe	flight.probe_rover_talk	radio				0		[beeps a question]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_talk_b14_2	rovb_talk_b14_2	rovb_talk_b14	2	mission_control	flight.probe_rover_talk	radio				0	No, sonda, no puedes llevarte la piedra.	No, probe, you can't keep the rock.	none	chatter	m	any	any	any	any	any	any							
+																												
+# probe_rover_fall																												
+rovb_fall_b01_1	rovb_fall_b01_1	rovb_fall_b01	1	probe	flight.probe_rover_fall	radio				0		[beeps in alarm]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_fall_b01_2	rovb_fall_b01_2	rovb_fall_b01	2	mission_control	flight.probe_rover_fall	radio				0	Sonda, has perdido a tu pasajero. Para, por favor.	Probe, you lost your passenger. Stop, please.	none	chatter	m	any	any	any	any	any	any							
+rovb_fall_b02_1	rovb_fall_b02_1	rovb_fall_b02	1	mission_control	flight.probe_rover_fall	radio				0	Sonda, había alguien en ese asiento.	Probe, there was somebody in that seat.	none	chatter	m	any	any	any	any	any	any							
+rovb_fall_b02_2	rovb_fall_b02_2	rovb_fall_b02	2	probe	flight.probe_rover_fall	radio				0		[beeps guiltily]	none	chatter	both	any	any	any	any	any	any	scared						
+rovb_fall_b03_1	rovb_fall_b03_1	rovb_fall_b03	1	probe	flight.probe_rover_fall	radio				0		[beeps innocently]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_fall_b03_2	rovb_fall_b03_2	rovb_fall_b03	2	mission_control	flight.probe_rover_fall	radio				0	Lo hemos visto. Espera a que vuelva a subir.	We saw it. Wait until they climb back on.	none	chatter	m	any	any	any	any	any	any							
+rovb_fall_b04_1	rovb_fall_b04_1	rovb_fall_b04	1	mission_control	flight.probe_rover_fall	radio				0	Todos bien en el suelo, sonda. Quédate quieta.	Everybody's fine on the ground, probe. Stay put.	none	chatter	m	any	any	any	any	any	any							
+rovb_fall_b04_2	rovb_fall_b04_2	rovb_fall_b04	2	probe	flight.probe_rover_fall	radio				0		[beeps in relief]	none	chatter	both	any	any	any	any	any	any	happy						
+rovb_fall_b05_1	rovb_fall_b05_1	rovb_fall_b05	1	probe	flight.probe_rover_fall	radio				0		[beeps looking back]	none	chatter	both	any	any	any	any	any	any	curious						
+rovb_fall_b05_2	rovb_fall_b05_2	rovb_fall_b05	2	mission_control	flight.probe_rover_fall	radio				0	Sí, siguen ahí. Más despacio la próxima vez.	Yes, still there. Slower next time.	none	chatter	m	any	any	any	any	any	any							

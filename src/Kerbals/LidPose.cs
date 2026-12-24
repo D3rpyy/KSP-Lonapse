@@ -61,7 +61,7 @@ namespace Lonapse
                     return EyeReaction.Startle;
                 case "crew_lost": case "vessel_lost":
                     return EyeReaction.Grief;
-                case "science": case "soi_enter": case "contract_done": case "land_party": case "dock_good":
+                case "science": case "soi_enter": case "contract_done": case "land_party": case "land_home": case "dock_good":
                     return EyeReaction.Joy;
                 case "relief": case "scare_over": case "touchdown": case "land_done": case "land_slope_done": case "land_late_done":
                 case "signal_back": case "power_ok": case "burn_done":
@@ -352,7 +352,7 @@ namespace Lonapse
                 p = p.To(Emotions.Pose(i.emotion, i.emotionT), w);
                 p = new LidPose(Clamp01(p.up), Clamp01(p.low), Math.Max(-1f, Math.Min(1f, p.slant)));   // above 1 it goes past the pose
             }
-            if (i.emotion == Emotion.Bored) p.up += (Math.Max(p.up, 0.78f) - p.up) * Clamp01(i.tired) * (1f - fear);
+            if (i.emotion == Emotion.Bored) p.up += (Math.Max(p.up, 0.86f) - p.up) * Clamp01(i.tired) * (1f - fear);
             if (i.somber) p = p.To(new LidPose(Math.Max(p.up, 0.42f), Math.Max(p.low, 0.08f), -0.85f), 0.9f);
             p = p.To(EyeReactions.Glare, Clamp01(i.glare) * (1f - fear));
 

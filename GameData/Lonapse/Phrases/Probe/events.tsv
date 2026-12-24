@@ -1116,3 +1116,22 @@ probe_scream_mc_07	probe_scream_mc_07	probe_scream_mc_07	1	mission_control	fligh
 probe_scream_mc_08	probe_scream_mc_08	probe_scream_mc_08	1	mission_control	flight.probe_scream_mc	radio				0	Estamos contigo, sonda.	We are with you, probe.	none	chatter	m	any	any	any	any	any	any						
 probe_scream_mc_09	probe_scream_mc_09	probe_scream_mc_09	1	mission_control	flight.probe_scream_mc	radio				0	No apuntes la cámara al suelo, sonda.	Do not point the camera at the ground, probe.	none	chatter	m	any	any	any	any	any	any						
 probe_scream_mc_10	probe_scream_mc_10	probe_scream_mc_10	1	mission_control	flight.probe_scream_mc	radio				0	¡Sonda, hacia arriba! ¡Arriba!	Probe, go up! Up!	none	chatter	m	any	any	any	any	any	any						
+																											
+# probe_rescue: a ship without a crew comes to pick somebody up																											
+rescueb_01_1	rescueb_01_1	rescueb_01	1	probe	flight.probe_rescue	radio				0		[beeps a proud hello]	none	chatter	both	any	any	any	any	any	any	proud					
+rescueb_01_2	rescueb_01_2	rescueb_01	2	mission_control	flight.probe_rescue	radio				0	Buen aterrizaje, sonda. Hay alguien muy contento de verte.	Good landing, probe. Somebody is very happy to see you.	none	chatter	m	any	any	any	any	any	any						
+rescueb_02_1	rescueb_02_1	rescueb_02	1	mission_control	flight.probe_rescue	radio				0	Sonda, los has encontrado. Abre la puerta.	Probe, you found them. Open the door.	none	chatter	m	any	any	any	any	any	any						
+rescueb_02_2	rescueb_02_2	rescueb_02	2	probe	flight.probe_rescue	radio				0		[beeps door open]	none	chatter	both	any	any	any	any	any	any	happy					
+rescueb_03_1	rescueb_03_1	rescueb_03	1	probe	flight.probe_rescue	radio				0		[beeps ride is here]	none	chatter	both	any	any	any	any	any	any	happy					
+rescueb_03_2	rescueb_03_2	rescueb_03	2	mission_control	flight.probe_rescue	radio				0	Sí, sonda. Hoy eres un taxi.	Yes, probe. Today you're a taxi.	none	chatter	m	any	any	any	any	any	any						
+rescueb_04_1	rescueb_04_1	rescueb_04	1	mission_control	flight.probe_rescue	radio				0	El rescate ha llegado, y es una sonda.	The rescue is here, and it's a probe.	none	chatter	m	any	any	any	any	any	any						
+rescueb_04_2	rescueb_04_2	rescueb_04	2	probe	flight.probe_rescue	radio				0		[beeps very proudly]	none	chatter	both	any	any	any	any	any	any	proud					
+rescueb_05_1	rescueb_05_1	rescueb_05	1	probe	flight.probe_rescue	radio				0		[beeps looking around]	none	chatter	both	any	any	any	any	any	any	curious					
+rescueb_05_2	rescueb_05_2	rescueb_05	2	mission_control	flight.probe_rescue	radio				0	Están ahí fuera, sonda. Quédate quieta y vendrán.	They're out there, probe. Hold still and they'll come to you.	none	chatter	m	any	any	any	any	any	any						
+rescueb_06_1	rescueb_06_1	rescueb_06	1	mission_control	flight.probe_rescue	radio				0	Justo al lado de ellos. Bien volado, sonda.	Right next to them. Nice flying, probe.	none	chatter	m	any	any	any	any	any	any						
+rescueb_06_2	rescueb_06_2	rescueb_06	2	probe	flight.probe_rescue	radio				0		[beeps happily]	none	chatter	both	any	any	any	any	any	any	happy					
+rescueb_07_1	rescueb_07_1	rescueb_07	1	probe	flight.probe_rescue	radio				0		[beeps seats are free]	none	chatter	both	any	any	any	any	any	any	happy					
+rescueb_07_2	rescueb_07_2	rescueb_07	2	mission_control	flight.probe_rescue	radio				0	Eso es lo que querían oír.	That's what they wanted to hear.	none	chatter	m	any	any	any	any	any	any						
+rescueb_08_1	rescueb_08_1	rescueb_08	1	mission_control	flight.probe_rescue	radio				0	Tienes pasajeros esperando, sonda.	You have passengers waiting, probe.	none	chatter	m	any	any	any	any	any	any						
+rescueb_08_2	rescueb_08_2	rescueb_08	2	probe	flight.probe_rescue	radio				0		[beeps a question]	none	chatter	both	any	any	any	any	any	any	curious					
+rescueb_08_3	rescueb_08_3	rescueb_08	3	mission_control	flight.probe_rescue	radio				0	No, no hace falta que lleven billete.	No, they don't need a ticket.	none	chatter	m	any	any	any	any	any	any						

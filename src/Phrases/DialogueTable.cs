@@ -125,6 +125,7 @@ namespace Lonapse
     {
         public string Id, Spanish, English, When, Emotion = "";
         public int Prefer;
+        internal int place = -1;        // bit 1 fits in a rover, bit 2 in an open seat
         internal int lone = -1;         // 1 when it fits with only one kerbal there, worked out once
     }
 
@@ -156,7 +157,7 @@ namespace Lonapse
         {
             if (always < 0)
                 always = Alternatives.Exists(a => string.IsNullOrEmpty((a.When ?? "").Trim()) && (a.Spanish + a.English).IndexOf('{') < 0) ? 1 : 0;
-            return always == 1 && !DialogueTable.Lone || Matching(nums, names).Count > 0;
+            return always == 1 && !DialogueTable.Lone && !DialogueTable.InRover && !DialogueTable.OpenSeats || Matching(nums, names).Count > 0;
         }
         int always = -1;
 
@@ -166,12 +167,18 @@ namespace Lonapse
             return a.lone == 1;
         }
 
+        bool FitsPlace(DialogueAlternative a)
+        {
+            if (a.place < 0) a.place = !RoverWords.SmallTalk(Get("trigger")) ? 3 : (RoverWords.FitsRover(a.English) ? 1 : 0) | (RoverWords.FitsOpenSeat(a.English) ? 2 : 0);
+            return (!DialogueTable.InRover || (a.place & 1) != 0) && (!DialogueTable.OpenSeats || (a.place & 2) != 0);
+        }
+
         public List<int> Matching(Dictionary<string, double> nums, Dictionary<string, string[]> names)
         {
             var matches = new List<int>(); int best = int.MinValue;
             for (int i = 0; i < Alternatives.Count; i++)
             {
-                var a = Alternatives[i]; bool eligible = !DialogueTable.Lone || FitsLone(a);
+                var a = Alternatives[i]; bool eligible = (!DialogueTable.Lone || FitsLone(a)) && FitsPlace(a);
                 var situations = new List<string>();
                 foreach (string token in DialogueTable.Tokens(a.When))
                 {
@@ -209,6 +216,8 @@ namespace Lonapse
         public static DialogueLine Find(string id) { DialogueLine line; return id != null && registry.TryGetValue(id, out line) ? line : null; }
         /// <summary>Only one kerbal is there, so no wording about "we" is chosen. The director keeps this up to date.</summary>
         public static bool Lone;
+        /// <summary>The crew drives a rover, or sits in open command seats. Small talk about a ship or a cabin stays out then.</summary>
+        public static bool InRover, OpenSeats;
         public static void Clear() { registry.Clear(); }
         public static string[] Tokens(string text) { return (text ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); }
         public static bool IsUnified(IList<string> rows)
@@ -298,7 +307,7 @@ namespace Lonapse
                 if (values["severity"].Length == 0) values["severity"] = "chatter";
                 if (values["gender"].Length == 0) values["gender"] = "both";
                 string trigger = values["trigger"];
-                if (trigger.Length == 0 || (!trigger.StartsWith("flight.") && trigger != "probe" && Array.IndexOf(RuntimeLines.Kinds, trigger) < 0)
+                if (trigger.Length == 0 || (!trigger.StartsWith("flight.") && trigger != "probe" && !Debrief.Known(trigger) && Array.IndexOf(RuntimeLines.Kinds, trigger) < 0)
                     || (trigger.StartsWith("flight.") && Array.IndexOf(PhraseTable.Events, trigger.Substring(7)) < 0))
                 { errors.Add(at + ": unknown trigger " + trigger); continue; }
                 bool metadata = trigger == "meta" || RuntimeLines.IsRegKind(trigger);

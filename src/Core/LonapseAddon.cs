@@ -7,7 +7,7 @@ using KSP.UI.Screens;
 namespace Lonapse
 {
     [KSPAddon(KSPAddon.Startup.Flight, false)]
-    public class LonapseAddon : MonoBehaviour
+    public class LonapseAddon : MonoBehaviour, ISettingsHost
     {
         public const string Version = "1.2.2";
 
@@ -38,6 +38,7 @@ namespace Lonapse
         public MouthDriver mouth;         // talking kerbals (jaw follows the playing voice line)
         public FaceDriver face;           // expression follows the line, head turns to the speaker
         public PortraitRefresh portraits; // portraits rendered again at the end of the frame, after the jaw and head writes
+        public RoverReader rover;          // the wheels, the drive and what happens on it
         public FlightLogWatcher flightLog; // writes the trip of the crew into the save
         public GameEventHub events;       // game events to director.PlayEvent
         private DeepFreezeBridge deepFreeze;   // DeepFreeze freeze and thaw as mod events, when it is installed
@@ -116,7 +117,6 @@ namespace Lonapse
         private readonly ProbeSleep probeSleep = new ProbeSleep();
         // Milestones (session memory per vessel), rover moments and data beeps of the probe
         private readonly ProbeMilestones milestones = new ProbeMilestones();
-        private readonly RoverMoments roverMoments = new RoverMoments();
         private readonly DataBeeps dataBeeps = new DataBeeps();
         private float probeMomentPoll;
         public double missionTime;        // s, active vessel mission time
@@ -323,6 +323,7 @@ namespace Lonapse
                 events = new GameEventHub();
                 events.Init(this);
                 events.play = director.PlayEvent;
+                rover = new RoverReader();
                 flightLog = new FlightLogWatcher(this);
                 deepFreeze = new DeepFreezeBridge();
                 deepFreeze.Init(this);
@@ -347,6 +348,7 @@ namespace Lonapse
             if (ReferenceEquals(Instance, this)) Instance = null;
             started = false;
             gateOpen = false;
+            DialogueTable.InRover = DialogueTable.OpenSeats = false;    // the Space Center uses the same tables
             if (countdown != null) countdown.Dispose();
             // the Piper processes stay for the next flight (RuntimeVoiceHost), only this flight's callbacks go
             try { if (runtimeVoice != null) runtimeVoice.DropCallbacks(); runtimeVoice = null; }
@@ -357,6 +359,7 @@ namespace Lonapse
             }
             catch (Exception e) { Log.Exception("OnDestroy.channels", e); }
             try { Unsubscribe(); } catch (Exception e) { Log.Exception("OnDestroy.events", e); }
+            try { if (rover != null) rover.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.rover", e); }
             try { if (flightLog != null) flightLog.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.flightLog", e); }
             try { if (events != null) events.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.eventHub", e); }
             try { if (deepFreeze != null) deepFreeze.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.deepFreeze", e); }
@@ -458,12 +461,17 @@ namespace Lonapse
 
         public string CountdownKeyText
         {
-            get { return countdownKey == KeyCode.None ? "none" : (countdownModifier == KeyCode.None ? "" : countdownModifier + "+") + countdownKey; }
+            get { return KeyText(countdownKey, countdownModifier); }
         }
 
         public string HotkeyText
         {
-            get { return (muteModifier == KeyCode.None ? "" : muteModifier + "+") + muteKey; }
+            get { return KeyText(muteKey, muteModifier); }
+        }
+
+        internal static string KeyText(KeyCode key, KeyCode modifier)
+        {
+            return key == KeyCode.None ? "none" : (modifier == KeyCode.None ? "" : modifier + "+") + key;
         }
 
         // ---------------------------------------------------------------- events
@@ -475,6 +483,7 @@ namespace Lonapse
             GameEvents.onVesselCrewWasModified.Add(OnVesselCrewWasModified);
             GameEvents.onVesselWasModified.Add(OnVesselWasModified);
             GameEvents.onPartUndock.Add(OnPartUndock);
+            GameEvents.onCommandSeatInteractionEnter.Add(OnSeat);
             GameEvents.onPartDeCouple.Add(OnPartDeCouple);
             GameEvents.onVesselGoOffRails.Add(OnVesselGoOffRails);
             GameEvents.onCrewOnEva.Add(OnCrewMoved);
@@ -504,6 +513,7 @@ namespace Lonapse
             GameEvents.onVesselCrewWasModified.Remove(OnVesselCrewWasModified);
             GameEvents.onVesselWasModified.Remove(OnVesselWasModified);
             GameEvents.onPartUndock.Remove(OnPartUndock);
+            GameEvents.onCommandSeatInteractionEnter.Remove(OnSeat);
             GameEvents.onPartDeCouple.Remove(OnPartDeCouple);
             GameEvents.onVesselGoOffRails.Remove(OnVesselGoOffRails);
             GameEvents.onCrewOnEva.Remove(OnCrewMoved);
@@ -564,6 +574,7 @@ namespace Lonapse
                     stagePoll.TopologyChanged(Time.unscaledTime);
                     docking.Reset();
                     dockShipA = dockShipB = null;
+                    if (SeatedKerbal.Is(p)) { Log.Info(p.partInfo.title + " left a command seat"); return; }
                     Log.Info("Undocked: " + (p.partInfo != null ? p.partInfo.title : p.name));
                     PlaySfx("sfx/airlock_undock");
                     director.NoteUndock();
@@ -571,11 +582,25 @@ namespace Lonapse
             }
             catch (Exception e) { Log.Exception("OnPartUndock", e); }
         }
+        /// <summary>A kerbal gets in or out of a command seat. KSP has its own event for stepping out, anything else threw it out.</summary>
+        private void OnSeat(KerbalEVA eva, bool enter)
+        {
+            try
+            {
+                if (!started || director == null || eva == null || eva.part == null || eva.part.protoModuleCrew == null || eva.part.protoModuleCrew.Count == 0) return;
+                bool fell = !enter && !ReferenceEquals(eva.fsm.LastEvent, eva.On_seatDeboard);
+                if (enter || fell) director.NoteSeat(eva.part, eva.part.protoModuleCrew[0].name, fell);
+            }
+            catch (Exception e) { Log.Exception("OnSeat", e); }
+        }
+
         private void OnCrewMoved(GameEvents.FromToAction<Part, Part> a) { roster.dirty = true; }
 
         /// <summary>A kerbal goes out: the hatch opens.</summary>
         private void OnHatchExit(GameEvents.FromToAction<Part, Part> a)
         {
+            try { if (started && a.to != null && a.to.vessel != null) director.LeftCabin(a.to.vessel.vesselName); }
+            catch (Exception e) { Log.Exception("LeftCabin", e); }
             try { if (started && InvolvesActive(a)) { PlaySfx("sfx/hatch_open", settings.hatchSfx, settings.hatchVolume); director.NoteHatch(true, null); } }
             catch (Exception e) { Log.Exception("OnHatchExit", e); }
         }
@@ -904,6 +929,8 @@ namespace Lonapse
             {
                 if (!started || !InvolvesActive(a)) return;
                 stagePoll.TopologyChanged(Time.unscaledTime);
+                // KSP couples a kerbal to a command seat the same way as a ship to a port
+                if (SeatedKerbal.Is(a.from) || SeatedKerbal.Is(a.to)) { stress.QuietMotion(settings.tuning.dockQuietTime); return; }
                 PlaySfx("sfx/airlock_dock");
                 Tuning tu = settings.tuning;
                 // The closing speed of the last half second decides between soft capture and hard dock
@@ -1003,6 +1030,8 @@ namespace Lonapse
         private void PollEvaFall()
         {
             if (!evaMode || !sample.valid) { evaFallPending = false; return; }
+            // the talk about falling off the rover is about the same fall
+            if (director.SeatFallTalk) { evaFallPending = false; return; }
             float now = Time.unscaledTime;
             Tuning tu = settings.tuning;
             if (sample.evaRagdoll)
@@ -1068,7 +1097,7 @@ namespace Lonapse
         {
             try
             {
-                if (!started || p == null) return;
+                if (!started || p == null || GameEventHub.IsClamp(p)) return;
                 Vessel pv = p.vessel;
                 if (pv != null && ReferenceEquals(pv, FlightGlobals.ActiveVessel))
                 {
@@ -1127,7 +1156,8 @@ namespace Lonapse
                 // real seconds, so physics warp does not speed up attack, hold, decay, impulse decay or warmup
                 float dtReal = dt / Mathf.Max(Time.timeScale, 1e-3f);
                 sampler.Sample(v, dt, settings.tuning, ref sample);
-                if (!settings.roverStress) sample.rover = false;
+                sampler.Drives = rover.Tick(v, ref sample, dt, settings.tuning);
+                sample.roverCalm = !settings.roverStress;
                 if (sample.valid) stress.Tick(ref sample, dtReal);
             }
             catch (Exception e) { Log.Exception("FixedUpdate", e); }
@@ -1196,7 +1226,7 @@ namespace Lonapse
                 ScanEvaGroup(v, dt);
                 try { if (v != null && v.GetCrewCount() + GroupCrew() != roster.GroupCount) roster.dirty = true; }
                 catch (Exception) { roster.dirty = true; }
-                if (vesselChanged) { probeSleep.Reset(); probeSleepState = ProbeSleepState.Awake; roverMoments.Reset(); dataBeeps.Reset(); }
+                if (vesselChanged) { probeSleep.Reset(); probeSleepState = ProbeSleepState.Awake; dataBeeps.Reset(); }
                 UpdateProbeScan(v, vesselChanged || roster.dirty, dt);
                 if (roster.dirty)
                 {
@@ -1529,25 +1559,29 @@ namespace Lonapse
         /// </summary>
         public void RebuildProbeVoices()
         {
-            if (configVoices == null)
-            {
-                configVoices = new List<ProbeVoiceSpec>();
-                try
-                {
-                    if (GameDatabase.Instance != null)
-                        foreach (ConfigNode n in GameDatabase.Instance.GetConfigNodes("LONAPSE_PROBE_VOICE"))
-                        {
-                            var errs = new List<string>();
-                            ProbeVoiceSpec v = ProbeVoiceNodes.FromNode(n, errs);
-                            foreach (string e in errs) Log.Warn("LONAPSE_PROBE_VOICE: " + e);
-                            if (v != null) configVoices.Add(v);
-                        }
-                    if (configVoices.Count > 0) Log.Info("Probe voices from GameData: " + configVoices.Count);
-                }
-                catch (Exception e) { Log.Exception("LONAPSE_PROBE_VOICE", e); }
-            }
+            if (configVoices == null) configVoices = ReadConfigVoices();
             probeVoices = ProbeVoiceRegistry.Build(configVoices, settings != null ? settings.probeVoices : null);
             probeDirty = true;
+        }
+
+        /// <summary>Reads the LONAPSE_PROBE_VOICE nodes of GameData.</summary>
+        internal static List<ProbeVoiceSpec> ReadConfigVoices()
+        {
+            var voices = new List<ProbeVoiceSpec>();
+            try
+            {
+                if (GameDatabase.Instance != null)
+                    foreach (ConfigNode n in GameDatabase.Instance.GetConfigNodes("LONAPSE_PROBE_VOICE"))
+                    {
+                        var errs = new List<string>();
+                        ProbeVoiceSpec v = ProbeVoiceNodes.FromNode(n, errs);
+                        foreach (string e in errs) Log.Warn("LONAPSE_PROBE_VOICE: " + e);
+                        if (v != null) voices.Add(v);
+                    }
+                if (voices.Count > 0) Log.Info("Probe voices from GameData: " + voices.Count);
+            }
+            catch (Exception e) { Log.Exception("LONAPSE_PROBE_VOICE", e); }
+            return voices;
         }
 
         /// <summary>LONAPSE_PROBE_VOICE voices from GameData (empty before the first RebuildProbeVoices).</summary>
@@ -1596,20 +1630,23 @@ namespace Lonapse
             return sample.body == FlightPhase.GenericBody && v.mainBody != null ? v.mainBody.bodyName : sample.body;
         }
 
-        /// <summary>True once per vessel and body, the first landing there this session (milestone).</summary>
+        /// <summary>True for the first landing on a body in this save (milestone). A crew that was there before counts too.</summary>
         public bool ProbeFirstLanding()
         {
             if (!probeMode || !settings.probeMilestones) return false;
             try
             {
                 Vessel v = FlightGlobals.ActiveVessel;
-                return v != null && milestones.TakeLanding(v.id.ToString(), MilestoneBody(v));
+                if (v == null || FlightLogModule.Current == null) return false;
+                CelestialBody home = FlightGlobals.GetHomeBody();
+                return FlightLogModule.Current.book.FirstLanding(Names.OfBody(v.mainBody), home != null ? Names.OfBody(home) : "", FlightLogModule.ProbeKey + v.id)
+                    && milestones.TakeLanding(v.id.ToString(), MilestoneBody(v));
             }
             catch (Exception) { return false; }
         }
 
         /// <summary>
-        /// Probe mode only: milestones (mission days, first orbit) as events, rover moments as events and the
+        /// Probe mode only: milestones (mission days, first orbit) as events and the
         /// data beeps while an antenna sends. Milestones also run with the gate closed (time warp): the event waits.
         /// </summary>
         private void UpdateProbeMoments(Vessel v, float dt)
@@ -1620,18 +1657,6 @@ namespace Lonapse
             Tuning tu = settings.tuning;
             try
             {
-                if (gateOpen && !warpChatter && settings.probeRover)
-                {
-                    bool rover = v.vesselType == VesselType.Rover;
-                    string moment = roverMoments.Update(dt, rover, sample.landed, (float)sample.srfSpeed, sample.roverAirTime, sample.roverTilt, tu);
-                    if (moment != null)
-                    {
-                        Log.Info("Probe rover moment: " + moment);
-                        EventRequest rr = EventWatchers.Make(ProbeRules.RoverEvent, "calm", moment, sample.body, false, 10f, EventPriority.Soi);
-                        rr.bodyName = Names.OfBody(v.mainBody);
-                        director.PlayEvent(rr);
-                    }
-                }
                 probeMomentPoll -= dt;
                 if (probeMomentPoll > 0f) return;
                 probeMomentPoll = 0.5f;
@@ -1768,7 +1793,12 @@ namespace Lonapse
         /// </summary>
         private float ComputeGameGain()
         {
-            float lb = listenerBase >= 0f ? listenerBase : 1f;
+            return GameGain(settings, listenerBase >= 0f ? listenerBase : 1f);
+        }
+
+        /// <summary>The same for a scene without this addon. lb is the volume of the listener.</summary>
+        internal static float GameGain(Settings settings, float lb)
+        {
             try
             {
                 float master = lb > 0.99f ? GameSettings.MASTER_VOLUME : lb;
@@ -2504,7 +2534,7 @@ namespace Lonapse
             else countdown.Start(FlightGlobals.ActiveVessel);
         }
 
-        private static bool ModifierHeld(KeyCode m)
+        internal static bool ModifierHeld(KeyCode m)
         {
             if (Input.GetKey(m)) return true;
             switch (m)
@@ -2530,11 +2560,26 @@ namespace Lonapse
 
         public void SaveSettings()
         {
-            settings.Clamp();
-            Log.verbose = settings.verboseLog;
-            Log.quiet = settings.quietLog;
-            if (settings.Save()) settingsDirty = false;
+            if (Store(settings)) settingsDirty = false;
+        }
+
+        /// <summary>Saves the settings and what was heard. The Space Center uses it too.</summary>
+        internal static bool Store(Settings s)
+        {
+            s.Clamp();
+            Log.verbose = s.verboseLog;
+            Log.quiet = s.quietLog;
+            bool saved = s.Save();
             SaveLineMemory();   // also when the window closes, so a crash loses little
+            return saved;
+        }
+
+        Settings ISettingsHost.settings { get { return settings; } }
+        Subtitles ISettingsHost.subtitles { get { return subtitles; } }
+        bool ISettingsHost.settingsDirty { set { settingsDirty = value; } }
+        void ISettingsHost.TryContract(bool completed, double funds, double sci, double rep, IList<string> keys)
+        {
+            if (director != null) director.RuntimeContract(completed, funds, sci, rep, keys);
         }
 
         public void ResetTuning()

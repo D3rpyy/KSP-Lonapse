@@ -57,6 +57,7 @@ namespace Lonapse
         // rover, per tick. Set for a rover with or without crew.
         public bool rover;
         public float roverRough;    // std dev of vertical acceleration over 1 s, m/s2
+        public bool roverCalm;      // the setting for the stress of rough driving is off
         public float roverAirTime;  // s since the wheels last touched the ground
         public float roverTilt;     // deg away from the attitude the rover had when it last stood still
         // flight phase inputs, per tick
@@ -154,6 +155,9 @@ namespace Lonapse
         private int ecResId = -1;
         private CelestialBody lastBody;
         private string bodyKey = FlightPhase.GenericBody;
+
+        /// <summary>RoverReader saw that this ship drives, whatever type KSP gives it.</summary>
+        public bool Drives;
 
         // cached slow groups
         private double heatRatio, shockTemp, extTemp, fuelFrac = 1.0;
@@ -385,10 +389,10 @@ namespace Lonapse
                     lastVs = s.vs;
                     hasLastVs = true;
                 }
-                // Probe rovers too (rover moments and the stress of a probe rover)
-                if (v.vesselType != VesselType.Rover) return;
-                s.rover = true;
                 s.roverRough = roverAccel.StdDev;
+                // Probe rovers too
+                if (v.vesselType != VesselType.Rover && !Drives) return;
+                s.rover = true;
                 s.roverAirTime = airTime;
                 // Tilt relative to the rover's own resting attitude. The root part's axes say nothing about
                 // which way is "down" (an SPH-built rover has transform.up pointing forward), so the body-up

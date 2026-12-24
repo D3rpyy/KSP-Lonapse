@@ -17,9 +17,10 @@ namespace Lonapse
             "control_handoff", "tower_checkin", "tower_departure", "tower_transfer",
             "plane_checkin", "plane_takeoff", "plane_approach", "plane_go_around", "plane_touch_go", "plane_landed",
             "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
+            "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rescue_empty", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
             "rocket_ready", "rocket_ready_alone", "rocket_poll", "rocket_clear", "rocket_mach", "rocket_maxq", "rocket_space",
             // the crew reads the numbers
-            "land_open", "land_open_alone", "land_done", "land_abort", "land_abort_alone", "land_again", "land_again_alone", "land_party", "land_party_alone", "land_leave", "land_leave_alone", "land_body",
+            "land_open", "land_open_alone", "land_done", "land_abort", "land_abort_alone", "land_again", "land_again_alone", "land_party", "land_party_alone", "land_home", "land_home_alone", "land_leave", "land_leave_alone", "land_body",
             "land_tipped", "land_tipped_alone", "land_late_open", "land_late_open_alone", "land_late_now", "land_late_now_alone", "land_late_done", "land_late_done_alone", "fuel_short", "fuel_short_alone", "fuel_out", "fuel_out_alone", "fuel_out_fall", "fuel_out_last", "fuel_out_last_alone", "stranded_open", "stranded_open_alone", "stranded", "stranded_alone", "stranded_bridge", "stranded_bridge_alone", "fuel_out_fall_alone", "engine_wait", "engine_wait_alone", "low_climb", "low_climb_alone", "low_fall", "low_fall_alone",
             "land_fast",
             "land_fast_alone", "land_legs", "land_legs_alone", "land_slope", "land_slope_alone", "land_slope_done", "land_slope_done_alone", "land_fuel_ten", "land_fuel_out", "land_contact", "land_engine_off", "land_1202",
@@ -29,7 +30,7 @@ namespace Lonapse
             "entry_skip", "entry_chute_safe", "entry_chute_now", "entry_alone", "eva_out", "eva_far", "eva_in", "eva_in_alone",
             "eva_pack", "eva_low", "eva_empty", "eva_slow", "eva_feet", "eva_ladder", "sci_done", "sci_alone",
             "sci_again", "sci_value", "sci_send", "sci_send_alone", "sci_sample", "refuel_open", "refuel_open_alone", "refuel_done", "refuel_done_alone", "tanks_move", "tanks_move_alone",
-            "probe_land_open", "probe_land_far", "probe_land_done", "probe_land_abort", "probe_land_again", "probe_land_party", "probe_land_leave", "probe_land_body",
+            "probe_land_open", "probe_land_far", "probe_land_done", "probe_land_abort", "probe_land_again", "probe_land_party", "probe_land_home", "probe_land_leave", "probe_land_body",
             "probe_land_tipped", "probe_land_late_open", "probe_land_late_now", "probe_land_late_done", "probe_fuel_short", "probe_fuel_out", "probe_fuel_out_fall", "probe_fuel_out_last", "probe_stranded_open", "probe_stranded", "probe_stranded_bridge", "probe_engine_wait", "probe_low_climb", "probe_low_fall",
             "probe_land_fast", "probe_land_legs", "probe_land_slope", "probe_land_slope_done", "probe_land_fuel_ten",
             "probe_land_fuel_out", "probe_land_contact", "probe_land_engine_off", "probe_land_1202", "probe_dock_open", "probe_dock_fast", "probe_dock_away", "probe_dock_crooked",
@@ -43,7 +44,7 @@ namespace Lonapse
             "probe_crew",
             // probe events
             "probe_chat", "probe_sleepy",
-            "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_data", "probe_blackout",
+            "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_data", "probe_blackout",
             "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing",
         };
         // "" (any), the science topics and home (soi_enter)
@@ -71,8 +72,8 @@ namespace Lonapse
 
         private void DrawDebug(Settings s)
         {
-            ChatterDirector d = host.director;
-            FaceDriver face = host.face;
+            ChatterDirector d = Director;
+            FaceDriver face = Face;
 
             // a face that is held looks like a bug when you forgot about it
             if (If("held", face != null && (face.emotionHold != Emotion.None || face.lidForce >= 0f)))
@@ -92,13 +93,24 @@ namespace Lonapse
             GUI.enabled = true;
             Switch(ref s.showDebug, "Readout at the top left", "Stress, signal, phase, crew, channels and timers of now.");
             Switch(ref s.flightLogWindow, "Flight log window", "What Lonapse remembers of your flights. It also shows at the Space Center and in the Tracking Station.");
+            GUI.enabled = flight != null;
             if (GUILayout.Button("Write the kerbal models to a file"))
             {
                 string r = KerbalDump.Run();
                 try { ScreenMessages.PostScreenMessage("Lonapse: " + r, 6f); } catch (Exception) { }
             }
+            GUI.enabled = true;
             Tip("The bones and faces of the kerbals here. Useful when faces don't work with another mod.");
             EndCard();
+
+            if (flight == null)
+            {
+                Card("Tests");
+                Hint("The tests for lines and faces need a crew or a probe, so they are here during a flight.");
+                EndCard();
+                DrawStatus(null);
+                return;
+            }
 
             Card("Hear a line");
             testKind = Cycle("What", testKind, TestKinds);
@@ -137,7 +149,7 @@ namespace Lonapse
                 GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Every emotion (40 s)")) face.TestEmotions();
                 if (GUILayout.Button("Every eye pose (40 s)")) face.TestLids();
-                if (GUILayout.Button("Mouth (3 s)") && host.mouth != null) host.mouth.TestMouth(3f);
+                if (GUILayout.Button("Mouth (3 s)") && Mouth != null) Mouth.TestMouth(3f);
                 GUILayout.EndHorizontal();
             }
             GUILayout.BeginHorizontal();
@@ -151,6 +163,11 @@ namespace Lonapse
             GUILayout.Label(string.IsNullOrEmpty(screamStatus) ? " " : screamStatus, Look.Hint);
             EndCard();
 
+            DrawStatus(d);
+        }
+
+        private void DrawStatus(ChatterDirector d)
+        {
             if (Folded("What Lonapse is doing now", "status"))
             {
                 if (statusLines == null || Event.current.type == EventType.Layout && Time.unscaledTime >= statusAt)
@@ -186,10 +203,10 @@ namespace Lonapse
                 sb.Append("\nRadio gap now: ").Append(d.currentInterval.ToString("0")).Append(" s, next intercom chat ").Append(next < 0f ? "not now" : "in " + next.ToString("0") + " s");
                 sb.Append("\nRuntime lines: ").Append(d.RuntimeStats);
             }
-            if (host.face != null) sb.Append("\n\n").Append(host.face.LidStatus).Append('\n').Append(host.face.EmotionStatus);
-            if (host.mouth != null) sb.Append("\n\n").Append(host.mouth.Status).Append('\n').Append(host.mouth.PortraitStatus);
-            if (host.portraits != null) sb.Append('\n').Append(host.portraits.Status);
-            sb.Append("\n\n").Append(host.flightLog != null ? host.flightLog.Status : "no flight log");
+            if (Face != null) sb.Append("\n\n").Append(Face.LidStatus).Append('\n').Append(Face.EmotionStatus);
+            if (Mouth != null) sb.Append("\n\n").Append(Mouth.Status).Append('\n').Append(Mouth.PortraitStatus);
+            if (flight != null && flight.portraits != null) sb.Append('\n').Append(flight.portraits.Status);
+            sb.Append("\n\n").Append(flight != null && flight.flightLog != null ? flight.flightLog.Status : "Flight log: not in a flight");
             return sb.ToString();
         }
 
@@ -212,7 +229,7 @@ namespace Lonapse
             {
                 switch (Array.IndexOf(TestKinds, testKind))
                 {
-                    case 1: host.TestExchange(); testStatus = ""; break;
+                    case 1: flight.TestExchange(); testStatus = ""; break;
                     case 2: testStatus = d.DebugRuntimeReport(); break;
                     case 3: testStatus = d.DebugRuntimeChat(); break;
                     case 4: testStatus = d.DebugRuntimeReply(); break;

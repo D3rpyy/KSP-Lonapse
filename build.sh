@@ -119,7 +119,7 @@ mkdir -p "$GD/Fonts"
 cp -f "$REPO"/GameData/Lonapse/Fonts/* "$GD/Fonts/"
 # Category dialogue is authored directly in Crew/ and Probe/. Extra is a legacy mod adapter.
 # Existing custom category files are preserved; the repo's category files are replaced.
-mkdir -p "$GD/Phrases" "$GD/Phrases/Crew" "$GD/Phrases/Extra" "$GD/Phrases/Probe"
+mkdir -p "$GD/Phrases" "$GD/Phrases/Crew" "$GD/Phrases/Extra" "$GD/Phrases/Probe" "$GD/Phrases/SpaceCenter"
 shopt -s nullglob
 for f in "$REPO"/GameData/Lonapse/Phrases/*.tsv; do
   cp -f "$f" "$GD/Phrases/"
@@ -137,6 +137,10 @@ done
 for f in "$REPO"/GameData/Lonapse/Phrases/Probe/*.tsv; do
   cp -f "$f" "$GD/Phrases/Probe/"
   echo "Installed: $GD/Phrases/Probe/$(basename "$f")"
+done
+for f in "$REPO"/GameData/Lonapse/Phrases/SpaceCenter/*.tsv; do
+  cp -f "$f" "$GD/Phrases/SpaceCenter/"
+  echo "Installed: $GD/Phrases/SpaceCenter/$(basename "$f")"
 done
 # Retired shipped categories were consolidated into docking/landing, intercom/radio chatter, and events.
 for retired in dock_land.tsv dock_close.tsv undock.tsv chats.tsv chatter.tsv cabin.tsv radio_chats.tsv eva_chats.tsv event_chats.tsv replies.tsv; do

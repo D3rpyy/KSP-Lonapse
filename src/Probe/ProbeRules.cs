@@ -127,7 +127,10 @@ namespace Lonapse
                 // Flight events
                 case Touchdown: return HappyMood;
                 case Splashdown: return "curious";
-                case "probe_mayday": return ScaredMood;
+                case "probe_mayday": case "probe_rover_wheel": case "probe_rover_fall": case "probe_rover_rolled": return ScaredMood;
+                case "probe_rover_go": case "probe_rover_fixed": case "probe_rover_upright": case "probe_rover_back": return HappyMood;
+                case "probe_rover_mark": case "probe_rescue": return "proud";
+                case "probe_rover_arrive": case "probe_rover_talk": return "curious";
                 case "probe_mayday_down": case "probe_scare_over": case "probe_takeoff": case "probe_touch_go": return HappyMood;
                 case "probe_ready": case "probe_checklist": case "probe_clear": case "probe_approach": case "probe_go_around": case "probe_passing": return "curious";
                 case Docked: return HappyMood;
@@ -136,7 +139,7 @@ namespace Lonapse
                 case "probe_land_fast": case "probe_land_slope": case "probe_land_fuel_ten": case "probe_land_fuel_out": case "probe_land_1202": case "probe_dock_fast":
                 case "probe_burn_late": case "probe_burn_short": case "probe_orbit_low": case "probe_entry_shield": case "probe_entry_steep":
                 case "probe_entry_chute_now": return ScaredMood;
-                case "probe_low_climb": case "probe_land_contact": case "probe_land_engine_off": case "probe_land_done": case "probe_land_slope_done": case "probe_land_abort": case "probe_land_party": case "probe_land_leave": case "probe_refuel_open": case "probe_refuel_done": case "probe_dock_capture": case "probe_dock_good":
+                case "probe_low_climb": case "probe_land_contact": case "probe_land_engine_off": case "probe_land_done": case "probe_land_slope_done": case "probe_land_abort": case "probe_land_party": case "probe_land_home": case "probe_land_leave": case "probe_refuel_open": case "probe_refuel_done": case "probe_dock_capture": case "probe_dock_good":
                 case "probe_entry_ease": case "probe_entry_back": case "probe_entry_chute_safe": return HappyMood;
                 case "probe_burn_over": return "offended";
                 case "probe_land_body": case "probe_land_late_done": case "probe_burn_ignition": case "probe_burn_done": case "probe_orbit_done": case "probe_sci_done": return "proud";

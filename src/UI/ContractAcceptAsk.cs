@@ -40,7 +40,7 @@ namespace Lonapse
             {
                 if (c == null || c.AutoAccept || HighLogic.LoadedScene != GameScenes.SPACECENTER) return;
                 if (LonapseContractLines.Current == null) return;
-                Settings s = Settings.Load();
+                Settings s = SpaceCenterTalk.Live();
                 if (s.loadFailed || !s.askContractLine) return;
                 waiting.Enqueue(c);
             }
@@ -184,11 +184,11 @@ namespace Lonapse
             waiting.Clear();
             try
             {
-                Settings s = Settings.Load();
+                Settings s = SpaceCenterTalk.Live();
                 if (s.loadFailed) return;
                 s.askContractLine = false;
                 s.Save();
-                ScreenMessages.PostScreenMessage("Lonapse: no more questions. Turn them on again in the Contracts tab during a flight.", 5f);
+                ScreenMessages.PostScreenMessage("Lonapse: no more questions. Turn them on again in the Contracts tab of the Lonapse settings.", 5f);
             }
             catch (Exception e) { Log.Exception("ContractAcceptAsk.StopAsking", e); }
         }

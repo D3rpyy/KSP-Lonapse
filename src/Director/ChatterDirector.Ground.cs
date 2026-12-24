@@ -1,5 +1,5 @@
 // The celebration after a landing and the talk when a ship leaves a planet or moon again. GroundWatch decides when. The
-// lines are the events land_party and land_leave in Phrases/Crew/readout.tsv and Phrases/Probe/readout.tsv.
+// lines are the events land_party, land_home and land_leave in Phrases/Crew/readout.tsv and Phrases/Probe/readout.tsv.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,19 +9,26 @@ namespace Lonapse
     public partial class ChatterDirector
     {
         const float LeaveMaxWait = 15f;   // s the talk waits for free air
-        const float EngineLanding = 5f;   // s before the touch in which the engine still ran
+        const float HomeWait = 60f;       // s the party at home waits for the welcome home
 
         readonly GroundWatch groundWatch = new GroundWatch();
+        readonly WaterWatch water = new WaterWatch();
         readonly LandingParty party = new LandingParty();
         readonly BodyTalk bodyTalk = new BodyTalk();
         readonly HashSet<string> partied = new HashSet<string>();   // ship and body
+        const double Drifts = 2;          // m/s, a ship in the water never lies still
         Vessel groundVessel;
         CelestialBody groundBody;
-        float leaveAt = -1f, engineRan = -100f;
-        bool engineTouch, wasDown;
+        float leaveAt = -1f, homeParty = -1f;
+        bool wasDown, partyHome, firstHere;
         bool fromPad;                     // this flight began on the pad or the runway
 
         static string ShipAndBody(Vessel v) { return v.id + ":" + (v.mainBody != null ? v.mainBody.bodyName : ""); }
+
+        /// <summary>The ship touches the water, and it is no bob of a ship that floats there already.</summary>
+        public bool FirstSplash() { return water.First(); }
+
+        void StopParty() { party.Stop(); homeParty = -1f; }
 
         /// <summary>Every frame, after ReadoutTick.</summary>
         void GroundTick(float dt, bool hold)
@@ -34,52 +41,66 @@ namespace Lonapse
             {
                 groundVessel = v;
                 groundWatch.Switch(v.LandedOrSplashed || FlightSampler.Height(v) < 60);
-                party.Stop();
+                StopParty();
                 bodyTalk.Stop();
                 leaveAt = -1f;
                 fromPad = false;
-                wasDown = s.landed;
+                water.Switch(v.situation == Vessel.Situations.SPLASHED, FlightSampler.Height(v));
+                wasDown = s.landed || water.Afloat;
                 groundBody = v.mainBody;
             }
+            water.Update(v.situation == Vessel.Situations.SPLASHED, v.situation == Vessel.Situations.LANDED, s.h, Time.deltaTime);
+            bool down = s.landed || water.Afloat;
             // it stood on another body, so it did not leave this one
             if (!ReferenceEquals(v.mainBody, groundBody)) { groundBody = v.mainBody; groundWatch.Switch(false); leaveAt = -1f; }
             if (v.situation == Vessel.Situations.PRELAUNCH) fromPad = true;
-            else if (s.landed && groundWatch.Stood) fromPad = false;
-            if (host.railsWarp || s.packed) { if (!s.landed) party.Stop(); return; }
+            else if (down && groundWatch.Stood) fromPad = false;
+            if (host.railsWarp || s.packed) { if (!down) StopParty(); return; }
 
-            if (s.thrust && !s.chuteOpen) engineRan = clock;
-            if (s.landed && !wasDown) { engineTouch = clock - engineRan < EngineLanding; bodyTalk.Touched(clock); }
-            wasDown = s.landed;
+            if (down && !wasDown) bodyTalk.Touched(clock);
+            wasDown = down;
             bool home = false;
             try { home = v.mainBody == FlightGlobals.GetHomeBody(); } catch (Exception) { }
             // a plane in the air has its own landing rating and its own takeoff calls
             bool ours = !s.rover && !(s.plane && s.atmDepth > 0) && v.vesselType != VesselType.Debris;
-            GroundMoment m = groundWatch.Update(s.landed, s.h, s.vs, s.srfSpeed, s.gravity, dt);
+            GroundMoment m = groundWatch.Update(down, s.h, s.vs, water.Afloat && s.srfSpeed < Drifts ? 0 : s.srfSpeed, s.gravity, dt);
             // The landing can settle after the rescue conversation has already started.
             if (ReferenceEquals(v, strandVessel) && strand.Stranded)
             {
-                party.Stop();
+                StopParty();
                 bodyTalk.Stop();
                 leaveAt = -1f;
                 return;
             }
-            bool celebrates = ours && v.situation != Vessel.Situations.SPLASHED && (!home || engineTouch);   // a capsule under a parachute has the welcome home
-            bool whole = m == GroundMoment.Landed && !AftermathOn && !InWreck(v) && !tip.Tipped && v.vesselType != VesselType.Debris;
+            bool fromSpace = home && spaceSeen.Contains(v.id);
+            // a plane that comes back from space celebrates that too
+            bool celebrates = ours || (fromSpace && s.plane && !s.rover && v.vesselType != VesselType.Debris);
+            if (m == GroundMoment.Landed) Log.Info("Landed: " + v.situation + (home ? ", home" : "") + (fromSpace ? ", from space" : "") + (homeParty >= 0f ? ", again before the party" : ""));
+            // on the pad nobody landed, a height that jumps while the scene loads can look like it
+            bool whole = m == GroundMoment.Landed && v.situation != Vessel.Situations.PRELAUNCH && !AftermathOn && !InWreck(v) && !tip.Tipped && v.vesselType != VesselType.Debris;
             bool first = whole && (celebrates || !home) && partied.Add(ShipAndBody(v));
-            // also for planes, rovers and a landing on the water
+            // also for planes and rovers
             if (first && !home) bodyTalk.Start(clock, U(1.5f, 3f));
             if (whole && celebrates)
             {
-                party.Start(clock, U(2f, 4f), RadioRate, first);
-                Log.Info("Landed: " + party.Left + " celebrations");
+                partyHome = home;
+                firstHere = first || homeParty >= 0f;   // the same landing, its party still waits
+                homeParty = -1f;
+                if (fromSpace && !homeSaid.Contains(v.id)) homeParty = clock;   // Mission Control welcomes them first
+                else StartParty();
+            }
+            if (homeParty >= 0f)
+            {
+                if (homeSaid.Contains(v.id)) { homeParty = -1f; StartParty(); }
+                else if (clock - homeParty > HomeWait) homeParty = -1f;
             }
             if (m == GroundMoment.Left)
             {
-                party.Stop();
+                StopParty();
                 bodyTalk.Stop();
                 if (ours && !home) { leaveAt = clock; Log.Info("Left the ground of " + v.mainBody.bodyName); }
             }
-            if (!host.settings.groundTalk || AftermathOn || InWreck(v)) { party.Stop(); bodyTalk.Stop(); leaveAt = -1f; return; }
+            if (!host.settings.groundTalk || AftermathOn || InWreck(v)) { StopParty(); bodyTalk.Stop(); leaveAt = -1f; return; }
 
             bool free = !hold && TakeoffAirFree && !RadioAudible && airEventPrio == 0;
             if (leaveAt >= 0f)
@@ -91,10 +112,10 @@ namespace Lonapse
                 SayGround("land_leave", false);
                 return;
             }
-            if (landing.Tipped || tip.Tipped) { party.Stop(); bodyTalk.Stop(); }   // nobody celebrates on their side
+            if (landing.Tipped || tip.Tipped) { StopParty(); bodyTalk.Stop(); }   // nobody celebrates on their side
             // Mission Control names the body before the celebrations. Without a signal it does so when there is one
             bool due = bodyTalk.Due(clock);
-            if (s.landed && bodyTalk.Waiting && CrewOnAir)
+            if (down && bodyTalk.Waiting && CrewOnAir)
             {
                 holdoff = Math.Max(holdoff, 0.5f);
                 if (!due || !free || (readLive && landing.Busy)) return;
@@ -104,12 +125,18 @@ namespace Lonapse
                 if (said && party.Left > 0) party.Spoke(clock, rng.NextDouble());   // it is the first celebration
                 return;
             }
-            if (!s.landed || !party.Due(clock)) return;
+            if (!down || !party.Due(clock)) return;
             holdoff = Math.Max(holdoff, 0.5f);
             if (!free || (readLive && landing.Busy)) return;
             // with two aboard every second one is for Mission Control
-            SayGround("land_party", party.Said % 2 == 1);
+            SayGround(partyHome ? "land_home" : "land_party", party.Said % 2 == 1);
             party.Spoke(clock, rng.NextDouble());
+        }
+
+        void StartParty()
+        {
+            party.Start(clock, U(2f, 4f), RadioRate, firstHere, partyHome);
+            Log.Info("Landed" + (partyHome ? " at home" : "") + ": " + party.Left + " celebrations");
         }
 
         void SayGround(string ev, bool toControl)

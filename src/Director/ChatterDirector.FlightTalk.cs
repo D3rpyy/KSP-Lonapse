@@ -79,7 +79,7 @@ namespace Lonapse
             }
             float game = Time.deltaTime;
             bool air = s.atmDepth > 0, inAir = air && s.alt < s.atmDepth, flies = s.plane && inAir;
-            bool down = s.landed || v.LandedOrSplashed || v.situation == Vessel.Situations.PRELAUNCH;
+            bool down = s.landed || water.Afloat || v.LandedOrSplashed || v.situation == Vessel.Situations.PRELAUNCH;
             bool holds = OrbitHolds(v);
             if (s.chuteOpen) chuteSeenAt = clock;
 
@@ -196,7 +196,7 @@ namespace Lonapse
                 // a capsule under a parachute lies down however it likes
                 counts = !s.rover && !flies && clock - chuteSeenAt > 5f && v.situation != Vessel.Situations.SPLASHED,
             }, dt);
-            if (tip.Tipped) party.Stop();
+            if (tip.Tipped) StopParty();
             if (!due || hold) return;
             if (tip.Said == 0)
             {
@@ -327,6 +327,9 @@ namespace Lonapse
         void StrandTick(Vessel v, FlightSample s, float dt, bool hold)
         {
             if (!ReferenceEquals(v, strandVessel)) { strandVessel = v; strand.NewShip(); strandScanAt = -100f; }
+            NoteShips();
+            InsideTick(v, hold);
+            RescueTick(v, hold, dt);
             if (v == null || !s.valid || v.vesselType == VesselType.Debris) { strand.Reset(); return; }
             if (host.railsWarp || s.packed || v.mainBody == null) return;
             bool wreck = InWreck(v), down = s.landed || v.LandedOrSplashed || v.situation == Vessel.Situations.PRELAUNCH;
@@ -344,21 +347,26 @@ namespace Lonapse
             bool holds = !down && OrbitHolds(v);
             bool longFall = !down && !holds && !s.eva && !host.probeMode && StrandWatch.LongFall(home, s.alt > s.atmDepth,
                 FuelWatch.TimeLeft(new FuelInput { height = s.h, vs = s.vs, gravity = s.gravity }));
+            Haven place = home || host.probeMode ? Haven.None : HavenNow(v);
             var i = new StrandInput { ready = down ? !home : holds || longFall, after = longFall ? 5 : 20 };
             if (s.eva)
             {
                 i.counts = true;
                 i.canMove = v.evaController != null && v.evaController.OnALadder;
-                i.helpNear = ship != null && (down || s.evaPropFrac > 0.02 || far < 30);
+                // after a crash only a ship that can leave is a way home. Without one, somebody next to any ship is just out for a walk
+                i.helpNear = wreck && down ? place == Haven.Ride || ownFlies
+                    : (ship != null && (down || s.evaPropFrac > 0.02 || far < 30)) || (place != Haven.None && (down || s.evaPropFrac > 0.02));
             }
             else
             {
                 i.canMove = strandCanMove;
-                i.helpNear = ship != null;
+                // a cabin that never had an engine and stands next to another one is part of a base, nobody is stuck there
+                i.helpNear = host.probeMode ? ship != null
+                    : place == Haven.Ride || (!wreck && (havenTug || (place != Haven.None && (!down || !strand.HadEngines))));
                 bool stays = v.vesselType == VesselType.Station || v.vesselType == VesselType.Base || v.vesselType == VesselType.Relay || host.stationMode;
                 i.counts = strand.Counts(stays, s.rover, wreck, host.probeMode, down);
             }
-            string key = wreck ? "wreck " + wreckCraft : v.id.ToString();
+            string key = wreck ? WreckKey : v.id.ToString();
             bool was = strand.Stranded;
             StrandCall call = strand.Update(i, AftermathOn || Somber || TimeWarp.CurrentRate > 1.01f, dt);
             if (i.canMove || i.helpNear) strandDone.Remove(key);
@@ -366,6 +374,12 @@ namespace Lonapse
             if (strand.Stranded != was)
             {
                 rtNumbersAt = -100f;
+                if (strand.Stranded && !host.probeMode && !wreck && !s.eva)
+                {
+                    stuckShip = v.id;
+                    stuckCrew.Clear();
+                    foreach (ProtoCrewMember m in v.GetVesselCrew()) if (m != null) stuckCrew.Add(m.name);
+                }
                 Log.Info(strand.Stranded ? "Stranded: no way to come back from " + v.mainBody.bodyName + (wreck ? ", in a wreck" : s.eva ? ", outside" : "") : "Not stranded anymore");
                 // coming back to a ship that had its talk is no news
                 if (host.face != null && (!strand.Stranded || !strandDone.Contains(key)))
@@ -374,6 +388,9 @@ namespace Lonapse
                     else if (i.canMove || i.helpNear) host.face.Happened("rescued");
                 }
             }
+            // stuck, but not without a roof: one exchange about that place instead of the calls for a rescue
+            bool roof = down && (place == Haven.Shelter || place == Haven.Dark);
+            if (roof && strand.Busy && havenSaid == key) { strand.Known(); call = StrandCall.None; }
             if (strand.Done) strandDone.Add(key);
             if (call == StrandCall.None || hold) return;
             if (!TakeoffAirFree || RadioAudible || airEventPrio > 0 || pendingEvents.Count > 0 || readTalk != null || readUrgent != null || readRendering > 0
@@ -383,7 +400,15 @@ namespace Lonapse
             // outside there is nobody next to you
             if (s.eva && way == ReadWay.Pair) way = ReadSignal ? ReadWay.Control : ReadWay.Alone;
             else if (way == ReadWay.Pair && ReadSignal && strand.Said % 2 == 0) way = ReadWay.Control;
-            party.Stop();
+            StopParty();
+            if (roof)
+            {
+                if (!SayEvent(HavenEvent(place), way)) { strand.Retry(); return; }
+                havenSaid = key;
+                strand.Known();
+                strandDone.Add(key);
+                return;
+            }
             string ev = call == StrandCall.Open ? "stranded_open" : call == StrandCall.Talk ? "stranded" : "stranded_bridge";
             bool landedReply = strand.LandingReply(v.situation == Vessel.Situations.LANDED, s.eva);
             Predicate<PhraseScene> only = null;

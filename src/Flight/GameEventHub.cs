@@ -378,18 +378,25 @@ namespace Lonapse
             try
             {
                 if (!Enabled || c == null || !HighLogic.LoadedSceneIsFlight || host.director == null) return;
-                Felt("contract_failed");
-                host.director.RuntimeContract(false, Math.Abs(c.FundsFailure), 0, Math.Abs(c.ReputationFailure), ContractIdentity.Keys(c));
+                if (!ContractIdentity.Cancelled(c))
+                {
+                    Felt("contract_failed");
+                    host.director.RuntimeContract(false, Math.Abs(c.FundsFailure), 0, Math.Abs(c.ReputationFailure), ContractIdentity.Keys(c));
+                }
                 if (LonapseContractLines.Current != null) LonapseContractLines.Current.Remove(c.ContractGuid);
             }
             catch (Exception e) { Log.Exception("GameEventHub.OnContractFailed", e); }
         }
 
+        /// <summary>A launch clamp belongs to the pad. KSP removes them when a ship is moved off the pad with the cheat menu, and
+        /// that is no crash.</summary>
+        internal static bool IsClamp(Part p) { return p.FindModuleImplementing<LaunchClamp>() != null; }
+
         private void OnPartDie(Part p)
         {
             try
             {
-                if (!Enabled || p == null) return;
+                if (!Enabled || p == null || IsClamp(p)) return;
                 Vessel v = p.vessel;
                 if (v == null) return;
                 if (!IsActive(v) && !ReferenceEquals(v, lastVessel)) return;

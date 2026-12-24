@@ -108,6 +108,7 @@ namespace Lonapse
             public Mood feels;
             public Emotion lastSaid;           // the emotion of the line of last frame, it leaves something behind
             public bool lastHeard, panicked;
+            public bool strained;              // too much stress for a smile
             public bool mourns;                // knows about the death that everybody mourns now
             public Emotion held;               // the emotion of the last line, it stays a few seconds after the voice
             public bool heldHears;
@@ -306,6 +307,13 @@ namespace Lonapse
             catch (Exception e) { Log.Exception("FaceDriver.Happened", e); }
         }
 
+        /// <summary>Something happened to a kerbal who is not aboard the active vessel.</summary>
+        public void HappenedTo(KerbalVoice k, string ev)
+        {
+            try { if (k != null) moods.Happened(k.name, ev, PersonaOf(k)); }
+            catch (Exception e) { Log.Exception("FaceDriver.HappenedTo", e); }
+        }
+
         /// <summary>The kind of beep the probe is in the mood for, or null. The stronger the mood, the more often. dice is 0..1.</summary>
         public string ProbeBeepMood(double dice)
         {
@@ -341,7 +349,7 @@ namespace Lonapse
             worked.Clear();
             work.Update(0.5f, host.sample.thrust, count, next, worked);
             FlightSample s = host.sample;
-            work.Fall(0.5f, s.landed || s.mainOpen, s.h, s.vs, worked);     // under a parachute there is nothing left to do
+            work.Fall(0.5f, s.landed || s.mainOpen, s.h, s.vs, worked, s.plane && s.atmDensity > 0);     // under a parachute there is nothing left to do
             work.Entry(0.5f, s.phase == FlightPhase.Reentry || s.phase == FlightPhase.Blackout, s.mainOpen, s.landed, worked);
             if (TipsOver(v, s)) worked.Add("tipped");
             foreach (string ev in worked) Happened(ev);
@@ -371,6 +379,8 @@ namespace Lonapse
         {
             if (v == null || !host.sample.valid || !started.Add(k.name) || moods.Of(k.name).Shown != Emotion.None) return;
             FlightSample s = host.sample;
+            string stuck = host.director != null ? host.director.StuckMood(k) : null;
+            if (stuck != null) { moods.Happened(k.name, stuck, PersonaOf(k)); return; }
             moods.Happened(k.name, v.situation == Vessel.Situations.PRELAUNCH ? "start_pad" : s.landed ? "start_ground" : s.atmDensity > 0 ? "start_air" : "start_space", PersonaOf(k));
         }
 
@@ -437,11 +447,16 @@ namespace Lonapse
             f.mood = f.emotion == Emotion.None && !test && activeTuning.moodStrength > 0f ? f.feels.Shown : Emotion.None;
             // the eyes mourn, so the mouth does too
             if (somber && activeTuning.moodStrength > 0f && f.emotion == Emotion.None && !Emotions.Bad(f.mood)) f.mood = Emotion.Sad;
+            f.strained = !test && FaceMath.Strained(f.strained, f.faceStress, f.tenseAt, f.panicAt);
+            if (f.strained && f.mood != Emotion.None && !Emotions.Bad(f.mood)) f.mood = Emotion.Worried;
             Emotion now = f.emotion != Emotion.None ? f.emotion : f.mood;
             f.showT = now == f.showing ? f.showT + dt : 0f;
             PickMouth(f, now);
             f.showing = now;
         }
+
+        /// <summary>How strong the mood is. One that comes from stress or mourning is not in the book, so it shows in full.</summary>
+        private static float MoodLevel(Face f) { return f.mood != f.feels.Shown ? 1f : f.feels.Level; }
 
         private const float EaseTime = 3f;
 
@@ -760,7 +775,7 @@ namespace Lonapse
                 // not look calmer for it
                 f.panicAt = kv != null ? kv.panicAt : 0.7f;
                 bool feels = f.emotion != Emotion.None && !test, mooded = f.mood != Emotion.None && (f.speaking || !f.feels.Breather || !Emotions.Good(f.mood));
-                float share = feels ? tu.emotionStrength * LineShare(f) : mooded ? tu.moodStrength * (f.mood != f.feels.Shown ? 1f : Mathf.Min(1f, f.feels.Level * 1.2f)) : 0f;
+                float share = feels ? tu.emotionStrength * LineShare(f) : mooded ? tu.moodStrength * Mathf.Min(1f, MoodLevel(f) * 1.2f) : 0f;
                 bool mouthOn = feels || mooded || f.speaking && !test;   // a line without an emotion only keeps the mouth straight
                 f.mouth.Update(mouthOn, mouthOn ? MouthOf(f, show != Emotion.None) : f.mouth.Pose, share, dt, Eases(f));
                 f.noGrin = FaceMath.Ramp(f.noGrin, share > 0f && !Emotions.Good(f.showing), dt, MouthState.Rise, MouthState.Fall);
@@ -1077,7 +1092,7 @@ namespace Lonapse
                     stress = f.faceStress, tenseAt = f.tenseAt, panicAt = f.panicAt, badass = f.badass, somber = somber, stupidity = f.stupidity,
                     flinch = aboard && jolt, cue = (f.wasTalking && !talking) || Math.Abs(f.yawTarget - f.lidYaw) > 8f, busy = talking,
                     glare = f.glare, rest = activeTuning.lidCalm, emotion = f.showing, hears = f.hearsLine, lasting = f.mood != Emotion.None, slow = Eases(f), tired = f.mood != Emotion.None ? f.feels.Tired : 0f,
-                    emotionW = f.mood != Emotion.None ? activeTuning.moodStrength * f.feels.Level : activeTuning.emotionStrength * LineShare(f)
+                    emotionW = f.mood != Emotion.None ? activeTuning.moodStrength * MoodLevel(f) : activeTuning.emotionStrength * LineShare(f)
                 };
                 if (f.evaBody != null && f.bumps != null)
                 {
