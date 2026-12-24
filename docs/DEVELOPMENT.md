@@ -490,6 +490,7 @@ recovery gets two lines of Mission Control, and it waits as long as crew mates s
 - What it cost, like lost parts and fainting. What goes wrong on every flight counts for less.
 - The plan. Contract goals are the only plan the log really knows. A world that was a target or the end of a maneuver is a guess, so
   Mission Control only asks about it. Without both there is no plan to talk about.
+  A contract that was not met or a target nobody reached is the last pick, after everything they did do.
 
 The highest score is the main topic. The second one is drawn by score, with a better chance for another side of the flight.
 

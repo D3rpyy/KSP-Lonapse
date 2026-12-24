@@ -173,7 +173,7 @@ namespace Lonapse
                 Sizes();
                 Plan();
                 // the log missed a part of it, so nobody can say that it was a quiet flight
-                if (!All.Exists(t => t.Kind != Sort.Daily)) Add(Sort.Daily, 20, null, job.Trips, job.Trips.Exists(t => t.joined) ? "late" : "quiet");
+                if (!All.Exists(t => t.Kind != Sort.Daily || t.Score == Unmet)) Add(Sort.Daily, 20, null, job.Trips, job.Trips.Exists(t => t.joined) ? "late" : "quiet");
                 // two flights that look the same do not get the same talk
                 foreach (Topic t in All) t.Score *= 0.85 + 0.3 * rng.NextDouble();
                 All.Sort((a, b) => b.Score.CompareTo(a.Score));
@@ -206,7 +206,7 @@ namespace Lonapse
                     else if (fresh.Count > 0) { news = News.Self; factor = 1.6; did = fresh; }
                     else if (job.Probe && !probeWas) factor = 1.4;     // a crew was there, and no probe yet
                     else if ((job.Probe ? probes : crew) < 1) factor = 0.8;     // they must have been there, but it is not written down
-                    else { news = News.Again; factor = 1 / (1 + 0.35 * Math.Min(6, job.Probe ? probes : crew)); }
+                    else { news = News.Again; factor = Math.Max(0.45, 1 / (1 + 0.35 * (job.Probe ? probes : crew))); }
                 }
                 // over the home world a first kerbal is a first, a probe up there before does not change that
                 bool home = what == "space" || body == world.Home;
@@ -345,6 +345,9 @@ namespace Lonapse
                 }
             }
 
+            /// <summary>What they did not do is dull next to what they did. So it is the last pick, also after the landing at home.</summary>
+            const double Unmet = 5;
+
             void Plan()
             {
                 TripGoal best = null;
@@ -355,7 +358,7 @@ namespace Lonapse
                         if (best == null || Rank(g) > Rank(best)) best = g;
                     }
                 if (best != null)
-                    Add(Sort.Plan, best.state == "failed" ? 36 : best.state == "done" ? 32 : 27, null, job.Trips.FindAll(t => t.goals.Exists(g => g.id == best.id)),
+                    Add(best.state == "done" ? Sort.Plan : Sort.Daily, best.state == "done" ? 32 : Unmet, null, job.Trips.FindAll(t => t.goals.Exists(g => g.id == best.id)),
                         best.state == "failed" ? "goal_failed" : best.state == "done" ? "goal_done" : "goal_part");
                 // a target nobody came near. That is a guess about the plan, so the lines only ask
                 // and with a part of the flight missing, they may have been there
@@ -364,7 +367,7 @@ namespace Lonapse
                 {
                     TripMoment m = t.moments.FindLast(x => x.kind == "aim");
                     if (m.kind == null || job.Trips.Exists(x => x.Has("arrive", m.detail))) continue;
-                    Add(Sort.Plan, 28, m.detail, job.Trips, "aim_missed");
+                    Add(Sort.Daily, Unmet, m.detail, job.Trips, "aim_missed");
                     break;
                 }
             }

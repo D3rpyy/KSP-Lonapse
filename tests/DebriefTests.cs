@@ -266,10 +266,25 @@ static class DebriefTests
                     }
                 }
         check(wrong == "", "story: one number at most, " + Debrief.MaxLines + " lines at most, everything filled in", wrong.Length > 300 ? wrong.Substring(0, 300) : wrong);
-        string[] seenAll = { "land_first", "land_crew", "land_self", "open_first", "close_first", "close_rough", "far_record", "g_record", "long_record", "lost_crash", "turn", "faint", "goal_part", "aim_missed",
-                             "probe_land_first", "probe_land_again", "probe_open_first", "probe_close_first", "probe_far_record", "probe_g_record", "probe_long_record", "probe_lost_heat", "probe_turn", "probe_goal_part" };
+        string[] seenAll = { "land_first", "land_crew", "land_self", "open_first", "close_first", "close_rough", "far_record", "g_record", "long_record", "lost_crash", "turn", "faint",
+                             "probe_land_first", "probe_land_again", "probe_open_first", "probe_close_first", "probe_far_record", "probe_g_record", "probe_long_record", "probe_lost_heat", "probe_turn" };
         string notSeen = string.Join(" ", seenAll.Where(x => !ids2.Contains(x)).ToArray());
         check(notSeen == "", "story: the new topics come up, for a crew and for a probe", notSeen);
+        // an unmet contract is the last pick, however often they landed there before
+        string dull = "", alone2 = "";
+        FlightHistory often = known(Enumerable.Range(0, 9).Select(i => T("Jebediah Kerman", "w" + i, TripEnd.Recovered, 100 + i, "space Kerbin", "arrive Mun", "land Mun", "land Kerbin")).ToArray());
+        foreach (string state in new[] { "", "failed" })
+            for (int i = 0; i < 100; i++)
+            {
+                Trip munTrip = T("Jebediah Kerman", "x", TripEnd.Recovered, 9000, "space Kerbin", "arrive Mun", "land Mun", "splash Kerbin", "aim Duna"), nothing = T("Jebediah Kerman", "y", TripEnd.Recovered, 9000);
+                munTrip.Goal("abc", 1, 2, state); nothing.Goal("abc", 1, 2, state);
+                string t = Ids(talk(new[] { munTrip }, often, i));
+                if (!t.Contains("sc_land_") || t.Contains("goal_") || t.Contains("aim_missed")) dull = t;
+                t = Ids(talk(new[] { nothing }, often, i));
+                if (!t.Contains(state == "" ? "goal_part" : "goal_failed")) alone2 = t;
+            }
+        check(dull == "", "story: a landing on the Mun goes before a contract that was not met", dull);
+        check(alone2 == "", "story: with nothing else to tell, the contract is still worth a word", alone2);
         Trip atMun = T("Bill Kerman", "", TripEnd.Lost, 1000, "arrive Mun"); atMun.body = "Mun"; atMun.phase = "space";
         Trip early2 = T("Bill Kerman", "", TripEnd.Lost, 1000); early2.body = "Kerbin"; early2.phase = "up"; early2.start = 900;
         Func<Trip, string> gone2 = t => { var j = new DebriefJob { Lost = true, Probe = t.probe }; j.Trips.Add(t); return Ids(Debrief.Write(table, j, world, null, null, new Random(1))); };
