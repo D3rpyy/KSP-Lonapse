@@ -37,7 +37,7 @@ namespace Lonapse
             Add(Emotion.Excited, "rover_jump");
             Add(Emotion.Focused, "rover_slope rover_slide");
             Add(Emotion.Happy, "rover_go rover_mark rover_arrive rover_back");
-            Add(Emotion.Relieved, "rover_fixed rover_upright rover_seat haven_ride haven_base haven_in_ride haven_in rescue");
+            Add(Emotion.Relieved, "rover_fixed rover_upright rover_seat haven_ride haven_base haven_in_ride haven_in rescue rescue_empty");
             Add(Emotion.Doubtful, "rover_fall haven_dark haven_in_dark");
             Add(Emotion.Relieved, "relief scare_over touchdown land_done land_late_done land_slope_done signal_back power_ok mayday_down entry_ease entry_chute_safe chute_full eva_in eva_fall dock_good");
             Add(Emotion.Happy, "land_party land_home welcome_home docked burn_done refuel_done sci_done land_body orbit_done rocket_space landing_rating contract_done contract_funds sunrise " +

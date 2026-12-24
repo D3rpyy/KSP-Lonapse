@@ -17,7 +17,7 @@ namespace Lonapse
             "control_handoff", "tower_checkin", "tower_departure", "tower_transfer",
             "plane_checkin", "plane_takeoff", "plane_approach", "plane_go_around", "plane_touch_go", "plane_landed",
             "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
-            "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
+            "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rescue_empty", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
             "rocket_ready", "rocket_ready_alone", "rocket_poll", "rocket_clear", "rocket_mach", "rocket_maxq", "rocket_space",
             // the crew reads the numbers
             "land_open", "land_open_alone", "land_done", "land_abort", "land_abort_alone", "land_again", "land_again_alone", "land_party", "land_party_alone", "land_home", "land_home_alone", "land_leave", "land_leave_alone", "land_body",

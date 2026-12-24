@@ -1630,14 +1630,17 @@ namespace Lonapse
             return sample.body == FlightPhase.GenericBody && v.mainBody != null ? v.mainBody.bodyName : sample.body;
         }
 
-        /// <summary>True once per vessel and body, the first landing there this session (milestone).</summary>
+        /// <summary>True for the first landing on a body in this save (milestone). A crew that was there before counts too.</summary>
         public bool ProbeFirstLanding()
         {
             if (!probeMode || !settings.probeMilestones) return false;
             try
             {
                 Vessel v = FlightGlobals.ActiveVessel;
-                return v != null && milestones.TakeLanding(v.id.ToString(), MilestoneBody(v));
+                if (v == null || FlightLogModule.Current == null) return false;
+                CelestialBody home = FlightGlobals.GetHomeBody();
+                return FlightLogModule.Current.book.FirstLanding(Names.OfBody(v.mainBody), home != null ? Names.OfBody(home) : "", FlightLogModule.ProbeKey + v.id)
+                    && milestones.TakeLanding(v.id.ToString(), MilestoneBody(v));
             }
             catch (Exception) { return false; }
         }

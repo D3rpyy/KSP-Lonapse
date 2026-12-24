@@ -31,6 +31,18 @@ static class DebriefTests
 
         // ---- when ----
         check(Debrief.Next(new FlightLogBook(), 1000) == null, "debrief: an empty log starts nothing", "");
+        // the landing line of a probe
+        var fresh = new FlightLogBook();
+        bool unsure = fresh.FirstLanding("the Mun", "Kerbin", "probe:a");
+        fresh.past.Started = fresh.past.Sure = true;
+        bool firstEver = fresh.FirstLanding("the Mun", "Kerbin", "probe:a"), atHome = fresh.FirstLanding("Kerbin", "Kerbin", "probe:a");
+        Trip lands = T("probe:a", "", TripEnd.Open, 1000);
+        lands.Note(900, "land", "the Mun", false);
+        fresh.open.Add(lands);
+        check(!unsure && firstEver && !atHome && fresh.FirstLanding("the Mun", "Kerbin", "probe:a") && !fresh.FirstLanding("the Mun", "Kerbin", "probe:b")
+              && fresh.FirstLanding("Minmus", "Kerbin", "probe:b"), "first landing: once per save and world, not for every new probe", "");
+        fresh.past.Seed(FlightHistory.Crew, "land", "Minmus");
+        check(!fresh.FirstLanding("Minmus", "Kerbin", "probe:b"), "first landing: a crew that was there before counts too", "");
         var going = new FlightLogBook();
         going.Begin("Jebediah Kerman", "Jebediah Kerman", false, "Test Ship", 0, false).Note(100, "space", "Kerbin", false);
         check(Debrief.Next(going, 1000) == null, "debrief: back at the Space Center while the flight goes on starts nothing", "");

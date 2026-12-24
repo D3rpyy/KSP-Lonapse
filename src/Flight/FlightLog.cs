@@ -264,6 +264,17 @@ namespace Lonapse
         /// <summary>Everything before the finished trips here.</summary>
         public readonly FlightHistory past = new FlightHistory();
 
+        /// <summary>Nobody of this save landed there before, no crew and no probe. own is the trip that lands now. False when
+        /// that is not sure.</summary>
+        public bool FirstLanding(string body, string home, string own)
+        {
+            if (!past.Started || !past.Sure || body == home) return false;
+            foreach (string who in new[] { FlightHistory.Crew, FlightHistory.Probe })
+                if (past.Count(who, "land", body) >= 1 || past.Hinted(who, "land", body, home)) return false;
+            string deed = "land|" + Trip.Clean(body);
+            return !open.Exists(t => t.key != own && FlightHistory.Deeds(t).Contains(deed)) && !done.Exists(t => FlightHistory.Deeds(t).Contains(deed));
+        }
+
         public void Clear() { open.Clear(); done.Clear(); rovers.Clear(); past.Clear(); }
 
         /// <summary>The oldest flight goes out of the list and into the history, with everybody who was on it.</summary>

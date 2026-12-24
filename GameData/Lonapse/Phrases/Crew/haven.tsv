@@ -287,3 +287,25 @@ hav_rescue_c05_1	hav_rescue_c05_1	hav_rescue_c05	1	kerbal_a	flight.rescue	radio	
 hav_rescue_c05_2	hav_rescue_c05_2	hav_rescue_c05	2	mission_control	flight.rescue	radio				0	Recibido. Aquí todos respiran otra vez.	Copy. Everybody here is breathing again.	calm	chatter	both	any	any	any	any	any	any							
 hav_rescue_c06_1	hav_rescue_c06_1	hav_rescue_c06	1	mission_control	flight.rescue	radio				0	Has llegado hasta ellos. Buen trabajo.	You made it to them. Good work.	calm	chatter	both	any	any	any	any	any	any							
 hav_rescue_c06_2	hav_rescue_c06_2	hav_rescue_c06	2	kerbal_a	flight.rescue	radio				0	Ahora falta la parte de volver.	Now for the part where I fly back.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rescue_empty, with Mission Control																												
+hav_rescue_empty_c01_1	hav_rescue_empty_c01_1	hav_rescue_empty_c01	1	kerbal_a	flight.rescue_empty	radio				0	Control, ha aterrizado una nave vacía.	Control, an empty ship just landed.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c01_2	hav_rescue_empty_c01_2	hav_rescue_empty_c01	2	mission_control	flight.rescue_empty	radio				0	Es para ti. La sonda te lleva a casa.	That one's for you. The probe is taking you home.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c02_1	hav_rescue_empty_c02_1	hav_rescue_empty_c02	1	mission_control	flight.rescue_empty	radio				0	Tu transporte está en el suelo. Conduce una sonda.	Your ride is on the ground. A probe is driving.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c02_2	hav_rescue_empty_c02_2	hav_rescue_empty_c02	2	kerbal_a	flight.rescue_empty	radio				0	Mientras no cante, me vale.	As long as it doesn't sing, I'm fine with that.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c03_1	hav_rescue_empty_c03_1	hav_rescue_empty_c03	1	kerbal_a	flight.rescue_empty	radio				0	Hay una nave ahí y no hay nadie dentro.	There's a ship over there with nobody in it.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c03_2	hav_rescue_empty_c03_2	hav_rescue_empty_c03	2	mission_control	flight.rescue_empty	radio				0	Exacto. Queda sitio para ti.	Exactly. That leaves room for you.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c04_1	hav_rescue_empty_c04_1	hav_rescue_empty_c04	1	mission_control	flight.rescue_empty	radio				0	¿Ves la nave? La hemos mandado para ti.	Can you see the ship? We sent it for you.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c04_2	hav_rescue_empty_c04_2	hav_rescue_empty_c04	2	kerbal_a	flight.rescue_empty	radio				0	La veo. Es preciosa.	I see it. It's beautiful.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c05_1	hav_rescue_empty_c05_1	hav_rescue_empty_c05	1	kerbal_a	flight.rescue_empty	radio				0	¿Quién la ha aterrizado, Control?	Who landed that, Control?	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c05_2	hav_rescue_empty_c05_2	hav_rescue_empty_c05	2	mission_control	flight.rescue_empty	radio				0	Una sonda. No se lo digas a los pilotos.	A probe. Don't tell the pilots.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c06_1	hav_rescue_empty_c06_1	hav_rescue_empty_c06	1	mission_control	flight.rescue_empty	radio				0	El rescate ha llegado. Sube cuando quieras.	The rescue has arrived. Climb in when you're ready.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c06_2	hav_rescue_empty_c06_2	hav_rescue_empty_c06	2	kerbal_a	flight.rescue_empty	radio				0	Ya casi estoy corriendo.	I'm almost running already.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c07_1	hav_rescue_empty_c07_1	hav_rescue_empty_c07	1	kerbal_a	flight.rescue_empty	radio				0	¡Control, una nave!	Control, a ship!	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_c07_2	hav_rescue_empty_c07_2	hav_rescue_empty_c07	2	mission_control	flight.rescue_empty	radio				0	Sí. Esta vez la ayuda viene sola.	Yes. This time the help came by itself.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rescue_empty, one kerbal																												
+hav_rescue_empty_s01_1	hav_rescue_empty_s01_1	hav_rescue_empty_s01	1	kerbal_a	flight.rescue_empty	intercom				0	Una nave vacía. Es para mí.	An empty ship. That's for me.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_s02_1	hav_rescue_empty_s02_1	hav_rescue_empty_s02	1	kerbal_a	flight.rescue_empty	intercom				0	Gracias, sonda. Te debo una.	Thank you, probe. I owe you one.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_s03_1	hav_rescue_empty_s03_1	hav_rescue_empty_s03	1	kerbal_a	flight.rescue_empty	intercom				0	Mi transporte ha llegado. Sin conductor.	My ride's here. No driver.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_empty_s04_1	hav_rescue_empty_s04_1	hav_rescue_empty_s04	1	kerbal_a	flight.rescue_empty	intercom				0	Nadie dentro. Más sitio para mí.	Nobody inside. More room for me.	calm	chatter	both	any	any	any	any	any	any							

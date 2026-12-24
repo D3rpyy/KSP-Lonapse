@@ -347,6 +347,8 @@ namespace Lonapse
             if (rescueShip == null) RoofStands(v);
             if (rescueShip == null) return;
             if (clock - rescueAt > RescueLate || clock < rescueAt || !rescueShip.LandedOrSplashed) { rescueShip = null; return; }
+            // small talk can wait for a moment, this can not
+            if (clock - rescueAt < 20f) holdoff = Math.Max(holdoff, 0.5f);
             if (hold || !TakeoffAirFree || RadioAudible || airEventPrio > 0 || pendingEvents.Count > 0 || readRendering > 0) return;
             ReadWay way = TalkWay(true);
             if (way == ReadWay.None || !SayRescue(v, way)) return;
@@ -404,6 +406,8 @@ namespace Lonapse
         public string StuckMood(KerbalVoice k)
         {
             Vessel v = VesselOf(k);
+            // the ship is there, but nobody told them yet. The greeting makes them happy
+            if (rescueShip != null && rescueEvent == "rescue" && rescueCrew.Contains(k.name)) return "start_stuck";
             if (v == null || v.mainBody == null || v.mainBody.isHomeWorld || !v.LandedOrSplashed || leftCabin.Contains(k.name)) return null;
             try
             {
@@ -484,7 +488,13 @@ namespace Lonapse
             bool there = ReferenceEquals(v, rescueShip);
             KerbalVoice pilot = (there ? host.roster.voices : host.roster.radio).Find(k => k != null && CanChat(k) && !k.onEva && k.vesselId == rescueShip.id);
             KerbalVoice waits = (there ? host.roster.radio : host.roster.voices).Find(k => k != null && CanChat(k) && rescueCrew.Contains(k.name));
-            if (pilot == null) return false;
+            if (pilot == null)
+            {
+                // a probe brought it, so Mission Control talks to the one who waits
+                KerbalVoice own = host.roster.Own;
+                return v.isEVA && own != null && rescueCrew.Contains(own.name) && rescueShip.GetVesselCrew().Count == 0
+                    && SayEvent("rescue_empty", ReadSignal ? ReadWay.Control : ReadWay.Alone);
+            }
             PhraseScene sc = null;
             if (there && ReadSignal && (waits == null || rng.NextDouble() < 0.25)) sc = PickScene("rescue", null, x => x.McLines > 0);
             bool ok;
