@@ -105,12 +105,13 @@ namespace Lonapse
                 if (!(d <= HavenRules.Range)) continue;
                 if (!ground && (o.obt_velocity - v.obt_velocity).magnitude > HavenRules.SpaceSpeed) continue;
                 bool piece = PieceOfWreck(o);
-                if (piece && !(v.isEVA && o.id == wreckShip && InWreck(v))) continue;
+                if (piece && o.id != wreckShip) continue;
                 Refuge r = ReadRefuge(o, ground);
-                if (piece)
+                // a ship that lost a few parts and still works. For its own crew it is no other ship, for somebody else it is a way home
+                if (piece && !r.flies) continue;
+                if (piece && InWreck(v))
                 {
-                    // they climbed out of a ship that lost a few parts and still works
-                    if (!r.flies || r.room < need) continue;
+                    if (!v.isEVA || r.room < need) continue;
                     ownFlies = true;
                     haven = Haven.None;
                     return;

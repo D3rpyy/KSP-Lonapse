@@ -388,11 +388,15 @@ namespace Lonapse
             catch (Exception e) { Log.Exception("GameEventHub.OnContractFailed", e); }
         }
 
+        /// <summary>A launch clamp belongs to the pad. KSP removes them when a ship is moved off the pad with the cheat menu, and
+        /// that is no crash.</summary>
+        internal static bool IsClamp(Part p) { return p.FindModuleImplementing<LaunchClamp>() != null; }
+
         private void OnPartDie(Part p)
         {
             try
             {
-                if (!Enabled || p == null) return;
+                if (!Enabled || p == null || IsClamp(p)) return;
                 Vessel v = p.vessel;
                 if (v == null) return;
                 if (!IsActive(v) && !ReferenceEquals(v, lastVessel)) return;

@@ -251,7 +251,7 @@ namespace Lonapse
         {
             try
             {
-                if (Busy || p == null || p.vessel == null || p.vessel.isEVA || !ReferenceEquals(p.vessel, lastVessel)) return;
+                if (Busy || p == null || GameEventHub.IsClamp(p) || p.vessel == null || p.vessel.isEVA || !ReferenceEquals(p.vessel, lastVessel)) return;
                 double ut = Planetarium.GetUniversalTime();
                 NoteAll(ut, "part_lost", cause != null && ut - causeAt < CauseTime ? cause : "", false);
                 diedAt = ut;
