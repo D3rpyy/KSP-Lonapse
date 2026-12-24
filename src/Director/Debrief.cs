@@ -74,6 +74,8 @@ namespace Lonapse
             "probe_open_first", "probe_open_rough", "probe_land_first", "probe_land_again", "probe_orbit_first", "probe_orbit_again",
             "probe_flyby_first", "probe_flyby_again", "probe_space_first", "probe_far_record", "probe_long_record", "probe_g_record",
             "probe_lost_crash", "probe_lost_heat", "probe_lost_g", "probe_goal_done", "probe_goal_part", "probe_goal_failed", "probe_aim_missed",
+            "drive", "drive_first", "drive_long", "drive_record", "wheel", "wheel_fixed", "rolled",
+            "probe_drive", "probe_drive_first", "probe_drive_long", "probe_drive_record", "probe_wheel", "probe_rolled",
             "probe_turn", "probe_close_first", "probe_close_record", "probe_close_rough", "probe_close_part", "probe_lost_launch", "probe_lost_at" };
 
         public static bool Known(string trigger)
@@ -171,6 +173,7 @@ namespace Lonapse
                 Deeds();
                 Costs();
                 Sizes();
+                Rover();
                 Plan();
                 // the log missed a part of it, so nobody can say that it was a quiet flight
                 if (!All.Exists(t => t.Kind != Sort.Daily || t.Score == Unmet)) Add(Sort.Daily, 20, null, job.Trips, job.Trips.Exists(t => t.joined) ? "late" : "quiet");
@@ -308,6 +311,40 @@ namespace Lonapse
                 if (!job.Probe && parts >= 8) ids.Insert(rng.Next(ids.Count + 1), "lost_many");
                 ids.Insert(rng.Next(4) == 0 ? 0 : ids.Count, "part_lost");
                 Add(Sort.Cost, (30 + 3 * Math.Min(6, parts)) * Rare("part_lost"), null, broke, ids.ToArray());
+            }
+
+            public const double LongDrive = 10000;      // m
+
+            /// <summary>KSP does not keep who drove where, so only a save that never flew without this log knows a first. A record
+            /// needs other drives to compare with.</summary>
+            void Rover()
+            {
+                Trip most = null;
+                foreach (Trip t in job.Trips) if (t.Num("driven") > (most != null ? most.Num("driven") : 0)) most = t;
+                string where = null;
+                foreach (Trip t in job.Trips) foreach (TripMoment m in t.moments) if (m.kind == "drive" && (where == null || where == world.Home)) where = m.detail;
+                if (most == null || where == null) return;
+                double v = most.Num("driven"), best = past.Best(who, "driven");
+                bool older = past.Older(FlightHistory.Crew) || past.Older(FlightHistory.Probe), home = where == world.Home;
+                bool first = !home && past.Sure && !older && past.Count(FlightHistory.Crew, "drive", where) + past.Count(FlightHistory.Probe, "drive", where) < 1;
+                List<Trip> drove = With("drive|" + where);
+                if (past.Known(who, "driven") >= (older ? EnoughOld : Enough) && best > 0 && v > best * 1.1)
+                {
+                    Topic t = Add(Sort.Size, 0, where, new List<Trip> { most }, "drive_record", "drive");
+                    t.Ratio = v / best;
+                    t.Score = 28 * Math.Min(2, t.Ratio);
+                }
+                else if (v >= LongDrive) Add(Sort.Deed, 32, where, new List<Trip> { most }, "drive_long", "drive");
+                else if (first) Add(Sort.Deed, 34, where, drove, "drive_first", "drive");
+                else Add(Sort.Deed, home ? 14 : 24, where, drove, "drive");
+
+                List<Trip> broke = With("wheel|"), over = With("rolled|");
+                if (over.Count > 0) Add(Sort.Cost, 28 * Rare("rolled"), null, over, "rolled");
+                if (broke.Count > 0)
+                {
+                    bool mended = !job.Probe && broke.Exists(t => t.Num("wheel_fixed") > 0);
+                    if (mended) Add(Sort.Cost, 26 * Rare("wheel"), null, broke, "wheel_fixed", "wheel"); else Add(Sort.Cost, 24 * Rare("wheel"), null, broke, "wheel");
+                }
             }
 
             void Sizes()
@@ -497,6 +534,7 @@ namespace Lonapse
                 if (!counted)
                 {
                     nums["trip_g"] = who.Num("max_g");
+                    if (who.Num("driven") >= 1000) nums["trip_km"] = Math.Floor(who.Num("driven") / 1000);
                     if (!who.joined) nums["trip_min"] = (who.end - who.start) / 60;
                     if (!who.joined && world.Day > 0) nums["trip_days"] = Math.Floor((who.end - who.start) / world.Day);
                 }

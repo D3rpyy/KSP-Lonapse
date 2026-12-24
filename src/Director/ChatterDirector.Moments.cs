@@ -41,6 +41,7 @@ namespace Lonapse
             nums["air_hot"] = PacingRules.AirHot(host.stress.plasma) ? 1 : 0;
             nums["after_burn"] = AfterBurn ? 1 : 0;
             nums["from_pad"] = fromPad ? 1 : 0;
+            RoverValues(nums);
             FlightSample s = host.sample;
             nums["has_air"] = s.valid && s.atmDepth > 0 ? 1 : 0;
             nums["in_air"] = s.valid && s.atmDepth > 0 && s.alt < s.atmDepth ? 1 : 0;
@@ -89,7 +90,7 @@ namespace Lonapse
 
         const double SlopeAway = 15;   // m to each side of a spot
 
-        static double SlopeAt(Vessel v, Vector3d p)
+        internal static double SlopeAt(Vessel v, Vector3d p)
         {
             CelestialBody b = v.mainBody;
             Vector3d up = v.upAxis, north = Vector3d.Exclude(up, v.north).normalized * SlopeAway, east = Vector3d.Cross(up, north);

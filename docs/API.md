@@ -459,7 +459,15 @@ Probe dialogue:
 - `flight.probe_stress` is a probe stress response.
 - `flight.probe_say_again` is a repeat request on a weak signal.
 - `flight.probe_milestone` is a probe milestone response.
-- `flight.probe_rover` is a probe rover-driving response.
+- `flight.probe_rover` is a probe rover on the road. The topic is `fast`, `air`, `tilt`, `bump`, `slide` or `idle`.
+- `flight.probe_rover_go`, `_wheel`, `_fixed`, `_rolled`, `_upright`, `_mark`, `_arrive`, `_back` and `_talk` are the other moments of a
+  probe rover, the same as the ones of a crew below.
+- `flight.rover_go`, `rover_wheel`, `rover_fixed`, `rover_rolled`, `rover_upright`, `rover_mark`, `rover_arrive` and `rover_back` are a crew that
+  drives. Scenes on the `radio` need a signal. Scenes on the `intercom` are for two kerbals, or for one when they have a single line.
+- `flight.rover_bump`, `rover_jump`, `rover_slope`, `rover_fast`, `rover_slide` and `rover_talk` are always on the `intercom`.
+- These work in `when` and as a variable in the rover events: `drive_km` (the distance that was reached, for `rover_mark`), `jump_s` (whole seconds of the
+  last jump) and `wheels_broken`. `rover_said` is 1, 2 or 3 for the first, second and third time about the same trouble, `uphill` is 1 or
+  0, and `arrive_kind` is 1 for a ship, 2 for a base and 3 for a flag. `trip_km` is the distance of a drive in a debrief.
 - `flight.probe_data` is a science data transmission response.
 - `flight.probe_blackout` is a lone probe beep in a reentry blackout. Nothing gets through the plasma, so it has
   only `probe` rows, one per scene. The probe beeps every 8 to 15 seconds while the blackout lasts.

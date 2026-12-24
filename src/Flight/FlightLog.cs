@@ -117,6 +117,11 @@ namespace Lonapse
             if (v > Num(id)) nums[id] = v;
         }
 
+        public void Plus(string id, double v)
+        {
+            if (v > 0 && !double.IsInfinity(v)) nums[id] = Num(id) + v;
+        }
+
         /// <summary>KSP reads braces as nodes and // as a comment, and a line break would start a new value.</summary>
         public static string Clean(string s)
         {
@@ -239,11 +244,27 @@ namespace Lonapse
         public const int MaxDone = 12;
         public readonly List<Trip> open = new List<Trip>();
         public readonly List<Trip> done = new List<Trip>();
+        /// <summary>What every rover drove, the one that drove last at the end.</summary>
+        public readonly List<RoverRecord> rovers = new List<RoverRecord>();
+
+        public RoverRecord FindRover(string id)
+        {
+            for (int i = 0; i < rovers.Count; i++) if (rovers[i].id == id) return rovers[i];
+            return null;
+        }
+
+        public void Keep(RoverRecord r)
+        {
+            if (r == null || r.id.Length == 0 || rovers.Count > 0 && ReferenceEquals(rovers[rovers.Count - 1], r)) return;
+            rovers.RemoveAll(x => x.id == r.id);
+            rovers.Add(r);
+            if (rovers.Count > RoverRecord.MaxRecords) rovers.RemoveAt(0);
+        }
 
         /// <summary>Everything before the finished trips here.</summary>
         public readonly FlightHistory past = new FlightHistory();
 
-        public void Clear() { open.Clear(); done.Clear(); past.Clear(); }
+        public void Clear() { open.Clear(); done.Clear(); rovers.Clear(); past.Clear(); }
 
         /// <summary>The oldest flight goes out of the list and into the history, with everybody who was on it.</summary>
         public void Retire()

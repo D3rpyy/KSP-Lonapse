@@ -32,6 +32,7 @@ namespace Lonapse
             "engine_start", "staging", "node_plan", "node_close", "descent", "tipped", "entry", "chute", "stranded", "rescued", "comatose", "revived",
             "start_pad", "start_ground", "start_air", "start_space",
             "part_lost", "crash", "crew_lost", "power_low", "power_ok", "signal_lost", "signal_back", "contract_done", "contract_failed",
+            "jump", "rolled", "upright", "wheel", "wheel_fixed",
             "calm_again", "woke_up", "quiet", "long_quiet" };
         /// <summary>The traits, and which one counts first for somebody with more than one.</summary>
         public static readonly string[] Traits = { "badass", "nervous", "brave", "dim", "veteran" };

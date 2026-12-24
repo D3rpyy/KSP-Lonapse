@@ -62,6 +62,7 @@ namespace Lonapse
                     if (t.how == TripEnd.Open) { if (book.Find(t.key) == null) book.open.Add(t); }
                     else book.done.Add(t);
                 }
+                foreach (string v in node.GetValues("rover")) book.Keep(RoverRecord.FromValue(v));
                 ConfigNode h = node.GetNode("HISTORY");
                 if (h != null)
                 {
@@ -82,6 +83,7 @@ namespace Lonapse
             {
                 foreach (Trip t in book.open) Write(node, t);
                 foreach (Trip t in book.done) Write(node, t);
+                foreach (RoverRecord r in book.rovers) node.AddValue("rover", r.ToValue());
                 if (!book.past.Started) return;
                 ConfigNode h = node.AddNode("HISTORY");
                 h.AddValue("seed", SeedVersion);

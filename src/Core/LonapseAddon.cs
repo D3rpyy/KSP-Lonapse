@@ -38,6 +38,7 @@ namespace Lonapse
         public MouthDriver mouth;         // talking kerbals (jaw follows the playing voice line)
         public FaceDriver face;           // expression follows the line, head turns to the speaker
         public PortraitRefresh portraits; // portraits rendered again at the end of the frame, after the jaw and head writes
+        public RoverReader rover;          // the wheels, the drive and what happens on it
         public FlightLogWatcher flightLog; // writes the trip of the crew into the save
         public GameEventHub events;       // game events to director.PlayEvent
         private DeepFreezeBridge deepFreeze;   // DeepFreeze freeze and thaw as mod events, when it is installed
@@ -116,7 +117,6 @@ namespace Lonapse
         private readonly ProbeSleep probeSleep = new ProbeSleep();
         // Milestones (session memory per vessel), rover moments and data beeps of the probe
         private readonly ProbeMilestones milestones = new ProbeMilestones();
-        private readonly RoverMoments roverMoments = new RoverMoments();
         private readonly DataBeeps dataBeeps = new DataBeeps();
         private float probeMomentPoll;
         public double missionTime;        // s, active vessel mission time
@@ -323,6 +323,7 @@ namespace Lonapse
                 events = new GameEventHub();
                 events.Init(this);
                 events.play = director.PlayEvent;
+                rover = new RoverReader();
                 flightLog = new FlightLogWatcher(this);
                 deepFreeze = new DeepFreezeBridge();
                 deepFreeze.Init(this);
@@ -357,6 +358,7 @@ namespace Lonapse
             }
             catch (Exception e) { Log.Exception("OnDestroy.channels", e); }
             try { Unsubscribe(); } catch (Exception e) { Log.Exception("OnDestroy.events", e); }
+            try { if (rover != null) rover.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.rover", e); }
             try { if (flightLog != null) flightLog.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.flightLog", e); }
             try { if (events != null) events.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.eventHub", e); }
             try { if (deepFreeze != null) deepFreeze.Dispose(); } catch (Exception e) { Log.Exception("OnDestroy.deepFreeze", e); }
@@ -1132,7 +1134,8 @@ namespace Lonapse
                 // real seconds, so physics warp does not speed up attack, hold, decay, impulse decay or warmup
                 float dtReal = dt / Mathf.Max(Time.timeScale, 1e-3f);
                 sampler.Sample(v, dt, settings.tuning, ref sample);
-                if (!settings.roverStress) sample.rover = false;
+                sampler.Drives = rover.Tick(v, ref sample, dt, settings.tuning);
+                sample.roverCalm = !settings.roverStress;
                 if (sample.valid) stress.Tick(ref sample, dtReal);
             }
             catch (Exception e) { Log.Exception("FixedUpdate", e); }
@@ -1201,7 +1204,7 @@ namespace Lonapse
                 ScanEvaGroup(v, dt);
                 try { if (v != null && v.GetCrewCount() + GroupCrew() != roster.GroupCount) roster.dirty = true; }
                 catch (Exception) { roster.dirty = true; }
-                if (vesselChanged) { probeSleep.Reset(); probeSleepState = ProbeSleepState.Awake; roverMoments.Reset(); dataBeeps.Reset(); }
+                if (vesselChanged) { probeSleep.Reset(); probeSleepState = ProbeSleepState.Awake; dataBeeps.Reset(); }
                 UpdateProbeScan(v, vesselChanged || roster.dirty, dt);
                 if (roster.dirty)
                 {
@@ -1618,7 +1621,7 @@ namespace Lonapse
         }
 
         /// <summary>
-        /// Probe mode only: milestones (mission days, first orbit) as events, rover moments as events and the
+        /// Probe mode only: milestones (mission days, first orbit) as events and the
         /// data beeps while an antenna sends. Milestones also run with the gate closed (time warp): the event waits.
         /// </summary>
         private void UpdateProbeMoments(Vessel v, float dt)
@@ -1629,18 +1632,6 @@ namespace Lonapse
             Tuning tu = settings.tuning;
             try
             {
-                if (gateOpen && !warpChatter && settings.probeRover)
-                {
-                    bool rover = v.vesselType == VesselType.Rover;
-                    string moment = roverMoments.Update(dt, rover, sample.landed, (float)sample.srfSpeed, sample.roverAirTime, sample.roverTilt, tu);
-                    if (moment != null)
-                    {
-                        Log.Info("Probe rover moment: " + moment);
-                        EventRequest rr = EventWatchers.Make(ProbeRules.RoverEvent, "calm", moment, sample.body, false, 10f, EventPriority.Soi);
-                        rr.bodyName = Names.OfBody(v.mainBody);
-                        director.PlayEvent(rr);
-                    }
-                }
                 probeMomentPoll -= dt;
                 if (probeMomentPoll > 0f) return;
                 probeMomentPoll = 0.5f;

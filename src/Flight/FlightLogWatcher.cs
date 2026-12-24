@@ -76,7 +76,7 @@ namespace Lonapse
             {
                 FlightLogBook b = Book;
                 return b == null ? "flight log: not in this save yet"
-                     : "flight log: " + riders.Count + " aboard, " + b.open.Count + " going on, " + b.done.Count + " finished";
+                     : "flight log: " + riders.Count + " aboard, " + b.open.Count + " going on, " + b.done.Count + " finished" + (host.rover != null ? host.rover.Status : "");
             }
         }
 
@@ -119,6 +119,7 @@ namespace Lonapse
                          : v.verticalSpeed >= 0 ? "up" : "down";
             foreach (Trip t in riders) { t.body = Trip.Clean(Names.OfBody(body)); t.phase = phase; t.crew = crew.Count; }
             if (launched) Felt("launch");
+            Drove(ut, body);
             Aim(v, ut);
             CelestialBody home = FlightGlobals.GetHomeBody();
             double far = home != null ? (v.GetWorldPos3D() - home.position).magnitude - home.Radius : 0;
@@ -143,6 +144,21 @@ namespace Lonapse
                 t.Max("far", Math.Round(far));
             }
             foreach (KerbalVoice k in host.roster.voices) Feel(b, k, ut);
+        }
+
+        void Drove(double ut, CelestialBody body)
+        {
+            RoverReader r = host.rover;
+            if (r == null) return;
+            double m = r.TakeDriven();
+            foreach (Trip t in riders) t.Plus("driven", m);
+            foreach (string n in r.Notes)
+            {
+                if (n == "drive") NoteAll(ut, "drive", Names.OfBody(body), true);
+                else if (n != "upright" && n != "jump") NoteAll(ut, n, "", true);
+                if (n != "drive") Felt(n);
+            }
+            r.Notes.Clear();
         }
 
         void AddRider(FlightLogBook b, string key, string name, bool probe, string ship, double ut, Vessel v)

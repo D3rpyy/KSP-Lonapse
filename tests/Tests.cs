@@ -1979,6 +1979,7 @@ public static class Tests
             MoodTests.Run(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse/Phrases/moods.tsv"), Check);
             FlightLogTests.Run((ok, name, detail) => Check(ok, name, detail));
             DebriefTests.Run((ok, name, detail) => Check(ok, name, detail));
+            RoverTests.Run((ok, name, detail) => Check(ok, name, detail));
 
             // generated file: lonapse_text column is read as written
             List<string> gen = new List<string> {
@@ -7444,22 +7445,6 @@ public static class Tests
                 Check(!ms2.TakeLanding("b", "Kerbin") && ms2.Update("b", 1.2 * day, ProbeRules.KerbinDay, false, true, "Kerbin") == "day1",
                       "v6: landed at first sight is no first landing, day 1 still plays", null);
                 Check(ms2.Update(null, day, ProbeRules.KerbinDay, false, false, "Kerbin") == null && !ms2.TakeLanding("", "Kerbin"), "v6: no vessel id, no milestone", null);
-
-                Tuning tu = new Tuning();
-                RoverMoments rm = new RoverMoments();
-                string got = null;
-                for (int i = 0; i < 60 && got == null; i++) got = rm.Update(0.1f, true, true, tu.roverFastSpeed + 1f, 0f, 0f, tu);
-                Check(got == "fast", "v6: rover fast moment after roverFastSec", got ?? "null");
-                Check(rm.Update(0.1f, true, false, 2f, tu.roverAirSec + 0.1f, 0f, tu) == null, "v6: rover moments share a cooldown", null);
-                rm.Reset();
-                Check(rm.Update(0.1f, true, false, 2f, tu.roverAirSec + 0.1f, 0f, tu) == "air", "v6: rover air moment", null);
-                rm.Reset();
-                Check(rm.Update(0.1f, false, false, 2f, tu.roverAirSec + 0.1f, 0f, tu) == null, "v6: no rover moment for a non rover", null);
-                Check(rm.Update(0.1f, true, true, 1f, 0f, tu.roverTiltDeg + 5f, tu) == "tilt", "v6: rover tilt moment", null);
-                rm.Reset();
-                got = null;
-                for (int i = 0; i < 2000 && got == null; i++) got = rm.Update(0.5f, true, true, 0f, 0f, 0f, tu);
-                Check(got == "idle", "v6: rover idle moment after roverIdleSec", got ?? "null");
 
                 DataBeeps db = new DataBeeps();
                 bool first;

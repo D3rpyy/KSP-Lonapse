@@ -100,8 +100,8 @@ namespace Lonapse
                 switch (m.kind)
                 {
                     case "land": case "splash": l.Add("land|" + m.detail); break;
-                    case "orbit": case "arrive": case "flag": l.Add(m.kind + "|" + m.detail); break;
-                    case "space": case "dock": case "part_lost": case "faint": case "panic": l.Add(m.kind + "|"); break;
+                    case "orbit": case "arrive": case "flag": case "drive": l.Add(m.kind + "|" + m.detail); break;
+                    case "space": case "dock": case "part_lost": case "faint": case "panic": case "wheel": case "rolled": l.Add(m.kind + "|"); break;
                     case "eva":
                         if (m.detail.StartsWith("space ", StringComparison.Ordinal)) l.Add("eva_space|");
                         else if (m.detail.StartsWith("ground ", StringComparison.Ordinal)) l.Add("eva_ground|" + m.detail.Substring(7));
@@ -127,7 +127,7 @@ namespace Lonapse
                 if (trips.Count == 0) continue;
                 string who = probe ? Probe : Crew;
                 var all = new HashSet<string>();
-                double g = 0, far = 0, time = 0;
+                double g = 0, far = 0, time = 0, driven = 0;
                 foreach (Trip t in trips)
                 {
                     HashSet<string> own = Deeds(t);
@@ -137,6 +137,7 @@ namespace Lonapse
                     if (t.how != TripEnd.Recovered) continue;
                     if (t.Num("max_g") <= NonsenseG) g = Math.Max(g, t.Num("max_g"));
                     far = Math.Max(far, t.Num("far"));
+                    driven = Math.Max(driven, t.Num("driven"));
                     if (!t.joined) time = Math.Max(time, t.end - t.start);
                 }
                 Plus(who, "flight", "");
@@ -144,6 +145,7 @@ namespace Lonapse
                 Measure(who, "g", g);
                 Measure(who, "far", far);
                 Measure(who, "time", time);
+                Measure(who, "driven", driven);
             }
         }
 

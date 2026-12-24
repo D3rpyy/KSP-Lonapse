@@ -1,0 +1,610 @@
+id	line	scene	seq	speaker	trigger	channel	on	to	when	prefer	spanish	english	band	type	gender	phase	cause	job	trait	topic	core	beep	body	who	cooldown	priority	registration	emotion
+# The crew of a rover on its drive. Intercom rows are for two aboard or one alone, radio rows are for Mission Control and one kerbal.																												
+																												
+# rover_go, with Mission Control																												
+rov_go_c01_1	rov_go_c01_1	rov_go_c01	1	kerbal_a	flight.rover_go	radio				0	Control, las ruedas ya giran.	Control, the wheels are turning.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c01_2	rov_go_c01_2	rov_go_c01	2	mission_control	flight.rover_go	radio				0	Recibido, rover. Buen viaje.	Copy, rover. Have a good drive.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c02_1	rov_go_c02_1	rov_go_c02	1	kerbal_a	flight.rover_go	radio				0	Control, salimos a dar una vuelta.	Control, we're going for a drive.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c02_2	rov_go_c02_2	rov_go_c02	2	mission_control	flight.rover_go	radio				0	Entendido. Cinturones puestos.	Understood. Seat belts on.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c03_1	rov_go_c03_1	rov_go_c03	1	kerbal_a	flight.rover_go	radio				0	Control, el rover está en marcha.	Control, the rover is on its way.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c03_2	rov_go_c03_2	rov_go_c03	2	mission_control	flight.rover_go	radio				0	Os vemos avanzar. Despacio, por favor.	We can see it moving. Take it slow, please.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c04_1	rov_go_c04_1	rov_go_c04	1	kerbal_a	flight.rover_go	radio				0	Control, empiezo a conducir.	Control, I'm starting the drive.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c04_2	rov_go_c04_2	rov_go_c04	2	mission_control	flight.rover_go	radio				0	Recibido. Mira bien por dónde vas.	Copy. Watch where you're going.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c05_1	rov_go_c05_1	rov_go_c05	1	kerbal_a	flight.rover_go	radio				0	Control, nos ponemos en camino.	Control, we're setting off.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c05_2	rov_go_c05_2	rov_go_c05	2	mission_control	flight.rover_go	radio				0	Buena suerte. Avisad si se rompe algo.	Good luck. Call if anything breaks.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c06_1	rov_go_c06_1	rov_go_c06	1	kerbal_a	flight.rover_go	radio				0	Freno fuera, Control. Allá vamos.	Brake is off, Control. Here we go.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c06_2	rov_go_c06_2	rov_go_c06	2	mission_control	flight.rover_go	radio				0	Entendido. Aquí todo se ve bien.	Copy that. All good from here.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c07_1	rov_go_c07_1	rov_go_c07	1	kerbal_a	flight.rover_go	radio				0	Control, los motores de las ruedas responden.	Control, the wheel motors are responding.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c07_2	rov_go_c07_2	rov_go_c07	2	mission_control	flight.rover_go	radio				0	Buena noticia. El camino es vuestro.	Good to hear. The road is yours.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c08_1	rov_go_c08_1	rov_go_c08	1	kerbal_a	flight.rover_go	radio				0	¿Control? Pido permiso para salir del aparcamiento.	Control? Requesting permission to leave the parking spot.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c08_2	rov_go_c08_2	rov_go_c08	2	mission_control	flight.rover_go	radio				0	Concedido. Cuidado al salir.	Granted. Careful pulling out.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c09_1	rov_go_c09_1	rov_go_c09	1	kerbal_a	flight.rover_go	radio				0	Control, probando la dirección. Izquierda, derecha, bien.	Control, steering check. Left, right, good.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c09_2	rov_go_c09_2	rov_go_c09	2	mission_control	flight.rover_go	radio				0	Perfecto. Adelante.	Perfect. Drive on.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c10_1	rov_go_c10_1	rov_go_c10	1	kerbal_a	flight.rover_go	radio				0	Control, rover en movimiento.	Control, rover is moving.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c10_2	rov_go_c10_2	rov_go_c10	2	mission_control	flight.rover_go	radio				0	Lo vemos, {vessel}. Traedlo de vuelta entero.	We see it, {vessel}. Bring it back in one piece.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c11_1	rov_go_c11_1	rov_go_c11	1	kerbal_a	flight.rover_go	radio				0	Las cuatro direcciones están libres, Control. Elijo una.	Every direction is open, Control. Picking one.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c11_2	rov_go_c11_2	rov_go_c11	2	mission_control	flight.rover_go	radio				0	Apúntala, por si acaso.	Write down which one, just in case.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c12_1	rov_go_c12_1	rov_go_c12	1	kerbal_a	flight.rover_go	radio				0	Control, nadie delante y nadie detrás. Salgo.	Control, nobody ahead and nobody behind. Pulling out.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_c12_2	rov_go_c12_2	rov_go_c12	2	mission_control	flight.rover_go	radio				0	Eso es lo bueno de no tener tráfico.	That's the nice part about no traffic.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_go, two aboard																												
+rov_go_p01_1	rov_go_p01_1	rov_go_p01	1	kerbal_a	flight.rover_go	intercom				0	¿Listo para salir?	Ready to go?	calm	chatter	both	any	any	any	any	any	any							
+rov_go_p01_2	rov_go_p01_2	rov_go_p01	2	kerbal_b	flight.rover_go	intercom				0	Listo. Suelta el freno.	Ready. Let go of the brake.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_p02_1	rov_go_p02_1	rov_go_p02	1	kerbal_a	flight.rover_go	intercom				0	Nos vamos. Agárrate.	We're off. Hold on.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_p02_2	rov_go_p02_2	rov_go_p02	2	kerbal_b	flight.rover_go	intercom				0	Ya me estaba agarrando.	I was already holding on.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_p03_1	rov_go_p03_1	rov_go_p03	1	kerbal_b	flight.rover_go	intercom				0	¿Hacia dónde?	Which way?	calm	chatter	both	any	any	any	any	any	any							
+rov_go_p03_2	rov_go_p03_2	rov_go_p03	2	kerbal_a	flight.rover_go	intercom				0	Hacia delante, para empezar.	Forward, to begin with.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_p04_1	rov_go_p04_1	rov_go_p04	1	kerbal_a	flight.rover_go	intercom				0	Las ruedas giran.	Wheels are turning.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_p04_2	rov_go_p04_2	rov_go_p04	2	kerbal_b	flight.rover_go	intercom				0	Y en el mismo sentido. Buen comienzo.	All the same way, too. Good start.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_p05_1	rov_go_p05_1	rov_go_p05	1	kerbal_b	flight.rover_go	intercom				0	¿Has mirado los espejos?	Did you check your mirrors?	calm	chatter	both	any	any	any	any	any	any							
+rov_go_p05_2	rov_go_p05_2	rov_go_p05	2	kerbal_a	flight.rover_go	intercom				0	No tenemos espejos.	We don't have mirrors.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_go, one kerbal																												
+rov_go_s01_1	rov_go_s01_1	rov_go_s01	1	kerbal_a	flight.rover_go	intercom				0	Freno fuera. Vamos allá.	Brake off. Off I go.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_s02_1	rov_go_s02_1	rov_go_s02	1	kerbal_a	flight.rover_go	intercom				0	Muy bien, rover. A rodar.	All right, rover. Let's roll.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_s03_1	rov_go_s03_1	rov_go_s03	1	kerbal_a	flight.rover_go	intercom				0	Ruedas, motores, dirección. Todo listo.	Wheels, motors, steering. All set.	calm	chatter	both	any	any	any	any	any	any							
+rov_go_s04_1	rov_go_s04_1	rov_go_s04	1	kerbal_a	flight.rover_go	intercom				0	Me voy. Nadie me para.	I'm off. No stopping me now.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_bump, two aboard																												
+rov_bump_p01_1	rov_bump_p01_1	rov_bump_p01	1	kerbal_b	flight.rover_bump	intercom				0	¡Ay! ¿Qué ha sido eso?	Ow! What was that?	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p01_2	rov_bump_p01_2	rov_bump_p01	2	kerbal_a	flight.rover_bump	intercom				0	El suelo.	The ground.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p02_1	rov_bump_p02_1	rov_bump_p02	1	kerbal_b	flight.rover_bump	intercom				0	¡Eso lo he notado en los dientes!	I felt that in my teeth!	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p02_2	rov_bump_p02_2	rov_bump_p02	2	kerbal_a	flight.rover_bump	intercom				0	Yo en la espalda.	I felt it in my back.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p03_1	rov_bump_p03_1	rov_bump_p03	1	kerbal_a	flight.rover_bump	intercom				0	Perdón. No lo he visto.	Sorry. Didn't see that one.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p03_2	rov_bump_p03_2	rov_bump_p03	2	kerbal_b	flight.rover_bump	intercom				0	Mi cabeza sí.	My head did.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p04_1	rov_bump_p04_1	rov_bump_p04	1	kerbal_b	flight.rover_bump	intercom				0	¿Podrías esquivar alguno?	Could you miss one of those?	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p04_2	rov_bump_p04_2	rov_bump_p04	2	kerbal_a	flight.rover_bump	intercom				0	Esquivé los otros.	I missed the others.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p05_1	rov_bump_p05_1	rov_bump_p05	1	kerbal_a	flight.rover_bump	intercom				0	Un bache.	Bump.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p05_2	rov_bump_p05_2	rov_bump_p05	2	kerbal_b	flight.rover_bump	intercom				0	Eso se avisa antes.	You're supposed to say that before.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p06_1	rov_bump_p06_1	rov_bump_p06	1	kerbal_b	flight.rover_bump	intercom				0	Mi asiento ha saltado.	My seat just jumped.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p06_2	rov_bump_p06_2	rov_bump_p06	2	kerbal_a	flight.rover_bump	intercom				0	Y ha vuelto. Buen asiento.	And it came back. Good seat.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p07_1	rov_bump_p07_1	rov_bump_p07	1	kerbal_a	flight.rover_bump	intercom				0	La suspensión funciona.	The suspension works.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p07_2	rov_bump_p07_2	rov_bump_p07	2	kerbal_b	flight.rover_bump	intercom				0	La mía no.	Mine doesn't.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p08_1	rov_bump_p08_1	rov_bump_p08	1	kerbal_b	flight.rover_bump	intercom				0	¿Sigue todo pegado?	Is everything still attached?	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p08_2	rov_bump_p08_2	rov_bump_p08	2	kerbal_a	flight.rover_bump	intercom				0	Desde aquí, sí.	From here, yes.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p09_1	rov_bump_p09_1	rov_bump_p09	1	kerbal_b	flight.rover_bump	intercom				0	Despacio, que me trago la lengua.	Slower, I'm biting my tongue.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p09_2	rov_bump_p09_2	rov_bump_p09	2	kerbal_a	flight.rover_bump	intercom				0	Entonces cierra la boca.	Keep your mouth shut, then.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p10_1	rov_bump_p10_1	rov_bump_p10	1	kerbal_a	flight.rover_bump	intercom				0	Uf. Ese era grande.	Oof. That was a big one.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p10_2	rov_bump_p10_2	rov_bump_p10	2	kerbal_b	flight.rover_bump	intercom				0	Queda uno más grande. A la izquierda.	There's a bigger one. On your left.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p11_1	rov_bump_p11_1	rov_bump_p11	1	kerbal_b	flight.rover_bump	intercom				0	¿Lo has hecho a propósito?	Did you do that on purpose?	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p11_2	rov_bump_p11_2	rov_bump_p11	2	kerbal_a	flight.rover_bump	intercom				0	No. Pero lo parecía.	No. It did look like it, though.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p12_1	rov_bump_p12_1	rov_bump_p12	1	kerbal_a	flight.rover_bump	intercom				0	¿Estás bien ahí?	You all right over there?	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p12_2	rov_bump_p12_2	rov_bump_p12	2	kerbal_b	flight.rover_bump	intercom				0	Medio palmo más alto, pero sí.	A bit taller, but yes.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p13_1	rov_bump_p13_1	rov_bump_p13	1	kerbal_b	flight.rover_bump	intercom				0	Había sitio de sobra para rodearlo.	There was plenty of room around that.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p13_2	rov_bump_p13_2	rov_bump_p13	2	kerbal_a	flight.rover_bump	intercom				0	Y lo he usado para llegar.	I used it to line up.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p14_1	rov_bump_p14_1	rov_bump_p14	1	kerbal_a	flight.rover_bump	intercom				0	El camino está un poco roto.	The road's a little rough.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_p14_2	rov_bump_p14_2	rov_bump_p14	2	kerbal_b	flight.rover_bump	intercom				0	¿Qué camino?	What road?	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_bump, one kerbal																												
+rov_bump_s01_1	rov_bump_s01_1	rov_bump_s01	1	kerbal_a	flight.rover_bump	intercom				0	¡Ay! Eso ha dolido.	Ow! That one hurt.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_s02_1	rov_bump_s02_1	rov_bump_s02	1	kerbal_a	flight.rover_bump	intercom				0	Vale. Menos velocidad.	Okay. Less speed.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_s03_1	rov_bump_s03_1	rov_bump_s03	1	kerbal_a	flight.rover_bump	intercom				0	Eso no estaba en el mapa.	That was not on the map.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_s04_1	rov_bump_s04_1	rov_bump_s04	1	kerbal_a	flight.rover_bump	intercom				0	Casi pierdo el casco.	Nearly lost my helmet there.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_s05_1	rov_bump_s05_1	rov_bump_s05	1	kerbal_a	flight.rover_bump	intercom				0	Bache encontrado. Con las cuatro esquinas.	Found the bump. With every corner of the rover.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_s06_1	rov_bump_s06_1	rov_bump_s06	1	kerbal_a	flight.rover_bump	intercom				0	Perdón, ruedas.	Sorry, wheels.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_s07_1	rov_bump_s07_1	rov_bump_s07	1	kerbal_a	flight.rover_bump	intercom				0	Mis dientes siguen aquí. Bien.	Teeth still there. Good.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_s08_1	rov_bump_s08_1	rov_bump_s08	1	kerbal_a	flight.rover_bump	intercom				0	La próxima vez, por el lado.	Next time, around it.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_s09_1	rov_bump_s09_1	rov_bump_s09	1	kerbal_a	flight.rover_bump	intercom				0	Uf. Este asiento necesita un cojín.	Oof. This seat needs a cushion.	calm	chatter	both	any	any	any	any	any	any							
+rov_bump_s10_1	rov_bump_s10_1	rov_bump_s10	1	kerbal_a	flight.rover_bump	intercom				0	Eso ha sonado caro.	That sounded expensive.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_jump, two aboard																												
+rov_jump_p01_1	rov_jump_p01_1	rov_jump_p01	1	kerbal_a	flight.rover_jump	intercom				0	¡Volamos!	We're flying!	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p01_2	rov_jump_p01_2	rov_jump_p01	2	kerbal_b	flight.rover_jump	intercom				0	¡Conducíamos!	We were driving!	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p02_1	rov_jump_p02_1	rov_jump_p02	1	kerbal_b	flight.rover_jump	intercom				0	Eso ha sido un salto.	That was a jump.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p02_2	rov_jump_p02_2	rov_jump_p02	2	kerbal_a	flight.rover_jump	intercom				0	Un salto pequeño.	A small jump.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p03_1	rov_jump_p03_1	rov_jump_p03	1	kerbal_b	flight.rover_jump	intercom				0	¿Tienes licencia de piloto para esto?	Do you have a flying license for this?	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p03_2	rov_jump_p03_2	rov_jump_p03	2	kerbal_a	flight.rover_jump	intercom				0	Solo para la parte de arriba.	Only for the up part.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p04_1	rov_jump_p04_1	rov_jump_p04	1	kerbal_a	flight.rover_jump	intercom				0	¿Has visto ese salto?	Did you see that jump?	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p04_2	rov_jump_p04_2	rov_jump_p04	2	kerbal_b	flight.rover_jump	intercom				0	Tenía los ojos cerrados.	My eyes were closed.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p05_1	rov_jump_p05_1	rov_jump_p05	1	kerbal_b	flight.rover_jump	intercom				0	Las ruedas van en el suelo.	The wheels go on the ground.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p05_2	rov_jump_p05_2	rov_jump_p05	2	kerbal_a	flight.rover_jump	intercom				0	Ya han vuelto.	They're back on it.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p06_1	rov_jump_p06_1	rov_jump_p06	1	kerbal_a	flight.rover_jump	intercom				0	¡Yuju!	Woohoo!	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p06_2	rov_jump_p06_2	rov_jump_p06	2	kerbal_b	flight.rover_jump	intercom				0	Nunca más.	Never again.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p07_1	rov_jump_p07_1	rov_jump_p07	1	kerbal_a	flight.rover_jump	intercom				0	Buen aterrizaje.	Nice landing.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p07_2	rov_jump_p07_2	rov_jump_p07	2	kerbal_b	flight.rover_jump	intercom				0	Un rover no debería aterrizar.	A rover shouldn't need a landing.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p08_1	rov_jump_p08_1	rov_jump_p08	1	kerbal_b	flight.rover_jump	intercom				0	Mi estómago sigue arriba.	My stomach is still up there.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p08_2	rov_jump_p08_2	rov_jump_p08	2	kerbal_a	flight.rover_jump	intercom				0	Bajará cuando tenga hambre.	It'll come down when it's hungry.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p09_1	rov_jump_p09_1	rov_jump_p09	1	kerbal_a	flight.rover_jump	intercom				0	Contamos ruedas.	Wheel count.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p09_2	rov_jump_p09_2	rov_jump_p09	2	kerbal_b	flight.rover_jump	intercom				0	Están todas. No sé cómo.	All there. I don't know how.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p10_1	rov_jump_p10_1	rov_jump_p10	1	kerbal_b	flight.rover_jump	intercom				0	¿Otra vez?	Again?	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p10_2	rov_jump_p10_2	rov_jump_p10	2	kerbal_a	flight.rover_jump	intercom				0	¿Era una pregunta o una queja?	Was that a question or a complaint?	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p11_1	rov_jump_p11_1	rov_jump_p11	1	kerbal_a	flight.rover_jump	intercom			jump_s>=2	0	Ha durado {jump_s} segundos.	That was {jump_s} seconds in the air.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p11_2	rov_jump_p11_2	rov_jump_p11	2	kerbal_b	flight.rover_jump	intercom			jump_s>=2	0	A mí me parecieron más.	It felt longer to me.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p12_1	rov_jump_p12_1	rov_jump_p12	1	kerbal_b	flight.rover_jump	intercom			jump_s>=2	0	¡{jump_s} segundos sin tocar el suelo!	{jump_s} seconds without touching the ground!	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p12_2	rov_jump_p12_2	rov_jump_p12	2	kerbal_a	flight.rover_jump	intercom			jump_s>=2	0	Y he frenado todo el rato.	And I was braking the whole time.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p13_1	rov_jump_p13_1	rov_jump_p13	1	kerbal_b	flight.rover_jump	intercom				0	La próxima colina, por favor, por un lado.	Next hill, please go around.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p13_2	rov_jump_p13_2	rov_jump_p13	2	kerbal_a	flight.rover_jump	intercom				0	No prometo nada.	No promises.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p14_1	rov_jump_p14_1	rov_jump_p14	1	kerbal_a	flight.rover_jump	intercom				0	Las ruedas aguantan.	The wheels held.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_p14_2	rov_jump_p14_2	rov_jump_p14	2	kerbal_b	flight.rover_jump	intercom				0	Dales las gracias de mi parte.	Thank them for me.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_jump, one kerbal																												
+rov_jump_s01_1	rov_jump_s01_1	rov_jump_s01	1	kerbal_a	flight.rover_jump	intercom				0	¡Yuju! Otra vez.	Woohoo! Again.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_s02_1	rov_jump_s02_1	rov_jump_s02	1	kerbal_a	flight.rover_jump	intercom				0	Vale. Eso era volar.	Okay. That counts as flying.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_s03_1	rov_jump_s03_1	rov_jump_s03	1	kerbal_a	flight.rover_jump	intercom				0	Ruedas abajo. Todas.	Wheels down. All of them.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_s04_1	rov_jump_s04_1	rov_jump_s04	1	kerbal_a	flight.rover_jump	intercom			crew=1	0	Lástima que nadie lo haya visto.	Shame nobody saw that.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_s05_1	rov_jump_s05_1	rov_jump_s05	1	kerbal_a	flight.rover_jump	intercom				0	No diré nada de ese salto.	I'm not reporting that jump.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_s06_1	rov_jump_s06_1	rov_jump_s06	1	kerbal_a	flight.rover_jump	intercom				0	Mucho aire bajo las ruedas.	That was a lot of nothing under the wheels.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_s07_1	rov_jump_s07_1	rov_jump_s07	1	kerbal_a	flight.rover_jump	intercom				0	Uf. Hemos bajado, rover.	Phew. Down again, rover.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_s08_1	rov_jump_s08_1	rov_jump_s08	1	kerbal_a	flight.rover_jump	intercom				0	Salto limpio. Aterrizaje regular.	Clean jump. Average landing.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_s09_1	rov_jump_s09_1	rov_jump_s09	1	kerbal_a	flight.rover_jump	intercom			jump_s>=2	0	{jump_s} segundos en el aire. Récord mío.	{jump_s} seconds up. I'll take it.	calm	chatter	both	any	any	any	any	any	any							
+rov_jump_s10_1	rov_jump_s10_1	rov_jump_s10	1	kerbal_a	flight.rover_jump	intercom				0	Eso no lo cubre el seguro.	Insurance won't cover that.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_slope, two aboard																												
+rov_slope_p01_1	rov_slope_p01_1	rov_slope_p01	1	kerbal_b	flight.rover_slope	intercom			uphill=1	0	Esto sube mucho.	This is getting steep.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p01_2	rov_slope_p01_2	rov_slope_p01	2	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Las ruedas aún agarran.	The wheels still have grip.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p02_1	rov_slope_p02_1	rov_slope_p02	1	kerbal_a	flight.rover_slope	intercom			uphill=1	0	¿Llegaremos arriba?	Will we make it to the top?	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p02_2	rov_slope_p02_2	rov_slope_p02	2	kerbal_b	flight.rover_slope	intercom			uphill=1	0	Si no miras atrás.	If you don't look back.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p03_1	rov_slope_p03_1	rov_slope_p03	1	kerbal_b	flight.rover_slope	intercom			uphill=1	0	Vamos muy despacio.	We're going very slowly.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p03_2	rov_slope_p03_2	rov_slope_p03	2	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Cuesta arriba, siempre.	That's what uphill does.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p04_1	rov_slope_p04_1	rov_slope_p04	1	kerbal_b	flight.rover_slope	intercom			uphill=1	0	¿No había un camino más plano?	Wasn't there a flatter way?	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p04_2	rov_slope_p04_2	rov_slope_p04	2	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Este es más corto.	This one's shorter.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p05_1	rov_slope_p05_1	rov_slope_p05	1	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Échate hacia delante.	Lean forward.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p05_2	rov_slope_p05_2	rov_slope_p05	2	kerbal_b	flight.rover_slope	intercom			uphill=1	0	¿Eso ayuda?	Does that help?	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p06_1	rov_slope_p06_1	rov_slope_p06	1	kerbal_b	flight.rover_slope	intercom			uphill=1	0	Solo veo cielo.	All I see is sky.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p06_2	rov_slope_p06_2	rov_slope_p06	2	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Entonces vamos bien.	Then we're going the right way.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p07_1	rov_slope_p07_1	rov_slope_p07	1	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Sigue, sigue, sigue.	Come on, come on.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p07_2	rov_slope_p07_2	rov_slope_p07	2	kerbal_b	flight.rover_slope	intercom			uphill=1	0	No te pares ahora.	Don't stop now.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p08_1	rov_slope_p08_1	rov_slope_p08	1	kerbal_b	flight.rover_slope	intercom			uphill=0	0	Eso baja mucho.	That's a long way down.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p08_2	rov_slope_p08_2	rov_slope_p08	2	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Por eso voy despacio.	That's why I'm going slowly.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p09_1	rov_slope_p09_1	rov_slope_p09	1	kerbal_b	flight.rover_slope	intercom			uphill=0	0	Frena.	Brake.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p09_2	rov_slope_p09_2	rov_slope_p09	2	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Ya estoy frenando.	I am braking.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p10_1	rov_slope_p10_1	rov_slope_p10	1	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Bajamos con calma.	Down we go, nice and easy.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p10_2	rov_slope_p10_2	rov_slope_p10	2	kerbal_b	flight.rover_slope	intercom			uphill=0	0	Más calma que esa.	Easier than that.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p11_1	rov_slope_p11_1	rov_slope_p11	1	kerbal_b	flight.rover_slope	intercom			uphill=0	0	Nos estamos inclinando.	We're leaning.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p11_2	rov_slope_p11_2	rov_slope_p11	2	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Un poco. No te muevas.	A little. Don't move.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p12_1	rov_slope_p12_1	rov_slope_p12	1	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Recto hacia abajo, sin girar.	Straight down, no turning.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p12_2	rov_slope_p12_2	rov_slope_p12	2	kerbal_b	flight.rover_slope	intercom			uphill=0	0	No pensaba tocar nada.	I wasn't going to touch anything.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p13_1	rov_slope_p13_1	rov_slope_p13	1	kerbal_b	flight.rover_slope	intercom			uphill=0	0	¿Cómo volvemos a subir?	How do we get back up here?	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p13_2	rov_slope_p13_2	rov_slope_p13	2	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Un problema cada vez.	One problem at a time.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p14_1	rov_slope_p14_1	rov_slope_p14	1	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Esta ladera tiene opiniones.	This hill has opinions.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_p14_2	rov_slope_p14_2	rov_slope_p14	2	kerbal_b	flight.rover_slope	intercom			uphill=0	0	La mía es parar.	Mine is to stop.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_slope, one kerbal																												
+rov_slope_s01_1	rov_slope_s01_1	rov_slope_s01	1	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Arriba, rover. Tú puedes.	Up you go, rover. You can do it.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_s02_1	rov_slope_s02_1	rov_slope_s02	1	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Solo veo cielo. Buena señal.	Nothing but sky ahead. Good sign.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_s03_1	rov_slope_s03_1	rov_slope_s03	1	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Despacio y sin parar.	Slow and no stopping.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_s04_1	rov_slope_s04_1	rov_slope_s04	1	kerbal_a	flight.rover_slope	intercom			uphill=1	0	Vamos, ruedas. Un poco más.	Come on, wheels. A bit more.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_s05_1	rov_slope_s05_1	rov_slope_s05	1	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Mucho freno. Mucho freno.	Lots of brake. Lots of brake.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_s06_1	rov_slope_s06_1	rov_slope_s06	1	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Recto hacia abajo. Nada de giros.	Straight down. No turning.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_s07_1	rov_slope_s07_1	rov_slope_s07	1	kerbal_a	flight.rover_slope	intercom			uphill=0	0	No mires abajo. Bueno, un poco.	Don't look down. Well, a little.	calm	chatter	both	any	any	any	any	any	any							
+rov_slope_s08_1	rov_slope_s08_1	rov_slope_s08	1	kerbal_a	flight.rover_slope	intercom			uphill=0	0	Tranquilo, rover. Sin prisa.	Easy, rover. No rush.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_fast, two aboard																												
+rov_fast_p01_1	rov_fast_p01_1	rov_fast_p01	1	kerbal_b	flight.rover_fast	intercom				0	Vamos muy rápido.	We're going very fast.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p01_2	rov_fast_p01_2	rov_fast_p01	2	kerbal_a	flight.rover_fast	intercom				0	El suelo va rápido. Yo estoy sentado.	The ground's going fast. I'm sitting still.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p02_1	rov_fast_p02_1	rov_fast_p02	1	kerbal_b	flight.rover_fast	intercom				0	¿Qué velocidad es esa?	How fast is that?	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p02_2	rov_fast_p02_2	rov_fast_p02	2	kerbal_a	flight.rover_fast	intercom				0	No mires el número.	Don't look at the number.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p03_1	rov_fast_p03_1	rov_fast_p03	1	kerbal_a	flight.rover_fast	intercom				0	¡Mira cómo corre!	Look at it go!	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p03_2	rov_fast_p03_2	rov_fast_p03	2	kerbal_b	flight.rover_fast	intercom				0	Yo miro el freno.	I'm looking at the brake.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p04_1	rov_fast_p04_1	rov_fast_p04	1	kerbal_b	flight.rover_fast	intercom				0	¿Tenemos prisa?	Are we in a hurry?	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p04_2	rov_fast_p04_2	rov_fast_p04	2	kerbal_a	flight.rover_fast	intercom				0	No. Tenemos ruedas.	No. We have wheels.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p05_1	rov_fast_p05_1	rov_fast_p05	1	kerbal_b	flight.rover_fast	intercom				0	Un poco menos, por favor.	A bit slower, please.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p05_2	rov_fast_p05_2	rov_fast_p05	2	kerbal_a	flight.rover_fast	intercom				0	Un poco menos. Hecho.	A bit slower. Done.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p06_1	rov_fast_p06_1	rov_fast_p06	1	kerbal_a	flight.rover_fast	intercom				0	Por fin un trozo plano.	Finally, a flat bit.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p06_2	rov_fast_p06_2	rov_fast_p06	2	kerbal_b	flight.rover_fast	intercom				0	Los trozos planos se acaban.	Flat bits end.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p07_1	rov_fast_p07_1	rov_fast_p07	1	kerbal_b	flight.rover_fast	intercom				0	¿Los frenos funcionan a esta velocidad?	Do the brakes work at this speed?	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p07_2	rov_fast_p07_2	rov_fast_p07	2	kerbal_a	flight.rover_fast	intercom				0	Pronto lo sabremos.	We'll know soon.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p08_1	rov_fast_p08_1	rov_fast_p08	1	kerbal_b	flight.rover_fast	intercom				0	No hay límite de velocidad aquí, ¿verdad?	There's no speed limit out here, is there?	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p08_2	rov_fast_p08_2	rov_fast_p08	2	kerbal_a	flight.rover_fast	intercom				0	He buscado. No hay señales.	I looked. No signs.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p09_1	rov_fast_p09_1	rov_fast_p09	1	kerbal_b	flight.rover_fast	intercom				0	He visto pasar una piedra. Muy deprisa.	I saw a rock go by. Very quickly.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p09_2	rov_fast_p09_2	rov_fast_p09	2	kerbal_a	flight.rover_fast	intercom				0	Entonces la he esquivado.	Then I missed it.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p10_1	rov_fast_p10_1	rov_fast_p10	1	kerbal_a	flight.rover_fast	intercom				0	Esto sí es conducir.	Now this is driving.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p10_2	rov_fast_p10_2	rov_fast_p10	2	kerbal_b	flight.rover_fast	intercom				0	Esto es caer de lado.	This is falling sideways.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p11_1	rov_fast_p11_1	rov_fast_p11	1	kerbal_b	flight.rover_fast	intercom				0	¿Me toca conducir?	Is it my turn to drive?	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p11_2	rov_fast_p11_2	rov_fast_p11	2	kerbal_a	flight.rover_fast	intercom				0	Cuando pare.	When I stop.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p11_3	rov_fast_p11_3	rov_fast_p11	3	kerbal_b	flight.rover_fast	intercom				0	¿Y cuándo paras?	And when is that?	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p12_1	rov_fast_p12_1	rov_fast_p12	1	kerbal_b	flight.rover_fast	intercom				0	Si volcamos, lo dije yo primero.	If we roll, I said so first.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_p12_2	rov_fast_p12_2	rov_fast_p12	2	kerbal_a	flight.rover_fast	intercom				0	Queda apuntado.	Noted.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_fast, one kerbal																												
+rov_fast_s01_1	rov_fast_s01_1	rov_fast_s01	1	kerbal_a	flight.rover_fast	intercom				0	Esto va muy bien. Demasiado bien.	This is going well. Too well.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_s02_1	rov_fast_s02_1	rov_fast_s02	1	kerbal_a	flight.rover_fast	intercom				0	Buen ritmo. Ojos delante.	Good pace. Eyes ahead.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_s03_1	rov_fast_s03_1	rov_fast_s03	1	kerbal_a	flight.rover_fast	intercom				0	Un poco menos de gas.	A little less throttle.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_s04_1	rov_fast_s04_1	rov_fast_s04	1	kerbal_a	flight.rover_fast	intercom				0	¡Corre, rover, corre!	Go, rover, go!	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_s05_1	rov_fast_s05_1	rov_fast_s05	1	kerbal_a	flight.rover_fast	intercom				0	Ni una multa. Me gusta.	Not one speeding ticket. I like it here.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_s06_1	rov_fast_s06_1	rov_fast_s06	1	kerbal_a	flight.rover_fast	intercom				0	¿Dónde estaba el freno?	Where was that brake again?	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_s07_1	rov_fast_s07_1	rov_fast_s07	1	kerbal_a	flight.rover_fast	intercom				0	Vale, eso es rápido.	Okay, that's fast.	calm	chatter	both	any	any	any	any	any	any							
+rov_fast_s08_1	rov_fast_s08_1	rov_fast_s08	1	kerbal_a	flight.rover_fast	intercom				0	Las ruedas zumban. Buen sonido.	The wheels are humming. Nice sound.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_slide, two aboard																												
+rov_slide_p01_1	rov_slide_p01_1	rov_slide_p01	1	kerbal_b	flight.rover_slide	intercom				0	Vamos de lado.	We're going sideways.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p01_2	rov_slide_p01_2	rov_slide_p01	2	kerbal_a	flight.rover_slide	intercom				0	Lo sé. Lo sé.	I know. I know.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p02_1	rov_slide_p02_1	rov_slide_p02	1	kerbal_a	flight.rover_slide	intercom				0	Resbalamos.	We're sliding.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p02_2	rov_slide_p02_2	rov_slide_p02	2	kerbal_b	flight.rover_slide	intercom				0	Gira hacia el otro lado.	Steer into it.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p03_1	rov_slide_p03_1	rov_slide_p03	1	kerbal_b	flight.rover_slide	intercom				0	¿Eso era un giro?	Was that a turn?	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p03_2	rov_slide_p03_2	rov_slide_p03	2	kerbal_a	flight.rover_slide	intercom				0	Era un giro con extras.	It was a turn with extras.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p04_1	rov_slide_p04_1	rov_slide_p04	1	kerbal_a	flight.rover_slide	intercom				0	No agarra.	No grip.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p04_2	rov_slide_p04_2	rov_slide_p04	2	kerbal_b	flight.rover_slide	intercom				0	¡Pues no gires!	Then don't turn!	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p05_1	rov_slide_p05_1	rov_slide_p05	1	kerbal_b	flight.rover_slide	intercom				0	Ese era mi lado.	That was my side.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p05_2	rov_slide_p05_2	rov_slide_p05	2	kerbal_a	flight.rover_slide	intercom				0	Ahora es la parte de delante.	It's the front now.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p06_1	rov_slide_p06_1	rov_slide_p06	1	kerbal_a	flight.rover_slide	intercom				0	Lo tengo. Lo tengo.	I've got it. I've got it.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p06_2	rov_slide_p06_2	rov_slide_p06	2	kerbal_b	flight.rover_slide	intercom				0	Dilo una vez y me lo creo.	Say it once and I'll believe you.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p07_1	rov_slide_p07_1	rov_slide_p07	1	kerbal_b	flight.rover_slide	intercom				0	Eso ha sido bonito, por fuera.	That must have looked great from outside.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p07_2	rov_slide_p07_2	rov_slide_p07	2	kerbal_a	flight.rover_slide	intercom				0	Desde dentro, menos.	Less so from inside.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p08_1	rov_slide_p08_1	rov_slide_p08	1	kerbal_a	flight.rover_slide	intercom				0	Más despacio en las curvas.	Slower in the corners.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p08_2	rov_slide_p08_2	rov_slide_p08	2	kerbal_b	flight.rover_slide	intercom				0	Gracias.	Thank you.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p09_1	rov_slide_p09_1	rov_slide_p09	1	kerbal_b	flight.rover_slide	intercom				0	El volante está para algo.	That's what the steering is for.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p09_2	rov_slide_p09_2	rov_slide_p09	2	kerbal_a	flight.rover_slide	intercom				0	Lo estoy usando todo.	I'm using all of it.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p10_1	rov_slide_p10_1	rov_slide_p10	1	kerbal_a	flight.rover_slide	intercom				0	El suelo resbala.	It's slippery here.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_p10_2	rov_slide_p10_2	rov_slide_p10	2	kerbal_b	flight.rover_slide	intercom				0	O vamos rápido.	Or we're fast.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_slide, one kerbal																												
+rov_slide_s01_1	rov_slide_s01_1	rov_slide_s01	1	kerbal_a	flight.rover_slide	intercom				0	¡Eh, eh, eh! Quieto.	Whoa, whoa! Easy.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_s02_1	rov_slide_s02_1	rov_slide_s02	1	kerbal_a	flight.rover_slide	intercom				0	De lado no, rover.	Not sideways, rover.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_s03_1	rov_slide_s03_1	rov_slide_s03	1	kerbal_a	flight.rover_slide	intercom				0	Lo tengo. Creo que lo tengo.	Got it. I think I've got it.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_s04_1	rov_slide_s04_1	rov_slide_s04	1	kerbal_a	flight.rover_slide	intercom				0	Menos volante. Menos gas.	Less steering. Less throttle.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_s05_1	rov_slide_s05_1	rov_slide_s05	1	kerbal_a	flight.rover_slide	intercom				0	Eso era una curva. Más o menos.	That was a corner. More or less.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_s06_1	rov_slide_s06_1	rov_slide_s06	1	kerbal_a	flight.rover_slide	intercom				0	Agarra, por favor.	Grip, please.	calm	chatter	both	any	any	any	any	any	any							
+rov_slide_s07_1	rov_slide_s07_1	rov_slide_s07	1	kerbal_a	flight.rover_slide	intercom				0	Quería ir por ahí. Ahora sí.	I meant to go that way. I do now.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_wheel, with Mission Control																												
+rov_wheel_c01_1	rov_wheel_c01_1	rov_wheel_c01	1	kerbal_a	flight.rover_wheel	radio			rover_said=1 wheels_broken=1	0	Control, se ha roto una rueda.	Control, we broke a wheel.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c01_2	rov_wheel_c01_2	rov_wheel_c01	2	mission_control	flight.rover_wheel	radio			rover_said=1 wheels_broken=1	0	Recibido. Parad y miradla.	Copy. Stop and have a look at it.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c02_1	rov_wheel_c02_1	rov_wheel_c02	1	kerbal_a	flight.rover_wheel	radio			rover_said=1 wheels_broken=1	0	Control, una rueda ya no gira bien.	Control, one wheel isn't rolling right.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c02_2	rov_wheel_c02_2	rov_wheel_c02	2	mission_control	flight.rover_wheel	radio			rover_said=1 wheels_broken=1	0	Lo vemos aquí. Despacio con el resto.	We see it here. Go easy on the others.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c03_1	rov_wheel_c03_1	rov_wheel_c03	1	kerbal_a	flight.rover_wheel	radio			rover_said=1 wheels_broken=1	0	Control, tengo una rueda rota.	Control, I've got a broken wheel.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c03_2	rov_wheel_c03_2	rov_wheel_c03	2	mission_control	flight.rover_wheel	radio			rover_said=1 wheels_broken=1	0	Entendido. Frena con cuidado.	Understood. Brake gently.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c04_1	rov_wheel_c04_1	rov_wheel_c04	1	kerbal_a	flight.rover_wheel	radio			rover_said=1 wheels_broken=1	0	Ese golpe se ha llevado una rueda, Control.	That hit cost a wheel, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c04_2	rov_wheel_c04_2	rov_wheel_c04	2	mission_control	flight.rover_wheel	radio			rover_said=1 wheels_broken=1	0	Recibido. ¿El resto está bien?	Copy. Is the rest all right?	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c04_3	rov_wheel_c04_3	rov_wheel_c04	3	kerbal_a	flight.rover_wheel	radio			rover_said=1 wheels_broken=1	0	Las otras aguantan.	The others are holding.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c05_1	rov_wheel_c05_1	rov_wheel_c05	1	kerbal_a	flight.rover_wheel	radio			rover_said=1 wheels_broken>=2	0	Control, {wheels_broken} ruedas rotas.	Control, {wheels_broken} broken wheels.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c05_2	rov_wheel_c05_2	rov_wheel_c05	2	mission_control	flight.rover_wheel	radio			rover_said=1 wheels_broken>=2	0	Recibido. Parad el rover ahora.	Copy. Stop the rover now.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c06_1	rov_wheel_c06_1	rov_wheel_c06	1	kerbal_a	flight.rover_wheel	radio			rover_said=1 wheels_broken>=2	0	Control, más de una rueda rota.	Control, more than one wheel is broken.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c06_2	rov_wheel_c06_2	rov_wheel_c06	2	mission_control	flight.rover_wheel	radio			rover_said=1 wheels_broken>=2	0	Entendido. No sigáis así.	Understood. Don't drive on like that.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c07_1	rov_wheel_c07_1	rov_wheel_c07	1	kerbal_a	flight.rover_wheel	radio			rover_said=1 wheels_broken>=2	0	Control, hemos perdido el control de {wheels_broken} ruedas.	Control, {wheels_broken} wheels are damaged.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c07_2	rov_wheel_c07_2	rov_wheel_c07	2	mission_control	flight.rover_wheel	radio			rover_said=1 wheels_broken>=2	0	Lo vemos. Primero parar, luego pensar.	We see that. Stop first, then think.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c08_1	rov_wheel_c08_1	rov_wheel_c08	1	kerbal_a	flight.rover_wheel	radio			rover_said>=2	0	Control, la rueda sigue rota.	Control, that wheel is still broken.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c08_2	rov_wheel_c08_2	rov_wheel_c08	2	mission_control	flight.rover_wheel	radio			rover_said>=2	0	Un ingeniero con un kit de reparación puede arreglarla.	An engineer with a repair kit can fix it.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c09_1	rov_wheel_c09_1	rov_wheel_c09	1	mission_control	flight.rover_wheel	radio			rover_said>=2	0	{vessel}, ¿cómo va esa rueda?	{vessel}, how's that wheel doing?	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c09_2	rov_wheel_c09_2	rov_wheel_c09	2	kerbal_a	flight.rover_wheel	radio			rover_said>=2	0	Igual de rota.	Just as broken.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c10_1	rov_wheel_c10_1	rov_wheel_c10	1	mission_control	flight.rover_wheel	radio			rover_said>=2	0	Rover, no forcéis las ruedas que quedan.	Rover, don't push the wheels that are left.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c10_2	rov_wheel_c10_2	rov_wheel_c10	2	kerbal_a	flight.rover_wheel	radio			rover_said>=2	0	Recibido. Muy despacio.	Copy. Very slowly.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c11_1	rov_wheel_c11_1	rov_wheel_c11	1	kerbal_a	flight.rover_wheel	radio			rover_said>=2	0	Control, el rover tira hacia un lado.	Control, the rover is pulling to one side.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_c11_2	rov_wheel_c11_2	rov_wheel_c11	2	mission_control	flight.rover_wheel	radio			rover_said>=2	0	Es la rueda rota. Corrige poco a poco.	That's the broken wheel. Correct it a little at a time.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_wheel, two aboard																												
+rov_wheel_p01_1	rov_wheel_p01_1	rov_wheel_p01	1	kerbal_b	flight.rover_wheel	intercom			rover_said=1 wheels_broken=1	0	Eso ha sonado mal.	That sounded bad.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p01_2	rov_wheel_p01_2	rov_wheel_p01	2	kerbal_a	flight.rover_wheel	intercom			rover_said=1 wheels_broken=1	0	Una rueda. Está rota.	A wheel. It's broken.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p02_1	rov_wheel_p02_1	rov_wheel_p02	1	kerbal_a	flight.rover_wheel	intercom			rover_said=1 wheels_broken=1	0	Hemos roto una rueda.	We broke a wheel.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p02_2	rov_wheel_p02_2	rov_wheel_p02	2	kerbal_b	flight.rover_wheel	intercom			rover_said=1 wheels_broken=1	0	Para. Voy a mirar los datos.	Stop. Let me check the readings.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p03_1	rov_wheel_p03_1	rov_wheel_p03	1	kerbal_b	flight.rover_wheel	intercom			rover_said=1 wheels_broken=1	0	El rover cojea.	The rover is limping.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p03_2	rov_wheel_p03_2	rov_wheel_p03	2	kerbal_a	flight.rover_wheel	intercom			rover_said=1 wheels_broken=1	0	Una rueda menos. Freno.	One wheel down. Braking.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p04_1	rov_wheel_p04_1	rov_wheel_p04	1	kerbal_b	flight.rover_wheel	intercom			rover_said=1	0	Tengo una luz roja de las ruedas.	I've got a red light for the wheels.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p04_2	rov_wheel_p04_2	rov_wheel_p04	2	kerbal_a	flight.rover_wheel	intercom			rover_said=1	0	Lo noto en la dirección.	I can feel it in the steering.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p05_1	rov_wheel_p05_1	rov_wheel_p05	1	kerbal_a	flight.rover_wheel	intercom			rover_said=1 wheels_broken>=2	0	Hay ruedas rotas. Más de una.	Broken wheels. More than one.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p05_2	rov_wheel_p05_2	rov_wheel_p05	2	kerbal_b	flight.rover_wheel	intercom			rover_said=1 wheels_broken>=2	0	Entonces paramos aquí.	Then we stop here.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p06_1	rov_wheel_p06_1	rov_wheel_p06	1	kerbal_a	flight.rover_wheel	intercom			rover_said>=2	0	¿Sigue rota?	Still broken?	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p06_2	rov_wheel_p06_2	rov_wheel_p06	2	kerbal_b	flight.rover_wheel	intercom			rover_said>=2	0	No se arregla sola.	It won't fix itself.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p07_1	rov_wheel_p07_1	rov_wheel_p07	1	kerbal_b	flight.rover_wheel	intercom			rover_said>=2	0	Alguien tiene que salir a arreglarla.	Somebody has to go out and fix it.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p07_2	rov_wheel_p07_2	rov_wheel_p07	2	kerbal_a	flight.rover_wheel	intercom			rover_said>=2	0	Con un kit de reparación, sí.	With a repair kit, yes.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p08_1	rov_wheel_p08_1	rov_wheel_p08	1	kerbal_a	flight.rover_wheel	intercom			rover_said>=2	0	Tira hacia un lado.	It keeps pulling to one side.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p08_2	rov_wheel_p08_2	rov_wheel_p08	2	kerbal_b	flight.rover_wheel	intercom			rover_said>=2	0	Sujeta el volante y ve despacio.	Hold it straight and go slow.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p09_1	rov_wheel_p09_1	rov_wheel_p09	1	kerbal_b	flight.rover_wheel	intercom			rover_said>=2	0	Oigo cómo roza.	I can hear it scraping.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_p09_2	rov_wheel_p09_2	rov_wheel_p09	2	kerbal_a	flight.rover_wheel	intercom			rover_said>=2	0	Yo también. Voy despacio.	Me too. I'm going slow.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_wheel, one kerbal																												
+rov_wheel_s01_1	rov_wheel_s01_1	rov_wheel_s01	1	kerbal_a	flight.rover_wheel	intercom				0	Rueda rota. Paro.	Broken wheel. Stopping.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_s02_1	rov_wheel_s02_1	rov_wheel_s02	1	kerbal_a	flight.rover_wheel	intercom				0	Esa rueda ya no gira.	That wheel is done.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_s03_1	rov_wheel_s03_1	rov_wheel_s03	1	kerbal_a	flight.rover_wheel	intercom				0	El rover tira hacia un lado. Mala cosa.	It's pulling to one side. Not good.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_s04_1	rov_wheel_s04_1	rov_wheel_s04	1	kerbal_a	flight.rover_wheel	intercom				0	Luz roja en las ruedas. Despacio ahora.	Red light on the wheels. Slowly now.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_s05_1	rov_wheel_s05_1	rov_wheel_s05	1	kerbal_a	flight.rover_wheel	intercom			rover_said>=2	0	Eso no se arregla mirándolo.	Looking at it won't fix it.	calm	chatter	both	any	any	any	any	any	any							
+rov_wheel_s06_1	rov_wheel_s06_1	rov_wheel_s06	1	kerbal_a	flight.rover_wheel	intercom			rover_said>=2	0	Aún roza. Muy despacio.	Still scraping. Very slowly.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_fixed, with Mission Control																												
+rov_fixed_c01_1	rov_fixed_c01_1	rov_fixed_c01	1	kerbal_a	flight.rover_fixed	radio				0	Control, la rueda está arreglada.	Control, the wheel is fixed.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c01_2	rov_fixed_c01_2	rov_fixed_c01	2	mission_control	flight.rover_fixed	radio				0	Muy buen trabajo.	Very good work.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c02_1	rov_fixed_c02_1	rov_fixed_c02	1	kerbal_a	flight.rover_fixed	radio				0	Rueda reparada, Control.	Wheel repaired, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c02_2	rov_fixed_c02_2	rov_fixed_c02	2	mission_control	flight.rover_fixed	radio				0	Recibido. Aquí también se ve bien.	Copy. Looks good here too.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c03_1	rov_fixed_c03_1	rov_fixed_c03	1	kerbal_a	flight.rover_fixed	radio				0	Control, la rueda vuelve a girar.	Control, the wheel turns again.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c03_2	rov_fixed_c03_2	rov_fixed_c03	2	mission_control	flight.rover_fixed	radio				0	Esa es la noticia que esperábamos.	That's what we were hoping for.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c04_1	rov_fixed_c04_1	rov_fixed_c04	1	kerbal_a	flight.rover_fixed	radio				0	Arreglada, Control.	It's fixed, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c04_2	rov_fixed_c04_2	rov_fixed_c04	2	mission_control	flight.rover_fixed	radio				0	Bien. Tratadla con cariño.	Good. Be nice to it.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c05_1	rov_fixed_c05_1	rov_fixed_c05	1	kerbal_a	flight.rover_fixed	radio				0	Control, la luz roja se ha apagado.	Control, the red light is off.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c05_2	rov_fixed_c05_2	rov_fixed_c05	2	mission_control	flight.rover_fixed	radio				0	Recibido. Podéis seguir.	Copy. You can carry on.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c06_1	rov_fixed_c06_1	rov_fixed_c06	1	kerbal_a	flight.rover_fixed	radio				0	Reparación terminada, Control.	Repair's done, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c06_2	rov_fixed_c06_2	rov_fixed_c06	2	mission_control	flight.rover_fixed	radio				0	Gracias. Guarda bien las herramientas.	Thanks. Don't forget the tools.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c07_1	rov_fixed_c07_1	rov_fixed_c07	1	kerbal_a	flight.rover_fixed	radio				0	Control, rueda como nueva. Casi.	Control, wheel's as good as new. Almost.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_c07_2	rov_fixed_c07_2	rov_fixed_c07	2	mission_control	flight.rover_fixed	radio				0	Casi nos vale.	Almost will do.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_fixed, two aboard																												
+rov_fixed_p01_1	rov_fixed_p01_1	rov_fixed_p01	1	kerbal_a	flight.rover_fixed	intercom				0	Vuelve a girar.	It's turning again.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_p01_2	rov_fixed_p01_2	rov_fixed_p01	2	kerbal_b	flight.rover_fixed	intercom				0	Buen trabajo ahí fuera.	Nice work out there.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_p02_1	rov_fixed_p02_1	rov_fixed_p02	1	kerbal_b	flight.rover_fixed	intercom				0	Luz verde en la rueda.	Green light on that wheel.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_p02_2	rov_fixed_p02_2	rov_fixed_p02	2	kerbal_a	flight.rover_fixed	intercom				0	Qué alivio.	What a relief.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_p03_1	rov_fixed_p03_1	rov_fixed_p03	1	kerbal_a	flight.rover_fixed	intercom				0	¿Aguantará?	Will it hold?	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_p03_2	rov_fixed_p03_2	rov_fixed_p03	2	kerbal_b	flight.rover_fixed	intercom				0	Si no la golpeas otra vez.	If you don't hit anything else.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_p04_1	rov_fixed_p04_1	rov_fixed_p04	1	kerbal_b	flight.rover_fixed	intercom				0	Arreglada.	Fixed.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_p04_2	rov_fixed_p04_2	rov_fixed_p04	2	kerbal_a	flight.rover_fixed	intercom				0	Te debo una.	I owe you one.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_fixed, one kerbal																												
+rov_fixed_s01_1	rov_fixed_s01_1	rov_fixed_s01	1	kerbal_a	flight.rover_fixed	intercom			crew=1	0	Arreglada. Buen trabajo, yo.	Fixed. Nice work, me.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_s02_1	rov_fixed_s02_1	rov_fixed_s02	1	kerbal_a	flight.rover_fixed	intercom				0	Gira otra vez. Qué alivio.	It turns again. What a relief.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_s03_1	rov_fixed_s03_1	rov_fixed_s03	1	kerbal_a	flight.rover_fixed	intercom				0	Rueda arreglada. A seguir.	Wheel's fixed. Onward.	calm	chatter	both	any	any	any	any	any	any							
+rov_fixed_s04_1	rov_fixed_s04_1	rov_fixed_s04	1	kerbal_a	flight.rover_fixed	intercom				0	Como nueva. Más o menos.	Good as new. More or less.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_rolled, with Mission Control																												
+rov_rolled_c01_1	rov_rolled_c01_1	rov_rolled_c01	1	kerbal_a	flight.rover_rolled	radio			rover_said=1	0	Control, el rover ha volcado.	Control, the rover rolled over.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c01_2	rov_rolled_c01_2	rov_rolled_c01	2	mission_control	flight.rover_rolled	radio			rover_said=1	0	Recibido. ¿Alguien herido?	Copy. Is anybody hurt?	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c01_3	rov_rolled_c01_3	rov_rolled_c01	3	kerbal_a	flight.rover_rolled	radio			rover_said=1	0	No. Todo bien.	No. All fine here.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c02_1	rov_rolled_c02_1	rov_rolled_c02	1	kerbal_a	flight.rover_rolled	radio			rover_said=1	0	Control, estamos del revés.	Control, we're the wrong way up.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c02_2	rov_rolled_c02_2	rov_rolled_c02	2	mission_control	flight.rover_rolled	radio			rover_said=1	0	Entendido. Respirad primero.	Understood. Take a breath first.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c03_1	rov_rolled_c03_1	rov_rolled_c03	1	kerbal_a	flight.rover_rolled	radio			rover_said=1	0	Control, hemos volcado.	Control, we rolled it.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c03_2	rov_rolled_c03_2	rov_rolled_c03	2	mission_control	flight.rover_rolled	radio			rover_said=1	0	Lo vemos. Informe de daños, por favor.	We see it. Damage report, please.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c04_1	rov_rolled_c04_1	rov_rolled_c04	1	kerbal_a	flight.rover_rolled	radio			rover_said=1	0	El rover está volcado, Control.	The rover is over, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c04_2	rov_rolled_c04_2	rov_rolled_c04	2	mission_control	flight.rover_rolled	radio			rover_said=1	0	Recibido. Quedaos sujetos y mirad alrededor.	Copy. Stay strapped in and look around.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c05_1	rov_rolled_c05_1	rov_rolled_c05	1	kerbal_a	flight.rover_rolled	radio			rover_said=1	0	Control, las ruedas miran hacia donde no deben.	Control, the wheels point the wrong way.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c05_2	rov_rolled_c05_2	rov_rolled_c05	2	mission_control	flight.rover_rolled	radio			rover_said=1	0	Entendido. Sin prisa. Lo resolvemos juntos.	Understood. No rush. We'll work it out together.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c06_1	rov_rolled_c06_1	rov_rolled_c06	1	kerbal_a	flight.rover_rolled	radio			rover_said=1	0	Hemos volcado, Control. Sigo aquí.	It went over, Control. I'm still here.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c06_2	rov_rolled_c06_2	rov_rolled_c06	2	mission_control	flight.rover_rolled	radio			rover_said=1	0	Eso es lo primero que queríamos oír.	That's the first thing we wanted to hear.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c07_1	rov_rolled_c07_1	rov_rolled_c07	1	kerbal_a	flight.rover_rolled	radio			rover_said>=2	0	Control, sigue volcado.	Control, it's still on its side.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c07_2	rov_rolled_c07_2	rov_rolled_c07	2	mission_control	flight.rover_rolled	radio			rover_said>=2	0	Probad con el control de actitud. Poco a poco.	Try the reaction wheels, if it has any. Gently.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c08_1	rov_rolled_c08_1	rov_rolled_c08	1	mission_control	flight.rover_rolled	radio			rover_said>=2	0	Rover, ¿alguna novedad?	Rover, any news?	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c08_2	rov_rolled_c08_2	rov_rolled_c08	2	kerbal_a	flight.rover_rolled	radio			rover_said>=2	0	Sigue volcado. Lo intento otra vez.	Still over. Trying again.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c09_1	rov_rolled_c09_1	rov_rolled_c09	1	mission_control	flight.rover_rolled	radio			rover_said>=2	0	{vessel}, tomaos el tiempo que haga falta.	{vessel}, take all the time you need.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c09_2	rov_rolled_c09_2	rov_rolled_c09	2	kerbal_a	flight.rover_rolled	radio			rover_said>=2	0	Gracias, Control.	Thanks, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c10_1	rov_rolled_c10_1	rov_rolled_c10	1	kerbal_a	flight.rover_rolled	radio			rover_said>=2	0	Control, ruedas al aire todavía.	Control, wheels are still off the ground.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_c10_2	rov_rolled_c10_2	rov_rolled_c10	2	mission_control	flight.rover_rolled	radio			rover_said>=2	0	Recibido. Buscad un lado que ruede.	Copy. Find the side it wants to roll to.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_rolled, two aboard																												
+rov_rolled_p01_1	rov_rolled_p01_1	rov_rolled_p01	1	kerbal_b	flight.rover_rolled	intercom			rover_said=1	0	¿Estás bien?	Are you all right?	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p01_2	rov_rolled_p01_2	rov_rolled_p01	2	kerbal_a	flight.rover_rolled	intercom			rover_said=1	0	Sí. ¿Y tú?	Yes. You?	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p01_3	rov_rolled_p01_3	rov_rolled_p01	3	kerbal_b	flight.rover_rolled	intercom			rover_said=1	0	Colgando, pero bien.	Hanging, but fine.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p02_1	rov_rolled_p02_1	rov_rolled_p02	1	kerbal_a	flight.rover_rolled	intercom			rover_said=1	0	Hemos volcado.	We rolled over.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p02_2	rov_rolled_p02_2	rov_rolled_p02	2	kerbal_b	flight.rover_rolled	intercom			rover_said=1	0	Me he dado cuenta.	I noticed.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p03_1	rov_rolled_p03_1	rov_rolled_p03	1	kerbal_b	flight.rover_rolled	intercom			rover_said=1	0	El suelo está en el lado malo.	The ground is on the wrong side.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p03_2	rov_rolled_p03_2	rov_rolled_p03	2	kerbal_a	flight.rover_rolled	intercom			rover_said=1	0	No sueltes el cinturón.	Don't undo your belt.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p04_1	rov_rolled_p04_1	rov_rolled_p04	1	kerbal_a	flight.rover_rolled	intercom			rover_said=1	0	Nadie se mueve. ¿Algo roto?	Nobody move. Anything broken?	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p04_2	rov_rolled_p04_2	rov_rolled_p04	2	kerbal_b	flight.rover_rolled	intercom			rover_said=1	0	Yo no. Miro el rover.	Not me. Checking the rover.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p05_1	rov_rolled_p05_1	rov_rolled_p05	1	kerbal_a	flight.rover_rolled	intercom			rover_said>=2	0	Voy a balancearlo.	I'll try to rock it.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p05_2	rov_rolled_p05_2	rov_rolled_p05	2	kerbal_b	flight.rover_rolled	intercom			rover_said>=2	0	Despacio.	Slowly.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p06_1	rov_rolled_p06_1	rov_rolled_p06	1	kerbal_b	flight.rover_rolled	intercom			rover_said>=2	0	¿Y si lo empujamos entre los dos?	What if we push it from outside?	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p06_2	rov_rolled_p06_2	rov_rolled_p06	2	kerbal_a	flight.rover_rolled	intercom			rover_said>=2	0	Primero lo intento desde aquí.	Let me try from in here first.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p07_1	rov_rolled_p07_1	rov_rolled_p07	1	kerbal_a	flight.rover_rolled	intercom			rover_said>=2	0	Casi.	Almost.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p07_2	rov_rolled_p07_2	rov_rolled_p07	2	kerbal_b	flight.rover_rolled	intercom			rover_said>=2	0	Casi no son ruedas en el suelo.	Almost isn't wheels on the ground.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p08_1	rov_rolled_p08_1	rov_rolled_p08	1	kerbal_b	flight.rover_rolled	intercom			rover_said>=2	0	Se me sube la sangre a la cabeza.	The blood's going to my head.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_p08_2	rov_rolled_p08_2	rov_rolled_p08	2	kerbal_a	flight.rover_rolled	intercom			rover_said>=2	0	Un minuto más.	One more minute.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_rolled, one kerbal																												
+rov_rolled_s01_1	rov_rolled_s01_1	rov_rolled_s01	1	kerbal_a	flight.rover_rolled	intercom				0	Volcado. Estoy bien.	Rolled over. I'm fine.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_s02_1	rov_rolled_s02_1	rov_rolled_s02	1	kerbal_a	flight.rover_rolled	intercom				0	Vale. Primero, respirar.	Okay. Breathe first.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_s03_1	rov_rolled_s03_1	rov_rolled_s03	1	kerbal_a	flight.rover_rolled	intercom				0	El suelo no debería estar ahí.	The ground shouldn't be over there.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_s04_1	rov_rolled_s04_1	rov_rolled_s04	1	kerbal_a	flight.rover_rolled	intercom			rover_said>=2	0	Otra vez. Un empujón más.	Again. One more push.	calm	chatter	both	any	any	any	any	any	any							
+rov_rolled_s05_1	rov_rolled_s05_1	rov_rolled_s05	1	kerbal_a	flight.rover_rolled	intercom			rover_said>=2	0	Venga, rover. Date la vuelta.	Come on, rover. Turn over.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_upright, with Mission Control																												
+rov_upright_c01_1	rov_upright_c01_1	rov_upright_c01	1	kerbal_a	flight.rover_upright	radio				0	Control, otra vez sobre las ruedas.	Control, back on the wheels.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c01_2	rov_upright_c01_2	rov_upright_c01	2	mission_control	flight.rover_upright	radio				0	¡Muy bien! Aquí respiramos de nuevo.	Well done! We can breathe again here.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c02_1	rov_upright_c02_1	rov_upright_c02	1	kerbal_a	flight.rover_upright	radio				0	Control, el rover está derecho.	Control, the rover is upright.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c02_2	rov_upright_c02_2	rov_upright_c02	2	mission_control	flight.rover_upright	radio				0	Buen trabajo. Mirad los daños antes de seguir.	Good work. Check for damage before you go on.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c03_1	rov_upright_c03_1	rov_upright_c03	1	kerbal_a	flight.rover_upright	radio				0	¡Ruedas en el suelo, Control!	Wheels on the ground, Control!	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c03_2	rov_upright_c03_2	rov_upright_c03	2	mission_control	flight.rover_upright	radio				0	Que se queden ahí.	Keep them there.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c04_1	rov_upright_c04_1	rov_upright_c04	1	kerbal_a	flight.rover_upright	radio				0	Control, lo hemos enderezado.	Control, we got it the right way up.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c04_2	rov_upright_c04_2	rov_upright_c04	2	mission_control	flight.rover_upright	radio				0	Qué alivio. Más despacio ahora, por favor.	What a relief. Slower now, please.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c05_1	rov_upright_c05_1	rov_upright_c05	1	kerbal_a	flight.rover_upright	radio				0	Derecho otra vez, Control.	Right side up again, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c05_2	rov_upright_c05_2	rov_upright_c05	2	mission_control	flight.rover_upright	radio				0	Recibido. Buena maniobra.	Copy. That was well done.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c06_1	rov_upright_c06_1	rov_upright_c06	1	kerbal_a	flight.rover_upright	radio				0	Control, el cielo vuelve a estar arriba.	Control, the sky is up again.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c06_2	rov_upright_c06_2	rov_upright_c06	2	mission_control	flight.rover_upright	radio				0	Donde nos gusta.	Just where we like it.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c07_1	rov_upright_c07_1	rov_upright_c07	1	kerbal_a	flight.rover_upright	radio				0	Ya está, Control. Rueda sola.	That did it, Control. It rolls again.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_c07_2	rov_upright_c07_2	rov_upright_c07	2	mission_control	flight.rover_upright	radio				0	Excelente. Con calma.	Excellent. Easy does it.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_upright, two aboard																												
+rov_upright_p01_1	rov_upright_p01_1	rov_upright_p01	1	kerbal_a	flight.rover_upright	intercom				0	¡Sí! Sobre las ruedas.	Yes! On our wheels.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_p01_2	rov_upright_p01_2	rov_upright_p01	2	kerbal_b	flight.rover_upright	intercom				0	No lo repitas.	Don't do that again.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_p02_1	rov_upright_p02_1	rov_upright_p02	1	kerbal_b	flight.rover_upright	intercom				0	El suelo está abajo.	The ground is below us.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_p02_2	rov_upright_p02_2	rov_upright_p02	2	kerbal_a	flight.rover_upright	intercom				0	Por fin.	Finally.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_p03_1	rov_upright_p03_1	rov_upright_p03	1	kerbal_a	flight.rover_upright	intercom				0	¿Todo en su sitio?	Everything where it should be?	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_p03_2	rov_upright_p03_2	rov_upright_p03	2	kerbal_b	flight.rover_upright	intercom				0	Menos mi casco.	Except my helmet.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_p04_1	rov_upright_p04_1	rov_upright_p04	1	kerbal_b	flight.rover_upright	intercom				0	Eso ha salido bien.	That worked.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_p04_2	rov_upright_p04_2	rov_upright_p04	2	kerbal_a	flight.rover_upright	intercom				0	Pareces sorprendido.	You sound surprised.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_upright, one kerbal																												
+rov_upright_s01_1	rov_upright_s01_1	rov_upright_s01	1	kerbal_a	flight.rover_upright	intercom				0	¡Sí! Otra vez sobre las ruedas.	Yes! Back on the wheels.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_s02_1	rov_upright_s02_1	rov_upright_s02	1	kerbal_a	flight.rover_upright	intercom				0	Arriba es arriba. Mucho mejor.	Up is up again. Much better.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_s03_1	rov_upright_s03_1	rov_upright_s03	1	kerbal_a	flight.rover_upright	intercom				0	Buen rover. Muy buen rover.	Good rover. Very good rover.	calm	chatter	both	any	any	any	any	any	any							
+rov_upright_s04_1	rov_upright_s04_1	rov_upright_s04	1	kerbal_a	flight.rover_upright	intercom				0	Y ahora, más despacio.	And now, slower.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_mark, with Mission Control																												
+rov_mark_c01_1	rov_mark_c01_1	rov_mark_c01	1	kerbal_a	flight.rover_mark	radio			drive_km=1	0	Control, un kilómetro en el contador.	Control, one kilometer on the counter.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c01_2	rov_mark_c01_2	rov_mark_c01	2	mission_control	flight.rover_mark	radio			drive_km=1	0	Un buen comienzo, rover.	A fine start, rover.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c02_1	rov_mark_c02_1	rov_mark_c02	1	kerbal_a	flight.rover_mark	radio			drive_km=1	0	Primer kilómetro, Control.	There's the first kilometer, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c02_2	rov_mark_c02_2	rov_mark_c02	2	mission_control	flight.rover_mark	radio			drive_km=1	0	Enhorabuena. ¿Cómo va el rover?	Congratulations. How's it driving?	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c02_3	rov_mark_c02_3	rov_mark_c02	3	kerbal_a	flight.rover_mark	radio			drive_km=1	0	Con baches.	Bumpy.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c03_1	rov_mark_c03_1	rov_mark_c03	1	kerbal_a	flight.rover_mark	radio			drive_km=1	0	Control, un kilómetro conducido.	Control, one kilometer driven.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c03_2	rov_mark_c03_2	rov_mark_c03	2	mission_control	flight.rover_mark	radio			drive_km=1	0	Recibido. Las ruedas aguantan bien.	Copy. The wheels are holding up.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c04_1	rov_mark_c04_1	rov_mark_c04	1	kerbal_a	flight.rover_mark	radio			drive_km>=5	0	Control, el contador marca {drive_km} kilómetros.	Control, the counter says {drive_km} kilometers.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c04_2	rov_mark_c04_2	rov_mark_c04	2	mission_control	flight.rover_mark	radio			drive_km>=5	0	Muy bien. Seguid rodando.	Very nice. Keep rolling.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c05_1	rov_mark_c05_1	rov_mark_c05	1	kerbal_a	flight.rover_mark	radio			drive_km>=5	0	Llevamos {drive_km} kilómetros, Control.	That's {drive_km} kilometers now, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c05_2	rov_mark_c05_2	rov_mark_c05	2	mission_control	flight.rover_mark	radio			drive_km>=5	0	Recibido. Lo apuntamos en la pizarra.	Copy. It goes on the board here.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c06_1	rov_mark_c06_1	rov_mark_c06	1	mission_control	flight.rover_mark	radio			drive_km>=5	0	Rover, vemos {drive_km} kilómetros en el contador.	Rover, we see {drive_km} kilometers on the counter.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c06_2	rov_mark_c06_2	rov_mark_c06	2	kerbal_a	flight.rover_mark	radio			drive_km>=5	0	Y ni una gasolinera.	And not one gas station.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c07_1	rov_mark_c07_1	rov_mark_c07	1	mission_control	flight.rover_mark	radio			drive_km>=5	0	{vessel}, {drive_km} kilómetros. Bonito número.	{vessel}, {drive_km} kilometers. Nice number.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c07_2	rov_mark_c07_2	rov_mark_c07	2	kerbal_a	flight.rover_mark	radio			drive_km>=5	0	Mi espalda ha contado cada uno.	My back counted every one.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c08_1	rov_mark_c08_1	rov_mark_c08	1	kerbal_a	flight.rover_mark	radio			drive_km>=10	0	{drive_km} kilómetros con estas ruedas, Control.	{drive_km} kilometers on these wheels, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c08_2	rov_mark_c08_2	rov_mark_c08	2	mission_control	flight.rover_mark	radio			drive_km>=10	0	Los ingenieros dan saltos de alegría.	The engineers are very happy.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c09_1	rov_mark_c09_1	rov_mark_c09	1	mission_control	flight.rover_mark	radio			drive_km>=10	0	Rover, {drive_km} kilómetros. Eso ya es un viaje.	Rover, {drive_km} kilometers. That's a proper road trip.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c09_2	rov_mark_c09_2	rov_mark_c09	2	kerbal_a	flight.rover_mark	radio			drive_km>=10	0	Falta la música.	All that's missing is the music.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c10_1	rov_mark_c10_1	rov_mark_c10	1	kerbal_a	flight.rover_mark	radio			drive_km>=25	0	{drive_km} kilómetros, Control. ¿Quién lo diría?	{drive_km} kilometers, Control. Who would have thought?	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c10_2	rov_mark_c10_2	rov_mark_c10	2	mission_control	flight.rover_mark	radio			drive_km>=25	0	Nosotros no, la verdad.	Not us, honestly.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c11_1	rov_mark_c11_1	rov_mark_c11	1	mission_control	flight.rover_mark	radio			drive_km>=50	0	¡{drive_km} kilómetros, rover! La sala entera aplaude.	{drive_km} kilometers, rover! The whole room is clapping.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_c11_2	rov_mark_c11_2	rov_mark_c11	2	kerbal_a	flight.rover_mark	radio			drive_km>=50	0	Los oigo. Gracias, Control.	I can hear it. Thank you, Control.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_mark, two aboard																												
+rov_mark_p01_1	rov_mark_p01_1	rov_mark_p01	1	kerbal_b	flight.rover_mark	intercom			drive_km=1	0	Un kilómetro.	One kilometer.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_p01_2	rov_mark_p01_2	rov_mark_p01	2	kerbal_a	flight.rover_mark	intercom			drive_km=1	0	¿Solo uno?	Only one?	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_p02_1	rov_mark_p02_1	rov_mark_p02	1	kerbal_b	flight.rover_mark	intercom			drive_km>=5	0	{drive_km} kilómetros en el contador.	{drive_km} kilometers on the counter.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_p02_2	rov_mark_p02_2	rov_mark_p02	2	kerbal_a	flight.rover_mark	intercom			drive_km>=5	0	Y sigue rodando.	And still rolling.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_p03_1	rov_mark_p03_1	rov_mark_p03	1	kerbal_a	flight.rover_mark	intercom			drive_km>=5	0	¿Cuánto llevamos?	How far is that?	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_p03_2	rov_mark_p03_2	rov_mark_p03	2	kerbal_b	flight.rover_mark	intercom			drive_km>=5	0	{drive_km} kilómetros.	{drive_km} kilometers.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_p03_3	rov_mark_p03_3	rov_mark_p03	3	kerbal_a	flight.rover_mark	intercom			drive_km>=5	0	Con razón me duele la espalda.	No wonder my back hurts.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_p04_1	rov_mark_p04_1	rov_mark_p04	1	kerbal_b	flight.rover_mark	intercom			drive_km>=5	0	{drive_km} kilómetros.	{drive_km} kilometers.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_p04_2	rov_mark_p04_2	rov_mark_p04	2	kerbal_a	flight.rover_mark	intercom			drive_km>=5	0	Avísame en el siguiente.	Tell me at the next one.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_mark, one kerbal																												
+rov_mark_s01_1	rov_mark_s01_1	rov_mark_s01	1	kerbal_a	flight.rover_mark	intercom			drive_km=1	0	Un kilómetro. Bien.	One kilometer. Good.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_s02_1	rov_mark_s02_1	rov_mark_s02	1	kerbal_a	flight.rover_mark	intercom			drive_km>=5	0	{drive_km} kilómetros. Buen rover.	{drive_km} kilometers. Good rover.	calm	chatter	both	any	any	any	any	any	any							
+rov_mark_s03_1	rov_mark_s03_1	rov_mark_s03	1	kerbal_a	flight.rover_mark	intercom			drive_km>=5	0	El contador dice {drive_km} kilómetros.	The counter says {drive_km} kilometers.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_arrive, with Mission Control																												
+rov_arrive_c01_1	rov_arrive_c01_1	rov_arrive_c01	1	kerbal_a	flight.rover_arrive	radio			arrive_kind=3	0	Control, hemos llegado hasta la bandera.	Control, we made it to the flag.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c01_2	rov_arrive_c01_2	rov_arrive_c01	2	mission_control	flight.rover_arrive	radio			arrive_kind=3	0	¿Sigue en pie?	Is it still standing?	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c01_3	rov_arrive_c01_3	rov_arrive_c01	3	kerbal_a	flight.rover_arrive	radio			arrive_kind=3	0	Más recta que yo.	Straighter than me.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c02_1	rov_arrive_c02_1	rov_arrive_c02	1	kerbal_a	flight.rover_arrive	radio			arrive_kind=3	0	Control, estoy al lado de la bandera.	Control, I'm parked by the flag.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c02_2	rov_arrive_c02_2	rov_arrive_c02	2	mission_control	flight.rover_arrive	radio			arrive_kind=3	0	Recibido. No la atropelles.	Copy. Please don't run it over.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c03_1	rov_arrive_c03_1	rov_arrive_c03	1	kerbal_a	flight.rover_arrive	radio			arrive_kind=3	0	Bandera alcanzada, Control.	Reached the flag, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c03_2	rov_arrive_c03_2	rov_arrive_c03	2	mission_control	flight.rover_arrive	radio			arrive_kind=3	0	Bien conducido.	Good driving.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c04_1	rov_arrive_c04_1	rov_arrive_c04	1	kerbal_a	flight.rover_arrive	radio			arrive_kind=2	0	Control, hemos llegado a la base.	Control, we've reached the base.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c04_2	rov_arrive_c04_2	rov_arrive_c04	2	mission_control	flight.rover_arrive	radio			arrive_kind=2	0	Buen trabajo. Aparcad con cuidado.	Nice work. Park carefully.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c05_1	rov_arrive_c05_1	rov_arrive_c05	1	kerbal_a	flight.rover_arrive	radio			arrive_kind=2	0	La base está justo delante, Control.	The base is right in front of me, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c05_2	rov_arrive_c05_2	rov_arrive_c05	2	mission_control	flight.rover_arrive	radio			arrive_kind=2	0	Recibido. Llamad antes de entrar.	Copy. Knock before you go in.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c06_1	rov_arrive_c06_1	rov_arrive_c06	1	kerbal_a	flight.rover_arrive	radio			arrive_kind=1	0	Control, estamos junto a la nave.	Control, we're next to the ship.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c06_2	rov_arrive_c06_2	rov_arrive_c06	2	mission_control	flight.rover_arrive	radio			arrive_kind=1	0	Perfecto. No la rayes.	Perfect. Don't scratch it.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c07_1	rov_arrive_c07_1	rov_arrive_c07	1	kerbal_a	flight.rover_arrive	radio			arrive_kind=1	0	Hemos llegado a la otra nave, Control.	Reached the other ship, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c07_2	rov_arrive_c07_2	rov_arrive_c07	2	mission_control	flight.rover_arrive	radio			arrive_kind=1	0	Recibido. Buen paseo.	Copy. That was a good drive.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c08_1	rov_arrive_c08_1	rov_arrive_c08	1	kerbal_a	flight.rover_arrive	radio			arrive_kind=1	0	Control, aparcado al lado de la nave.	Control, parked beside the ship.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c08_2	rov_arrive_c08_2	rov_arrive_c08	2	mission_control	flight.rover_arrive	radio			arrive_kind=1	0	Bien hecho. Freno puesto, por favor.	Well done. Brake on, please.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c09_1	rov_arrive_c09_1	rov_arrive_c09	1	kerbal_a	flight.rover_arrive	radio				0	Ya hemos llegado, Control.	We're here, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_c09_2	rov_arrive_c09_2	rov_arrive_c09	2	mission_control	flight.rover_arrive	radio				0	Lo vemos en el mapa. Buen trabajo.	We see it on the map. Good work.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_arrive, two aboard																												
+rov_arrive_p01_1	rov_arrive_p01_1	rov_arrive_p01	1	kerbal_a	flight.rover_arrive	intercom				0	Hemos llegado.	We're here.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_p01_2	rov_arrive_p01_2	rov_arrive_p01	2	kerbal_b	flight.rover_arrive	intercom				0	¿Ya? Me estaba acostumbrando.	Already? I was getting used to it.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_p02_1	rov_arrive_p02_1	rov_arrive_p02	1	kerbal_b	flight.rover_arrive	intercom				0	Aquí es.	This is the place.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_p02_2	rov_arrive_p02_2	rov_arrive_p02	2	kerbal_a	flight.rover_arrive	intercom				0	Freno puesto.	Brake's on.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_p03_1	rov_arrive_p03_1	rov_arrive_p03	1	kerbal_a	flight.rover_arrive	intercom				0	Aparcado.	Parked.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_p03_2	rov_arrive_p03_2	rov_arrive_p03	2	kerbal_b	flight.rover_arrive	intercom				0	Un poco torcido.	A little crooked.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_p04_1	rov_arrive_p04_1	rov_arrive_p04	1	kerbal_b	flight.rover_arrive	intercom			arrive_kind=3	0	Ahí está la bandera.	There's the flag.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_p04_2	rov_arrive_p04_2	rov_arrive_p04	2	kerbal_a	flight.rover_arrive	intercom			arrive_kind=3	0	Más pequeña de lo que recordaba.	Smaller than I expected.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_arrive, one kerbal																												
+rov_arrive_s01_1	rov_arrive_s01_1	rov_arrive_s01	1	kerbal_a	flight.rover_arrive	intercom				0	Aquí es. He llegado.	This is it. I'm here.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_s02_1	rov_arrive_s02_1	rov_arrive_s02	1	kerbal_a	flight.rover_arrive	intercom				0	Destino alcanzado. Freno puesto.	Destination reached. Brake on.	calm	chatter	both	any	any	any	any	any	any							
+rov_arrive_s03_1	rov_arrive_s03_1	rov_arrive_s03	1	kerbal_a	flight.rover_arrive	intercom			arrive_kind=3	0	Hola, bandera.	Hello, flag.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_back, with Mission Control																												
+rov_back_c01_1	rov_back_c01_1	rov_back_c01	1	kerbal_a	flight.rover_back	radio				0	Control, hemos vuelto.	Control, we're back.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c01_2	rov_back_c01_2	rov_back_c01	2	mission_control	flight.rover_back	radio				0	Bienvenidos. ¿Rover entero?	Welcome back. Is the rover in one piece?	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c01_3	rov_back_c01_3	rov_back_c01	3	kerbal_a	flight.rover_back	radio				0	Casi todo.	Most of it.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c02_1	rov_back_c02_1	rov_back_c02	1	kerbal_a	flight.rover_back	radio				0	Control, de vuelta en el punto de partida.	Control, back where the drive began.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c02_2	rov_back_c02_2	rov_back_c02	2	mission_control	flight.rover_back	radio				0	Recibido. Bonita vuelta.	Copy. Nice round trip.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c03_1	rov_back_c03_1	rov_back_c03	1	kerbal_a	flight.rover_back	radio				0	De vuelta, Control. No me he perdido.	Back again, Control. Didn't get lost.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c03_2	rov_back_c03_2	rov_back_c03	2	mission_control	flight.rover_back	radio				0	No hemos dicho nada.	We didn't say a word.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c04_1	rov_back_c04_1	rov_back_c04	1	kerbal_a	flight.rover_back	radio			arrive_kind=1	0	Control, la nave sigue aquí.	Control, the ship is still here.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c04_2	rov_back_c04_2	rov_back_c04	2	mission_control	flight.rover_back	radio			arrive_kind=1	0	Bien. No le quitamos el ojo.	Good. We kept an eye on it.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c05_1	rov_back_c05_1	rov_back_c05	1	kerbal_a	flight.rover_back	radio			arrive_kind=1	0	Control, de vuelta en la nave.	Control, back at the ship.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c05_2	rov_back_c05_2	rov_back_c05	2	mission_control	flight.rover_back	radio			arrive_kind=1	0	Bien conducido. Descansad un poco.	Good driving. Get some rest.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c06_1	rov_back_c06_1	rov_back_c06	1	kerbal_a	flight.rover_back	radio			arrive_kind=2	0	Control, de vuelta en la base.	Control, back at the base.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c06_2	rov_back_c06_2	rov_back_c06	2	mission_control	flight.rover_back	radio			arrive_kind=2	0	Recibido. La cena os espera.	Copy. Dinner's waiting.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c07_1	rov_back_c07_1	rov_back_c07	1	kerbal_a	flight.rover_back	radio			arrive_kind=2	0	El rover está otra vez en la base, Control.	The rover is back at the base, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c07_2	rov_back_c07_2	rov_back_c07	2	mission_control	flight.rover_back	radio			arrive_kind=2	0	Perfecto. Las llaves, a su sitio.	Perfect. Put the keys back.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c08_1	rov_back_c08_1	rov_back_c08	1	kerbal_a	flight.rover_back	radio				0	Fin del paseo, Control.	That's the end of the drive, Control.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_c08_2	rov_back_c08_2	rov_back_c08	2	mission_control	flight.rover_back	radio				0	Ha sido un placer mirar.	It was a pleasure to watch.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_back, two aboard																												
+rov_back_p01_1	rov_back_p01_1	rov_back_p01	1	kerbal_a	flight.rover_back	intercom				0	En casa. Más o menos.	Home. Sort of.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_p01_2	rov_back_p01_2	rov_back_p01	2	kerbal_b	flight.rover_back	intercom				0	Aparca con cuidado.	Park it nicely.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_p02_1	rov_back_p02_1	rov_back_p02	1	kerbal_b	flight.rover_back	intercom				0	Sigue donde lo dejamos.	Right where we left it.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_p02_2	rov_back_p02_2	rov_back_p02	2	kerbal_a	flight.rover_back	intercom				0	No tenía ruedas.	It had nowhere to go.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_p03_1	rov_back_p03_1	rov_back_p03	1	kerbal_a	flight.rover_back	intercom				0	Hemos vuelto.	We're back.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_p03_2	rov_back_p03_2	rov_back_p03	2	kerbal_b	flight.rover_back	intercom				0	La próxima vez conduzco yo.	Next time I'm driving.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_p04_1	rov_back_p04_1	rov_back_p04	1	kerbal_b	flight.rover_back	intercom				0	Reconozco esas huellas.	I know those tracks.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_p04_2	rov_back_p04_2	rov_back_p04	2	kerbal_a	flight.rover_back	intercom				0	Son nuestras.	They're ours.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_back, one kerbal																												
+rov_back_s01_1	rov_back_s01_1	rov_back_s01	1	kerbal_a	flight.rover_back	intercom				0	De vuelta. Sin perderme.	Back. Without getting lost.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_s02_1	rov_back_s02_1	rov_back_s02	1	kerbal_a	flight.rover_back	intercom				0	Mis propias huellas. Buena señal.	My own tracks. Good sign.	calm	chatter	both	any	any	any	any	any	any							
+rov_back_s03_1	rov_back_s03_1	rov_back_s03	1	kerbal_a	flight.rover_back	intercom				0	Ya estoy aquí otra vez.	Here I am again.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_talk, two aboard																												
+rov_talk_p01_1	rov_talk_p01_1	rov_talk_p01	1	kerbal_b	flight.rover_talk	intercom				0	¿Falta mucho?	Are we there yet?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p01_2	rov_talk_p01_2	rov_talk_p01	2	kerbal_a	flight.rover_talk	intercom				0	No.	No.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p01_3	rov_talk_p01_3	rov_talk_p01	3	kerbal_b	flight.rover_talk	intercom				0	¿Y ahora?	How about now?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p02_1	rov_talk_p02_1	rov_talk_p02	1	kerbal_b	flight.rover_talk	intercom				0	¿Cuándo me toca conducir?	When is it my turn to drive?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p02_2	rov_talk_p02_2	rov_talk_p02	2	kerbal_a	flight.rover_talk	intercom				0	En la próxima parada.	At the next stop.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p02_3	rov_talk_p02_3	rov_talk_p02	3	kerbal_b	flight.rover_talk	intercom				0	Eso dijiste en la última.	You said that at the last one.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p03_1	rov_talk_p03_1	rov_talk_p03	1	kerbal_a	flight.rover_talk	intercom				0	¿Quién lleva el mapa?	Who has the map?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p03_2	rov_talk_p03_2	rov_talk_p03	2	kerbal_b	flight.rover_talk	intercom				0	Tú.	You do.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p03_3	rov_talk_p03_3	rov_talk_p03	3	kerbal_a	flight.rover_talk	intercom				0	Entonces vamos bien. Creo.	Then we're fine. I think.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p04_1	rov_talk_p04_1	rov_talk_p04	1	kerbal_b	flight.rover_talk	intercom				0	A la izquierda.	Go left.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p04_2	rov_talk_p04_2	rov_talk_p04	2	kerbal_a	flight.rover_talk	intercom				0	¿Qué hay a la izquierda?	What's on the left?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p04_3	rov_talk_p04_3	rov_talk_p04	3	kerbal_b	flight.rover_talk	intercom				0	Menos cosas que a la derecha.	Less than on the right.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p05_1	rov_talk_p05_1	rov_talk_p05	1	kerbal_b	flight.rover_talk	intercom				0	Bonita vista.	Nice view.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p05_2	rov_talk_p05_2	rov_talk_p05	2	kerbal_a	flight.rover_talk	intercom				0	No puedo mirar, conduzco.	I can't look, I'm driving.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p06_1	rov_talk_p06_1	rov_talk_p06	1	kerbal_a	flight.rover_talk	intercom				0	Se conduce bien.	It drives nicely.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p06_2	rov_talk_p06_2	rov_talk_p06	2	kerbal_b	flight.rover_talk	intercom				0	En los trozos planos.	On the flat bits.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p07_1	rov_talk_p07_1	rov_talk_p07	1	kerbal_b	flight.rover_talk	intercom				0	¿Tiene radio este rover?	Does this rover have music?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p07_2	rov_talk_p07_2	rov_talk_p07	2	kerbal_a	flight.rover_talk	intercom				0	Tiene un zumbido.	It has a hum.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p08_1	rov_talk_p08_1	rov_talk_p08	1	kerbal_a	flight.rover_talk	intercom				0	Veo una piedra.	I spy a rock.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p08_2	rov_talk_p08_2	rov_talk_p08	2	kerbal_b	flight.rover_talk	intercom				0	Siempre es una piedra.	It's always a rock.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p09_1	rov_talk_p09_1	rov_talk_p09	1	kerbal_b	flight.rover_talk	intercom				0	¿Has traído algo de comer?	Did you bring snacks?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p09_2	rov_talk_p09_2	rov_talk_p09	2	kerbal_a	flight.rover_talk	intercom				0	Están debajo de tu asiento.	Under your seat.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p09_3	rov_talk_p09_3	rov_talk_p09	3	kerbal_b	flight.rover_talk	intercom				0	Estaban.	They were.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p10_1	rov_talk_p10_1	rov_talk_p10	1	kerbal_b	flight.rover_talk	intercom				0	Conduces como mi abuela.	You drive like my grandmother.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p10_2	rov_talk_p10_2	rov_talk_p10	2	kerbal_a	flight.rover_talk	intercom				0	¿Despacio?	Slowly?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p10_3	rov_talk_p10_3	rov_talk_p10	3	kerbal_b	flight.rover_talk	intercom				0	No. Mi abuela corría en carreras.	No. She used to race.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p11_1	rov_talk_p11_1	rov_talk_p11	1	kerbal_a	flight.rover_talk	intercom				0	Ni una señal en todo el camino.	Not one road sign the whole way.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p11_2	rov_talk_p11_2	rov_talk_p11	2	kerbal_b	flight.rover_talk	intercom				0	Ahora entiendo por qué.	I'm starting to see why.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p12_1	rov_talk_p12_1	rov_talk_p12	1	kerbal_b	flight.rover_talk	intercom				0	¿Cómo sabes adónde ir?	How do you know where to go?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p12_2	rov_talk_p12_2	rov_talk_p12	2	kerbal_a	flight.rover_talk	intercom				0	Lejos de lo empinado.	Away from the steep parts.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p13_1	rov_talk_p13_1	rov_talk_p13	1	kerbal_a	flight.rover_talk	intercom				0	¿Vas cómodo?	Comfortable?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p13_2	rov_talk_p13_2	rov_talk_p13	2	kerbal_b	flight.rover_talk	intercom				0	No. Pero gracias por preguntar.	No. But thanks for asking.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p14_1	rov_talk_p14_1	rov_talk_p14	1	kerbal_b	flight.rover_talk	intercom				0	Podríamos poner un nombre al rover.	We should give this rover a name.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p14_2	rov_talk_p14_2	rov_talk_p14	2	kerbal_a	flight.rover_talk	intercom				0	Ya tiene uno.	It has one.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p14_3	rov_talk_p14_3	rov_talk_p14	3	kerbal_b	flight.rover_talk	intercom				0	Uno que lo merezca.	One that suits it.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p15_1	rov_talk_p15_1	rov_talk_p15	1	kerbal_a	flight.rover_talk	intercom				0	Me gusta este ruido.	I like that sound.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p15_2	rov_talk_p15_2	rov_talk_p15	2	kerbal_b	flight.rover_talk	intercom				0	¿Qué ruido?	What sound?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p15_3	rov_talk_p15_3	rov_talk_p15	3	kerbal_a	flight.rover_talk	intercom				0	El de nada rompiéndose.	Nothing breaking.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p16_1	rov_talk_p16_1	rov_talk_p16	1	kerbal_b	flight.rover_talk	intercom				0	Pon el intermitente.	Use your turn signal.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p16_2	rov_talk_p16_2	rov_talk_p16	2	kerbal_a	flight.rover_talk	intercom				0	¿Para quién?	For who?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p16_3	rov_talk_p16_3	rov_talk_p16	3	kerbal_b	flight.rover_talk	intercom				0	Por costumbre.	For the habit.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p17_1	rov_talk_p17_1	rov_talk_p17	1	kerbal_a	flight.rover_talk	intercom				0	¿Te mareas?	Do you get carsick?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p17_2	rov_talk_p17_2	rov_talk_p17	2	kerbal_b	flight.rover_talk	intercom				0	Solo cuando giras.	Only when you turn.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p17_3	rov_talk_p17_3	rov_talk_p17	3	kerbal_a	flight.rover_talk	intercom				0	Iré recto.	Straight on, then.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p18_1	rov_talk_p18_1	rov_talk_p18	1	kerbal_b	flight.rover_talk	intercom				0	¿Es normal que vibre?	Is it supposed to shake?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p18_2	rov_talk_p18_2	rov_talk_p18	2	kerbal_a	flight.rover_talk	intercom				0	Es lo que lo mantiene despierto.	That's how you know it's on.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p19_1	rov_talk_p19_1	rov_talk_p19	1	kerbal_a	flight.rover_talk	intercom				0	Aparcar aquí es fácil.	The parking here is great.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p19_2	rov_talk_p19_2	rov_talk_p19	2	kerbal_b	flight.rover_talk	intercom				0	Lo difícil es recordar dónde.	Remembering where is the hard part.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p20_1	rov_talk_p20_1	rov_talk_p20	1	kerbal_b	flight.rover_talk	intercom				0	¿Y si seguimos sin parar?	What if we just kept going?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p20_2	rov_talk_p20_2	rov_talk_p20	2	kerbal_a	flight.rover_talk	intercom				0	Daríamos la vuelta entera.	We'd end up right back here.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p20_3	rov_talk_p20_3	rov_talk_p20	3	kerbal_b	flight.rover_talk	intercom				0	Me vale.	Works for me.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p21_1	rov_talk_p21_1	rov_talk_p21	1	kerbal_b	flight.rover_talk	intercom				0	Estoy haciendo un dibujo del camino.	I'm drawing a map of the trip.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p21_2	rov_talk_p21_2	rov_talk_p21	2	kerbal_a	flight.rover_talk	intercom				0	¿Puedo verlo?	Can I see?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p21_3	rov_talk_p21_3	rov_talk_p21	3	kerbal_b	flight.rover_talk	intercom				0	Es sobre todo una línea.	It's mostly one line.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p22_1	rov_talk_p22_1	rov_talk_p22	1	kerbal_a	flight.rover_talk	intercom				0	Mira nuestras huellas.	Look at our tracks.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p22_2	rov_talk_p22_2	rov_talk_p22	2	kerbal_b	flight.rover_talk	intercom				0	Van en zigzag.	They wiggle.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p22_3	rov_talk_p22_3	rov_talk_p22	3	kerbal_a	flight.rover_talk	intercom				0	Había obstáculos.	There were obstacles.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p23_1	rov_talk_p23_1	rov_talk_p23	1	kerbal_b	flight.rover_talk	intercom				0	Tú frenas, yo rezo.	You brake, I hold on.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p23_2	rov_talk_p23_2	rov_talk_p23	2	kerbal_a	flight.rover_talk	intercom				0	Buen equipo.	Good team.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p24_1	rov_talk_p24_1	rov_talk_p24	1	kerbal_a	flight.rover_talk	intercom				0	Ir a pie llevaría todo el día.	Walking would take all day.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p24_2	rov_talk_p24_2	rov_talk_p24	2	kerbal_b	flight.rover_talk	intercom				0	Pero sin baches.	No bumps, though.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p25_1	rov_talk_p25_1	rov_talk_p25	1	kerbal_b	flight.rover_talk	intercom				0	¿Cuántos dedos tengo en el freno?	Should I have a brake on my side too?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p25_2	rov_talk_p25_2	rov_talk_p25	2	kerbal_a	flight.rover_talk	intercom				0	Ya lo pisas sin tenerlo.	You're already stepping on it.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p26_1	rov_talk_p26_1	rov_talk_p26	1	kerbal_a	flight.rover_talk	intercom				0	Dime si ves algo.	Tell me if you see something.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p26_2	rov_talk_p26_2	rov_talk_p26	2	kerbal_b	flight.rover_talk	intercom				0	Suelo.	Ground.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p26_3	rov_talk_p26_3	rov_talk_p26	3	kerbal_a	flight.rover_talk	intercom				0	Algo interesante.	Something interesting.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p27_1	rov_talk_p27_1	rov_talk_p27	1	kerbal_b	flight.rover_talk	intercom				0	Conducir es fácil.	Driving looks easy.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p27_2	rov_talk_p27_2	rov_talk_p27	2	kerbal_a	flight.rover_talk	intercom				0	Parecer fácil es la parte difícil.	Making it look easy is the hard part.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p28_1	rov_talk_p28_1	rov_talk_p28	1	kerbal_a	flight.rover_talk	intercom				0	Creo que ya hemos pasado por aquí.	I think we've been here before.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p28_2	rov_talk_p28_2	rov_talk_p28	2	kerbal_b	flight.rover_talk	intercom				0	Todo parece igual.	It all looks the same.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p28_3	rov_talk_p28_3	rov_talk_p28	3	kerbal_a	flight.rover_talk	intercom				0	Eso no me ayuda.	That's not helping.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p29_1	rov_talk_p29_1	rov_talk_p29	1	kerbal_b	flight.rover_talk	intercom				0	¿Hablas con el rover?	Do you talk to the rover?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p29_2	rov_talk_p29_2	rov_talk_p29	2	kerbal_a	flight.rover_talk	intercom				0	Solo en las cuestas.	Only on hills.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p29_3	rov_talk_p29_3	rov_talk_p29	3	kerbal_b	flight.rover_talk	intercom				0	¿Y contesta?	Does it answer?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p30_1	rov_talk_p30_1	rov_talk_p30	1	kerbal_b	flight.rover_talk	intercom				0	Me gusta más que volar.	I like this better than flying.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p30_2	rov_talk_p30_2	rov_talk_p30	2	kerbal_a	flight.rover_talk	intercom				0	¿Por qué?	Why's that?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_p30_3	rov_talk_p30_3	rov_talk_p30	3	kerbal_b	flight.rover_talk	intercom				0	Si se para, no se cae.	When it stops, it doesn't fall.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rover_talk, one kerbal																												
+rov_talk_s01_1	rov_talk_s01_1	rov_talk_s01	1	kerbal_a	flight.rover_talk	intercom				0	Izquierda o derecha. Izquierda.	Left or right. Left.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s02_1	rov_talk_s02_1	rov_talk_s02	1	kerbal_a	flight.rover_talk	intercom			crew=1	0	Solo yo y la carretera. Sin la carretera.	Just me and the open road. Minus the road.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s03_1	rov_talk_s03_1	rov_talk_s03	1	kerbal_a	flight.rover_talk	intercom				0	Se conduce solo. Mejor no probarlo.	It practically drives itself. Better not test that.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s04_1	rov_talk_s04_1	rov_talk_s04	1	kerbal_a	flight.rover_talk	intercom			crew=1	0	¿Falta mucho? No. ¿Y ahora?	Are we there yet? No. Now?	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s05_1	rov_talk_s05_1	rov_talk_s05	1	kerbal_a	flight.rover_talk	intercom				0	Bonito sitio para un paseo.	Nice place for a drive.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s06_1	rov_talk_s06_1	rov_talk_s06	1	kerbal_a	flight.rover_talk	intercom				0	Podría acostumbrarme a esto.	I could get used to this.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s07_1	rov_talk_s07_1	rov_talk_s07	1	kerbal_a	flight.rover_talk	intercom				0	Debería haber traído música.	Should have brought some music.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s08_1	rov_talk_s08_1	rov_talk_s08	1	kerbal_a	flight.rover_talk	intercom				0	Nadie me quita el sitio para aparcar.	Nobody's going to take my parking spot.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s09_1	rov_talk_s09_1	rov_talk_s09	1	kerbal_a	flight.rover_talk	intercom				0	Piedra. Otra piedra. Piedra grande.	Rock. Another rock. Big rock.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s10_1	rov_talk_s10_1	rov_talk_s10	1	kerbal_a	flight.rover_talk	intercom				0	Buen rover. Sigue así.	Good rover. Keep it up.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s11_1	rov_talk_s11_1	rov_talk_s11	1	kerbal_a	flight.rover_talk	intercom			crew=1	0	Yo conduzco, yo leo el mapa, yo elijo la música.	I drive, I read the map, I pick the music.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s12_1	rov_talk_s12_1	rov_talk_s12	1	kerbal_a	flight.rover_talk	intercom				0	Mis huellas son lo más recto que hay aquí.	My tracks are the straightest thing out here.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s13_1	rov_talk_s13_1	rov_talk_s13	1	kerbal_a	flight.rover_talk	intercom				0	Un trozo plano. Gracias.	A flat bit. Thank you.	calm	chatter	both	any	any	any	any	any	any							
+rov_talk_s14_1	rov_talk_s14_1	rov_talk_s14	1	kerbal_a	flight.rover_talk	intercom				0	Todo recto. Hasta que deje de serlo.	Straight ahead. Until it isn't.	calm	chatter	both	any	any	any	any	any	any							

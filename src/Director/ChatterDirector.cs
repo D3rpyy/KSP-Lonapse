@@ -2432,6 +2432,7 @@ namespace Lonapse
             if (!host.ModHoldsAir) UpdateEvents(modHold);
             if (!modHold) RuntimeTick();
             MomentTick(modHold);
+            RoverTick(modHold || MaydayWaits);
             ScreamTick(dt);
             PlaneTick(dt, modHold || MaydayWaits);
             AftermathTick(modHold);

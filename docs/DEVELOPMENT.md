@@ -287,7 +287,8 @@ These keys are not all in the window, but you can edit them in the file:
 | `probeStressTalk` | `True` | Probe mode: under stress MC calms the probe about the main cause (heat, spin, g, fuel, ...) |
 | `probeSayAgain` | `True` | Probe mode: below `sayAgainSignal` (0.35) MC sometimes asks "say again?" and the probe beeps again (`sayAgainChance` 0.35, `sayAgainCooldown` 120 s) |
 | `probeMilestones` | `True` | Probe mode: mission day 1, 10, 100 and 365, first orbit and first landing per body. Remembered per session only |
-| `probeRover` | `True` | Probe mode: probe rover moments (fast, air time, tilt, idle), one per `roverMomentCooldown` (180 s) |
+| `roverTalk` | `True` | The crew talks about driving a rover ("Driving a rover" in the window) |
+| `probeRover` | `True` | Probe mode: the same moments for a probe rover. `roverMomentCooldown` (180 s) is the pause between two moments on the road, also for a crew |
 | `probeTransmit` | `True` | Probe mode: data stream beeps while an antenna sends science (`dataBeepGap` 12 s, at most `dataBeepMax` 4 per send) |
 | `planChatter` | `True` | Pre-planning exchange after a node change, warning before a burn |
 | `fuelTalk` | `True` | Talk about fuel that goes to another docked ship or another tank |
@@ -518,6 +519,30 @@ have a value here.
 
 To test it, open the flight log window with its switch in the Debug tab. At the Space Center it has a button that plays the last debrief again.
 The window also lists the scores of the last recovered flight.
+
+## Rovers
+
+[RoverWatch.cs](../src/Flight/RoverWatch.cs) is pure code. It knows when a ship is a rover, measures the drive and says when something
+happened. [RoverReader.cs](../src/Flight/RoverReader.cs) reads the ship for it, and `ChatterDirector.Rover.cs` picks the lines.
+
+A ship of the type Rover always counts. A Ship, Lander or Probe counts after 100 m on motor wheels without an engine, until it takes off.
+Landing legs are not wheels here, and planes keep their own rules. A drive starts after 50 m and ends after a minute without moving.
+
+- Setting off, a broken wheel, a repair, a rollover, the distance (1, 5, 10, 25, 50 and 100 km) and arriving go to Mission Control when
+  there is a signal. Without one the crew says it to each other, or the driver says it alone.
+- Bumps, jumps, slopes, speed and sliding stay in the cabin. So does the small talk.
+- A probe has the same moments with beeps and Mission Control. A bump or a jump is a topic of `probe_rover`, the rest has its own event.
+
+`RoverPace` keeps it from getting too much. There are at most 6 moments on the road per drive with a pause of `roverMomentCooldown` between
+them, and at most 3 exchanges about the same trouble. The radio amount does not change that. Nothing new starts in time warp.
+
+What a rover did is in the save with the flight log, for the last 40 rovers. The distance starts at zero for a rover that is older than
+this log, so the lines say "on the counter" and never that it is everything it ever drove. The debrief can talk about the drive, a
+broken wheel and a rollover. "Back" is only said when the log knows where the drive began.
+
+The Debug tab shows what the watch sees under the flight log, and every moment is in KSP.log with the speed, the slope and how rough it
+was. The limits for a bump, a slide and too fast are guesses until I have driven enough. Wheels of other mods, robotic parts and a
+rover that is carried by another ship are not tested.
 
 ## Hotkeys
 
@@ -971,6 +996,7 @@ The offline tests pass and the plugin compiles against the KSP 1.12.5 DLLs. I pl
 these yet:
 
 - RemoteTech.
+- Driving a rover, see [Rovers](#rovers).
 - The crew that reads the numbers. Open questions are whether the numbers come in time on a slower computer, whether left, right, up
   and down fit while docking, and whether a number every 2.5 s is too busy.
 

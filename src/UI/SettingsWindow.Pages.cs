@@ -197,6 +197,7 @@ namespace Lonapse
             Switch(ref s.launchCalls, "Launch calls", "The checklist on the pad, Mach 1 and max Q in a rocket. The calls of a plane are in the Planes tab.");
             Switch(ref s.groundTalk, "Landing on and leaving a planet or moon");
             Switch(ref s.fuelTalk, "Refueling and moving fuel");
+            Switch(ref s.roverTalk, "Driving a rover", "Bumps, jumps, broken wheels and small talk on the way. A probe rover has its own switch in the Probes tab.");
             EndCard();
 
             Card("Callouts");
