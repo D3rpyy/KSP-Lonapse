@@ -551,7 +551,8 @@ the fuel for the whole trip home, closed tanks, boosters, food and life support 
 any ship within 500 m is help.
 
 A ship that comes in from above 1000 m or from another world and lands within 1 km of kerbals without a way home gets one exchange
-(`rescue`, or `probe_rescue` for a ship without a crew). It needs a free seat and an engine that works. Nobody is greeted twice in a
+(`rescue`, or `probe_rescue` for a ship without a crew). It needs a free seat and an engine that works.
+Without that engine it is a place to wait, and they get `haven_base` or `haven_dark` instead. Nobody is greeted twice in a
 flight, and kerbals with another ship that flies within 10 km or out for a walk at their base are not greeted. This is not tested in the game yet.
 
 What a rover did is in the save with the flight log, for the last 40 rovers. The distance starts at zero for a rover that is older than

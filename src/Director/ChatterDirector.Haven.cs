@@ -320,14 +320,15 @@ namespace Lonapse
 
         const float RescueLate = 60f;        // s after the landing in which the greeting still fits
         readonly ArrivalWatch arrival = new ArrivalWatch();
-        readonly HashSet<string> rescueCrew = new HashSet<string>(), rescueGreeted = new HashSet<string>();
+        readonly HashSet<string> rescueCrew = new HashSet<string>(), rescueGreeted = new HashSet<string>(), roofGreeted = new HashSet<string>();
+        string rescueEvent = "rescue";       // or haven_base and haven_dark, for a cabin that can not leave
         Vessel arrivalShip, rescueShip;
         CelestialBody arrivalWorld;
         int rescueRoom;
         float rescueAt = -1000f;
 
-        /// <summary>Every frame. A ship that can fly and has room lands close to kerbals without a way home: one exchange, and
-        /// nobody is greeted twice.</summary>
+        /// <summary>Every frame. A ship with room lands close to kerbals without a way home: one exchange, and nobody is
+        /// greeted twice. When it can not fly it is only a place to wait, so a real rescue later still gets its own.</summary>
         void RescueTick(Vessel v, bool hold, float dt)
         {
             if (v == null || v.mainBody == null || host.railsWarp || host.sample.packed) return;
@@ -347,11 +348,12 @@ namespace Lonapse
             ReadWay way = TalkWay(true);
             if (way == ReadWay.None || !SayRescue(v, way)) return;
             StopParty();
-            rescueGreeted.UnionWith(rescueCrew);
+            bool ride = rescueEvent == "rescue";
+            (ride ? rescueGreeted : roofGreeted).UnionWith(rescueCrew);
             // climbing in gets a line as well
             stuckCrew.UnionWith(rescueCrew);
             if (stuckShip == rescueShip.id) stuckShip = Guid.Empty;
-            if (host.face != null)
+            if (host.face != null && ride)
             {
                 foreach (KerbalVoice k in host.roster.voices) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
                 foreach (KerbalVoice k in host.roster.radio) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
@@ -362,7 +364,8 @@ namespace Lonapse
         void LookForCrew(Vessel v)
         {
             Refuge mine = ReadRefuge(v, true);
-            if (!mine.flies || mine.room < 1) return;
+            if (mine.room < 1) return;
+            HashSet<string> greeted = mine.flies ? rescueGreeted : roofGreeted;
             var found = new HashSet<string>();
             bool baseNear = false;
             Vector3d here = v.GetWorldPos3D();
@@ -384,7 +387,7 @@ namespace Lonapse
                 }
                 if (!near) continue;
                 foreach (ProtoCrewMember m in o.GetVesselCrew())
-                    if (m != null && !rescueGreeted.Contains(m.name)) found.Add(m.name);
+                    if (m != null && !greeted.Contains(m.name)) found.Add(m.name);
             }
             // next to a base they are out for a walk, unless they lost their ship
             if (baseNear) found.RemoveWhere(x => !stuckCrew.Contains(x));
@@ -392,14 +395,31 @@ namespace Lonapse
             rescueCrew.Clear();
             rescueCrew.UnionWith(found);
             rescueRoom = mine.room;
+            rescueEvent = mine.flies ? "rescue" : mine.power ? "haven_base" : "haven_dark";
             rescueShip = v;
             rescueAt = clock;
-            Log.Info("Rescue: " + rescueCrew.Count + " waiting within 1 km, room for " + rescueRoom);
+            Log.Info("Rescue: " + rescueCrew.Count + " waiting within 1 km, room for " + rescueRoom + ", " + rescueEvent);
+        }
+
+        /// <summary>Somebody who waits and Mission Control, about the cabin that just came down. A base without a crew says nothing,
+        /// then it comes when the player switches to the one who waits.</summary>
+        bool SayRoof(Vessel v, ReadWay way)
+        {
+            if (way == ReadWay.Probe || !host.settings.radioEnabled) return false;
+            if (v.isEVA)
+                return host.roster.Own != null && rescueCrew.Contains(host.roster.Own.name) && SayEvent(rescueEvent, ReadSignal ? ReadWay.Control : ReadWay.Alone);
+            if (!ReferenceEquals(v, rescueShip) || !ReadSignal) return false;
+            KerbalVoice waits = host.roster.radio.Find(k => k != null && CanChat(k) && rescueCrew.Contains(k.name));
+            PhraseScene sc = waits != null ? PickScene(rescueEvent, null, x => x.McLines > 0) : null;
+            bool ok = sc != null && EnqueueRadioScene(sc, waits, 0f);
+            if (sc != null) Log.Info("Rescue: " + sc.Id + (ok ? " queued" : " not queued"));
+            return ok;
         }
 
         /// <summary>The pilot and somebody who waits, also when the player already switched to the one who waits.</summary>
         bool SayRescue(Vessel v, ReadWay way)
         {
+            if (rescueEvent != "rescue") return SayRoof(v, way);
             if (way == ReadWay.Probe) return ReferenceEquals(v, rescueShip) && SayEvent("rescue", way);
             if (!host.settings.radioEnabled) return false;
             bool there = ReferenceEquals(v, rescueShip);
