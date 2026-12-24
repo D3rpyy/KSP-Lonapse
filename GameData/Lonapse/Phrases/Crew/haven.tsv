@@ -237,3 +237,53 @@ hav_in_dark_s02_1	hav_in_dark_s02_1	hav_in_dark_s02	1	kerbal_a	flight.haven_in_d
 hav_in_dark_s03_1	hav_in_dark_s03_1	hav_in_dark_s03	1	kerbal_a	flight.haven_in_dark	intercom				0	Una cabina muerta. Mejor que ninguna.	A dead cabin. Better than none.	calm	chatter	both	any	any	any	any	any	any							
 hav_in_dark_s04_1	hav_in_dark_s04_1	hav_in_dark_s04	1	kerbal_a	flight.haven_in_dark	intercom				0	Oscuro y frío, pero dentro.	Dark and cold, but inside.	calm	chatter	both	any	any	any	any	any	any							
 hav_in_dark_s05_1	hav_in_dark_s05_1	hav_in_dark_s05	1	kerbal_a	flight.haven_in_dark	intercom				0	Siguiente tarea, encontrar un enchufe.	Next job, find a power outlet.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rescue, the pilot of the rescue ship (a) and somebody who waits (b)																												
+hav_rescue_r01_1	hav_rescue_r01_1	hav_rescue_r01	1	kerbal_b	flight.rescue	radio			rescue_crew>=2	0	¿Esa nave es para nosotros?	Is that ship for us?	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r01_2	hav_rescue_r01_2	hav_rescue_r01	2	kerbal_a	flight.rescue	radio			rescue_crew>=2	0	Tu transporte ha llegado.	Your ride's here.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r02_1	hav_rescue_r02_1	hav_rescue_r02	1	kerbal_b	flight.rescue	radio			rescue_crew=1	0	¿Esa nave es para mí?	Is that ship for me?	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r02_2	hav_rescue_r02_2	hav_rescue_r02	2	kerbal_a	flight.rescue	radio			rescue_crew=1	0	Tu transporte ha llegado.	Your ride's here.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r03_1	hav_rescue_r03_1	hav_rescue_r03	1	kerbal_a	flight.rescue	radio				0	¿Alguien ha pedido un taxi?	Did somebody call a taxi?	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r03_2	hav_rescue_r03_2	hav_rescue_r03	2	kerbal_b	flight.rescue	radio				0	Hace siglos.	Ages ago.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r04_1	hav_rescue_r04_1	hav_rescue_r04	1	kerbal_b	flight.rescue	radio				0	¡Una nave! ¡Una nave de verdad!	A ship! A real ship!	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r04_2	hav_rescue_r04_2	hav_rescue_r04	2	kerbal_a	flight.rescue	radio				0	Con motor y todo.	It even has an engine.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r05_1	hav_rescue_r05_1	hav_rescue_r05	1	kerbal_a	flight.rescue	radio			rescue_crew>=2	0	Os veo desde aquí. Venid.	I can see you from here. Come on over.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r05_2	hav_rescue_r05_2	hav_rescue_r05	2	kerbal_b	flight.rescue	radio			rescue_crew>=2	0	Ya vamos corriendo.	Already running.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r06_1	hav_rescue_r06_1	hav_rescue_r06	1	kerbal_a	flight.rescue	radio			rescue_crew=1	0	Te veo desde aquí. Ven.	I can see you from here. Come on over.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r06_2	hav_rescue_r06_2	hav_rescue_r06	2	kerbal_b	flight.rescue	radio			rescue_crew=1	0	Ya voy corriendo.	Already running.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r07_1	hav_rescue_r07_1	hav_rescue_r07	1	kerbal_b	flight.rescue	radio				0	Nunca me he alegrado tanto de ver a alguien.	I've never been this happy to see anybody.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r07_2	hav_rescue_r07_2	hav_rescue_r07	2	kerbal_a	flight.rescue	radio				0	Espera a oírme cantar.	Wait until you hear me sing.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r08_1	hav_rescue_r08_1	hav_rescue_r08	1	kerbal_a	flight.rescue	radio			rescue_fits=1	0	Hay sitio de sobra. Sube cuando quieras.	Plenty of room. Climb in when you're ready.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r08_2	hav_rescue_r08_2	hav_rescue_r08	2	kerbal_b	flight.rescue	radio			rescue_fits=1	0	Estoy listo desde ayer.	I've been ready since yesterday.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r09_1	hav_rescue_r09_1	hav_rescue_r09	1	kerbal_b	flight.rescue	radio				0	¿Has traído comida?	Did you bring food?	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r09_2	hav_rescue_r09_2	hav_rescue_r09	2	kerbal_a	flight.rescue	radio				0	He traído una nave.	I brought a ship.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r09_3	hav_rescue_r09_3	hav_rescue_r09	3	kerbal_b	flight.rescue	radio				0	Vale. También sirve.	Okay. That works too.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r10_1	hav_rescue_r10_1	hav_rescue_r10	1	kerbal_b	flight.rescue	radio				0	Bonito aterrizaje. Mejor que el mío.	Nice landing. Better than mine.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r10_2	hav_rescue_r10_2	hav_rescue_r10	2	kerbal_a	flight.rescue	radio				0	Lo vi en las fotos.	I saw the pictures.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r11_1	hav_rescue_r11_1	hav_rescue_r11	1	kerbal_a	flight.rescue	radio			rescue_crew>=2	0	¿Todos enteros ahí fuera?	Everybody in one piece out there?	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r11_2	hav_rescue_r11_2	hav_rescue_r11	2	kerbal_b	flight.rescue	radio			rescue_crew>=2	0	Enteros y con ganas de irnos.	One piece and ready to leave.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r12_1	hav_rescue_r12_1	hav_rescue_r12	1	kerbal_b	flight.rescue	radio				0	¿Podemos irnos a casa?	Can we go home now?	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r12_2	hav_rescue_r12_2	hav_rescue_r12	2	kerbal_a	flight.rescue	radio				0	Para eso he venido.	That's what I came for.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r13_1	hav_rescue_r13_1	hav_rescue_r13	1	kerbal_a	flight.rescue	radio				0	Siento la espera. Había tráfico.	Sorry about the wait. Traffic was terrible.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r13_2	hav_rescue_r13_2	hav_rescue_r13	2	kerbal_b	flight.rescue	radio				0	No me lo creo, pero gracias.	I don't believe that, but thank you.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r14_1	hav_rescue_r14_1	hav_rescue_r14	1	kerbal_b	flight.rescue	radio				0	Pensé que nadie vendría.	I thought nobody was coming.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r14_2	hav_rescue_r14_2	hav_rescue_r14	2	kerbal_a	flight.rescue	radio				0	Pues aquí me tienes.	Well, here I am.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r15_1	hav_rescue_r15_1	hav_rescue_r15	1	kerbal_a	flight.rescue	radio			rescue_fits=0 rescue_room>=2	0	Solo hay {rescue_room} sitios libres.	There are only {rescue_room} free seats.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r15_2	hav_rescue_r15_2	hav_rescue_r15	2	kerbal_b	flight.rescue	radio			rescue_fits=0 rescue_room>=2	0	Entonces alguien espera. Yo no.	Then somebody waits. Not me.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r16_1	hav_rescue_r16_1	hav_rescue_r16	1	kerbal_a	flight.rescue	radio			rescue_fits=0 rescue_room=1	0	Solo me queda un asiento.	I only have one seat left.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_r16_2	hav_rescue_r16_2	hav_rescue_r16	2	kerbal_b	flight.rescue	radio			rescue_fits=0 rescue_room=1	0	Vamos a echarlo a suertes.	We'll have to draw straws.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# rescue, with Mission Control																												
+hav_rescue_c01_1	hav_rescue_c01_1	hav_rescue_c01	1	kerbal_a	flight.rescue	radio			rescue_crew>=2	0	Control, he aterrizado junto a ellos.	Control, I'm down next to them.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c01_2	hav_rescue_c01_2	hav_rescue_c01	2	mission_control	flight.rescue	radio			rescue_crew>=2	0	Perfecto. Tráelos a casa.	Perfect. Bring them home.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c02_1	hav_rescue_c02_1	hav_rescue_c02	1	kerbal_a	flight.rescue	radio				0	Control, estoy al lado. Ya me saludan.	Control, I'm right next to them. They're already waving.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c02_2	hav_rescue_c02_2	hav_rescue_c02	2	mission_control	flight.rescue	radio				0	Devuelve el saludo de nuestra parte.	Wave back from us.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c03_1	hav_rescue_c03_1	hav_rescue_c03	1	mission_control	flight.rescue	radio				0	Buen aterrizaje. Te están esperando.	Good landing. They're waiting for you.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c03_2	hav_rescue_c03_2	hav_rescue_c03	2	kerbal_a	flight.rescue	radio				0	Dejo la puerta abierta.	I'll leave the door open.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c04_1	hav_rescue_c04_1	hav_rescue_c04	1	mission_control	flight.rescue	radio			rescue_crew>=2	0	¿Los ves?	Can you see them?	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c04_2	hav_rescue_c04_2	hav_rescue_c04	2	kerbal_a	flight.rescue	radio			rescue_crew>=2	0	Sí. Dando saltos.	Yes. Jumping up and down.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c04_3	hav_rescue_c04_3	hav_rescue_c04	3	mission_control	flight.rescue	radio			rescue_crew>=2	0	Buena señal.	Good sign.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c05_1	hav_rescue_c05_1	hav_rescue_c05	1	kerbal_a	flight.rescue	radio				0	El rescate está en el suelo, Control.	The rescue is on the ground, Control.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c05_2	hav_rescue_c05_2	hav_rescue_c05	2	mission_control	flight.rescue	radio				0	Recibido. Aquí todos respiran otra vez.	Copy. Everybody here is breathing again.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c06_1	hav_rescue_c06_1	hav_rescue_c06	1	mission_control	flight.rescue	radio				0	Has llegado hasta ellos. Buen trabajo.	You made it to them. Good work.	calm	chatter	both	any	any	any	any	any	any							
+hav_rescue_c06_2	hav_rescue_c06_2	hav_rescue_c06	2	kerbal_a	flight.rescue	radio				0	Ahora falta la parte de volver.	Now for the part where I fly back.	calm	chatter	both	any	any	any	any	any	any							

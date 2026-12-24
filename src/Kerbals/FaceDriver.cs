@@ -307,6 +307,13 @@ namespace Lonapse
             catch (Exception e) { Log.Exception("FaceDriver.Happened", e); }
         }
 
+        /// <summary>Something happened to a kerbal who is not aboard the active vessel.</summary>
+        public void HappenedTo(KerbalVoice k, string ev)
+        {
+            try { if (k != null) moods.Happened(k.name, ev, PersonaOf(k)); }
+            catch (Exception e) { Log.Exception("FaceDriver.HappenedTo", e); }
+        }
+
         /// <summary>The kind of beep the probe is in the mood for, or null. The stronger the mood, the more often. dice is 0..1.</summary>
         public string ProbeBeepMood(double dice)
         {

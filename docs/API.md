@@ -469,6 +469,9 @@ Probe dialogue:
 - `flight.haven_ride`, `haven_base` and `haven_dark` are a crew that lost its ship with something else in reach. `haven_in_ride`, `haven_in` and
   `haven_in_dark` are for getting inside. `haven` is 0 for nothing, 1 for a cabin without power, 2 with power and 3 for a ship that can fly.
   `haven_km` is the distance, 0 below 1 km. `haven_base` is 1 for a base and `wreck_rover` is 1 when they lost a rover.
+- `flight.rescue` is a ship that lands next to kerbals without a way home. `kerbal_a` is its pilot and `kerbal_b` somebody who waits.
+  `rescue_crew` is how many wait, `rescue_room` the free seats and `rescue_fits` is 1 when all of them fit. A ship without a crew has
+  `probe_rescue`.
 - `flight.rover_bump`, `rover_jump`, `rover_slope`, `rover_fast`, `rover_slide` and `rover_talk` are always on the `intercom`.
 - These work in `when` and as a variable in the rover events: `drive_km` (the distance that was reached, for `rover_mark`), `jump_s` (whole seconds of the
   last jump) and `wheels_broken`. `rover_said` is 1, 2 or 3 for the first, second and third time about the same trouble, `uphill` is 1 or

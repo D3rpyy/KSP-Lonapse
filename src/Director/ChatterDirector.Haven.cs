@@ -29,7 +29,7 @@ namespace Lonapse
         float boardedAt = -1000f, insideAt = -1000f;
         string insideEvent;
 
-        struct Refuge { public int room; public bool flies, power; }
+        struct Refuge { public int room; public bool flies, power, cabin, engines; }
         readonly Dictionary<string, double> tankNow = new Dictionary<string, double>(), tankMax = new Dictionary<string, double>();
         readonly List<ModuleEngines> tankEngines = new List<ModuleEngines>();
 
@@ -150,12 +150,13 @@ namespace Lonapse
             tankEngines.Clear();
             double mass = 0;
             int room = 0;
+            bool cabin = false;
             if (o.loaded)
             {
                 foreach (Part p in o.parts)
                 {
                     if (p == null) continue;
-                    if (Cabin(p)) room += p.CrewCapacity - p.protoModuleCrew.Count;
+                    if (Cabin(p)) { cabin = true; room += p.CrewCapacity - p.protoModuleCrew.Count; }
                     mass += p.mass;
                     foreach (PartResource r in p.Resources) mass += Tank(r.resourceName, r.amount, r.maxAmount, r.info);
                     EnginesOf(p);
@@ -171,7 +172,7 @@ namespace Lonapse
                     foreach (ProtoPartResourceSnapshot r in p.resources) mass += Tank(r.resourceName, r.amount, r.maxAmount, r.definition);
                     Part prefab = p.partInfo != null ? p.partInfo.partPrefab : null;
                     if (prefab == null) continue;
-                    if (Cabin(prefab)) room += prefab.CrewCapacity - p.protoModuleCrew.Count;
+                    if (Cabin(prefab)) { cabin = true; room += prefab.CrewCapacity - p.protoModuleCrew.Count; }
                     EnginesOf(prefab);
                 }
             }
@@ -181,7 +182,7 @@ namespace Lonapse
                 if (!FlightSampler.Solid(e) && (air || !FlightSampler.BreathesAir(e)) && HasFuel(e)) push += e.maxThrust;
             return new Refuge
             {
-                room = room, power = Filled("ElectricCharge"),
+                room = room, cabin = cabin, engines = tankEngines.Count > 0, power = Filled("ElectricCharge"),
                 flies = HavenRules.Flies(push, mass, ground ? o.mainBody.GeeASL * PhysicsGlobals.GravitationalAcceleration : 0),
             };
         }
@@ -237,6 +238,9 @@ namespace Lonapse
             Haven h = v != null && v.mainBody != null && !v.mainBody.isHomeWorld && NearGround(v) ? HavenNow(v) : Haven.None;
             nums["haven"] = (int)h;
             nums["wreck_rover"] = wreckRover && InWreck(v) ? 1 : 0;
+            nums["rescue_crew"] = rescueCrew.Count;
+            nums["rescue_room"] = rescueRoom;
+            nums["rescue_fits"] = rescueRoom >= rescueCrew.Count ? 1 : 0;
             nums["haven_base"] = h != Haven.None && havenBase ? 1 : 0;
             nums["haven_km"] = h != Haven.None && havenDist >= 1000 ? Math.Round(havenDist / 1000) : 0;
         }
@@ -310,6 +314,112 @@ namespace Lonapse
                 Log.Info("Aftermath: ended, they have a roof again");
             }
             if (host.face != null && (r.flies || r.power)) host.face.Happened("rescued");
+        }
+
+        // ---------------- somebody comes to pick them up ----------------
+
+        const float RescueLate = 60f;        // s after the landing in which the greeting still fits
+        readonly ArrivalWatch arrival = new ArrivalWatch();
+        readonly HashSet<string> rescueCrew = new HashSet<string>(), rescueGreeted = new HashSet<string>();
+        Vessel arrivalShip, rescueShip;
+        CelestialBody arrivalWorld;
+        int rescueRoom;
+        float rescueAt = -1000f;
+
+        /// <summary>Every frame. A ship that can fly and has room lands close to kerbals without a way home: one exchange, and
+        /// nobody is greeted twice.</summary>
+        void RescueTick(Vessel v, bool hold, float dt)
+        {
+            if (v == null || v.mainBody == null || host.railsWarp || host.sample.packed) return;
+            if (!v.isEVA)
+            {
+                if (!ReferenceEquals(v, arrivalShip)) { arrivalShip = v; arrivalWorld = v.mainBody; arrival.Reset(); }
+                if (!ReferenceEquals(v.mainBody, arrivalWorld)) { arrivalWorld = v.mainBody; arrival.OtherBody(); }
+                if (arrival.Update(v.LandedOrSplashed, FlightSampler.Height(v), dt) && !v.mainBody.isHomeWorld)
+                {
+                    try { LookForCrew(v); }
+                    catch (Exception e) { rescueShip = null; Log.Exception("LookForCrew", e); }
+                }
+            }
+            if (rescueShip == null) return;
+            if (clock - rescueAt > RescueLate || clock < rescueAt || !rescueShip.LandedOrSplashed) { rescueShip = null; return; }
+            if (hold || !TakeoffAirFree || RadioAudible || airEventPrio > 0 || pendingEvents.Count > 0 || readRendering > 0) return;
+            ReadWay way = TalkWay(true);
+            if (way == ReadWay.None || !SayRescue(v, way)) return;
+            StopParty();
+            rescueGreeted.UnionWith(rescueCrew);
+            // climbing in gets a line as well
+            stuckCrew.UnionWith(rescueCrew);
+            if (stuckShip == rescueShip.id) stuckShip = Guid.Empty;
+            if (host.face != null)
+            {
+                foreach (KerbalVoice k in host.roster.voices) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
+                foreach (KerbalVoice k in host.roster.radio) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
+            }
+            rescueShip = null;
+        }
+
+        void LookForCrew(Vessel v)
+        {
+            Refuge mine = ReadRefuge(v, true);
+            if (!mine.flies || mine.room < 1) return;
+            var found = new HashSet<string>();
+            bool baseNear = false;
+            Vector3d here = v.GetWorldPos3D();
+            foreach (Vessel o in FlightGlobals.Vessels)
+            {
+                if (o == null || ReferenceEquals(o, v) || o.vesselType == VesselType.Flag || o.vesselType == VesselType.Debris || o.vesselType == VesselType.SpaceObject
+                    || !ReferenceEquals(o.mainBody, v.mainBody) || !o.LandedOrSplashed) continue;
+                Vector3d there = o.loaded ? o.GetWorldPos3D() : (Vector3d)o.mainBody.GetWorldSurfacePosition(o.latitude, o.longitude, o.altitude);
+                double d = Vector3d.Distance(there, here);
+                if (!(d <= HavenRules.Range)) continue;
+                bool near = o.loaded && d <= ArrivalWatch.Near, home = o.vesselType == VesselType.Base || o.vesselType == VesselType.Station;
+                if (!o.isEVA && o.vesselType != VesselType.EVA)
+                {
+                    Refuge r = ReadRefuge(o, true);
+                    if (r.flies && r.room > 0) { Log.Info("Rescue: they already have a ship that flies"); return; }
+                    baseNear |= home && near;
+                    // a cabin that never had an engine is where they live
+                    if (r.flies || home || !(r.engines || !r.cabin || o.vesselType == VesselType.Rover)) continue;
+                }
+                if (!near) continue;
+                foreach (ProtoCrewMember m in o.GetVesselCrew())
+                    if (m != null && !rescueGreeted.Contains(m.name)) found.Add(m.name);
+            }
+            // next to a base they are out for a walk, unless they lost their ship
+            if (baseNear) found.RemoveWhere(x => !stuckCrew.Contains(x));
+            if (found.Count == 0) return;
+            rescueCrew.Clear();
+            rescueCrew.UnionWith(found);
+            rescueRoom = mine.room;
+            rescueShip = v;
+            rescueAt = clock;
+            Log.Info("Rescue: " + rescueCrew.Count + " waiting within 1 km, room for " + rescueRoom);
+        }
+
+        /// <summary>The pilot and somebody who waits, also when the player already switched to the one who waits.</summary>
+        bool SayRescue(Vessel v, ReadWay way)
+        {
+            if (way == ReadWay.Probe) return ReferenceEquals(v, rescueShip) && SayEvent("rescue", way);
+            if (!host.settings.radioEnabled) return false;
+            bool there = ReferenceEquals(v, rescueShip);
+            KerbalVoice pilot = (there ? host.roster.voices : host.roster.radio).Find(k => k != null && CanChat(k) && !k.onEva && k.vesselId == rescueShip.id);
+            KerbalVoice waits = (there ? host.roster.radio : host.roster.voices).Find(k => k != null && CanChat(k) && rescueCrew.Contains(k.name));
+            if (pilot == null) return false;
+            PhraseScene sc = null;
+            if (there && ReadSignal && (waits == null || rng.NextDouble() < 0.25)) sc = PickScene("rescue", null, x => x.McLines > 0);
+            bool ok;
+            if (sc != null) ok = EnqueueRadioScene(sc, pilot, 0f);
+            else
+            {
+                if (waits == null) return false;
+                sc = PickScene("rescue", null, x => x.McLines == 0 && HasPartner(x));
+                if (sc == null) return false;
+                List<PhraseEntry> lines = PlayLines(sc);
+                ok = lines.Count > 0 && QueueRadioChat(pilot, waits, lines);
+            }
+            Log.Info("Rescue: " + sc.Id + (ok ? " queued" : " not queued"));
+            return ok;
         }
     }
 }

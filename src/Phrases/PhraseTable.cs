@@ -96,7 +96,7 @@ namespace Lonapse
             "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
             "rocket_ready", "rocket_ready_alone", "rocket_poll", "rocket_clear", "rocket_mach", "rocket_maxq", "rocket_space",
             // the crew of a rover on its drive
-            "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
+            "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
             // the crew reads the numbers, the probe events are the same calls without a crew
             "land_open", "land_open_alone", "land_done", "land_abort", "land_abort_alone", "land_again", "land_again_alone", "land_party", "land_party_alone", "land_home", "land_home_alone", "land_leave", "land_leave_alone", "land_body",
             "land_tipped", "land_tipped_alone", "land_late_open", "land_late_open_alone", "land_late_now", "land_late_now_alone", "land_late_done", "land_late_done_alone", "fuel_short", "fuel_short_alone", "fuel_out", "fuel_out_alone", "fuel_out_fall", "fuel_out_last", "fuel_out_last_alone", "stranded_open", "stranded_open_alone", "stranded", "stranded_alone", "stranded_bridge", "stranded_bridge_alone", "fuel_out_fall_alone", "engine_wait", "engine_wait_alone", "low_climb", "low_climb_alone", "low_fall", "low_fall_alone",
@@ -122,7 +122,7 @@ namespace Lonapse
             "probe_chat", "probe_sleepy",
             // probe mode: the probe calls Mission Control first, stress per cause, "say again?" on a weak
             // signal, milestones, rover driving, data transmission
-            "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rover_talk", "probe_data",
+            "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_data",
             // probe mode: the probe beeps to itself in a reentry blackout, nothing gets through the plasma
             "probe_blackout",
             // probe mode: after a crash, and a few words more when the probe is gone
@@ -144,7 +144,7 @@ namespace Lonapse
             "probe_dock_left", "probe_dock_right", "probe_dock_up", "probe_dock_down", "probe_dock_forward", "probe_dock_back", "probe_dock_capture", "probe_dock_good", "probe_burn_far", "probe_burn_point", "probe_burn_ignition",
             "probe_burn_late", "probe_burn_short", "probe_burn_done", "probe_burn_over", "probe_orbit_apoapsis", "probe_orbit_done", "probe_orbit_low", "probe_entry_ease", "probe_entry_shield", "probe_entry_steep",
             "probe_entry_skip", "probe_entry_chute_safe", "probe_entry_chute_now", "probe_entry_back", "probe_sci_done", "probe_refuel_open", "probe_refuel_done", "probe_tanks_move",
-            "probe_chat", "probe_sleepy", "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rover_talk",
+            "probe_chat", "probe_sleepy", "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk",
             "probe_data", "probe_blackout", "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing" };
         // Existing events that also have probe scenes (marked by a core or a probe-mode role).
         // Same as PROBE_VARIANT_EVENTS in audio/build_lonapse.py.

@@ -214,6 +214,32 @@ namespace Lonapse
         public static bool Filled(double amount, double max) { return max > 0 && amount > 0.01 * max; }
     }
 
+    /// <summary>A ship comes in from far away and lands. A short hop next to its own crew is no rescue.</summary>
+    public sealed class ArrivalWatch
+    {
+        public const double Near = 1000;       // m between the ship and the ones who wait
+        public const double FromHigh = 1000;   // m, a hop stays below it
+        const double Settled = 3;              // s on the ground
+        bool came;
+        double downFor;
+
+        public void Reset() { came = false; downFor = 0; }
+
+        /// <summary>It is at another world now, so it did not start here.</summary>
+        public void OtherBody() { came = true; }
+
+        /// <summary>True once per landing.</summary>
+        public bool Update(bool down, double height, double dt)
+        {
+            if (!(dt > 0)) return false;
+            if (!down) { downFor = 0; came |= height > FromHigh; return false; }
+            downFor += dt;
+            if (!came || downFor < Settled) return false;
+            came = false;
+            return true;
+        }
+    }
+
     public enum StrandCall { None, Open, Talk, Bridge }
 
     /// <summary>No way to come back. First the crash gets its talk, when there was one. Then they talk about the rescue, and

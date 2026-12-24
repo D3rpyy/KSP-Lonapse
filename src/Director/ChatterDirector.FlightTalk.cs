@@ -329,6 +329,7 @@ namespace Lonapse
             if (!ReferenceEquals(v, strandVessel)) { strandVessel = v; strand.NewShip(); strandScanAt = -100f; }
             NoteShips();
             InsideTick(v, hold);
+            RescueTick(v, hold, dt);
             if (v == null || !s.valid || v.vesselType == VesselType.Debris) { strand.Reset(); return; }
             if (host.railsWarp || s.packed || v.mainBody == null) return;
             bool wreck = InWreck(v), down = s.landed || v.LandedOrSplashed || v.situation == Vessel.Situations.PRELAUNCH;

@@ -129,7 +129,7 @@ namespace Lonapse
                 case Splashdown: return "curious";
                 case "probe_mayday": case "probe_rover_wheel": case "probe_rover_fall": case "probe_rover_rolled": return ScaredMood;
                 case "probe_rover_go": case "probe_rover_fixed": case "probe_rover_upright": case "probe_rover_back": return HappyMood;
-                case "probe_rover_mark": return "proud";
+                case "probe_rover_mark": case "probe_rescue": return "proud";
                 case "probe_rover_arrive": case "probe_rover_talk": return "curious";
                 case "probe_mayday_down": case "probe_scare_over": case "probe_takeoff": case "probe_touch_go": return HappyMood;
                 case "probe_ready": case "probe_checklist": case "probe_clear": case "probe_approach": case "probe_go_around": case "probe_passing": return "curious";

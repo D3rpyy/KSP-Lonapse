@@ -548,7 +548,11 @@ take off, there is no talk about another place at all. A cabin with
 electricity is a place to wait (`haven_base`), one without gets lines about the power (`haven_dark`). Climbing in gives one more line
 (`haven_in_ride`, `haven_in`, `haven_in_dark`). KSP does not load ships that far away, so those are read from the saved game. Not checked are
 the fuel for the whole trip home, closed tanks, boosters, food and life support mods. Command seats do not count as room. A probe has no use for a cabin and keeps the old rule,
-any ship within 500 m is help. This is not tested in the game yet.
+any ship within 500 m is help.
+
+A ship that comes in from above 1000 m or from another world and lands within 1 km of kerbals without a way home gets one exchange
+(`rescue`, or `probe_rescue` for a ship without a crew). It needs a free seat and an engine that works. Nobody is greeted twice in a
+flight, and kerbals with another ship that flies within 10 km or out for a walk at their base are not greeted. This is not tested in the game yet.
 
 What a rover did is in the save with the flight log, for the last 40 rovers. The distance starts at zero for a rover that is older than
 this log, so the lines say "on the counter" and never that it is everything it ever drove. The debrief can talk about the drive, a

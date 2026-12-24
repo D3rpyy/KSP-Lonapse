@@ -429,6 +429,15 @@ static class ShipTests
         Check(HavenRules.Flies(60, 5, 1.63) && !HavenRules.Flies(2, 5, 1.63) && !HavenRules.Flies(0, 5, 0) && HavenRules.Flies(2, 5, 0),
               "haven: an ion engine does not lift a ship off the Mun");
         Check(HavenRules.Filled(50, 100) && !HavenRules.Filled(0.5, 100) && !HavenRules.Filled(0, 0), "haven: the last drop is no fuel and no power");
+        var a = new ArrivalWatch();
+        int landings = 0;
+        for (int i = 0; i < 20; i++) if (a.Update(true, 0, 1)) landings++;
+        for (int i = 0; i < 20; i++) if (a.Update(i > 10, 400, 1)) landings++;
+        Check(landings == 0, "rescue: parked, or a hop next to its own crew, is no arrival", landings);
+        for (int i = 0; i < 40; i++) if (a.Update(i > 10, i < 5 ? 5000 : 50, 1)) landings++;
+        Check(landings == 1, "rescue: a ship from high up arrives once", landings);
+        a.OtherBody();
+        Check(!a.Update(false, 7, 1) && !a.Update(true, 0, 1) && !a.Update(true, 0, 1) && a.Update(true, 0, 1), "rescue: from another world, and it has to stand still");
         var seen = new Dictionary<string, HashSet<string>>();
         foreach (string row in File.ReadAllLines("GameData/Lonapse/Phrases/Crew/haven.tsv"))
         {
