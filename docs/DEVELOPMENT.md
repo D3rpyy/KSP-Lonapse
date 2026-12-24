@@ -408,9 +408,9 @@ column. The jokes while the crew is stranded have `none`, so the worry of the mo
 | happy | open, a little lid from above | happy |
 | excited | wide open, big pupils | happy |
 | relieved | one long blink, then soft | relieved |
-| doubtful | both eyes narrow, one more than the other, the inner corners go up a bit, and the head leans to one side when they do not talk | nothing |
+| doubtful | one eye narrow, the other a third down, the inner corners go up a bit, and the head leans to one side when they do not talk | nothing |
 | focused | level lids a third down, few blinks | focused |
-| bored | heavy upper lids, slow blinks | nothing |
+| bored | both upper lids three quarters down, slow blinks | nothing |
 | worried | outer corners far down, smaller pupils, fast blinks | worried |
 | scared | wide open, tiny pupils, fast blinks | worried |
 | sad | low and sad, slow blinks | sad |
