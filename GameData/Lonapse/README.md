@@ -4,7 +4,7 @@
 </picture>
 
 [![KSP 1.12.x](https://img.shields.io/badge/KSP-1.12.x-blue)](https://www.kerbalspaceprogram.com/)
-[![Version 1.2.2](https://img.shields.io/badge/version-1.2.2-green)](CHANGELOG.md)
+[![Version 1.3.0](https://img.shields.io/badge/version-1.3.0-green)](CHANGELOG.md)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE)
 [![Audio: CC BY 4.0](https://img.shields.io/badge/audio-CC%20BY%204.0-lightgrey)](LICENSE-CC-BY-4.0)
 [![Runtime voice: GPL-3.0 and others](https://img.shields.io/badge/runtime%20voice-GPL--3.0%20%2B%20MIT%20%2B%20others-lightgrey)](runtime/licenses/README.md)
@@ -51,6 +51,10 @@ bigger than the rest of Lonapse.
 - **Cabin sound in IVA.** Fans and a soft hum in the cabin while you look through a kerbal's eyes. The cabin rattles while the engines thrust. When the batteries run flat, the fans power down.
 - **Animated talking kerbals.** Jaws move when a Kerbal talks and the others turn their heads to the speaker. This is visible in EVA, IVA, in
   command seats and in the portraits while flying.
+- **Faces with feelings.** Kerbals blink, squint and look scared, bored or happy, depending on what they say and what happens in the flight. Every kerbal shows it in their own way.
+- **Debriefs at the Space Center.** After a recovery the crew and Mission Control talk about what was special about that flight, like a first landing or a record. Probes get one too.
+- **Rovers.** The crew or the probe reacts to bumps, jumps, broken wheels, rollovers and the distance you drove.
+- **Stranded crews.** Kerbals who lost their ship look for another ship or a base nearby, and greet the ship that comes to pick them up.
 - **Launch countdown.** Press Alt+C on the pad and launch control counts you down (well, up. It is reversed after all). If you want a real countdown from 10, pick Down in the General tab.
 - **Planes.** Mark a vessel as a Plane and the crew stays relaxed in normal flight, without the rocket talk. Most planes are recognised by themselves.
 - **A tower for planes.** It clears you for takeoff and landing, and takes a go-around calmly. The airfields on Kerbin and the runways of Kerbal Konstructs have their own.
@@ -71,7 +75,7 @@ bigger than the rest of Lonapse.
 
 ## Install
 
-1. Download `Lonapse-1.2.2.zip` from the releases page. The `GameData` folder in this repo has the same files, except the runtime voice (`PluginData/Runtime`), which is only in the zip.
+1. Download `Lonapse-1.3.0.zip` from the releases page. The `GameData` folder in this repo has the same files, except the runtime voice (`PluginData/Runtime`), which is only in the zip.
 2. Copy the `GameData/Lonapse` folder into the `GameData` folder of your KSP install.
 
 Want English voices? Install [Lonapse - English Voices](https://github.com/D3rpyy/KSP-Lonapse-EnglishVoices) too. It goes in its own folder, `GameData/LonapseEnglishVoices`.
@@ -83,7 +87,7 @@ your settings.
 
 ## Settings
 
-Click the antenna button on the toolbar in flight. There you can set how chatty the radio is, the volumes, which
+Click the antenna button on the toolbar in flight or at the Space Center. There you can set how chatty the radio is, the volumes, which
 events Mission Control reacts to, the probe behaviour, the subtitles and a bunch more just to your liking.
 Volume sliders run from 0 to 100%. The maximum gives twice the gain of the old 100% setting. Your saved
 audio levels stay the same, at lower slider positions.
@@ -126,7 +130,7 @@ without crew a beep plays instead of the voicelines. A group without a beep stil
 A craft you never set up beeps for Abort, Gear and Lights. The built-in beeps for Brakes, RCS and SAS are there but
 switched off.
 
-The Crew tab of the settings window in flight has the switches for this feature and the quiet time per action group.
+The Crew tab of the settings window has the switches for this feature and the quiet time per action group.
 
 Good to know:
 
@@ -147,8 +151,8 @@ Every probe beep is made from a few values: a pitch, a wave (`sine triangle squa
 seven moods (happy, offended, curious, scared, sleepy, proud, bored) has its own note pattern, and a voice can bring
 its own patterns too. The stock cores use prebuilt clips. Any other voice is made in the game when it first beeps.
 
-**In the game.** Fly a probe and open the Probes tab. Under Voice you can pick another voice for that core part,
-change its sound with the sliders and buttons, and press Play to hear a mood. A change to a stock voice changes every
+**In the game.** Fly a probe and open the Probes tab. Use "Probe voice modifier" to pick another voice for that core part,
+change its sound with the sliders and arrows, or press Play to hear a mood. A change to a stock voice changes every
 probe with that voice. New voice makes a copy that only that part uses. Reset voice brings back the original. All
 of it is saved in `settings.cfg` and wins over what a mod sets. Own mood patterns can only be written in a config
 file, but a voice you change in the window keeps them.
@@ -259,7 +263,7 @@ You can also give your own contracts lines. When you accept a contract in Missio
 Mission Control should say when it's finished, and if you like when it fails. `<funds>`, `<science>` and
 `<rep>` say the rewards, or in a failed line what it costs. `<vessel>` and `<body>` say your vessel and where it is. Leave a line empty for the usual lines. During a
 flight the **Contracts** tab shows your active contracts, where you can change the lines and try them. The lines
-are saved with your game. "Don't ask again" stops the question, the Contracts tab turns it back on. Lines only play in flight, so a contract that finishes when you recover a vessel stays quiet.
+are saved with your game. "Don't ask again" stops the question, the Contracts tab turns it back on. The lines also play at the Space Center, like when a contract finishes because you recover a vessel.
 
 Want the same line for every contract? Type it once under **Lines for every contract** at the top of the Contracts
 tab, or tick "Use these lines for every contract" in the question at Mission Control. Those lines play for every
@@ -274,6 +278,8 @@ saved with your game too and stay when contracts end.
   The fixed launch countdown is available without Piper.
 - Don't run it together with Chatterer. Both would talk at the same time.
 - RemoteTech is supported for the radio signal simulation, but I have not tested it in game yet.
+- Debriefs should work with planet packs like OPM and RSS, because they don't use a fixed list of planets. I have not tested that yet.
+- The eyelids are made for the stock heads. A mod that gives kerbals other eyes gets no eyelids.
 
 ## Known limits
 
