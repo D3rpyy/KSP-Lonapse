@@ -536,6 +536,10 @@ Landing legs are not wheels here, and planes keep their own rules. A drive start
 `RoverPace` keeps it from getting too much. There are at most 6 moments on the road per drive with a pause of `roverMomentCooldown` between
 them, and at most 3 exchanges about the same trouble. The radio amount does not change that. Nothing new starts in time warp.
 
+Most small talk was written for a ship, so `RoverWords` leaves out lines about flying in a rover and lines about a window or a cabin in an
+open command seat. Calls about the flight itself are never left out. In a command seat the intercom always sounds like the suit radio.
+KSP couples a kerbal to a seat like a ship to a port, so `SeatedKerbal.Is` keeps the docking sounds and lines away from it.
+
 What a rover did is in the save with the flight log, for the last 40 rovers. The distance starts at zero for a rover that is older than
 this log, so the lines say "on the counter" and never that it is everything it ever drove. The debrief can talk about the drive, a
 broken wheel and a rollover. "Back" is only said when the log knows where the drive began.

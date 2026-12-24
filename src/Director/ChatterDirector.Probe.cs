@@ -791,7 +791,7 @@ namespace Lonapse
                 ShowProbeSubtitle(who, text, 2.5f);
                 return StartResult.Instant;
             }
-            if (cfg.intercomRadioFx || mic)
+            if (cfg.intercomRadioFx || DialogueTable.OpenSeats || mic)
             {
                 RadioProfile p = Profile;
                 b.SetBand(p.HighPassHz, p.LowPassHz);

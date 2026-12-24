@@ -174,6 +174,36 @@ static class RoverTests
         foreach (string who in new[] { "pair", "one", "control" }) if (of("rover_mark " + who + " drive_km=1") < 1) few += "first km " + who + "; ";
         check(few == "", "lines: every moment has them for two, for one, with Mission Control and for a probe", few);
 
+        // ---- small talk that was written for a ship ----
+        foreach (string s in new[] { "Control, this ship flies itself. I'm almost offended.", "It doesn't work up here. It's the air.", "I'm down. I'll check the ship.", "{other}, how's the little ship?" })
+            check(!RoverWords.FitsRover(s), "words: not in a rover", s);
+        foreach (string s in new[] { "Control, I have two bolts left over.", "{vessel}, do you read?", "Did you pack a towel?" })
+            check(RoverWords.FitsRover(s) && RoverWords.FitsOpenSeat(s), "words: fine in a rover", s);
+        check(!RoverWords.FitsOpenSeat("{other}, look out the window.") && RoverWords.FitsRover("{other}, look out the window."), "words: a window is only missing in an open seat", "");
+        check(!RoverWords.SmallTalk("flight.mayday") && !RoverWords.SmallTalk("flight.rover_talk") && !RoverWords.SmallTalk("center.drive"), "words: calls about the flight always stay", "");
+        var noNums = new Dictionary<string, double>();
+        var noNames = new Dictionary<string, string[]>();
+        var wrongLines = new List<string>();
+        string left = "";
+        foreach (string file in System.IO.Directory.GetFiles("GameData/Lonapse/Phrases/Crew", "*.tsv"))
+        {
+            DialogueTable t = DialogueTable.Parse(System.IO.File.ReadAllLines(file), file, new List<string>());
+            DialogueTable.InRover = DialogueTable.OpenSeats = true;
+            try
+            {
+                foreach (DialogueLine l in t.Lines) if (RoverWords.SmallTalk(l.Get("trigger")))
+                    foreach (int n in l.Matching(noNums, noNames)) if (!RoverWords.FitsRover(l.Alternatives[n].English) || !RoverWords.FitsOpenSeat(l.Alternatives[n].English)) wrongLines.Add(l.Alternatives[n].English);
+                foreach (IGrouping<string, IGrouping<string, DialogueLine>> g in t.Lines.Where(l => l.Get("trigger") == "chat" || l.Get("trigger") == "flight.chatter").GroupBy(l => l.Get("scene")).GroupBy(x => x.First().Get("trigger") + "/" + x.First().Get("channel")))
+                {
+                    int all = g.Count(), good = g.Count(x => x.All(l => l.Alternatives.Any(a => RoverWords.FitsRover(a.English) && RoverWords.FitsOpenSeat(a.English))));
+                    if (all >= 40 && good < all / 2) left += g.Key + " " + good + " of " + all + "; ";
+                }
+            }
+            finally { DialogueTable.InRover = DialogueTable.OpenSeats = false; }
+        }
+        check(wrongLines.Count == 0, "words: no ship or cabin in the small talk of a rover", string.Join(" / ", wrongLines.Take(5).ToArray()));
+        check(left == "", "words: more than half of the small talk stays", left);
+
         // ---- the save and the debrief ----
         var book = new FlightLogBook();
         for (int n = 0; n < 60; n++) book.Keep(new RoverRecord { id = "r" + n });

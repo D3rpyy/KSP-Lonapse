@@ -348,6 +348,7 @@ namespace Lonapse
             if (ReferenceEquals(Instance, this)) Instance = null;
             started = false;
             gateOpen = false;
+            DialogueTable.InRover = DialogueTable.OpenSeats = false;    // the Space Center uses the same tables
             if (countdown != null) countdown.Dispose();
             // the Piper processes stay for the next flight (RuntimeVoiceHost), only this flight's callbacks go
             try { if (runtimeVoice != null) runtimeVoice.DropCallbacks(); runtimeVoice = null; }
@@ -571,6 +572,7 @@ namespace Lonapse
                     stagePoll.TopologyChanged(Time.unscaledTime);
                     docking.Reset();
                     dockShipA = dockShipB = null;
+                    if (SeatedKerbal.Is(p)) { Log.Info(p.partInfo.title + " left a command seat"); return; }
                     Log.Info("Undocked: " + (p.partInfo != null ? p.partInfo.title : p.name));
                     PlaySfx("sfx/airlock_undock");
                     director.NoteUndock();
@@ -911,6 +913,8 @@ namespace Lonapse
             {
                 if (!started || !InvolvesActive(a)) return;
                 stagePoll.TopologyChanged(Time.unscaledTime);
+                // KSP couples a kerbal to a command seat the same way as a ship to a port
+                if (SeatedKerbal.Is(a.from) || SeatedKerbal.Is(a.to)) { stress.QuietMotion(settings.tuning.dockQuietTime); return; }
                 PlaySfx("sfx/airlock_dock");
                 Tuning tu = settings.tuning;
                 // The closing speed of the last half second decides between soft capture and hard dock

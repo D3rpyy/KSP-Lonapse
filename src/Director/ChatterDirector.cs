@@ -1156,7 +1156,7 @@ namespace Lonapse
                     bool recordedPanic = IsYelp(u.entry) || rtClip == null && (u.entry != null ? u.entry.Band == "panic" : icFolder == "crew/panic");
                     float pitch = CrewPlaybackPitch(sp, sp.Pitch * u.pitchMul, sk, gs, recordedPanic) * WarpPitch;
                     float vol = DcMath.CrewVolume(sk) * (recordedPanic ? DcMath.PanicClipGain : 1f);
-                    c.SetPreset(true, tu, cfg.intercomRadioFx, sp.isFemale);
+                    c.SetPreset(true, tu, SuitRadio(sp), sp.isFemale);
                     c.Play(clip, vol, pitch, false, 0f);
                     c.recordedPanic = recordedPanic;
                     c.speaker = sp;
@@ -1187,7 +1187,7 @@ namespace Lonapse
                     AudioClip clip = ClipLibrary.Click;
                     float clickVol = tu.intercomClickVolume;
                     bool keyed = false;   // a squelch or roger beep instead of the cabin click
-                    if (cfg.intercomRadioFx)
+                    if (SuitRadio(chatA))
                     {
                         // radio keying instead of the cabin click: squelch when the first speaker keys up, a roger
                         // beep (or the squelch tail) when a speaker lets go. Always on the click channel, so the
@@ -2391,6 +2391,7 @@ namespace Lonapse
         {
             clock += dt;
             DialogueTable.Lone = LoneKerbal;
+            PlaceTick();
             TickUndock();
             Tuning tu = Tu;
             float s = host.stress.stress;

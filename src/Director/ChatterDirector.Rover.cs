@@ -51,6 +51,40 @@ namespace Lonapse
             return m == RoverMoment.Jump ? "air" : m == RoverMoment.Slope ? "tilt" : m.ToString().ToLowerInvariant();
         }
 
+        const double RoverNear = 500;       // m, somebody who fell off still talks about the rover
+        Vessel placeVessel, lastRover;
+        int placeParts;
+
+        /// <summary>Tells the tables which small talk fits here.</summary>
+        void PlaceTick()
+        {
+            Vessel v = ActiveVessel;
+            bool rover = host.rover != null && host.rover.watch.IsRover;
+            if (rover) lastRover = v;
+            else if (host.evaMode && v != null && lastRover != null && lastRover.loaded) rover = (lastRover.CoMD - v.CoMD).sqrMagnitude < RoverNear * RoverNear;
+            DialogueTable.InRover = rover;
+            int parts = v != null && v.parts != null ? v.parts.Count : 0;
+            if (ReferenceEquals(v, placeVessel) && parts == placeParts) return;
+            placeVessel = v;
+            placeParts = parts;
+            DialogueTable.OpenSeats = SeatedKerbal.AllOf(v);
+        }
+
+        /// <summary>A kerbal in a command seat has a helmet on and no cabin around it, so the intercom is its suit radio.</summary>
+        bool SuitRadio(KerbalVoice k)
+        {
+            if (host.settings.intercomRadioFx || DialogueTable.OpenSeats) return true;
+            ProtoCrewMember pcm;
+            return k != null && SeatedKerbal.Find(k.name, out pcm) != null;
+        }
+
+        static bool SitsInRover(KerbalVoice k)
+        {
+            if (k == null || k.onEva) return false;
+            Vessel v = FlightGlobals.VesselsLoaded.Find(x => x != null && x.id == k.vesselId);
+            return v != null && v.vesselType == VesselType.Rover;
+        }
+
         void RoverValues(Dictionary<string, double> nums)
         {
             RoverReader r = host.rover;

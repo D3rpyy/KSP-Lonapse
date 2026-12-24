@@ -1374,8 +1374,11 @@ namespace Lonapse
             // two kerbals on the radio may say "we", also when each of them is alone in a ship
             bool lone = DialogueTable.Lone;
             DialogueTable.Lone = b == null && lone;
+            // nobody asks a rover next door about its ship
+            bool rover = DialogueTable.InRover;
+            DialogueTable.InRover = rover || SitsInRover(a) || SitsInRover(b);
             try { return PickRuntimeChat(a, b, ev, extra, after, extraNums, textOnly); }
-            finally { DialogueTable.Lone = lone; }
+            finally { DialogueTable.Lone = lone; DialogueTable.InRover = rover; }
         }
 
         bool PickRuntimeChat(KerbalVoice a, KerbalVoice b, string ev, Dictionary<string, string[]> extra, Action after,
@@ -2065,6 +2068,8 @@ namespace Lonapse
                 || !AirFree || probeContextPending || (host.probeMode && (ProbeAsleep || !ProbeLink
                     || FlightPhase.IsSerious(CurrentPhase)))) return;
             arrivalDue = -1f;
+            // these lines see a new light in the sky, so not for somebody who already stands next to them
+            if (v.LandedOrSplashed) return;
             if (!host.probeMode && v.GetCrewCount() == 0) return;
             string sit = SituationOf(v) ?? "other";
             var nums = new Dictionary<string, double>();

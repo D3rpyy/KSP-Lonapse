@@ -12,6 +12,23 @@ namespace Lonapse
 {
     internal static class SeatedKerbal
     {
+        /// <summary>This part is a kerbal, walking or sitting in a command seat.</summary>
+        public static bool Is(Part p) { return p != null && p.FindModuleImplementing<KerbalEVA>() != null; }
+
+        /// <summary>There is a crew and all of it sits in command seats.</summary>
+        public static bool AllOf(Vessel v)
+        {
+            if (v == null || v.isEVA || v.parts == null) return false;
+            bool any = false;
+            foreach (Part p in v.parts)
+            {
+                if (p == null || p.protoModuleCrew == null || p.protoModuleCrew.Count == 0) continue;
+                if (!Is(p)) return false;
+                any = true;
+            }
+            return any;
+        }
+
         /// <summary>The kerbal's own part (the kerbalEVA model) in a loaded vessel, or null. Never throws.</summary>
         public static Part Find(string name, out ProtoCrewMember pcm)
         {

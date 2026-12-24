@@ -120,7 +120,8 @@ namespace Lonapse
             // after liftoff: once, when the radio is free, dropped after LiftoffMaxWait
             if (!liftoffDone && liftoffAt >= 0f && clock >= liftoffAt)
             {
-                if (clock - liftoffAt > LiftoffMaxWait) { liftoffDone = true; Log.Info("Liftoff exchange dropped: no free radio"); }
+                if (v.LandedOrSplashed) { liftoffDone = true; Log.Info("Liftoff exchange dropped: it is on the ground again"); }
+                else if (clock - liftoffAt > LiftoffMaxWait) { liftoffDone = true; Log.Info("Liftoff exchange dropped: no free radio"); }
                 else if (LaunchAirFree) { liftoffDone = true; PlayLaunchScene("liftoff", 0f); }
                 if (liftoffDone) liftoffSaid.Add(v.id);
             }

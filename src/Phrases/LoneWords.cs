@@ -24,4 +24,29 @@ namespace Lonapse
             return role != "crew" && role != "partner" || !We.IsMatch(english ?? "");
         }
     }
+
+    /// <summary>Most small talk was written for a spaceship. In a rover "this ship flies itself" makes no sense, and nobody in
+    /// an open command seat can look out of a window. Only the English counts here too.</summary>
+    public static class RoverWords
+    {
+        const RegexOptions Opt = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
+        static readonly Regex Ship = new Regex(@"(?<!\{)\b(ships?|spaceships?|spacecraft|starship|rockets?|capsule|vessel|craft|pod|fly|flies|flew|flying|flown|flight|autopilot|orbit\w*|engines?|thrust\w*|throttle"
+            + @"|staging|stages?|boosters?|altitude|up here|down there|float\w*|weightless\w*|hull|parachutes?|chutes?|docking|undock\w*|liftoff|hover\w*)\b", Opt);
+        static readonly Regex Cabin = new Regex(@"(?<!\{)\b(cabin|windows?|hatch|airlock|bunks?|galley|ceiling|doors?|indoors|in here|fridge|toilet|bathroom|kitchen|coffee machine|curtains?|air vents?|drawers?)\b", Opt);
+
+        /// <summary>Talk that can be left out. A call about the flight itself always stays.</summary>
+        public static bool SmallTalk(string trigger)
+        {
+            switch (trigger)
+            {
+                case "chat": case "reply": case "report": case "warp": case "sunrise": case "eva": case "science_talk":
+                case "flight.chatter": case "flight.relief": case "flight.scare_over": case "flight.touchdown":
+                case "flight.land_party": case "flight.land_body": return true;
+            }
+            return false;
+        }
+
+        public static bool FitsRover(string english) { return !Ship.IsMatch(english ?? ""); }
+        public static bool FitsOpenSeat(string english) { return !Cabin.IsMatch(english ?? ""); }
+    }
 }
