@@ -51,6 +51,10 @@ bigger than the rest of Lonapse.
 - **Cabin sound in IVA.** Fans and a soft hum in the cabin while you look through a kerbal's eyes. The cabin rattles while the engines thrust. When the batteries run flat, the fans power down.
 - **Animated talking kerbals.** Jaws move when a Kerbal talks and the others turn their heads to the speaker. This is visible in EVA, IVA, in
   command seats and in the portraits while flying.
+- **Faces with feelings.** Kerbals blink, squint and look scared, bored or happy, depending on what they say and what happens in the flight. Every kerbal shows it in their own way.
+- **Debriefs at the Space Center.** After a recovery the crew and Mission Control talk about what was special about that flight, like a first landing or a record. Probes get one too.
+- **Rovers.** The crew or the probe reacts to bumps, jumps, broken wheels, rollovers and the distance you drove.
+- **Stranded crews.** Kerbals who lost their ship look for another ship or a base nearby, and greet the ship that comes to pick them up.
 - **Launch countdown.** Press Alt+C on the pad and launch control counts you down (well, up. It is reversed after all). If you want a real countdown from 10, pick Down in the General tab.
 - **Planes.** Mark a vessel as a Plane and the crew stays relaxed in normal flight, without the rocket talk. Most planes are recognised by themselves.
 - **A tower for planes.** It clears you for takeoff and landing, and takes a go-around calmly. The airfields on Kerbin and the runways of Kerbal Konstructs have their own.
@@ -259,7 +263,7 @@ You can also give your own contracts lines. When you accept a contract in Missio
 Mission Control should say when it's finished, and if you like when it fails. `<funds>`, `<science>` and
 `<rep>` say the rewards, or in a failed line what it costs. `<vessel>` and `<body>` say your vessel and where it is. Leave a line empty for the usual lines. During a
 flight the **Contracts** tab shows your active contracts, where you can change the lines and try them. The lines
-are saved with your game. "Don't ask again" stops the question, the Contracts tab turns it back on. Lines only play in flight, so a contract that finishes when you recover a vessel stays quiet.
+are saved with your game. "Don't ask again" stops the question, the Contracts tab turns it back on. The lines also play at the Space Center, like when a contract finishes because you recover a vessel.
 
 Want the same line for every contract? Type it once under **Lines for every contract** at the top of the Contracts
 tab, or tick "Use these lines for every contract" in the question at Mission Control. Those lines play for every
@@ -274,6 +278,8 @@ saved with your game too and stay when contracts end.
   The fixed launch countdown is available without Piper.
 - Don't run it together with Chatterer. Both would talk at the same time.
 - RemoteTech is supported for the radio signal simulation, but I have not tested it in game yet.
+- Debriefs should work with planet packs like OPM and RSS, because they don't use a fixed list of planets. I have not tested that yet.
+- The eyelids are made for the stock heads. A mod that gives kerbals other eyes gets no eyelids.
 
 ## Known limits
 

@@ -286,7 +286,7 @@ These keys are not all in the window, but you can edit them in the file:
 | `probePlanTalk` | `True` | Probe mode: MC tells the probe about a new maneuver node and the burn warning |
 | `probeStressTalk` | `True` | Probe mode: under stress MC calms the probe about the main cause (heat, spin, g, fuel, ...) |
 | `probeSayAgain` | `True` | Probe mode: below `sayAgainSignal` (0.35) MC sometimes asks "say again?" and the probe beeps again (`sayAgainChance` 0.35, `sayAgainCooldown` 120 s) |
-| `probeMilestones` | `True` | Probe mode: mission day 1, 10, 100 and 365, first orbit and first landing per body. Remembered per session only |
+| `probeMilestones` | `True` | Probe mode: mission day 1, 10, 100 and 365, first orbit per body and the first landing on a body. Kept in the save. The days and orbits count per probe. A landing is only a first when no crew and no other probe of this save landed there |
 | `roverTalk` | `True` | The crew talks about driving a rover ("Driving a rover" in the window) |
 | `probeRover` | `True` | Probe mode: the same moments for a probe rover. `roverMomentCooldown` (180 s) is the pause between two moments on the road, also for a crew |
 | `probeTransmit` | `True` | Probe mode: data stream beeps while an antenna sends science (`dataBeepGap` 12 s, at most `dataBeepMax` 4 per send) |
@@ -551,11 +551,13 @@ the fuel for the whole trip home, closed tanks, boosters, food and life support 
 any ship within 500 m is help.
 
 A ship that comes in from above 1000 m or from another world and lands within 1 km of kerbals without a way home gets one exchange
-(`rescue`, or `probe_rescue` for a ship without a crew). It needs a free seat and an engine that works.
+(`rescue`, or `probe_rescue` for a ship without a crew). When the player is already with somebody who waits, a ship without a crew gets
+`rescue_empty` from Mission Control. It needs a free seat and an engine that works.
 Without that engine it is a place to wait, and they get `haven_base` or `haven_dark` instead.
 That one also comes when a cabin already stands within 10 km, for a kerbal who did not climb out of a cabin since the scene was loaded.
 After a load a stranded kerbal starts worried (`start_stuck` in moods.tsv), or focused with a cabin with power in reach (`roof`). Nobody is greeted twice in a
-flight, and kerbals with another ship that flies within 10 km or out for a walk at their base are not greeted. This is not tested in the game yet.
+flight, and kerbals with another ship that flies within 10 km or out for a walk at their base are not greeted. In the game I have seen the greeting of a
+ship with a crew and the lines about a base with and without power. The greeting of a ship without a crew is not tested yet.
 
 What a rover did is in the save with the flight log, for the last 40 rovers. The distance starts at zero for a rover that is older than
 this log, so the lines say "on the counter" and never that it is everything it ever drove. The debrief can talk about the drive, a
@@ -1017,7 +1019,8 @@ The offline tests pass and the plugin compiles against the KSP 1.12.5 DLLs. I pl
 these yet:
 
 - RemoteTech.
-- Driving a rover, see [Rovers](#rovers).
+- Rough driving with a rover, see [Rovers](#rovers).
+- Debriefs with OPM, RSS or another planet pack.
 - The crew that reads the numbers. Open questions are whether the numbers come in time on a slower computer, whether left, right, up
   and down fit while docking, and whether a number every 2.5 s is too busy.
 

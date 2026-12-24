@@ -1,5 +1,44 @@
 # Changelog
 
+## 1.3.0
+
+Lonapse now also talks at the Space Center and in your rovers, and your kerbals finally have eyelids. Your settings stay as they are when you update.
+
+### New
+
+- **Debriefs at the Space Center.** Recover a flight and the crew talks with Mission Control about how it went. They pick what was special about it, like a first landing, a new record, the parts you lost or the contract you flew for. Lonapse compares it with the earlier flights in your save, and in an older save it starts from what KSP remembers. Probes get their own debriefs. There are 352 scenes, and nothing plays when you only go back during a flight, revert or load a quicksave.
+- **Contract results at the Space Center.** Mission Control also tells you about a contract that finishes or fails outside a flight, like when you recover a ship. Your own contract lines work there too.
+- **Crewed rovers.** The crew talks about the drive, with bumps, jumps, slopes, broken wheels, rollovers and the distance on the counter. Somebody who falls off a command seat gets a comment too. Probe rovers have the same moments with beeps. Together that's 467 scenes.
+- **Eyelids and eyelashes.** Kerbals blink, squint into the sun and at high G, open their eyes wide when they get scared and shut them when they pass out. The kerbals in the main menu blink too. You can switch off the eyelids, the blinking and the eyelashes separately.
+- **Emotions and moods.** Every line has an emotion that shows in the eyes and the mouth, and the others react to it. What happens in a flight also leaves a mood for a while. A crew gets bored on a long coast, focuses on a landing and mourns a lost kerbal. Every kerbal shows it in their own way. Probes pick beeps that fit their mood.
+- **A way home after a crash.** A crew that lost its ship on another world looks for another ship that can fly or a base within 10 km. They notice when a base has no electricity, and say something when they climb in. Land a rescue ship within 1 km and they greet it, also when a probe flies it.
+- **Greetings from your own stations and bases.** Arrive at a world where you already have a crew or a probe and Mission Control passes on their greeting. There are 120 scenes for crews and probes. Thanks to 10restart (#30).
+- **Celebrations at home.** The crew and Mission Control now also celebrate a landing or splashdown at home. Probes do too.
+- **Settings at the Space Center.** The antenna button also works there, so you don't need a flight to change something.
+
+### Changed
+
+- The settings window has a new look with the tabs at the left, clearer names and an explanation of the option under your mouse.
+- The launch calls of a rocket and the V1 and rotate calls of a plane now have their own switch.
+- Kerbals in command seats talk over their suit radio instead of a cabin intercom.
+- The Debug tab can switch off the Lonapse lines in `KSP.log`. Warnings and errors still show.
+
+### Fixed
+
+- A ship that bobs in the water could get the splashdown lines more than once.
+- The crew talked about the heat at the top of the atmosphere, long before the ship got hot.
+- A kerbal who got in or out of a command seat could trigger the docking and undocking lines.
+- A rocket with a capsule and a plane cockpit could be treated as a plane, with the tower on the radio.
+- Launch clamps that disappeared from a ship counted as lost parts.
+- Every new probe called its landing the first one on that world, also when you had been there many times.
+- A kerbal on their own could still talk about "we" in some lines.
+- Subtitles at a custom position still moved out of the way of the flight UI.
+
+### For modders
+
+- Tables can have an optional `emotion` column at the end to choose the face of a line. Without it Lonapse picks one. See `docs/API.md`.
+- There are new events for rovers, stranded crews and rescues. They are listed in `docs/API.md`.
+
 ## 1.2.2
 
 This patch fixes long silences after crashes and crew losses, gives kerbals more to say on EVA and adds more ways to celebrate a successful landing.
