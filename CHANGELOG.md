@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The heads of the crew twitched in the portraits on KSP Retooled.
+
 ## 1.4.0
 
 ### New

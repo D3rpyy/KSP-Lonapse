@@ -141,6 +141,8 @@ namespace Lonapse
             public bool hasWritten;
             public bool needFinal;
             public bool animatorWrites;
+            public bool animates;              // the Animator runs also when no camera sees it, see KeepAnimating
+            public AnimatorCullingMode stockCulling;
             public int portraitSeen, portraitApplied;
         }
 
@@ -1232,6 +1234,7 @@ namespace Lonapse
                 }
                 if (TickArms(f, tu, armsOn && !test) && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null)
                     host.portraits.Request(f.kerbal);
+                KeepAnimating(f, f.Moved || f.steadied || f.needFinal);
                 if (f.Moved || f.steadied || f.needFinal)
                 {
                     bool ours = f.Moved || !f.steadied;
@@ -1250,6 +1253,21 @@ namespace Lonapse
             active = true;
 
             if (now >= statusAt) { statusAt = now + 0.5f; status = BuildStatus(tu, test); }
+        }
+
+        /// <summary>
+        /// KSP Retooled switches a portrait camera on for one frame at a time, so a kerbal inside keeps going in and out of view. The
+        /// stock Animator only moves the bones while a camera sees them, and the head twitched with Crew Portrait Updates on 0.1 s and
+        /// not on Every Frame. While we hold the head the Animator runs every frame, so our pose always comes after it.
+        /// </summary>
+        private static void KeepAnimating(Face f, bool on)
+        {
+            if (f.anim == null || f.kerbal == null || f.eva) on = false;
+            if (on == f.animates) return;
+            f.animates = on;
+            if (f.anim == null) return;
+            if (on) { f.stockCulling = f.anim.cullingMode; f.anim.cullingMode = AnimatorCullingMode.AlwaysAnimate; }
+            else f.anim.cullingMode = f.stockCulling;
         }
 
         /// <summary>The arms in a scream (ScreamPose). True when they were moved or put back this frame.</summary>
@@ -1505,6 +1523,7 @@ namespace Lonapse
         private static void Restore(Face f)
         {
             try { DropLids(f); } catch (Exception) { }
+            try { KeepAnimating(f, false); } catch (Exception) { }
             try
             {
                 if (f.head != null && f.hasWritten && Same(f.head.localRotation, f.lastWritten))
