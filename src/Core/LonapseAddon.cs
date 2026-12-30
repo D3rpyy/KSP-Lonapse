@@ -42,6 +42,7 @@ namespace Lonapse
         public FlightLogWatcher flightLog; // writes the trip of the crew into the save
         public GameEventHub events;       // game events to director.PlayEvent
         private DeepFreezeBridge deepFreeze;   // DeepFreeze freeze and thaw as mod events, when it is installed
+        public MechJebBridge mechJeb;          // MechJeb autopilots as mod events and mechjeb=1, when it is installed
         /// <summary>A DeepFreeze freeze or thaw is running or its line waits, or a cockpit warning sounds: the director
         /// starts no other talk.</summary>
         public bool ModHoldsAir { get { return deepFreeze != null && deepFreeze.Busy || warnings != null && warnings.HoldsAir; } }
@@ -340,6 +341,8 @@ namespace Lonapse
                 flightLog = new FlightLogWatcher(this);
                 deepFreeze = new DeepFreezeBridge();
                 deepFreeze.Init(this);
+                mechJeb = new MechJebBridge();
+                mechJeb.Init(this);
 
                 LogGainInputs();
                 Subscribe();
@@ -1376,6 +1379,7 @@ namespace Lonapse
         {
             if (events == null) return;
             try { if (deepFreeze != null) deepFreeze.Tick(dt); } catch (Exception e) { Log.Exception("DeepFreezeBridge.Tick", e); }
+            try { if (mechJeb != null) mechJeb.Tick(dt); } catch (Exception e) { Log.Exception("MechJebBridge.Tick", e); }
             try { events.Tick(dt, sample); }
             catch (Exception e)
             {
@@ -1499,6 +1503,7 @@ namespace Lonapse
             probeCoreParts.Clear();
             probeCoreKey = null;
             probeVoice = null;
+            mechJebPart = null;
             probeVoicePart = null;
             probeModuleName = null;
             probeVoiceWhy = ProbeVoicePick.Why.None;
@@ -1527,15 +1532,34 @@ namespace Lonapse
                         if (v.parts[i] != null && seen.Add(v.parts[i])) AddProbeCores(v.parts[i]);
             }
             catch (Exception e) { Log.Exception("ScanProbeCores", e); }
+            // the MechJeb case is a probe core for KSP. With another core aboard that one is the probe, and MechJeb the autopilot
+            if (probeCoreParts.Exists(c => !MechJebRules.IsPart(c.partName))) probeCoreParts.RemoveAll(c => MechJebRules.IsPart(c.partName));
             int at;
             probeVoice = ProbeVoicePick.Resolve(probeCoreParts, settings.probeParts, probeVoices, out at, out probeVoiceWhy);
             probeVoicePart = at >= 0 && at < probeCoreParts.Count ? probeCoreParts[at].partName : null;
+            if (ProbeIsComputer && probeVoiceWhy == ProbeVoicePick.Why.Generic) probeVoice = probeVoices.Get(MechJebRules.VoiceName) ?? MechJebRules.Voice();
             probeModuleName = ProbeVoicePick.ModuleName(probeCoreParts, at);
             int dat;
             ProbeVoiceSpec def = ProbeVoicePick.Resolve(probeCoreParts, null, probeVoices, out dat, out probeDefaultWhy);
             probeDefaultVoice = def != null ? def.Name : null;
             // the phrase table's core column: the module's lines, else the lines of the voice (a stock core or a lineset)
             probeCoreKey = ProbeVoicePick.LinesFor(probeCoreParts, at, probeVoiceWhy, probeVoice);
+        }
+
+        private Part mechJebPart;
+
+        /// <summary>The only probe core is the MechJeb case, so the probe and the autopilot are the same computer.</summary>
+        public bool ProbeIsComputer { get { return MechJebRules.IsPart(probeVoicePart); } }
+
+        /// <summary>What everybody calls MechJeb: the name the player gave its part ("Configure Vessel Naming" in KSP), else MechJeb.</summary>
+        public string ComputerName
+        {
+            get
+            {
+                if (ProbeIsComputer && !string.IsNullOrEmpty(probeModuleName)) return probeModuleName;
+                VesselNaming n = mechJebPart != null ? mechJebPart.vesselNaming : null;
+                return MechJebRules.NameOf(n != null ? n.vesselName : null);
+            }
         }
 
         /// <summary>
@@ -1549,6 +1573,7 @@ namespace Lonapse
             {
                 if (probeVoice == null) return ProbeCores.DisplayName(probeCoreKey);
                 if (!string.IsNullOrEmpty(probeModuleName)) return probeModuleName;
+                if (ProbeIsComputer) return ComputerName;
                 bool plainGeneric = probeVoice.Name == ProbeCores.Generic && probeVoices.SourceOf(ProbeCores.Generic) == ProbeVoiceSource.Stock;
                 if ((plainGeneric || string.IsNullOrEmpty(probeVoice.DisplayName)) && !string.IsNullOrEmpty(probeVoicePart))
                     return PartTitle(probeVoicePart);
@@ -1616,6 +1641,7 @@ namespace Lonapse
                 probeCmds.Add(c);
                 string partName = p.partInfo != null && !string.IsNullOrEmpty(p.partInfo.name) ? p.partInfo.name : p.name;
                 probeNames.Add(partName);
+                if (mechJebPart == null && MechJebRules.IsPart(partName)) mechJebPart = p;
                 string mv = null, dn = null, ln = null;
                 int prio = 0;
                 for (int k = 0; k < p.Modules.Count; k++)

@@ -414,7 +414,7 @@ public static partial class Tests
         var allErrors = new List<string>(); int lines = 0, alternatives = 0;
         string baseDir = System.IO.Path.GetFullPath(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse"));
         DialogueChoices.Configure(System.IO.File.ReadAllLines(System.IO.Path.Combine(baseDir, "Phrases/choices.tsv")), allErrors);
-        foreach (string directory in new[] { "Phrases/Crew", "Phrases/Probe", "Phrases/SpaceCenter", "Compat/DeepFreeze" })
+        foreach (string directory in new[] { "Phrases/Crew", "Phrases/Probe", "Phrases/SpaceCenter", "Compat/DeepFreeze", "Compat/MechJeb2" })
             foreach (string path in System.IO.Directory.GetFiles(System.IO.Path.Combine(baseDir,directory), "*.tsv"))
             {
                 var parsed = DialogueTable.Parse(System.IO.File.ReadAllLines(path), path, allErrors);

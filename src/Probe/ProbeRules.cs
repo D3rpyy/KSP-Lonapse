@@ -23,7 +23,7 @@ namespace Lonapse
         // Flight events the probe reacts to (probe variants in probe_events.tsv)
         public const string Touchdown = "touchdown", Splashdown = "splashdown", Docked = "docked", BurnSoon = "burn_soon";
         public const string HailEvent = "probe_hail";
-        public const string StressEvent = "probe_stress", SayAgainEvent = "probe_say_again", MilestoneEvent = "probe_milestone",
+        public const string StressEvent = "probe_stress", SayAgainEvent = "probe_say_again", MilestoneEvent = "probe_milestone", AutopilotEvent = "probe_autopilot",
                             RoverEvent = "probe_rover", DataEvent = "probe_data",
                             BlackoutEvent = "probe_blackout";
         /// <summary>Subtitle of the data stream beep (beeps/probe_data).</summary>

@@ -71,6 +71,7 @@ namespace Lonapse
                 sc => PhraseClips.Playable(sc) && (filter == null || filter(sc)) && SlotsOk(sc)
                     && probeRepeat.Allowed(sc.Id, sc.Event, sc.Cause, clock, Tu.causeRepeatGap, Tu.calmRepeatGap));
             if (list.Count == 0) return null;
+            list = AutopilotFirst(list);
             if (!IsAnyKey(topic))
             {
                 List<PhraseScene> exact = list.FindAll(x => x.Topic == topic);
@@ -175,6 +176,8 @@ namespace Lonapse
             Tuning tu = Tu;
             PhraseEntry e = u.entry;
             // left over from a probe vessel after a switch to a crewed one (the queue survives a vessel switch)
+            bool computer = u.entry != null && MechJebRules.IsBeep(u.entry.ClipKey);
+            if (computer) return StartComputerBeep(u, out ch);
             if (!host.probeMode) return StartResult.Skip;
             switch (u.who)
             {
@@ -218,6 +221,40 @@ namespace Lonapse
             }
             return StartResult.Skip;
         }
+
+        /// <summary>MechJeb beeps with its own voice and name, and it is never nervous. Aboard a ship with crew it sounds in the
+        /// cabin, from a probe it comes over the link.</summary>
+        private StartResult StartComputerBeep(Utterance u, out VoiceChannel ch)
+        {
+            ch = null;
+            bool aboard = !host.probeMode;
+            if (host.evaMode || PhraseClips.mutedMods.Contains("MechJeb2") || !aboard && (!ProbeLink || ProbeAsleep)) return StartResult.Skip;
+            VoiceChannel b = host.beep[1];
+            if (b.Busy) return StartResult.Wait;
+            string mood = string.IsNullOrEmpty(u.entry.Beep) ? ProbeRules.HappyMood : u.entry.Beep;
+            string text = PhraseClips.Subtitle(u.entry), who = host.ComputerName;
+            ProbeVoiceSpec voice = host.ProbeIsComputer && host.probeVoice != null ? host.probeVoice : host.probeVoices.Get(MechJebRules.VoiceName) ?? computerVoice;
+            AudioClip clip = host.settings.beepsEnabled ? VoiceClip(voice, mood) : null;
+            if (clip == null) { ShowProbeSubtitle(who, text, 2.5f); return StartResult.Instant; }
+            RadioProfile p = Profile;
+            if (aboard) { b.SetBand(CabinBeepHighPass, CabinBeepLowPass); b.baseDistortion = 0f; b.dropout = 0f; }
+            else
+            {
+                b.SetBand(p.HighPassHz, p.LowPassHz);
+                b.baseDistortion = Math.Max(0.08f, 0.5f * p.Distortion) + 0.3f * host.StaticLevel * host.settings.weakSignalVolume;
+                b.dropout = host.Dropout;
+            }
+            b.Play(clip, aboard ? CabinBeepVolume : 0.7f, 1f, false, 0f);
+            b.probeBeep = true;
+            if (!aboard) StartProbeCarrier();
+            ShowProbeSubtitle(who, text, Math.Max(2.5f, b.duration + 1f));
+            lastLine = who + ": " + mood + " beeps (" + b.clipName + ")";
+            Audit.Add(lastLine);
+            ch = b;
+            return StartResult.Started;
+        }
+
+        private readonly ProbeVoiceSpec computerVoice = MechJebRules.Voice();
 
         /// <summary>The beep the player set for an action group. A tense probe beeps scared, but the subtitle the
         /// player chose stays.</summary>

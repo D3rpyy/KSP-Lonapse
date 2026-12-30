@@ -131,6 +131,16 @@ namespace Lonapse
         /// null when nothing fits.</summary>
         string PlayMod(string id, ModData d)
         {
+            string autopilot = host.probeMode ? MechJebRules.ProbeTopic(id) : null;
+            if (autopilot != null) return ProbeAutopilot(autopilot) ? "probe scene" : ComputerBeep(autopilot) ? "MechJeb beep" : null;
+            // aboard a ship with crew MechJeb beeps first, and then the crew and Mission Control talk about it
+            string beep = MechJebRules.ProbeTopic(id);
+            if (beep != null && ComputerBeep(beep)) return "MechJeb beep, " + (PlayModTalk(id, d) ?? "no talk");
+            return PlayModTalk(id, d);
+        }
+
+        string PlayModTalk(string id, ModData d)
+        {
             ModEventInfo info = ModEvents.Info(PhraseClips.runtimeTemplates, id);
             KerbalVoice k = d.kerbal != null ? host.roster.Find(d.kerbal) : null;
             // the kerbal who did it says line 1: gone or out since, nobody else says it for them (Mission Control may)
@@ -147,6 +157,58 @@ namespace Lonapse
             if (mcOk && ModMc(id, k, d, text)) return "Mission Control line" + tag;
             if (!chatFirst && chatOk && ModChat(id, k, d, text)) return "event chat" + tag;
             return null;
+        }
+
+        /// <summary>A probe and Mission Control about a MechJeb autopilot (probe_autopilot, the topic is the event).</summary>
+        bool ProbeAutopilot(string topic)
+        {
+            if (!host.settings.radioEnabled || !ProbeLink || ProbeAsleep) return false;
+            if (host.ProbeIsComputer)
+            {
+                if (!ComputerBeep(topic)) return false;
+                PhraseScene answer = PickProbe(ProbeRules.AutopilotEvent, x => x.Topic == MechJebRules.AloneTopic, MechJebRules.AloneTopic);
+                if (answer != null) EnqueueProbeScene(answer, ResponseDelay(host.stress.stress));
+                return true;
+            }
+            PhraseScene sc = PickProbe(ProbeRules.AutopilotEvent, x => ProbeRules.SceneFits(ProbeRules.ShapeOf(x), false, true), topic);
+            return sc != null && sc.Topic == topic && EnqueueProbeScene(sc, 0.3f);
+        }
+
+        string lastComputerBeep;
+
+        /// <summary>Only the beep of MechJeb about this topic, without an answer. It does not wait for a scene to be fresh, because
+        /// every burn gets one.</summary>
+        bool ComputerBeep(string topic)
+        {
+            if (!PhraseClips.Loaded || host.evaMode || count >= Capacity) return false;
+            if (host.probeMode && (!host.settings.radioEnabled || !ProbeLink || ProbeAsleep)) return false;
+            List<PhraseScene> list = PhraseClips.table.ProbeScenesFor(ProbeRules.AutopilotEvent, Core, CurrentPhase, false,
+                x => x.Topic == topic && x.Lines.Count > 0 && MechJebRules.IsBeep(x.Lines[0].ClipKey));
+            if (list.Count > 1) list.RemoveAll(x => x.Id == lastComputerBeep);
+            if (list.Count == 0) return false;
+            PhraseScene sc = list[rng.Next(list.Count)];
+            List<PhraseEntry> lines = PlayLines(sc);
+            if (lines.Count == 0) return false;
+            Utterance u = Enqueue(UttKind.ProbeBeep, null, U(0.1f, 0.3f), 0f, null);
+            if (u == null) return false;
+            u.entry = lines[0];
+            lastComputerBeep = sc.Id;
+            return true;
+        }
+
+        /// <summary>A MechJeb autopilot starts a burn. False while the air is taken, then the bridge tries again for a moment.
+        /// check asks for an answer of the probe or the crew, and comes back false when there was no room for one.</summary>
+        public bool ComputerBurn(string topic, ref bool check)
+        {
+            if (!host.CanStartAudio || radioSilent || runtimeChatPending || HasChatItems() || !AirFree) return false;
+            // whoever reads the numbers of the burn or the landing is the check already
+            check = check && host.stress.stress < Tu.burstBand && !landing.Busy && !burnRead.Hold && !dockRead.Hold && !entryRead.Hold;
+            string id = "mechjeb." + topic;
+            string result = check ? PlayMod(id, new ModData()) : ComputerBeep(topic) ? "MechJeb beep" : null;
+            if (result == null) return false;
+            Log.Info("MechJeb burn, " + topic + ": " + result);
+            NoteMod(id + ": " + result);
+            return true;
         }
 
         bool ModChat(string id, KerbalVoice k, ModData d, bool text)
