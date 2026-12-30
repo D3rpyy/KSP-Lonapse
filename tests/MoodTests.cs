@@ -230,7 +230,21 @@ static class MoodTests
         look(2f, false, 1, -1); look(1f, true, 1, -1);
         check(got.Count == 0, "moods: tapping the throttle is no news", string.Join(" ", got.ToArray()));
         look(30f, false, 1, -1); look(5f, true, 1, -1); look(1f, false, 2, 500); look(1f, false, 2, 400); look(5f, false, 2, 50); look(1f, false, 1, 900);
-        check(string.Join(" ", got.ToArray()) == "engine_start node_plan node_close", "moods: an engine start, a new maneuver and one that comes close count once", string.Join(" ", got.ToArray()));
+        check(string.Join(" ", got.ToArray()) == "engine_start node_plan node_close node_gone", "moods: an engine start, a new maneuver, one that comes close and its end count once", string.Join(" ", got.ToArray()));
+        got.Clear(); w.Reset();
+        look(1f, false, 1, 90); look(5f, false, 1, 20); look(20f, true, 1, -1); string burning = string.Join(" ", got.ToArray());
+        look(1f, false, 0, -1);
+        check(burning == "node_close engine_start" && got.Count == 3 && got[2] == "node_gone", "moods: a maneuver is over after the burn and not during it", string.Join(" ", got.ToArray()));
+        got.Clear(); w.Reset();
+        look(1f, false, 1, 90); look(5f, false, 1, 20); look(2f, false, 1, -1); int soonAfter = got.Count; look(5f, false, 1, -1);
+        check(soonAfter == 1 && string.Join(" ", got.ToArray()) == "node_close node_gone", "moods: a maneuver point that passes without a burn is over after a moment", string.Join(" ", got.ToArray()));
+        foreach (Persona p in new[] { Nervous, Plain, Badass })
+        {
+            string who = "Node" + p.nervous + p.badass;
+            b.Happened(who, "node_close", p); Wait(b, who, 40f, p); b.Happened(who, "engine_start", p); Wait(b, who, 15f, p);
+            b.Happened(who, "node_gone", p); Wait(b, who, 3f, p);
+            check(!Emotions.Bad(b.Of(who).Shown), "moods: nobody worries about a maneuver that is gone", who + " " + b.Of(who).Shown);
+        }
         foreach (string ev in new[] { "engine_start", "staging", "node_plan", "node_close" })
         {
             Wait(b, ev, 1500f, Plain);

@@ -62,7 +62,7 @@ recognizes stock cores and supplies their stock voices from its built-in part-na
 | `voice` | Empty | Stock voice ID or a registered `LONAPSE_PROBE_VOICE` name. Controls beep sound. |
 | `lines` | Empty | Stock dialogue ID or registered `LONAPSE_PROBE_LINES` name. Overrides the selected voice's dialogue on the deciding core, except for a player-selected voice. |
 | `priority` | `0` | Higher wins among cores whose module names a valid voice. Lonapse's stock MM patches use `-1`. |
-| `displayName` | Empty | Name shown for the deciding core and used by `{probe}`. Supports a localization tag such as `#LOC_YourMod_ProbeName`. Falls back to the voice's display name when absent. |
+| `displayName` | Empty | Name shown for the deciding core and used by `{probe}`. Supports a localization tag such as `#LOC_YourMod_ProbeName`. Falls back to the voice's display name when absent. A probe that the player renames in flight goes by that name instead. |
 
 Stock voice/lines IDs are `stayputnik`, `qbe`, `okto`, `hecs`, `rovemate`, `snob`, `mk2drone`, `mpo`, `mtm`,
 and `generic`.

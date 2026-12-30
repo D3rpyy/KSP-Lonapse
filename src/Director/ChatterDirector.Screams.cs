@@ -88,6 +88,9 @@ namespace Lonapse
                 wallTime = wall,
                 spinTime = s.eva ? 0 : host.stress.lossOfControlTime,
             };
+            i.spinWait = i.spinTime > 0 && !host.probeMode && ScreamersRest();
+            i.longWait = AlarmOnAir || MaydayWaits;
+            i.stress = host.stress.stress;
             Scream kind = screams.Update(i, dt);
             // A part can break while the cabin is still falling.
             bool crashed = lost && (screams.ImpactSaid || i.down || s.h < 30);
@@ -100,7 +103,7 @@ namespace Lonapse
             wasCertain = CrashCertain;
             if (kind != Scream.None)
             {
-                Log.Info("Scream: " + kind + " at " + s.h.ToString("0") + " m, vs " + s.vs.ToString("0.0") + ", "
+                Log.Info("Scream: " + kind + (screams.LongSpin ? " (long spin)" : "") + " at " + s.h.ToString("0") + " m, vs " + s.vs.ToString("0.0") + ", "
                          + ScreamRules.TimeLeft(i).ToString("0.0") + " s to the ground"
                          + ", brakes " + i.stopAccel.ToString("0.0") + " m/s2, fuel for " + i.stopSpeed.ToString("0") + " m/s"
                          + (i.chuteOpen ? ", a parachute opens" : i.chuteFull ? ", hits at " + ScreamRules.ChuteSpeed(i).ToString("0") + " m/s under the parachute" : "")
@@ -108,13 +111,14 @@ namespace Lonapse
                 if (host.probeMode) ProbeScream(kind);
                 else CrewScream(kind);
             }
-            if (wasHolding && !screams.Holding) { screamTurns.Clear(); EndScreams(); Log.Info("Scream: it stops"); }
-            wasHolding = screams.Holding;
+            if (wasHolding && !screams.Long) { screamTurns.Clear(); EndScreams(); Log.Info("Scream: it stops"); }
+            wasHolding = screams.Long;
             foreach (VoiceChannel c in host.crew)
                 if (HoldsScream(c) && c.speaker != null && (c.speaker.outDueToG || !host.roster.voices.Contains(c.speaker))) c.FadeOutOnce(0.3f);
             // a trill is short, so the next one follows right behind it
-            if (screams.Holding && kind == Scream.None && host.probeMode && i.ready && clock >= probeScreamAt && !host.beep[1].Busy)
+            if (screams.Long && kind == Scream.None && host.probeMode && i.ready && clock >= probeScreamAt && !host.beep[1].Busy)
                 ProbeScream(screams.ImpactSaid ? Scream.Impact : Scream.Fall);
+            if (screams.LongSpin && ScreamOnAir) holdUntil = Math.Max(holdUntil, clock + 0.5f);   // no talk through it
             ControlCalls();
             GaspTick(v, s, i, dock, dt);
             relief.Update(kind, CrashCertain || ScreamRules.Doomed(i) || i.spinTime > 0 || ScreamOnAir || screamTurns.Count > 0, !i.ready || crashed || AftermathOn || (i.down && InWreck(v)), dt);
@@ -261,7 +265,7 @@ namespace Lonapse
         KerbalVoice PickGasper(Scream kind)
         {
             Predicate<KerbalVoice> ok = k => (kind == Scream.Gasp ? k != null && !k.away && !k.outDueToG : CanScream(k)) && !Talks(k)
-                                             && cool.Ready("gasp:" + k.CooldownKey, clock, Tu.screamCooldown);
+                                             && cool.Ready("gasp:" + k.CooldownKey, clock, Math.Max(Tu.screamCooldown, GaspRules.SameKerbal));
             KerbalVoice nervous = rng.NextDouble() < (kind == Scream.Whimper ? 0.8 : 0.5)
                 ? KerbalVoice.PickWithTrait(host.roster.voices, null, null, rng, k => ok(k) && k.persona.nervous) : null;
             return nervous ?? KerbalVoice.PickWithTrait(host.roster.voices, null, null, rng, ok);
@@ -273,6 +277,19 @@ namespace Lonapse
             if (host.calloutCh != null && host.calloutCh.Busy && ReferenceEquals(host.calloutCh.speaker, k)) return true;
             foreach (VoiceChannel c in host.crew) if (c.Busy && ReferenceEquals(c.speaker, k)) return true;
             return false;
+        }
+
+        /// <summary>Somebody aboard would scream, but all of them just did. The spin scream then waits and does not skip a turn.</summary>
+        bool ScreamersRest()
+        {
+            bool any = false;
+            foreach (KerbalVoice k in host.roster.voices)
+            {
+                if (!CanScream(k)) continue;
+                if (cool.Ready("scream:" + k.CooldownKey, clock, Tu.screamCooldown)) return false;
+                any = true;
+            }
+            return any;
         }
 
         KerbalVoice PickScreamer()
@@ -341,7 +358,7 @@ namespace Lonapse
             // the profile of the kerbal, and a little different every time because there are only a few recordings
             float pitch = CrewPlaybackPitch(k, k.Pitch, k.sk, gs, true) * U(0.96f, 1.04f);
             c.SetPreset(!radio, tu, SuitRadio(k), k.isFemale);
-            c.Play(clip, DcMath.CrewVolume(1f) * DcMath.PanicClipGain * (small ? GaspGain : gain), pitch, screams.Holding && ScreamPose.Held(kind), 0f);
+            c.Play(clip, DcMath.CrewVolume(1f) * DcMath.PanicClipGain * (small ? GaspGain : gain), pitch, screams.Long && ScreamPose.Held(kind), 0f);
             c.recordedPanic = true;
             c.scream = kind;
             c.speaker = k;

@@ -1,5 +1,5 @@
 // Optional subtitles for Lonapse lines.
-// IMGUI. A rounded translucent panel per line with a small speaker label above the English text.
+// IMGUI. A rounded translucent panel per line with a small speaker label above the text.
 // Speaker colour from a stable hash of the name, MC amber. Placement and maths in SubtitleLayout (pure).
 // Per frame this only draws: every GUIContent and measurement is cached per entry.
 using System;
@@ -81,6 +81,7 @@ namespace Lonapse
         public void Show(string who, string line, float seconds, float hold, bool merge)
         {
             if (string.IsNullOrEmpty(line)) return;
+            line = Shown(line);
             // newest at the end: rotate the oldest entry object to the end and reuse it
             Entry e = entries[0];
             for (int i = 0; i < Cap - 1; i++) entries[i] = entries[i + 1];
@@ -112,6 +113,7 @@ namespace Lonapse
         /// last one stays as long as the player set. In the comms log it is one line.</summary>
         public void ShowCount(string who, string line, float seconds, bool last)
         {
+            line = Shown(line);
             float hold = last && settings != null ? settings.subtitleHold : SubtitleLayout.DefaultHold, now = Time.unscaledTime;
             for (int i = 0; i < Cap; i++)
             {
@@ -189,8 +191,23 @@ namespace Lonapse
         public void ShowTest(string crewName)
         {
             string name = string.IsNullOrEmpty(crewName) ? "Jebediah Kerman" : crewName;
+            if (settings != null && settings.spanishSubtitles)
+            {
+                Show(name, "Control, esto es un subtítulo de prueba. Las líneas largas pasan a una segunda fila y luego acaban en puntos, así que esta sigue un buen rato.", 5f);
+                Show("MC", "Recibido. Los subtítulos se leen bien aquí abajo.", 5f);
+                return;
+            }
             Show(name, "Houston, this is a test subtitle. Long lines wrap to two rows and then end in dots, so this one keeps going for a while.", 5f);
             Show("MC", "Copy that. Subtitles read fine down here.", 5f);
+        }
+
+        /// <summary>The words of the player in Director Mode, never translated.</summary>
+        public bool ownWords;
+
+        /// <summary>Beeps, telemetry and warnings are English here. A spoken line comes in the right language already.</summary>
+        private string Shown(string line)
+        {
+            return settings != null && settings.spanishSubtitles && !ownWords ? SubtitleWords.Shipped.Spanish(line) : line;
         }
 
         public void Clear()

@@ -52,74 +52,74 @@ pk_mk2drone_thc_1	pk_mk2drone_thc_1	pk_mk2drone_thc	1	probe	flight.throttle_cut	
 pk_mk2drone_thc_2	pk_mk2drone_thc_2	pk_mk2drone_thc	2	mission_control	flight.throttle_cut	radio				0	Motor apagado. Ni un suspiro. Los pilotos suspiraban.	Engine off. Not a sigh. The pilots used to sigh.	none	chatter	m	any	any	any	any	any	mk2drone						
 pk_mk2drone_thf_1	pk_mk2drone_thf_1	pk_mk2drone_thf	1	probe	flight.throttle_full	radio				0		[beeps eagerly]	none	chatter	both	any	any	any	any	any	mk2drone	happy					
 pk_mk2drone_thf_2	pk_mk2drone_thf_2	pk_mk2drone_thf	2	mission_control	flight.throttle_full	radio				0	Potencia máxima. Y nadie grita. Qué paz.	Full power. And nobody's screaming. So peaceful.	none	chatter	m	any	any	any	any	any	mk2drone						
-pk_mpo_burn_1	pk_mpo_burn_1	pk_mpo_burn	1	mission_control	flight.burn_soon	radio				0	MPO, encendido pronto. Guarda los instrumentos.	MPO, burn soon. Stow the instruments.	tense	warning	m	any	any	any	any	any	mpo						
+pk_mpo_burn_1	pk_mpo_burn_1	pk_mpo_burn	1	mission_control	flight.burn_soon	radio				0	{probe}, encendido pronto. Guarda los instrumentos.	{probe}, burn soon. Stow the instruments.	tense	warning	m	any	any	any	any	any	mpo						
 pk_mpo_burn_2	pk_mpo_burn_2	pk_mpo_burn	2	probe	flight.burn_soon	radio				0		[beeps reluctantly]	tense	warning	both	any	any	any	any	any	mpo	offended					
-pk_mpo_chat_01_1	pk_mpo_chat_01_1	pk_mpo_chat_01	1	mission_control	flight.probe_chat	radio				0	Hola, MPO. ¿Qué observas hoy?	Hi, MPO. What are you observing today?	calm	chatter	m	idle	any	any	any	any	mpo						
+pk_mpo_chat_01_1	pk_mpo_chat_01_1	pk_mpo_chat_01	1	mission_control	flight.probe_chat	radio				0	Hola, {probe}. ¿Qué observas hoy?	Hi, {probe}. What are you observing today?	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_01_2	pk_mpo_chat_01_2	pk_mpo_chat_01	2	probe	flight.probe_chat	radio				0		[beeps studiously]	calm	chatter	both	idle	any	any	any	any	mpo	curious					
 pk_mpo_chat_01_3	pk_mpo_chat_01_3	pk_mpo_chat_01	3	mission_control	flight.probe_chat	radio				0	¿Todo? Vale.	Everything? Okay.	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_02_1	pk_mpo_chat_02_1	pk_mpo_chat_02	1	mission_control	flight.probe_chat	radio				0	Tu antena se oye desde el otro lado del sistema.	Your antenna can be heard from the other side of the system.	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_02_2	pk_mpo_chat_02_2	pk_mpo_chat_02	2	probe	flight.probe_chat	radio				0		[beeps proudly]	calm	chatter	both	idle	any	any	any	any	mpo	proud					
-pk_mpo_chat_03_1	pk_mpo_chat_03_1	pk_mpo_chat_03	1	mission_control	flight.probe_chat	radio			stock	0	MPO, ¿todavía piensas en Moho?	MPO, still thinking about Moho?	calm	chatter	m	idle	any	any	any	any	mpo						
+pk_mpo_chat_03_1	pk_mpo_chat_03_1	pk_mpo_chat_03	1	mission_control	flight.probe_chat	radio			stock	0	{probe}, ¿todavía piensas en Moho?	{probe}, still thinking about Moho?	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_03_2	pk_mpo_chat_03_2	pk_mpo_chat_03	2	probe	flight.probe_chat	radio				0		[beeps dreamily]	calm	chatter	both	idle	any	any	any	any	mpo	happy					
 pk_mpo_chat_03_3	pk_mpo_chat_03_3	pk_mpo_chat_03	3	mission_control	flight.probe_chat	radio			stock	0	Siempre Moho.	Always Moho.	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_04_1	pk_mpo_chat_04_1	pk_mpo_chat_04	1	mission_control	flight.probe_chat	radio				0	¿No tienes demasiado frío aquí, observador?	Isn't it too cold for you here, observer?	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_04_2	pk_mpo_chat_04_2	pk_mpo_chat_04	2	probe	flight.probe_chat	radio				0		[beeps a cold complaint]	calm	chatter	both	idle	any	any	any	any	mpo	bored					
 pk_mpo_chat_05_1	pk_mpo_chat_05_1	pk_mpo_chat_05	1	mission_control	flight.probe_chat	radio				0	Te construyeron para el calor. Esto son vacaciones para ti.	They built you for the heat. This is a vacation for you.	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_05_2	pk_mpo_chat_05_2	pk_mpo_chat_05	2	probe	flight.probe_chat	radio				0		[beeps unimpressed]	calm	chatter	both	idle	any	any	any	any	mpo	bored					
-pk_mpo_chat_06_1	pk_mpo_chat_06_1	pk_mpo_chat_06	1	mission_control	flight.probe_chat	radio				0	MPO, ¿echas de menos al MTM?	MPO, do you miss the MTM?	calm	chatter	m	idle	any	any	any	any	mpo						
+pk_mpo_chat_06_1	pk_mpo_chat_06_1	pk_mpo_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿echas de menos al MTM?	{probe}, do you miss the MTM?	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_06_2	pk_mpo_chat_06_2	pk_mpo_chat_06	2	probe	flight.probe_chat	radio				0		[beeps wistfully]	calm	chatter	both	idle	any	any	any	any	mpo	bored					
 pk_mpo_chat_06_3	pk_mpo_chat_06_3	pk_mpo_chat_06	3	mission_control	flight.probe_chat	radio				0	Te llevó muy lejos. Mándale una postal.	It carried you a long way. Send it a postcard.	calm	chatter	m	idle	any	any	any	any	mpo						
-pk_mpo_chat_long_1_1	pk_mpo_chat_long_1_1	pk_mpo_chat_long_1	1	mission_control	flight.probe_chat	radio				0	MPO, cuéntanos lo que has aprendido.	MPO, tell us what you've learned.	calm	chatter	m	idle	any	any	any	any	mpo						
+pk_mpo_chat_long_1_1	pk_mpo_chat_long_1_1	pk_mpo_chat_long_1	1	mission_control	flight.probe_chat	radio				0	{probe}, cuéntanos lo que has aprendido.	{probe}, tell us what you've learned.	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_long_1_2	pk_mpo_chat_long_1_2	pk_mpo_chat_long_1	2	probe	flight.probe_chat	radio				0		[beeps at length]	calm	chatter	both	idle	any	any	any	any	mpo	proud					
 pk_mpo_chat_long_1_3	pk_mpo_chat_long_1_3	pk_mpo_chat_long_1	3	mission_control	flight.probe_chat	radio				0	¿Y en palabras sencillas?	And in simple words?	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chat_long_1_4	pk_mpo_chat_long_1_4	pk_mpo_chat_long_1	4	probe	flight.probe_chat	radio				0		[beeps condescendingly]	calm	chatter	both	idle	any	any	any	any	mpo	offended					
 pk_mpo_chat_long_1_5	pk_mpo_chat_long_1_5	pk_mpo_chat_long_1	5	mission_control	flight.probe_chat	radio				0	Vale, vale. Ya leeremos el informe.	Okay, okay. We'll read the report.	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_chute_1	pk_mpo_chute_1	pk_mpo_chute	1	probe	flight.chute_full	radio				0		[beeps in surprise]	none	chatter	both	any	any	any	any	any	mpo	curious					
-pk_mpo_chute_2	pk_mpo_chute_2	pk_mpo_chute	2	mission_control	flight.chute_full	radio				0	Sí, MPO, llevas paracaídas. Nosotros también nos sorprendimos.	Yes, MPO, you have a parachute. We were surprised too.	none	chatter	m	any	any	any	any	any	mpo						
+pk_mpo_chute_2	pk_mpo_chute_2	pk_mpo_chute	2	mission_control	flight.chute_full	radio				0	Sí, {probe}, llevas paracaídas. Nosotros también nos sorprendimos.	Yes, {probe}, you have a parachute. We were surprised too.	none	chatter	m	any	any	any	any	any	mpo						
 pk_mpo_pl_1	pk_mpo_pl_1	pk_mpo_pl	1	probe	flight.part_lost	radio				0		[beeps in alarm]	tense	warning	both	any	any	any	any	any	mpo	scared					
-pk_mpo_pl_2	pk_mpo_pl_2	pk_mpo_pl	2	mission_control	flight.part_lost	radio				0	Tranquilo, MPO. Tus instrumentos siguen ahí.	Easy, MPO. Your instruments are still there.	tense	warning	m	any	any	any	any	any	mpo						
+pk_mpo_pl_2	pk_mpo_pl_2	pk_mpo_pl	2	mission_control	flight.part_lost	radio				0	Tranquilo, {probe}. Tus instrumentos siguen ahí.	Easy, {probe}. Your instruments are still there.	tense	warning	m	any	any	any	any	any	mpo						
 pk_mpo_pl_3	pk_mpo_pl_3	pk_mpo_pl	3	probe	flight.part_lost	radio				0		[beeps relieved]	tense	warning	both	any	any	any	any	any	mpo	happy					
-pk_mpo_pn_1	pk_mpo_pn_1	pk_mpo_pn	1	mission_control	flight.plan_node	radio				0	MPO, tenemos un plan de maniobra.	MPO, we have a burn plan.	none	chatter	m	any	any	any	any	any	mpo						
+pk_mpo_pn_1	pk_mpo_pn_1	pk_mpo_pn	1	mission_control	flight.plan_node	radio				0	{probe}, tenemos un plan de maniobra.	{probe}, we have a burn plan.	none	chatter	m	any	any	any	any	any	mpo						
 pk_mpo_pn_2	pk_mpo_pn_2	pk_mpo_pn	2	probe	flight.plan_node	radio				0		[beeps hopefully]	none	chatter	both	any	any	any	any	any	mpo	curious					
 pk_mpo_pn_3	pk_mpo_pn_3	pk_mpo_pn	3	mission_control	flight.plan_node	radio			stock	0	No, no es hacia Moho.	No, it's not to Moho.	none	chatter	m	any	any	any	any	any	mpo						
 pk_mpo_pow_low_1	pk_mpo_pow_low_1	pk_mpo_pow_low	1	probe	flight.power_low	radio				0		[beeps faintly]	tense	warning	both	any	any	any	any	any	mpo	sleepy					
-pk_mpo_pow_low_2	pk_mpo_pow_low_2	pk_mpo_pow_low	2	mission_control	flight.power_low	radio				0	Energía baja, MPO. Hasta un observador tiene que cerrar los ojos.	Low power, MPO. Even an observer has to close its eyes.	tense	warning	m	any	any	any	any	any	mpo						
+pk_mpo_pow_low_2	pk_mpo_pow_low_2	pk_mpo_pow_low	2	mission_control	flight.power_low	radio				0	Energía baja, {probe}. Hasta un observador tiene que cerrar los ojos.	Low power, {probe}. Even an observer has to close its eyes.	tense	warning	m	any	any	any	any	any	mpo						
 pk_mpo_pow_ok_1	pk_mpo_pow_ok_1	pk_mpo_pow_ok	1	probe	flight.power_ok	radio				0		[beeps eagerly]	calm	chatter	both	any	any	any	any	any	mpo	happy					
-pk_mpo_pow_ok_2	pk_mpo_pow_ok_2	pk_mpo_pow_ok	2	mission_control	flight.power_ok	radio				0	¡Bienvenido, MPO! Sigue observando.	Welcome back, MPO! Keep observing.	calm	chatter	m	any	any	any	any	any	mpo						
+pk_mpo_pow_ok_2	pk_mpo_pow_ok_2	pk_mpo_pow_ok	2	mission_control	flight.power_ok	radio				0	¡Bienvenido, {probe}! Sigue observando.	Welcome back, {probe}! Keep observing.	calm	chatter	m	any	any	any	any	any	mpo						
 pk_mpo_sig_back_1	pk_mpo_sig_back_1	pk_mpo_sig_back	1	probe	flight.signal_back	radio				0		[beeps loud and clear]	calm	chatter	both	any	any	any	any	any	mpo	proud					
 pk_mpo_sig_back_2	pk_mpo_sig_back_2	pk_mpo_sig_back	2	mission_control	flight.signal_back	radio				0	Señal de vuelta. Con esa antena nunca te perdemos mucho tiempo.	Signal back. With that antenna we never lose you for long.	calm	chatter	m	any	any	any	any	any	mpo						
-pk_mpo_sleepy_01_1	pk_mpo_sleepy_01_1	pk_mpo_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	MPO, ¿poca energía? Con todo ese sol ahí fuera.	MPO, low power? With all that sun out there.	calm	chatter	m	idle	any	any	any	any	mpo						
+pk_mpo_sleepy_01_1	pk_mpo_sleepy_01_1	pk_mpo_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, ¿poca energía? Con todo ese sol ahí fuera.	{probe}, low power? With all that sun out there.	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_sleepy_01_2	pk_mpo_sleepy_01_2	pk_mpo_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps drowsily]	calm	chatter	both	idle	any	any	any	any	mpo	sleepy					
 pk_mpo_sleepy_02_1	pk_mpo_sleepy_02_1	pk_mpo_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	Descansa, observador. Los datos pueden esperar.	Rest, observer. The data can wait.	calm	chatter	m	idle	any	any	any	any	mpo						
 pk_mpo_sleepy_02_2	pk_mpo_sleepy_02_2	pk_mpo_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps reluctantly]	calm	chatter	both	idle	any	any	any	any	mpo	sleepy					
 pk_mpo_splash_1	pk_mpo_splash_1	pk_mpo_splash	1	probe	flight.splashdown	radio				0		[beeps indignantly]	none	chatter	both	any	any	any	any	any	mpo	offended					
-pk_mpo_splash_2	pk_mpo_splash_2	pk_mpo_splash	2	mission_control	flight.splashdown	radio			stock	0	Agua. Lo contrario de Moho. Lo siento, MPO.	Water. The opposite of Moho. Sorry, MPO.	none	chatter	m	any	any	any	any	any	mpo						
+pk_mpo_splash_2	pk_mpo_splash_2	pk_mpo_splash	2	mission_control	flight.splashdown	radio			stock	0	Agua. Lo contrario de Moho. Lo siento, {probe}.	Water. The opposite of Moho. Sorry, {probe}.	none	chatter	m	any	any	any	any	any	mpo						
 pk_mpo_stg_1	pk_mpo_stg_1	pk_mpo_stg	1	probe	flight.staging	radio				0		[beeps a farewell]	none	chatter	both	any	any	any	any	separation	mpo	happy					
-pk_mpo_stg_2	pk_mpo_stg_2	pk_mpo_stg	2	mission_control	flight.staging	radio				0	Una pieza menos, MPO. Más ligero para la ciencia.	One part less, MPO. Lighter for science.	none	chatter	m	any	any	any	any	separation	mpo						
+pk_mpo_stg_2	pk_mpo_stg_2	pk_mpo_stg	2	mission_control	flight.staging	radio				0	Una pieza menos, {probe}. Más ligero para la ciencia.	One part less, {probe}. Lighter for science.	none	chatter	m	any	any	any	any	separation	mpo						
 pk_mpo_td_1	pk_mpo_td_1	pk_mpo_td	1	probe	flight.touchdown	radio				0		[beeps in surprise]	none	chatter	both	any	any	any	any	any	mpo	curious					
-pk_mpo_td_2	pk_mpo_td_2	pk_mpo_td	2	mission_control	flight.touchdown	radio				0	¿Aterrizado? Eras un orbitador, MPO.	Landed? You were an orbiter, MPO.	none	chatter	m	any	any	any	any	any	mpo						
+pk_mpo_td_2	pk_mpo_td_2	pk_mpo_td	2	mission_control	flight.touchdown	radio				0	¿Aterrizado? Eras un orbitador, {probe}.	Landed? You were an orbiter, {probe}.	none	chatter	m	any	any	any	any	any	mpo						
 pk_mpo_thc_1	pk_mpo_thc_1	pk_mpo_thc	1	probe	flight.throttle_cut	radio				0		[beeps attentively]	none	chatter	both	any	any	any	any	any	mpo	curious					
 pk_mpo_thc_2	pk_mpo_thc_2	pk_mpo_thc	2	mission_control	flight.throttle_cut	radio				0	Motor apagado. Ya puedes volver a observar.	Engine off. You can go back to observing.	none	chatter	m	any	any	any	any	any	mpo						
 pk_mpo_thf_1	pk_mpo_thf_1	pk_mpo_thf	1	probe	flight.throttle_full	radio				0		[beeps eagerly]	none	chatter	both	any	any	any	any	any	mpo	happy					
-pk_mpo_thf_2	pk_mpo_thf_2	pk_mpo_thf	2	mission_control	flight.throttle_full	radio				0	Potencia máxima, MPO. Rumbo al calor.	Full power, MPO. Heading for the heat.	none	chatter	m	any	any	any	any	any	mpo						
-pk_mtm_burn_1	pk_mtm_burn_1	pk_mtm_burn	1	mission_control	flight.burn_soon	radio				0	MTM, encendido pronto. Va a ser largo.	MTM, burn soon. It's going to be a long one.	tense	warning	m	any	any	any	any	any	mtm						
+pk_mpo_thf_2	pk_mpo_thf_2	pk_mpo_thf	2	mission_control	flight.throttle_full	radio				0	Potencia máxima, {probe}. Rumbo al calor.	Full power, {probe}. Heading for the heat.	none	chatter	m	any	any	any	any	any	mpo						
+pk_mtm_burn_1	pk_mtm_burn_1	pk_mtm_burn	1	mission_control	flight.burn_soon	radio				0	{probe}, encendido pronto. Va a ser largo.	{probe}, burn soon. It's going to be a long one.	tense	warning	m	any	any	any	any	any	mtm						
 pk_mtm_burn_2	pk_mtm_burn_2	pk_mtm_burn	2	probe	flight.burn_soon	radio				0		[beeps patiently]	tense	warning	both	any	any	any	any	any	mtm	happy					
-pk_mtm_chat_01_1	pk_mtm_chat_01_1	pk_mtm_chat_01	1	mission_control	flight.probe_chat	radio				0	Hola, MTM. ¿Qué tal la carga?	Hi, MTM. How's the cargo?	calm	chatter	m	idle	any	any	any	any	mtm						
+pk_mtm_chat_01_1	pk_mtm_chat_01_1	pk_mtm_chat_01	1	mission_control	flight.probe_chat	radio				0	Hola, {probe}. ¿Qué tal la carga?	Hi, {probe}. How's the cargo?	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_chat_01_2	pk_mtm_chat_01_2	pk_mtm_chat_01	2	probe	flight.probe_chat	radio				0		[beeps patiently]	calm	chatter	both	idle	any	any	any	any	mtm	happy					
 pk_mtm_chat_01_3	pk_mtm_chat_01_3	pk_mtm_chat_01	3	mission_control	flight.probe_chat	radio				0	Siempre trabajando.	Always working.	calm	chatter	m	idle	any	any	any	any	mtm						
-pk_mtm_chat_02_1	pk_mtm_chat_02_1	pk_mtm_chat_02	1	mission_control	flight.probe_chat	radio				0	Nadie le hace fotos al camión, MTM. Pero sin ti no hay misión.	Nobody takes pictures of the truck, MTM. But without you there's no mission.	calm	chatter	m	idle	any	any	any	any	mtm						
+pk_mtm_chat_02_1	pk_mtm_chat_02_1	pk_mtm_chat_02	1	mission_control	flight.probe_chat	radio				0	Nadie le hace fotos al camión, {probe}. Pero sin ti no hay misión.	Nobody takes pictures of the truck, {probe}. But without you there's no mission.	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_chat_02_2	pk_mtm_chat_02_2	pk_mtm_chat_02	2	probe	flight.probe_chat	radio				0		[beeps gratefully]	calm	chatter	both	idle	any	any	any	any	mtm	happy					
 pk_mtm_chat_03_1	pk_mtm_chat_03_1	pk_mtm_chat_03	1	mission_control	flight.probe_chat	radio				0	¿Cuánto xenón te queda, grandullón?	How much xenon do you have left, big guy?	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_chat_03_2	pk_mtm_chat_03_2	pk_mtm_chat_03	2	probe	flight.probe_chat	radio				0		[beeps a big number]	calm	chatter	both	idle	any	any	any	any	mtm	proud					
-pk_mtm_chat_04_1	pk_mtm_chat_04_1	pk_mtm_chat_04	1	mission_control	flight.probe_chat	radio				0	MTM, el MPO se lleva toda la fama.	MTM, the MPO gets all the fame.	calm	chatter	m	idle	any	any	any	any	mtm						
+pk_mtm_chat_04_1	pk_mtm_chat_04_1	pk_mtm_chat_04	1	mission_control	flight.probe_chat	radio				0	{probe}, el MPO se lleva toda la fama.	{probe}, the MPO gets all the fame.	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_chat_04_2	pk_mtm_chat_04_2	pk_mtm_chat_04	2	probe	flight.probe_chat	radio				0		[beeps a little jealously]	calm	chatter	both	idle	any	any	any	any	mtm	offended					
 pk_mtm_chat_04_3	pk_mtm_chat_04_3	pk_mtm_chat_04	3	mission_control	flight.probe_chat	radio				0	Ya lo sé. Tú haces el trabajo duro.	I know. You do the hard work.	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_chat_05_1	pk_mtm_chat_05_1	pk_mtm_chat_05	1	mission_control	flight.probe_chat	radio				0	Cuatro mil de carga eléctrica. Eres una central eléctrica.	Four thousand units of charge. You're a power plant.	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_chat_05_2	pk_mtm_chat_05_2	pk_mtm_chat_05	2	probe	flight.probe_chat	radio				0		[beeps proudly]	calm	chatter	both	idle	any	any	any	any	mtm	proud					
-pk_mtm_chat_06_1	pk_mtm_chat_06_1	pk_mtm_chat_06	1	mission_control	flight.probe_chat	radio				0	MTM, ¿no te cansas de llevar a los demás?	MTM, don't you get tired of carrying everyone else?	calm	chatter	m	idle	any	any	any	any	mtm						
+pk_mtm_chat_06_1	pk_mtm_chat_06_1	pk_mtm_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿no te cansas de llevar a los demás?	{probe}, don't you get tired of carrying everyone else?	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_chat_06_2	pk_mtm_chat_06_2	pk_mtm_chat_06	2	probe	flight.probe_chat	radio				0		[beeps cheerfully]	calm	chatter	both	idle	any	any	any	any	mtm	happy					
 pk_mtm_chat_06_3	pk_mtm_chat_06_3	pk_mtm_chat_06	3	mission_control	flight.probe_chat	radio				0	Ojalá todos fueran como tú.	I wish everyone was like you.	calm	chatter	m	idle	any	any	any	any	mtm						
-pk_mtm_chat_long_1_1	pk_mtm_chat_long_1_1	pk_mtm_chat_long_1	1	mission_control	flight.probe_chat	radio				0	MTM, ¿cuánto falta para llegar?	MTM, how much longer?	calm	chatter	m	idle	any	any	any	any	mtm						
+pk_mtm_chat_long_1_1	pk_mtm_chat_long_1_1	pk_mtm_chat_long_1	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿cuánto falta para llegar?	{probe}, how much longer?	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_chat_long_1_2	pk_mtm_chat_long_1_2	pk_mtm_chat_long_1	2	probe	flight.probe_chat	radio				0		[beeps very slowly]	calm	chatter	both	idle	any	any	any	any	mtm	bored					
 pk_mtm_chat_long_1_3	pk_mtm_chat_long_1_3	pk_mtm_chat_long_1	3	mission_control	flight.probe_chat	radio				0	¿Tanto?	That long?	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_chat_long_1_4	pk_mtm_chat_long_1_4	pk_mtm_chat_long_1	4	probe	flight.probe_chat	radio				0		[beeps patiently]	calm	chatter	both	idle	any	any	any	any	mtm	happy					
@@ -127,31 +127,31 @@ pk_mtm_chat_long_1_5	pk_mtm_chat_long_1_5	pk_mtm_chat_long_1	5	mission_control	f
 pk_mtm_chute_1	pk_mtm_chute_1	pk_mtm_chute	1	probe	flight.chute_full	radio				0		[beeps in surprise]	none	chatter	both	any	any	any	any	any	mtm	curious					
 pk_mtm_chute_2	pk_mtm_chute_2	pk_mtm_chute	2	mission_control	flight.chute_full	radio				0	¿Un paracaídas en un módulo de transferencia? Vale.	A parachute on a transfer module? Okay.	none	chatter	m	any	any	any	any	any	mtm						
 pk_mtm_pl_1	pk_mtm_pl_1	pk_mtm_pl	1	probe	flight.part_lost	radio				0		[beeps in alarm]	tense	warning	both	any	any	any	any	any	mtm	scared					
-pk_mtm_pl_2	pk_mtm_pl_2	pk_mtm_pl	2	mission_control	flight.part_lost	radio				0	MTM, has perdido algo. Espero que no fuera la carga.	MTM, you lost something. I hope it wasn't the cargo.	tense	warning	m	any	any	any	any	any	mtm						
+pk_mtm_pl_2	pk_mtm_pl_2	pk_mtm_pl	2	mission_control	flight.part_lost	radio				0	{probe}, has perdido algo. Espero que no fuera la carga.	{probe}, you lost something. I hope it wasn't the cargo.	tense	warning	m	any	any	any	any	any	mtm						
 pk_mtm_pl_3	pk_mtm_pl_3	pk_mtm_pl	3	probe	flight.part_lost	radio				0		[beeps nervously]	tense	warning	both	any	any	any	any	any	mtm	scared					
-pk_mtm_pn_1	pk_mtm_pn_1	pk_mtm_pn	1	mission_control	flight.plan_node	radio				0	MTM, tenemos un plan de maniobra. Un encendido de tres horas.	MTM, we have a burn plan. A three hour burn.	none	chatter	m	any	any	any	any	any	mtm						
+pk_mtm_pn_1	pk_mtm_pn_1	pk_mtm_pn	1	mission_control	flight.plan_node	radio				0	{probe}, tenemos un plan de maniobra. Un encendido de tres horas.	{probe}, we have a burn plan. A three hour burn.	none	chatter	m	any	any	any	any	any	mtm						
 pk_mtm_pn_2	pk_mtm_pn_2	pk_mtm_pn	2	probe	flight.plan_node	radio				0		[beeps patiently]	none	chatter	both	any	any	any	any	any	mtm	happy					
 pk_mtm_pow_low_1	pk_mtm_pow_low_1	pk_mtm_pow_low	1	probe	flight.power_low	radio				0		[beeps faintly]	tense	warning	both	any	any	any	any	any	mtm	sleepy					
 pk_mtm_pow_low_2	pk_mtm_pow_low_2	pk_mtm_pow_low	2	mission_control	flight.power_low	radio				0	¿Batería baja? ¿Tú? Eso sí que es raro.	Low battery? You? Now that's strange.	tense	warning	m	any	any	any	any	any	mtm						
 pk_mtm_pow_ok_1	pk_mtm_pow_ok_1	pk_mtm_pow_ok	1	probe	flight.power_ok	radio				0		[beeps eagerly]	calm	chatter	both	any	any	any	any	any	mtm	happy					
 pk_mtm_pow_ok_2	pk_mtm_pow_ok_2	pk_mtm_pow_ok	2	mission_control	flight.power_ok	radio				0	Bienvenido, grandullón. A trabajar.	Welcome back, big guy. Back to work.	calm	chatter	m	any	any	any	any	any	mtm						
 pk_mtm_sig_back_1	pk_mtm_sig_back_1	pk_mtm_sig_back	1	probe	flight.signal_back	radio				0		[beeps steadily]	calm	chatter	both	any	any	any	any	any	mtm	happy					
-pk_mtm_sig_back_2	pk_mtm_sig_back_2	pk_mtm_sig_back	2	mission_control	flight.signal_back	radio				0	Ahí estás, MTM. Sin prisa, como siempre.	There you are, MTM. No hurry, as always.	calm	chatter	m	any	any	any	any	any	mtm						
+pk_mtm_sig_back_2	pk_mtm_sig_back_2	pk_mtm_sig_back	2	mission_control	flight.signal_back	radio				0	Ahí estás, {probe}. Sin prisa, como siempre.	There you are, {probe}. No hurry, as always.	calm	chatter	m	any	any	any	any	any	mtm						
 pk_mtm_sleepy_01_1	pk_mtm_sleepy_01_1	pk_mtm_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	¿Cansado, grandullón? Hasta los camiones paran.	Tired, big guy? Even trucks stop.	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_sleepy_01_2	pk_mtm_sleepy_01_2	pk_mtm_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps drowsily]	calm	chatter	both	idle	any	any	any	any	mtm	sleepy					
-pk_mtm_sleepy_02_1	pk_mtm_sleepy_02_1	pk_mtm_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	MTM, ¿cómo te has quedado sin energía con cuatro mil?	MTM, how did you run out of power with four thousand?	calm	chatter	m	idle	any	any	any	any	mtm						
+pk_mtm_sleepy_02_1	pk_mtm_sleepy_02_1	pk_mtm_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	{probe}, ¿cómo te has quedado sin energía con cuatro mil?	{probe}, how did you run out of power with four thousand?	calm	chatter	m	idle	any	any	any	any	mtm						
 pk_mtm_sleepy_02_2	pk_mtm_sleepy_02_2	pk_mtm_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps sheepishly]	calm	chatter	both	idle	any	any	any	any	mtm	sleepy					
 pk_mtm_stg_1	pk_mtm_stg_1	pk_mtm_stg	1	probe	flight.staging	radio				0		[beeps a proud farewell]	none	chatter	both	any	any	any	any	separation	mtm	happy					
-pk_mtm_stg_2	pk_mtm_stg_2	pk_mtm_stg	2	mission_control	flight.staging	radio				0	Una pieza menos que llevar, MTM.	One less thing to carry, MTM.	none	chatter	m	any	any	any	any	separation	mtm						
+pk_mtm_stg_2	pk_mtm_stg_2	pk_mtm_stg	2	mission_control	flight.staging	radio				0	Una pieza menos que llevar, {probe}.	One less thing to carry, {probe}.	none	chatter	m	any	any	any	any	separation	mtm						
 pk_mtm_td_1	pk_mtm_td_1	pk_mtm_td	1	probe	flight.touchdown	radio				0		[beeps in surprise]	none	chatter	both	any	any	any	any	any	mtm	curious					
-pk_mtm_td_2	pk_mtm_td_2	pk_mtm_td	2	mission_control	flight.touchdown	radio				0	¿Aterrizado? Eres un módulo de transferencia, MTM.	Landed? You're a transfer module, MTM.	none	chatter	m	any	any	any	any	any	mtm						
+pk_mtm_td_2	pk_mtm_td_2	pk_mtm_td	2	mission_control	flight.touchdown	radio				0	¿Aterrizado? Eres un módulo de transferencia, {probe}.	Landed? You're a transfer module, {probe}.	none	chatter	m	any	any	any	any	any	mtm						
 pk_mtm_thc_1	pk_mtm_thc_1	pk_mtm_thc	1	probe	flight.throttle_cut	radio				0		[beeps contentedly]	none	chatter	both	any	any	any	any	any	mtm	bored					
 pk_mtm_thc_2	pk_mtm_thc_2	pk_mtm_thc	2	mission_control	flight.throttle_cut	radio				0	Motor apagado. Descansa un poco, grandullón.	Engine off. Rest a bit, big guy.	none	chatter	m	any	any	any	any	any	mtm						
 pk_mtm_thf_1	pk_mtm_thf_1	pk_mtm_thf	1	probe	flight.throttle_full	radio				0		[beeps steadily]	none	chatter	both	any	any	any	any	any	mtm	proud					
 pk_mtm_thf_2	pk_mtm_thf_2	pk_mtm_thf	2	mission_control	flight.throttle_full	radio				0	Potencia máxima. Que en tu caso es tranquila.	Full power. Which in your case is gentle.	none	chatter	m	any	any	any	any	any	mtm						
-pk_qbe_burn_1	pk_qbe_burn_1	pk_qbe_burn	1	mission_control	flight.burn_soon	radio				0	QBE, encendido pronto. ¿Te queda batería?	QBE, burn soon. Any battery left?	tense	warning	m	any	any	any	any	any	qbe						
+pk_qbe_burn_1	pk_qbe_burn_1	pk_qbe_burn	1	mission_control	flight.burn_soon	radio				0	{probe}, encendido pronto. ¿Te queda batería?	{probe}, burn soon. Any battery left?	tense	warning	m	any	any	any	any	any	qbe						
 pk_qbe_burn_2	pk_qbe_burn_2	pk_qbe_burn	2	probe	flight.burn_soon	radio				0		[beeps a weak yes]	tense	warning	both	any	any	any	any	any	qbe	sleepy					
-pk_qbe_chat_01_1	pk_qbe_chat_01_1	pk_qbe_chat_01	1	mission_control	flight.probe_chat	radio				0	Hola, QBE. ¿Cuánta batería te queda?	Hi, QBE. How much battery do you have left?	calm	chatter	m	idle	any	any	any	any	qbe						
+pk_qbe_chat_01_1	pk_qbe_chat_01_1	pk_qbe_chat_01	1	mission_control	flight.probe_chat	radio				0	Hola, {probe}. ¿Cuánta batería te queda?	Hi, {probe}. How much battery do you have left?	calm	chatter	m	idle	any	any	any	any	qbe						
 pk_qbe_chat_01_2	pk_qbe_chat_01_2	pk_qbe_chat_01	2	probe	flight.probe_chat	radio				0		[beeps very faintly]	calm	chatter	both	idle	any	any	any	any	qbe	sleepy					
 pk_qbe_chat_01_3	pk_qbe_chat_01_3	pk_qbe_chat_01	3	mission_control	flight.probe_chat	radio				0	Vale. No hables mucho.	Okay. Don't talk too much.	calm	chatter	m	idle	any	any	any	any	qbe						
 pk_qbe_chat_02_1	pk_qbe_chat_02_1	pk_qbe_chat_02	1	mission_control	flight.probe_chat	radio				0	¿Ya sabes girar, cubito?	Can you turn yet, little cube?	calm	chatter	m	idle	any	any	any	any	qbe						
@@ -167,7 +167,7 @@ pk_qbe_chat_05_2	pk_qbe_chat_05_2	pk_qbe_chat_05	2	probe	flight.probe_chat	radio
 pk_qbe_chat_06_1	pk_qbe_chat_06_1	pk_qbe_chat_06	1	mission_control	flight.probe_chat	radio				0	¿Te sientes pequeño ahí arriba?	Feeling small up there?	calm	chatter	m	idle	any	any	any	any	qbe						
 pk_qbe_chat_06_2	pk_qbe_chat_06_2	pk_qbe_chat_06	2	probe	flight.probe_chat	radio				0		[beeps defiantly]	calm	chatter	both	idle	any	any	any	any	qbe	proud					
 pk_qbe_chat_06_3	pk_qbe_chat_06_3	pk_qbe_chat_06	3	mission_control	flight.probe_chat	radio				0	Pequeño pero valiente.	Small but brave.	calm	chatter	m	idle	any	any	any	any	qbe						
-pk_qbe_chat_long_1_1	pk_qbe_chat_long_1_1	pk_qbe_chat_long_1	1	mission_control	flight.probe_chat	radio				0	QBE, ¿qué tal la vista?	QBE, how's the view?	calm	chatter	m	idle	any	any	any	any	qbe						
+pk_qbe_chat_long_1_1	pk_qbe_chat_long_1_1	pk_qbe_chat_long_1	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿qué tal la vista?	{probe}, how's the view?	calm	chatter	m	idle	any	any	any	any	qbe						
 pk_qbe_chat_long_1_2	pk_qbe_chat_long_1_2	pk_qbe_chat_long_1	2	probe	flight.probe_chat	radio				0		[beeps excitedly]	calm	chatter	both	idle	any	any	any	any	qbe	happy					
 pk_qbe_chat_long_1_3	pk_qbe_chat_long_1_3	pk_qbe_chat_long_1	3	mission_control	flight.probe_chat	radio				0	¿Has visto algo interesante?	Seen anything interesting?	calm	chatter	m	idle	any	any	any	any	qbe						
 pk_qbe_chat_long_1_4	pk_qbe_chat_long_1_4	pk_qbe_chat_long_1	4	probe	flight.probe_chat	radio				0		[beeps at everything]	calm	chatter	both	idle	any	any	any	any	qbe	curious					
@@ -175,9 +175,9 @@ pk_qbe_chat_long_1_5	pk_qbe_chat_long_1_5	pk_qbe_chat_long_1	5	mission_control	f
 pk_qbe_chute_1	pk_qbe_chute_1	pk_qbe_chute	1	probe	flight.chute_full	radio				0		[beeps gently]	none	chatter	both	any	any	any	any	any	qbe	happy					
 pk_qbe_chute_2	pk_qbe_chute_2	pk_qbe_chute	2	mission_control	flight.chute_full	radio				0	Un paracaídas entero para ti solo, cubito.	A whole parachute just for you, little cube.	none	chatter	m	any	any	any	any	any	qbe						
 pk_qbe_pl_1	pk_qbe_pl_1	pk_qbe_pl	1	probe	flight.part_lost	radio				0		[beeps in alarm]	tense	warning	both	any	any	any	any	any	qbe	scared					
-pk_qbe_pl_2	pk_qbe_pl_2	pk_qbe_pl	2	mission_control	flight.part_lost	radio				0	Tranquilo, QBE. Esa pieza costaba más que tú.	Easy, QBE. That part cost more than you.	tense	warning	m	any	any	any	any	any	qbe						
+pk_qbe_pl_2	pk_qbe_pl_2	pk_qbe_pl	2	mission_control	flight.part_lost	radio				0	Tranquilo, {probe}. Esa pieza costaba más que tú.	Easy, {probe}. That part cost more than you.	tense	warning	m	any	any	any	any	any	qbe						
 pk_qbe_pl_3	pk_qbe_pl_3	pk_qbe_pl	3	probe	flight.part_lost	radio				0		[beeps indignantly]	tense	warning	both	any	any	any	any	any	qbe	offended					
-pk_qbe_pn_1	pk_qbe_pn_1	pk_qbe_pn	1	mission_control	flight.plan_node	radio				0	QBE, tenemos un plan de maniobra. Sin girar. Ya veremos.	QBE, we have a burn plan. Without turning. We'll see.	none	chatter	m	any	any	any	any	any	qbe						
+pk_qbe_pn_1	pk_qbe_pn_1	pk_qbe_pn	1	mission_control	flight.plan_node	radio				0	{probe}, tenemos un plan de maniobra. Sin girar. Ya veremos.	{probe}, we have a burn plan. Without turning. We'll see.	none	chatter	m	any	any	any	any	any	qbe						
 pk_qbe_pn_2	pk_qbe_pn_2	pk_qbe_pn	2	probe	flight.plan_node	radio				0		[beeps doubtfully]	none	chatter	both	any	any	any	any	any	qbe	curious					
 pk_qbe_pow_low_1	pk_qbe_pow_low_1	pk_qbe_pow_low	1	probe	flight.power_low	radio				0		[beeps faintly]	tense	warning	both	any	any	any	any	any	qbe	sleepy					
 pk_qbe_pow_low_2	pk_qbe_pow_low_2	pk_qbe_pow_low	2	mission_control	flight.power_low	radio				0	Ya lo sabemos, cubito. Cinco unidades. Duerme.	We know, little cube. Five units. Sleep.	tense	warning	m	any	any	any	any	any	qbe						
@@ -185,14 +185,14 @@ pk_qbe_pow_ok_1	pk_qbe_pow_ok_1	pk_qbe_pow_ok	1	probe	flight.power_ok	radio				0
 pk_qbe_pow_ok_2	pk_qbe_pow_ok_2	pk_qbe_pow_ok	2	mission_control	flight.power_ok	radio				0	¡Buenos días, cubito!	Good morning, little cube!	calm	chatter	m	any	any	any	any	any	qbe						
 pk_qbe_sig_back_1	pk_qbe_sig_back_1	pk_qbe_sig_back	1	probe	flight.signal_back	radio				0		[beeps very eagerly]	calm	chatter	both	any	any	any	any	any	qbe	happy					
 pk_qbe_sig_back_2	pk_qbe_sig_back_2	pk_qbe_sig_back	2	mission_control	flight.signal_back	radio				0	¡Ahí estás, cubito! Creíamos que te habíamos perdido.	There you are, little cube! We thought we'd lost you.	calm	chatter	m	any	any	any	any	any	qbe						
-pk_qbe_sleepy_01_1	pk_qbe_sleepy_01_1	pk_qbe_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	QBE, cinco unidades de carga no dan para mucho.	QBE, five units of charge don't go very far.	calm	chatter	m	idle	any	any	any	any	qbe						
+pk_qbe_sleepy_01_1	pk_qbe_sleepy_01_1	pk_qbe_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, cinco unidades de carga no dan para mucho.	{probe}, five units of charge don't go very far.	calm	chatter	m	idle	any	any	any	any	qbe						
 pk_qbe_sleepy_01_2	pk_qbe_sleepy_01_2	pk_qbe_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps drowsily]	calm	chatter	both	idle	any	any	any	any	qbe	sleepy					
 pk_qbe_sleepy_02_1	pk_qbe_sleepy_02_1	pk_qbe_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	¿Otra vez sin batería, cubito?	Out of battery again, little cube?	calm	chatter	m	idle	any	any	any	any	qbe						
 pk_qbe_sleepy_02_2	pk_qbe_sleepy_02_2	pk_qbe_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps very sleepily]	calm	chatter	both	idle	any	any	any	any	qbe	sleepy					
 pk_qbe_stg_1	pk_qbe_stg_1	pk_qbe_stg	1	probe	flight.staging	radio				0		[beeps a farewell]	none	chatter	both	any	any	any	any	separation	qbe	happy					
 pk_qbe_stg_2	pk_qbe_stg_2	pk_qbe_stg	2	mission_control	flight.staging	radio				0	Ahora estás solo, cubito. Como siempre.	You're on your own now, little cube. As always.	none	chatter	m	any	any	any	any	separation	qbe						
 pk_qbe_td_1	pk_qbe_td_1	pk_qbe_td	1	probe	flight.touchdown	radio				0		[beeps bouncily]	none	chatter	both	any	any	any	any	any	qbe	happy					
-pk_qbe_td_2	pk_qbe_td_2	pk_qbe_td	2	mission_control	flight.touchdown	radio				0	¿Un aterrizaje? Eso no estaba en el plan, QBE.	A landing? That wasn't in the plan, QBE.	none	chatter	m	any	any	any	any	any	qbe						
+pk_qbe_td_2	pk_qbe_td_2	pk_qbe_td	2	mission_control	flight.touchdown	radio				0	¿Un aterrizaje? Eso no estaba en el plan, {probe}.	A landing? That wasn't in the plan, {probe}.	none	chatter	m	any	any	any	any	any	qbe						
 pk_qbe_thf_1	pk_qbe_thf_1	pk_qbe_thf	1	probe	flight.throttle_full	radio				0		[beeps very bravely]	none	chatter	both	any	any	any	any	any	qbe	happy					
 pk_qbe_thf_2	pk_qbe_thf_2	pk_qbe_thf	2	mission_control	flight.throttle_full	radio				0	Agárrate, cubito. Pesas casi nada.	Hold on, little cube. You weigh almost nothing.	none	chatter	m	any	any	any	any	any	qbe						
 pp_any_serious_01_1	pp_any_serious_01_1	pp_any_serious_01	1	mission_control	flight.probe_chat	radio				0	Sonda, telemetría limpia. Sigue así.	Probe, clean telemetry. Keep it up.	calm	chatter	m	serious	any	any	any	any	any						
@@ -263,7 +263,7 @@ pp_generic_sleepy_01_1	pp_generic_sleepy_01_1	pp_generic_sleepy_01	1	mission_con
 pp_generic_sleepy_01_2	pp_generic_sleepy_01_2	pp_generic_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps sleepily]	calm	chatter	both	idle	any	any	any	any	generic	sleepy					
 pp_generic_sleepy_02_1	pp_generic_sleepy_02_1	pp_generic_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	Buenas noches, sonda.	Good night, probe.	calm	chatter	m	idle	any	any	any	any	generic						
 pp_generic_sleepy_02_2	pp_generic_sleepy_02_2	pp_generic_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps one last time]	calm	chatter	both	idle	any	any	any	any	generic	sleepy					
-pp_hecs_chat_01_1	pp_hecs_chat_01_1	pp_hecs_chat_01	1	mission_control	flight.probe_chat	radio				0	HECS, todo está bien. De verdad.	HECS, everything is fine. Really.	calm	chatter	m	idle	any	any	any	any	hecs						
+pp_hecs_chat_01_1	pp_hecs_chat_01_1	pp_hecs_chat_01	1	mission_control	flight.probe_chat	radio				0	{probe}, todo está bien. De verdad.	{probe}, everything is fine. Really.	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_chat_01_2	pp_hecs_chat_01_2	pp_hecs_chat_01	2	probe	flight.probe_chat	radio				0		[beeps doubtfully]	calm	chatter	both	idle	any	any	any	any	hecs	scared					
 pp_hecs_chat_02_1	pp_hecs_chat_02_1	pp_hecs_chat_02	1	mission_control	flight.probe_chat	radio				0	¿Has vuelto a comprobar los números?	Did you check the numbers again?	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_chat_02_2	pp_hecs_chat_02_2	pp_hecs_chat_02	2	probe	flight.probe_chat	radio				0		[beeps sheepishly]	calm	chatter	both	idle	any	any	any	any	hecs	curious					
@@ -271,106 +271,106 @@ pp_hecs_chat_02_3	pp_hecs_chat_02_3	pp_hecs_chat_02	3	mission_control	flight.pro
 pp_hecs_chat_03_1	pp_hecs_chat_03_1	pp_hecs_chat_03	1	mission_control	flight.probe_chat	radio				0	Tu inclinación está medio grado desviada.	Your inclination is off by half a degree.	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_chat_03_2	pp_hecs_chat_03_2	pp_hecs_chat_03	2	probe	flight.probe_chat	radio				0		[beeps in horror]	calm	chatter	both	idle	any	any	any	any	hecs	scared					
 pp_hecs_chat_03_3	pp_hecs_chat_03_3	pp_hecs_chat_03	3	mission_control	flight.probe_chat	radio				0	¡Es broma! ¡Es broma!	Just kidding! Just kidding!	calm	chatter	m	idle	any	any	any	any	hecs						
-pp_hecs_chat_04_1	pp_hecs_chat_04_1	pp_hecs_chat_04	1	mission_control	flight.probe_chat	radio				0	Respira, HECS. Bueno, tú no respiras.	Breathe, HECS. Well, you don't breathe.	calm	chatter	m	idle	any	any	any	any	hecs						
+pp_hecs_chat_04_1	pp_hecs_chat_04_1	pp_hecs_chat_04	1	mission_control	flight.probe_chat	radio				0	Respira, {probe}. Bueno, tú no respiras.	Breathe, {probe}. Well, you don't breathe.	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_chat_04_2	pp_hecs_chat_04_2	pp_hecs_chat_04	2	probe	flight.probe_chat	radio				0		[beeps nervously]	calm	chatter	both	idle	any	any	any	any	hecs	scared					
 pp_hecs_chat_05_1	pp_hecs_chat_05_1	pp_hecs_chat_05	1	mission_control	flight.probe_chat	radio				0	Buen trabajo hoy.	Good job today.	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_chat_05_2	pp_hecs_chat_05_2	pp_hecs_chat_05	2	probe	flight.probe_chat	radio				0		[beeps suspiciously]	calm	chatter	both	idle	any	any	any	any	hecs	curious					
 pp_hecs_chat_05_3	pp_hecs_chat_05_3	pp_hecs_chat_05	3	mission_control	flight.probe_chat	radio				0	No es sarcasmo.	It's not sarcasm.	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_chat_06_1	pp_hecs_chat_06_1	pp_hecs_chat_06	1	mission_control	flight.probe_chat	radio				0	¿Por qué pitas en orden alfabético?	Why are you beeping in alphabetical order?	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_chat_06_2	pp_hecs_chat_06_2	pp_hecs_chat_06	2	probe	flight.probe_chat	radio				0		[beeps very tidily]	calm	chatter	both	idle	any	any	any	any	hecs	proud					
-pp_hecs_chat_long_1_1	pp_hecs_chat_long_1_1	pp_hecs_chat_long_1	1	mission_control	flight.probe_chat	radio				0	HECS, informe de estado.	HECS, status report.	calm	chatter	m	idle	any	any	any	any	hecs						
+pp_hecs_chat_long_1_1	pp_hecs_chat_long_1_1	pp_hecs_chat_long_1	1	mission_control	flight.probe_chat	radio				0	{probe}, informe de estado.	{probe}, status report.	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_chat_long_1_2	pp_hecs_chat_long_1_2	pp_hecs_chat_long_1	2	probe	flight.probe_chat	radio				0		[beeps at length]	calm	chatter	both	idle	any	any	any	any	hecs	curious					
 pp_hecs_chat_long_1_3	pp_hecs_chat_long_1_3	pp_hecs_chat_long_1	3	mission_control	flight.probe_chat	radio				0	¿Y el resumen?	And the summary?	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_chat_long_1_4	pp_hecs_chat_long_1_4	pp_hecs_chat_long_1	4	probe	flight.probe_chat	radio				0		[beeps nervously]	calm	chatter	both	idle	any	any	any	any	hecs	scared					
 pp_hecs_chat_long_1_5	pp_hecs_chat_long_1_5	pp_hecs_chat_long_1	5	mission_control	flight.probe_chat	radio				0	Nos vale.	That'll do.	calm	chatter	m	idle	any	any	any	any	hecs						
-pp_hecs_sleepy_01_1	pp_hecs_sleepy_01_1	pp_hecs_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	HECS, puedes descansar.	HECS, you can rest now.	calm	chatter	m	idle	any	any	any	any	hecs						
+pp_hecs_sleepy_01_1	pp_hecs_sleepy_01_1	pp_hecs_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, puedes descansar.	{probe}, you can rest now.	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_sleepy_01_2	pp_hecs_sleepy_01_2	pp_hecs_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps drowsily]	calm	chatter	both	idle	any	any	any	any	hecs	sleepy					
 pp_hecs_sleepy_02_1	pp_hecs_sleepy_02_1	pp_hecs_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	Las comprobaciones pueden esperar.	The checks can wait.	calm	chatter	m	idle	any	any	any	any	hecs						
 pp_hecs_sleepy_02_2	pp_hecs_sleepy_02_2	pp_hecs_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps worriedly]	calm	chatter	both	idle	any	any	any	any	hecs	sleepy					
 pp_hecs_sleepy_02_3	pp_hecs_sleepy_02_3	pp_hecs_sleepy_02	3	mission_control	flight.probe_sleepy	radio				0	Te lo prometo.	I promise.	calm	chatter	m	idle	any	any	any	any	hecs						
-pp_okto_chat_01_1	pp_okto_chat_01_1	pp_okto_chat_01	1	mission_control	flight.probe_chat	radio				0	Okto, bonito giro.	Okto, nice turn.	calm	chatter	m	idle	any	any	any	any	okto						
+pp_okto_chat_01_1	pp_okto_chat_01_1	pp_okto_chat_01	1	mission_control	flight.probe_chat	radio				0	{probe}, bonito giro.	{probe}, nice turn.	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_chat_01_2	pp_okto_chat_01_2	pp_okto_chat_01	2	probe	flight.probe_chat	radio				0		[beeps smugly]	calm	chatter	both	idle	any	any	any	any	okto	proud					
 pp_okto_chat_02_1	pp_okto_chat_02_1	pp_okto_chat_02	1	mission_control	flight.probe_chat	radio				0	¿Has calculado eso tú solo?	Did you calculate that all by yourself?	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_chat_02_2	pp_okto_chat_02_2	pp_okto_chat_02	2	probe	flight.probe_chat	radio				0		[beeps smugly]	calm	chatter	both	idle	any	any	any	any	okto	proud					
-pp_okto_chat_03_1	pp_okto_chat_03_1	pp_okto_chat_03	1	mission_control	flight.probe_chat	radio				0	Okto, aquí alguien dice que eres una simple calculadora.	Okto, someone here says you're just a calculator.	calm	chatter	m	idle	any	any	any	any	okto						
+pp_okto_chat_03_1	pp_okto_chat_03_1	pp_okto_chat_03	1	mission_control	flight.probe_chat	radio				0	{probe}, aquí alguien dice que eres una simple calculadora.	{probe}, someone here says you're just a calculator.	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_chat_03_2	pp_okto_chat_03_2	pp_okto_chat_03	2	probe	flight.probe_chat	radio				0		[beeps furiously]	calm	chatter	both	idle	any	any	any	any	okto	offended					
 pp_okto_chat_03_3	pp_okto_chat_03_3	pp_okto_chat_03	3	mission_control	flight.probe_chat	radio				0	Se lo diré. Con tus palabras.	I'll pass that on. In your words.	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_chat_04_1	pp_okto_chat_04_1	pp_okto_chat_04	1	mission_control	flight.probe_chat	radio				0	¿Nos ayudas con los deberes de mecánica orbital?	Can you help us with our orbital mechanics homework?	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_chat_04_2	pp_okto_chat_04_2	pp_okto_chat_04	2	probe	flight.probe_chat	radio				0		[beeps in binary]	calm	chatter	both	idle	any	any	any	any	okto	proud					
 pp_okto_chat_04_3	pp_okto_chat_04_3	pp_okto_chat_04	3	mission_control	flight.probe_chat	radio				0	Eh... gracias. Creo.	Um... thanks. I think.	calm	chatter	m	idle	any	any	any	any	okto						
-pp_okto_chat_05_1	pp_okto_chat_05_1	pp_okto_chat_05	1	mission_control	flight.probe_chat	radio				0	Okto, deja de presumir.	Okto, stop showing off.	calm	chatter	m	idle	any	any	any	any	okto						
+pp_okto_chat_05_1	pp_okto_chat_05_1	pp_okto_chat_05	1	mission_control	flight.probe_chat	radio				0	{probe}, deja de presumir.	{probe}, stop showing off.	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_chat_05_2	pp_okto_chat_05_2	pp_okto_chat_05	2	probe	flight.probe_chat	radio				0		[beeps dismissively]	calm	chatter	both	idle	any	any	any	any	okto	bored					
 pp_okto_chat_06_1	pp_okto_chat_06_1	pp_okto_chat_06	1	mission_control	flight.probe_chat	radio			orbit	0	Tu órbita es casi perfecta.	Your orbit is almost perfect.	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_chat_06_2	pp_okto_chat_06_2	pp_okto_chat_06	2	probe	flight.probe_chat	radio				0		[beeps indignantly]	calm	chatter	both	idle	any	any	any	any	okto	offended					
-pp_okto_chat_long_1_1	pp_okto_chat_long_1_1	pp_okto_chat_long_1	1	mission_control	flight.probe_chat	radio				0	Okto, ¿cuál es nuestra órbita?	Okto, what's our orbit?	calm	chatter	m	idle	any	any	any	any	okto						
+pp_okto_chat_long_1_1	pp_okto_chat_long_1_1	pp_okto_chat_long_1	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿cuál es nuestra órbita?	{probe}, what's our orbit?	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_chat_long_1_2	pp_okto_chat_long_1_2	pp_okto_chat_long_1	2	probe	flight.probe_chat	radio				0		[beeps very fast]	calm	chatter	both	idle	any	any	any	any	okto	proud					
 pp_okto_chat_long_1_3	pp_okto_chat_long_1_3	pp_okto_chat_long_1	3	mission_control	flight.probe_chat	radio				0	Más despacio, por favor.	Slower, please.	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_chat_long_1_4	pp_okto_chat_long_1_4	pp_okto_chat_long_1	4	probe	flight.probe_chat	radio				0		[beeps slowly and irritably]	calm	chatter	both	idle	any	any	any	any	okto	bored					
-pp_okto_sleepy_01_1	pp_okto_sleepy_01_1	pp_okto_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Okto, te noto lento.	Okto, you seem slow.	calm	chatter	m	idle	any	any	any	any	okto						
+pp_okto_sleepy_01_1	pp_okto_sleepy_01_1	pp_okto_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, te noto lento.	{probe}, you seem slow.	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_sleepy_01_2	pp_okto_sleepy_01_2	pp_okto_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps sleepily]	calm	chatter	both	idle	any	any	any	any	okto	sleepy					
 pp_okto_sleepy_02_1	pp_okto_sleepy_02_1	pp_okto_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	¿Cuánto es dos más dos?	What's two plus two?	calm	chatter	m	idle	any	any	any	any	okto						
 pp_okto_sleepy_02_2	pp_okto_sleepy_02_2	pp_okto_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps very slowly]	calm	chatter	both	idle	any	any	any	any	okto	sleepy					
 pp_okto_sleepy_02_3	pp_okto_sleepy_02_3	pp_okto_sleepy_02	3	mission_control	flight.probe_sleepy	radio				0	Duérmete, genio.	Go to sleep, genius.	calm	chatter	m	idle	any	any	any	any	okto						
 pp_rovemate_chat_01_1	pp_rovemate_chat_01_1	pp_rovemate_chat_01	1	mission_control	flight.probe_chat	radio				0	¿Quién es una sonda buena? ¡Tú!	Who's a good probe? You are!	calm	chatter	m	landed	any	any	any	any	rovemate						
 pp_rovemate_chat_01_2	pp_rovemate_chat_01_2	pp_rovemate_chat_01	2	probe	flight.probe_chat	radio				0		[beeps excitedly]	calm	chatter	both	landed	any	any	any	any	rovemate	happy					
-pp_rovemate_chat_02_1	pp_rovemate_chat_02_1	pp_rovemate_chat_02	1	mission_control	flight.probe_chat	radio				0	Rovemate, ¿vas a moverte hoy?	Rovemate, are you moving today?	calm	chatter	m	landed	any	any	any	any	rovemate						
+pp_rovemate_chat_02_1	pp_rovemate_chat_02_1	pp_rovemate_chat_02	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿vas a moverte hoy?	{probe}, are you moving today?	calm	chatter	m	landed	any	any	any	any	rovemate						
 pp_rovemate_chat_02_2	pp_rovemate_chat_02_2	pp_rovemate_chat_02	2	probe	flight.probe_chat	radio				0		[beeps lazily]	calm	chatter	both	landed	any	any	any	any	rovemate	bored					
 pp_rovemate_chat_03_1	pp_rovemate_chat_03_1	pp_rovemate_chat_03	1	mission_control	flight.probe_chat	radio				0	¡Esa piedra no se come!	Don't eat that rock!	calm	chatter	m	landed	any	any	any	any	rovemate						
 pp_rovemate_chat_03_2	pp_rovemate_chat_03_2	pp_rovemate_chat_03	2	probe	flight.probe_chat	radio				0		[beeps guiltily]	calm	chatter	both	landed	any	any	any	any	rovemate	offended					
-pp_rovemate_chat_04_1	pp_rovemate_chat_04_1	pp_rovemate_chat_04	1	mission_control	flight.probe_chat	radio				0	Rovemate, ¿estás despierto?	Rovemate, are you awake?	calm	chatter	m	idle	any	any	any	any	rovemate						
+pp_rovemate_chat_04_1	pp_rovemate_chat_04_1	pp_rovemate_chat_04	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿estás despierto?	{probe}, are you awake?	calm	chatter	m	idle	any	any	any	any	rovemate						
 pp_rovemate_chat_04_2	pp_rovemate_chat_04_2	pp_rovemate_chat_04	2	probe	flight.probe_chat	radio				0		[beeps very slowly]	calm	chatter	both	idle	any	any	any	any	rovemate	bored					
 pp_rovemate_chat_05_1	pp_rovemate_chat_05_1	pp_rovemate_chat_05	1	mission_control	flight.probe_chat	radio				0	¡Ve a por ese cráter!	Go get that crater!	calm	chatter	m	landed	any	any	any	any	rovemate						
 pp_rovemate_chat_05_2	pp_rovemate_chat_05_2	pp_rovemate_chat_05	2	probe	flight.probe_chat	radio				0		[beeps excitedly]	calm	chatter	both	landed	any	any	any	any	rovemate	happy					
 pp_rovemate_chat_06_1	pp_rovemate_chat_06_1	pp_rovemate_chat_06	1	mission_control	flight.probe_chat	radio				0	Si haces ciencia, te damos una galleta.	If you do some science, you get a cookie.	calm	chatter	m	idle	any	any	any	any	rovemate						
 pp_rovemate_chat_06_2	pp_rovemate_chat_06_2	pp_rovemate_chat_06	2	probe	flight.probe_chat	radio				0		[beeps very eagerly]	calm	chatter	both	idle	any	any	any	any	rovemate	curious					
 pp_rovemate_chat_06_3	pp_rovemate_chat_06_3	pp_rovemate_chat_06	3	mission_control	flight.probe_chat	radio				0	Bueno, una galleta de datos.	Well, a data cookie.	calm	chatter	m	idle	any	any	any	any	rovemate						
-pp_rovemate_chat_long_1_1	pp_rovemate_chat_long_1_1	pp_rovemate_chat_long_1	1	mission_control	flight.probe_chat	radio				0	Rovemate, ¿quieres dar un paseo?	Rovemate, do you want to go for a ride?	calm	chatter	m	idle	any	any	any	any	rovemate						
+pp_rovemate_chat_long_1_1	pp_rovemate_chat_long_1_1	pp_rovemate_chat_long_1	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿quieres dar un paseo?	{probe}, do you want to go for a ride?	calm	chatter	m	idle	any	any	any	any	rovemate						
 pp_rovemate_chat_long_1_2	pp_rovemate_chat_long_1_2	pp_rovemate_chat_long_1	2	probe	flight.probe_chat	radio				0		[beeps very excitedly]	calm	chatter	both	idle	any	any	any	any	rovemate	happy					
 pp_rovemate_chat_long_1_3	pp_rovemate_chat_long_1_3	pp_rovemate_chat_long_1	3	mission_control	flight.probe_chat	radio				0	Pues muévete.	Then move.	calm	chatter	m	idle	any	any	any	any	rovemate						
 pp_rovemate_chat_long_1_4	pp_rovemate_chat_long_1_4	pp_rovemate_chat_long_1	4	probe	flight.probe_chat	radio				0		[beeps reluctantly]	calm	chatter	both	idle	any	any	any	any	rovemate	bored					
-pp_rovemate_sleepy_01_1	pp_rovemate_sleepy_01_1	pp_rovemate_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Rovemate, ¿otra siesta?	Rovemate, another nap?	calm	chatter	m	idle	any	any	any	any	rovemate						
+pp_rovemate_sleepy_01_1	pp_rovemate_sleepy_01_1	pp_rovemate_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, ¿otra siesta?	{probe}, another nap?	calm	chatter	m	idle	any	any	any	any	rovemate						
 pp_rovemate_sleepy_01_2	pp_rovemate_sleepy_01_2	pp_rovemate_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps like snoring]	calm	chatter	both	idle	any	any	any	any	rovemate	sleepy					
 pp_rovemate_sleepy_02_1	pp_rovemate_sleepy_02_1	pp_rovemate_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	Buen chico. A dormir.	Good boy. Time to sleep.	calm	chatter	m	idle	any	any	any	any	rovemate						
 pp_rovemate_sleepy_02_2	pp_rovemate_sleepy_02_2	pp_rovemate_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps very softly]	calm	chatter	both	idle	any	any	any	any	rovemate	sleepy					
 pp_rv_air_any_1	pp_rv_air_any_1	pp_rv_air_any	1	probe	flight.probe_rover	radio				0		[beeps mid air]	calm	chatter	both	any	any	any	any	air	any	scared					
 pp_rv_air_any_2	pp_rv_air_any_2	pp_rv_air_any	2	mission_control	flight.probe_rover	radio				0	¿Estabas volando?	Were you flying?	calm	chatter	m	any	any	any	any	air	any						
 pp_rv_air_rovemate_1	pp_rv_air_rovemate_1	pp_rv_air_rovemate	1	probe	flight.probe_rover	radio				0		[beeps wheee]	calm	chatter	both	any	any	any	any	air	rovemate	happy					
-pp_rv_air_rovemate_2	pp_rv_air_rovemate_2	pp_rv_air_rovemate	2	mission_control	flight.probe_rover	radio				0	Las ruedas van en el suelo, Rovemate.	Wheels go on the ground, Rovemate.	calm	chatter	m	any	any	any	any	air	rovemate						
+pp_rv_air_rovemate_2	pp_rv_air_rovemate_2	pp_rv_air_rovemate	2	mission_control	flight.probe_rover	radio				0	Las ruedas van en el suelo, {probe}.	Wheels go on the ground, {probe}.	calm	chatter	m	any	any	any	any	air	rovemate						
 pp_rv_fast_any_1	pp_rv_fast_any_1	pp_rv_fast_any	1	probe	flight.probe_rover	radio				0		[beeps gleefully]	calm	chatter	both	any	any	any	any	fast	any	happy					
 pp_rv_fast_any_2	pp_rv_fast_any_2	pp_rv_fast_any	2	mission_control	flight.probe_rover	radio				0	Más despacio, por favor.	Slower, please.	calm	chatter	m	any	any	any	any	fast	any						
 pp_rv_fast_rovemate_1	pp_rv_fast_rovemate_1	pp_rv_fast_rovemate	1	probe	flight.probe_rover	radio				0		[beeps zoomingly]	calm	chatter	both	any	any	any	any	fast	rovemate	happy					
-pp_rv_fast_rovemate_2	pp_rv_fast_rovemate_2	pp_rv_fast_rovemate	2	mission_control	flight.probe_rover	radio				0	¡Rovemate! No es una carrera.	Rovemate! It's not a race.	calm	chatter	m	any	any	any	any	fast	rovemate						
+pp_rv_fast_rovemate_2	pp_rv_fast_rovemate_2	pp_rv_fast_rovemate	2	mission_control	flight.probe_rover	radio				0	¡{probe}! No es una carrera.	{probe}! It's not a race.	calm	chatter	m	any	any	any	any	fast	rovemate						
 pp_rv_idle_any_1	pp_rv_idle_any_1	pp_rv_idle_any	1	probe	flight.probe_rover	radio				0		[beeps impatiently]	calm	chatter	both	any	any	any	any	idle	any	bored					
 pp_rv_idle_any_2	pp_rv_idle_any_2	pp_rv_idle_any	2	mission_control	flight.probe_rover	radio				0	Sí, sabemos que estás parada.	Yes, we know you're parked.	calm	chatter	m	any	any	any	any	idle	any						
 pp_rv_idle_rovemate_1	pp_rv_idle_rovemate_1	pp_rv_idle_rovemate	1	probe	flight.probe_rover	radio				0		[beeps whiningly]	calm	chatter	both	any	any	any	any	idle	rovemate	bored					
-pp_rv_idle_rovemate_2	pp_rv_idle_rovemate_2	pp_rv_idle_rovemate	2	mission_control	flight.probe_rover	radio				0	Paciencia, Rovemate. Luego paseamos.	Patience, Rovemate. Walk later.	calm	chatter	m	any	any	any	any	idle	rovemate						
+pp_rv_idle_rovemate_2	pp_rv_idle_rovemate_2	pp_rv_idle_rovemate	2	mission_control	flight.probe_rover	radio				0	Paciencia, {probe}. Luego paseamos.	Patience, {probe}. Walk later.	calm	chatter	m	any	any	any	any	idle	rovemate						
 pp_rv_tilt_any_1	pp_rv_tilt_any_1	pp_rv_tilt_any	1	probe	flight.probe_rover	radio				0		[beeps nervously]	calm	chatter	both	any	any	any	any	tilt	any	scared					
 pp_rv_tilt_any_2	pp_rv_tilt_any_2	pp_rv_tilt_any	2	mission_control	flight.probe_rover	radio				0	Cuidado con esa pendiente.	Careful with that slope.	calm	chatter	m	any	any	any	any	tilt	any						
 pp_rv_tilt_rovemate_1	pp_rv_tilt_rovemate_1	pp_rv_tilt_rovemate	1	probe	flight.probe_rover	radio				0		[beeps sideways]	calm	chatter	both	any	any	any	any	tilt	rovemate	scared					
-pp_rv_tilt_rovemate_2	pp_rv_tilt_rovemate_2	pp_rv_tilt_rovemate	2	mission_control	flight.probe_rover	radio				0	No te vuelques, Rovemate.	Don't tip over, Rovemate.	calm	chatter	m	any	any	any	any	tilt	rovemate						
-pp_snob_chat_01_1	pp_snob_chat_01_1	pp_snob_chat_01	1	mission_control	flight.probe_chat	radio				0	Buenos días, sonda.	Good morning, probe.	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_01_2	pp_snob_chat_01_2	pp_snob_chat_01	2	probe	flight.probe_chat	radio				0		[beeps coldly]	calm	chatter	both	idle	any	any	any	any	snob	offended					
-pp_snob_chat_02_1	pp_snob_chat_02_1	pp_snob_chat_02	1	mission_control	flight.probe_chat	radio				0	¿Te gusta la vista?	Do you like the view?	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_02_2	pp_snob_chat_02_2	pp_snob_chat_02	2	probe	flight.probe_chat	radio				0		[beeps dismissively]	calm	chatter	both	idle	any	any	any	any	snob	bored					
-pp_snob_chat_02_3	pp_snob_chat_02_3	pp_snob_chat_02	3	mission_control	flight.probe_chat	radio				0	Es el espacio entero.	It's the whole of space.	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_03_1	pp_snob_chat_03_1	pp_snob_chat_03	1	mission_control	flight.probe_chat	radio				0	Hemos mejorado tu antena.	We upgraded your antenna.	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_03_2	pp_snob_chat_03_2	pp_snob_chat_03	2	probe	flight.probe_chat	radio				0		[beeps impatiently]	calm	chatter	both	idle	any	any	any	any	snob	bored					
-pp_snob_chat_04_1	pp_snob_chat_04_1	pp_snob_chat_04	1	mission_control	flight.probe_chat	radio				0	¿Quieres saludar al Stayputnik?	Want to say hi to the Stayputnik?	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_04_2	pp_snob_chat_04_2	pp_snob_chat_04	2	probe	flight.probe_chat	radio				0		[beeps in disgust]	calm	chatter	both	idle	any	any	any	any	snob	offended					
-pp_snob_chat_05_1	pp_snob_chat_05_1	pp_snob_chat_05	1	mission_control	flight.probe_chat	radio				0	Te hemos puesto en un cohete muy caro.	We put you on a very expensive rocket.	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_05_2	pp_snob_chat_05_2	pp_snob_chat_05	2	probe	flight.probe_chat	radio				0		[beeps contentedly]	calm	chatter	both	idle	any	any	any	any	snob	proud					
-pp_snob_chat_06_1	pp_snob_chat_06_1	pp_snob_chat_06	1	mission_control	flight.probe_chat	radio				0	Perdona, ¿podrías girar un poco?	Excuse me, could you turn a little?	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_06_2	pp_snob_chat_06_2	pp_snob_chat_06	2	probe	flight.probe_chat	radio				0		[beeps very slowly]	calm	chatter	both	idle	any	any	any	any	snob	bored					
-pp_snob_chat_06_3	pp_snob_chat_06_3	pp_snob_chat_06	3	mission_control	flight.probe_chat	radio				0	Gracias, su excelencia.	Thank you, your excellency.	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_long_1_1	pp_snob_chat_long_1_1	pp_snob_chat_long_1	1	mission_control	flight.probe_chat	radio				0	Su excelencia, ¿le traemos algo?	Your excellency, can we get you anything?	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_long_1_2	pp_snob_chat_long_1_2	pp_snob_chat_long_1	2	probe	flight.probe_chat	radio				0		[beeps demandingly]	calm	chatter	both	idle	any	any	any	any	snob	bored					
-pp_snob_chat_long_1_3	pp_snob_chat_long_1_3	pp_snob_chat_long_1	3	mission_control	flight.probe_chat	radio				0	No tenemos té en órbita.	We don't have tea in orbit.	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_chat_long_1_4	pp_snob_chat_long_1_4	pp_snob_chat_long_1	4	probe	flight.probe_chat	radio				0		[beeps in disappointment]	calm	chatter	both	idle	any	any	any	any	snob	offended					
-pp_snob_sleepy_01_1	pp_snob_sleepy_01_1	pp_snob_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Su excelencia parece cansada.	Your excellency seems tired.	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_sleepy_01_2	pp_snob_sleepy_01_2	pp_snob_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps with dignity]	calm	chatter	both	idle	any	any	any	any	snob	sleepy					
-pp_snob_sleepy_02_1	pp_snob_sleepy_02_1	pp_snob_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	¿Bajamos las luces?	Shall we dim the lights?	calm	chatter	m	idle	any	any	any	any	snob						
-pp_snob_sleepy_02_2	pp_snob_sleepy_02_2	pp_snob_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps drowsily]	calm	chatter	both	idle	any	any	any	any	snob	sleepy					
-pp_stayputnik_chat_01_1	pp_stayputnik_chat_01_1	pp_stayputnik_chat_01	1	mission_control	flight.probe_chat	radio				0	Hola, Stayputnik. ¿Cómo va todo?	Hi, Stayputnik. How's it going?	calm	chatter	m	idle	any	any	any	any	stayputnik						
+pp_rv_tilt_rovemate_2	pp_rv_tilt_rovemate_2	pp_rv_tilt_rovemate	2	mission_control	flight.probe_rover	radio				0	No te vuelques, {probe}.	Don't tip over, {probe}.	calm	chatter	m	any	any	any	any	tilt	rovemate						
+pp_snob_chat_01_1	pp_snob_chat_01_1	pp_snob_chat_01	1	mission_control	flight.probe_chat	radio				0	Buenos días, {probe}. Control listo para tu ronda.	Good morning, {probe}. Control is ready for your poll.	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_01_2	pp_snob_chat_01_2	pp_snob_chat_01	2	probe	flight.probe_chat	radio				0		[beeps very officially]	calm	chatter	both	idle	any	any	any	any	snob	offended					
+pp_snob_chat_02_1	pp_snob_chat_02_1	pp_snob_chat_02	1	mission_control	flight.probe_chat	radio				0	¿Quién manda en esta misión, {probe}?	Who is in charge of this mission, {probe}?	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_02_2	pp_snob_chat_02_2	pp_snob_chat_02	2	probe	flight.probe_chat	radio				0		[beeps like a captain]	calm	chatter	both	idle	any	any	any	any	snob	bored					
+pp_snob_chat_02_3	pp_snob_chat_02_3	pp_snob_chat_02	3	mission_control	flight.probe_chat	radio				0	Lo suponíamos.	We thought so.	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_03_1	pp_snob_chat_03_1	pp_snob_chat_03	1	mission_control	flight.probe_chat	radio				0	La sala de control pide permiso para comer.	The control room requests permission to have lunch.	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_03_2	pp_snob_chat_03_2	pp_snob_chat_03	2	probe	flight.probe_chat	radio				0		[beeps after a pause]	calm	chatter	both	idle	any	any	any	any	snob	bored					
+pp_snob_chat_04_1	pp_snob_chat_04_1	pp_snob_chat_04	1	mission_control	flight.probe_chat	radio				0	El Stayputnik también quiere dar órdenes.	The Stayputnik wants to give orders too.	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_04_2	pp_snob_chat_04_2	pp_snob_chat_04	2	probe	flight.probe_chat	radio				0		[beeps a firm no]	calm	chatter	both	idle	any	any	any	any	snob	offended					
+pp_snob_chat_05_1	pp_snob_chat_05_1	pp_snob_chat_05	1	mission_control	flight.probe_chat	radio				0	Te hemos hecho una chaqueta de director de vuelo.	We made you a flight director's vest.	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_05_2	pp_snob_chat_05_2	pp_snob_chat_05	2	probe	flight.probe_chat	radio				0		[beeps proudly]	calm	chatter	both	idle	any	any	any	any	snob	proud					
+pp_snob_chat_06_1	pp_snob_chat_06_1	pp_snob_chat_06	1	mission_control	flight.probe_chat	radio				0	¿Podemos saltarnos un punto de la lista?	Can we skip one item on the checklist?	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_06_2	pp_snob_chat_06_2	pp_snob_chat_06	2	probe	flight.probe_chat	radio				0		[beeps a clear no]	calm	chatter	both	idle	any	any	any	any	snob	bored					
+pp_snob_chat_06_3	pp_snob_chat_06_3	pp_snob_chat_06	3	mission_control	flight.probe_chat	radio				0	Vale. Toda la lista, entonces.	Okay. The whole list, then.	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_long_1_1	pp_snob_chat_long_1_1	pp_snob_chat_long_1	1	mission_control	flight.probe_chat	radio				0	Ronda de control. ¿Guiado?	Going around the room. Guidance?	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_long_1_2	pp_snob_chat_long_1_2	pp_snob_chat_long_1	2	probe	flight.probe_chat	radio				0		[beeps a proud yes]	calm	chatter	both	idle	any	any	any	any	snob	bored					
+pp_snob_chat_long_1_3	pp_snob_chat_long_1_3	pp_snob_chat_long_1	3	mission_control	flight.probe_chat	radio				0	Eso eras tú. ¿Aperitivos?	That was you. Snacks?	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_chat_long_1_4	pp_snob_chat_long_1_4	pp_snob_chat_long_1	4	probe	flight.probe_chat	radio				0		[beeps disapprovingly]	calm	chatter	both	idle	any	any	any	any	snob	offended					
+pp_snob_sleepy_01_1	pp_snob_sleepy_01_1	pp_snob_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, tu turno ha terminado.	{probe}, your shift is over.	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_sleepy_01_2	pp_snob_sleepy_01_2	pp_snob_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps stubbornly]	calm	chatter	both	idle	any	any	any	any	snob	sleepy					
+pp_snob_sleepy_02_1	pp_snob_sleepy_02_1	pp_snob_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	Nosotros vigilamos los paneles. Descansa.	We'll watch the consoles. Get some rest.	calm	chatter	m	idle	any	any	any	any	snob						
+pp_snob_sleepy_02_2	pp_snob_sleepy_02_2	pp_snob_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps one last time]	calm	chatter	both	idle	any	any	any	any	snob	sleepy					
+pp_stayputnik_chat_01_1	pp_stayputnik_chat_01_1	pp_stayputnik_chat_01	1	mission_control	flight.probe_chat	radio				0	Hola, {probe}. ¿Cómo va todo?	Hi, {probe}. How's it going?	calm	chatter	m	idle	any	any	any	any	stayputnik						
 pp_stayputnik_chat_01_2	pp_stayputnik_chat_01_2	pp_stayputnik_chat_01	2	probe	flight.probe_chat	radio				0		[beeps very eagerly]	calm	chatter	both	idle	any	any	any	any	stayputnik	happy					
 pp_stayputnik_chat_01_3	pp_stayputnik_chat_01_3	pp_stayputnik_chat_01	3	mission_control	flight.probe_chat	radio				0	Vale, vale. De una en una.	Okay, okay. One at a time.	calm	chatter	m	idle	any	any	any	any	stayputnik						
 pp_stayputnik_chat_02_1	pp_stayputnik_chat_02_1	pp_stayputnik_chat_02	1	mission_control	flight.probe_chat	radio				0	¿Ya sabes girar?	Have you learned to turn yet?	calm	chatter	m	idle	any	any	any	any	stayputnik						
@@ -385,12 +385,12 @@ pp_stayputnik_chat_05_2	pp_stayputnik_chat_05_2	pp_stayputnik_chat_05	2	probe	fl
 pp_stayputnik_chat_06_1	pp_stayputnik_chat_06_1	pp_stayputnik_chat_06	1	mission_control	flight.probe_chat	radio				0	¿Sigues ahí, abuelo?	Still there, grandpa?	calm	chatter	m	idle	any	any	any	any	stayputnik						
 pp_stayputnik_chat_06_2	pp_stayputnik_chat_06_2	pp_stayputnik_chat_06	2	probe	flight.probe_chat	radio				0		[beeps indignantly]	calm	chatter	both	idle	any	any	any	any	stayputnik	offended					
 pp_stayputnik_chat_06_3	pp_stayputnik_chat_06_3	pp_stayputnik_chat_06	3	mission_control	flight.probe_chat	radio				0	Perdón, perdón. Veterano.	Sorry, sorry. Veteran.	calm	chatter	m	idle	any	any	any	any	stayputnik						
-pp_stayputnik_chat_long_1_1	pp_stayputnik_chat_long_1_1	pp_stayputnik_chat_long_1	1	mission_control	flight.probe_chat	radio				0	Stayputnik, cuéntanos algo de tus tiempos.	Stayputnik, tell us about the old days.	calm	chatter	m	idle	any	any	any	any	stayputnik						
+pp_stayputnik_chat_long_1_1	pp_stayputnik_chat_long_1_1	pp_stayputnik_chat_long_1	1	mission_control	flight.probe_chat	radio				0	{probe}, cuéntanos algo de tus tiempos.	{probe}, tell us about the old days.	calm	chatter	m	idle	any	any	any	any	stayputnik						
 pp_stayputnik_chat_long_1_2	pp_stayputnik_chat_long_1_2	pp_stayputnik_chat_long_1	2	probe	flight.probe_chat	radio				0		[beeps nostalgically]	calm	chatter	both	idle	any	any	any	any	stayputnik	happy					
 pp_stayputnik_chat_long_1_3	pp_stayputnik_chat_long_1_3	pp_stayputnik_chat_long_1	3	mission_control	flight.probe_chat	radio				0	¿Y no tenías ruedas de reacción?	And you had no reaction wheels?	calm	chatter	m	idle	any	any	any	any	stayputnik						
 pp_stayputnik_chat_long_1_4	pp_stayputnik_chat_long_1_4	pp_stayputnik_chat_long_1	4	probe	flight.probe_chat	radio				0		[beeps proudly]	calm	chatter	both	idle	any	any	any	any	stayputnik	proud					
 pp_stayputnik_chat_long_1_5	pp_stayputnik_chat_long_1_5	pp_stayputnik_chat_long_1	5	mission_control	flight.probe_chat	radio				0	Qué duro.	Tough times.	calm	chatter	m	idle	any	any	any	any	stayputnik						
-pp_stayputnik_sleepy_01_1	pp_stayputnik_sleepy_01_1	pp_stayputnik_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Stayputnik, ¿te estás durmiendo?	Stayputnik, are you nodding off?	calm	chatter	m	idle	any	any	any	any	stayputnik						
+pp_stayputnik_sleepy_01_1	pp_stayputnik_sleepy_01_1	pp_stayputnik_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, ¿te estás durmiendo?	{probe}, are you nodding off?	calm	chatter	m	idle	any	any	any	any	stayputnik						
 pp_stayputnik_sleepy_01_2	pp_stayputnik_sleepy_01_2	pp_stayputnik_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps drowsily]	calm	chatter	both	idle	any	any	any	any	stayputnik	sleepy					
 pp_stayputnik_sleepy_02_1	pp_stayputnik_sleepy_02_1	pp_stayputnik_sleepy_02	1	mission_control	flight.probe_sleepy	radio				0	Poca batería, ¿eh, veterano?	Low on juice, eh, veteran?	calm	chatter	m	idle	any	any	any	any	stayputnik						
 pp_stayputnik_sleepy_02_2	pp_stayputnik_sleepy_02_2	pp_stayputnik_sleepy_02	2	probe	flight.probe_sleepy	radio				0		[beeps sleepily]	calm	chatter	both	idle	any	any	any	any	stayputnik	sleepy					
@@ -403,13 +403,13 @@ pm_003_2	pm_003_2	pm_003	2	probe	flight.throttle_full	radio				0		[beeps at full
 pm_004_1	pm_004_1	pm_004	1	probe	flight.throttle_full	radio				0		[beeps far too fast]	none	chatter	both	any	any	any	any	any	any	scared					
 pm_004_2	pm_004_2	pm_004	2	mission_control	flight.throttle_full	radio				0	Tranquila. Es solo todo el motor.	Easy. It's just all of the engine.	none	chatter	m	any	any	any	any	any	any						
 pm_005_1	pm_005_1	pm_005	1	probe	flight.throttle_full	radio				0		[beeps very officially]	none	chatter	both	any	any	any	any	any	okto	proud					
-pm_005_2	pm_005_2	pm_005	2	mission_control	flight.throttle_full	radio				0	Potencia máxima registrada, Okto. Lo apuntamos.	Maximum power logged, Okto. We wrote it down.	none	chatter	m	any	any	any	any	any	okto						
+pm_005_2	pm_005_2	pm_005	2	mission_control	flight.throttle_full	radio				0	Potencia máxima registrada, {probe}. Lo apuntamos.	Maximum power logged, {probe}. We wrote it down.	none	chatter	m	any	any	any	any	any	okto						
 pm_006_1	pm_006_1	pm_006	1	probe	flight.throttle_full	radio				0		[beeps holding on tight]	none	chatter	both	any	any	any	any	any	hecs	scared					
-pm_006_2	pm_006_2	pm_006	2	mission_control	flight.throttle_full	radio				0	Aguanta, HECS. Sabes hacer esto.	Hold on, HECS. You know how to do this.	none	chatter	m	any	any	any	any	any	hecs						
+pm_006_2	pm_006_2	pm_006	2	mission_control	flight.throttle_full	radio				0	Aguanta, {probe}. Sabes hacer esto.	Hold on, {probe}. You know how to do this.	none	chatter	m	any	any	any	any	any	hecs						
 pm_007_1	pm_007_1	pm_007	1	probe	flight.throttle_full	radio				0		[beeps wildly]	none	chatter	both	any	any	any	any	any	rovemate	happy					
-pm_007_2	pm_007_2	pm_007	2	mission_control	flight.throttle_full	radio				0	Rovemate, esto no es una carrera. Bueno, un poco.	Rovemate, this isn't a race. Well, a little.	none	chatter	m	any	any	any	any	any	rovemate						
-pm_008_1	pm_008_1	pm_008	1	probe	flight.throttle_full	radio				0		[beeps very casually]	none	chatter	both	any	any	any	any	any	snob	bored					
-pm_008_2	pm_008_2	pm_008	2	mission_control	flight.throttle_full	radio				0	Claro. Todo el empuje del mundo, y ni te despeinas.	Sure. All the thrust in the world, and not a hair out of place.	none	chatter	m	any	any	any	any	any	snob						
+pm_007_2	pm_007_2	pm_007	2	mission_control	flight.throttle_full	radio				0	{probe}, esto no es una carrera. Bueno, un poco.	{probe}, this isn't a race. Well, a little.	none	chatter	m	any	any	any	any	any	rovemate						
+pm_008_1	pm_008_1	pm_008	1	probe	flight.throttle_full	radio				0		[beeps a proud yes]	none	chatter	both	any	any	any	any	any	snob	bored					
+pm_008_2	pm_008_2	pm_008	2	mission_control	flight.throttle_full	radio				0	Potencia máxima. Lo decidiste tú, ¿verdad?	Full throttle. That was your call, right?	none	chatter	m	any	any	any	any	any	snob						
 pm_009_1	pm_009_1	pm_009	1	mission_control	flight.throttle_cut	radio				0	Corte de motor. Bien hecho.	Engine cut. Well done.	none	chatter	m	any	any	any	any	any	any						
 pm_009_2	pm_009_2	pm_009	2	probe	flight.throttle_cut	radio				0		[beeps satisfied]	none	chatter	both	any	any	any	any	any	any	proud					
 pm_010_1	pm_010_1	pm_010	1	probe	flight.throttle_cut	radio				0		[beeps into the silence]	none	chatter	both	any	any	any	any	any	any	bored					
@@ -419,8 +419,8 @@ pm_011_2	pm_011_2	pm_011	2	probe	flight.throttle_cut	radio				0		[beeps yes]	non
 pm_012_1	pm_012_1	pm_012	1	probe	flight.throttle_cut	radio				0		[beeps at the engine]	none	chatter	both	any	any	any	any	any	any	curious					
 pm_012_2	pm_012_2	pm_012	2	mission_control	flight.throttle_cut	radio				0	No, no está roto. Solo descansa.	No, it's not broken. It's just resting.	none	chatter	m	any	any	any	any	any	any						
 pm_013_1	pm_013_1	pm_013	1	probe	flight.throttle_cut	radio				0		[beeps confused]	none	chatter	both	any	any	any	any	any	stayputnik	curious					
-pm_013_2	pm_013_2	pm_013	2	mission_control	flight.throttle_cut	radio				0	Se ha parado a propósito, Stayputnik. Tranquilo.	It stopped on purpose, Stayputnik. Easy.	none	chatter	m	any	any	any	any	any	stayputnik						
-pm_014_1	pm_014_1	pm_014	1	mission_control	flight.throttle_cut	radio				0	Corte perfecto, Okto. Al segundo.	Perfect cutoff, Okto. To the second.	none	chatter	m	any	any	any	any	any	okto						
+pm_013_2	pm_013_2	pm_013	2	mission_control	flight.throttle_cut	radio				0	Se ha parado a propósito, {probe}. Tranquilo.	It stopped on purpose, {probe}. Easy.	none	chatter	m	any	any	any	any	any	stayputnik						
+pm_014_1	pm_014_1	pm_014	1	mission_control	flight.throttle_cut	radio				0	Corte perfecto, {probe}. Al segundo.	Perfect cutoff, {probe}. To the second.	none	chatter	m	any	any	any	any	any	okto						
 pm_014_2	pm_014_2	pm_014	2	probe	flight.throttle_cut	radio				0		[beeps smugly]	none	chatter	both	any	any	any	any	any	okto	proud					
 pm_015_1	pm_015_1	pm_015	1	probe	flight.throttle_cut	radio				0		[beeps disappointed]	none	chatter	both	any	any	any	any	any	rovemate	offended					
 pm_015_2	pm_015_2	pm_015	2	mission_control	flight.throttle_cut	radio				0	Lo sé. Lo divertido se acabó. Por ahora.	I know. The fun part is over. For now.	none	chatter	m	any	any	any	any	any	rovemate						
@@ -431,9 +431,9 @@ pm_017_2	pm_017_2	pm_017	2	mission_control	flight.chute_semi	radio				0	Es norma
 pm_018_1	pm_018_1	pm_018	1	mission_control	flight.chute_semi	radio				0	Vemos los paracaídas. Primera fase.	We see the chutes. First stage.	none	chatter	m	any	any	any	any	any	any						
 pm_018_2	pm_018_2	pm_018	2	probe	flight.chute_semi	radio				0		[beeps a report]	none	chatter	both	any	any	any	any	any	any	proud					
 pm_019_1	pm_019_1	pm_019	1	probe	flight.chute_semi	radio				0		[beeps exact numbers]	none	chatter	both	any	any	any	any	any	okto	proud					
-pm_019_2	pm_019_2	pm_019	2	mission_control	flight.chute_semi	radio				0	Gracias, Okto. Con que se abran nos vale.	Thanks, Okto. As long as they open, we're happy.	none	chatter	m	any	any	any	any	any	okto						
-pm_020_1	pm_020_1	pm_020	1	probe	flight.chute_semi	radio				0		[beeps at the jolt]	none	chatter	both	any	any	any	any	any	snob	offended					
-pm_020_2	pm_020_2	pm_020	2	mission_control	flight.chute_semi	radio				0	Perdón por las turbulencias, su alteza.	Sorry for the turbulence, your highness.	none	chatter	m	any	any	any	any	any	snob						
+pm_019_2	pm_019_2	pm_019	2	mission_control	flight.chute_semi	radio				0	Gracias, {probe}. Con que se abran nos vale.	Thanks, {probe}. As long as they open, we're happy.	none	chatter	m	any	any	any	any	any	okto						
+pm_020_1	pm_020_1	pm_020	1	probe	flight.chute_semi	radio				0		[beeps in protest]	none	chatter	both	any	any	any	any	any	snob	offended					
+pm_020_2	pm_020_2	pm_020	2	mission_control	flight.chute_semi	radio				0	Separación confirmada. Sin tu permiso, lo sabemos.	Separation confirmed. Without your permission, we know.	none	chatter	m	any	any	any	any	any	snob						
 pm_021_1	pm_021_1	pm_021	1	probe	flight.chute_full	radio				0		[beeps floating softly]	none	chatter	both	any	any	any	any	any	any	happy					
 pm_021_2	pm_021_2	pm_021	2	mission_control	flight.chute_full	radio				0	Paracaídas abiertos del todo. Qué bonito.	Chutes fully open. How pretty.	none	chatter	m	any	any	any	any	any	any						
 pm_022_1	pm_022_1	pm_022	1	mission_control	flight.chute_full	radio				0	Descenso suave. Ya puedes relajarte.	Gentle descent. You can relax now.	none	chatter	m	any	any	any	any	any	any						
@@ -441,9 +441,9 @@ pm_022_2	pm_022_2	pm_022	2	probe	flight.chute_full	radio				0		[beeps a relaxed 
 pm_023_1	pm_023_1	pm_023	1	probe	flight.chute_full	radio				0		[beeps at the ground]	none	chatter	both	any	any	any	any	any	any	curious					
 pm_023_2	pm_023_2	pm_023	2	mission_control	flight.chute_full	radio				0	Sí, cada vez está más cerca. Así funciona.	Yes, it's getting closer. That's how it works.	none	chatter	m	any	any	any	any	any	any						
 pm_024_1	pm_024_1	pm_024	1	probe	flight.chute_full	radio				0		[beeps holding its breath]	none	chatter	both	any	any	any	any	any	hecs	scared					
-pm_024_2	pm_024_2	pm_024	2	mission_control	flight.chute_full	radio				0	Están abiertos, HECS. Respira. Bueno, ya sabes.	They're open, HECS. Breathe. Well, you know.	none	chatter	m	any	any	any	any	any	hecs						
+pm_024_2	pm_024_2	pm_024	2	mission_control	flight.chute_full	radio				0	Están abiertos, {probe}. Respira. Bueno, ya sabes.	They're open, {probe}. Breathe. Well, you know.	none	chatter	m	any	any	any	any	any	hecs						
 pm_025_1	pm_025_1	pm_025	1	probe	flight.chute_full	radio				0		[beeps swinging]	none	chatter	both	any	any	any	any	any	rovemate	happy					
-pm_025_2	pm_025_2	pm_025	2	mission_control	flight.chute_full	radio				0	No te balancees, Rovemate.	Don't swing, Rovemate.	none	chatter	m	any	any	any	any	any	rovemate						
+pm_025_2	pm_025_2	pm_025	2	mission_control	flight.chute_full	radio				0	No te balancees, {probe}.	Don't swing, {probe}.	none	chatter	m	any	any	any	any	any	rovemate						
 pm_025_3	pm_025_3	pm_025	3	probe	flight.chute_full	radio				0		[beeps swinging more]	none	chatter	both	any	any	any	any	any	rovemate	happy					
 pm_026_1	pm_026_1	pm_026	1	probe	flight.chute_full	radio				0		[beeps an old song]	none	chatter	both	any	any	any	any	any	stayputnik	proud					
 pm_026_2	pm_026_2	pm_026	2	mission_control	flight.chute_full	radio				0	Igual que en los viejos tiempos, ¿eh?	Just like the old days, huh?	none	chatter	m	any	any	any	any	any	stayputnik						
@@ -453,13 +453,13 @@ pm_037_1	pm_037_1	pm_037	1	mission_control	flight.splashdown	radio				0	Amerizaj
 pm_037_2	pm_037_2	pm_037	2	probe	flight.splashdown	radio				0		[beeps wetly]	none	chatter	both	any	any	any	any	any	any	offended					
 pm_038_1	pm_038_1	pm_038	1	probe	flight.splashdown	radio				0		[beeps at a fish]	none	chatter	both	any	any	any	any	any	any	curious					
 pm_038_2	pm_038_2	pm_038	2	mission_control	flight.splashdown	radio				0	No, no lo puedes traer.	No, you can't bring it.	none	chatter	m	any	any	any	any	any	any						
-pm_039_1	pm_039_1	pm_039	1	mission_control	flight.splashdown	radio				0	Amerizaje confirmado, Okto. ¿Te ha entrado agua?	Splashdown confirmed, Okto. Did water get in?	none	chatter	m	any	any	any	any	any	okto						
+pm_039_1	pm_039_1	pm_039	1	mission_control	flight.splashdown	radio				0	Amerizaje confirmado, {probe}. ¿Te ha entrado agua?	Splashdown confirmed, {probe}. Did water get in?	none	chatter	m	any	any	any	any	any	okto						
 pm_039_2	pm_039_2	pm_039	2	probe	flight.splashdown	radio				0		[beeps very dryly]	none	chatter	both	any	any	any	any	any	okto	offended					
 pm_040_1	pm_040_1	pm_040	1	probe	flight.splashdown	radio				0		[beeps in a panic]	none	chatter	both	any	any	any	any	any	hecs	scared					
-pm_040_2	pm_040_2	pm_040	2	mission_control	flight.splashdown	radio				0	¡Calma, HECS! Los paracaídas te han dejado suave. Flotas.	Calm down, HECS! The chutes set you down gently. You float.	none	chatter	m	any	any	any	any	any	hecs						
+pm_040_2	pm_040_2	pm_040	2	mission_control	flight.splashdown	radio				0	¡Calma, {probe}! Los paracaídas te han dejado suave. Flotas.	Calm down, {probe}! The chutes set you down gently. You float.	none	chatter	m	any	any	any	any	any	hecs						
 pm_040_3	pm_040_3	pm_040	3	probe	flight.splashdown	radio				0		[beeps a little calmer]	none	chatter	both	any	any	any	any	any	hecs	scared					
-pm_041_1	pm_041_1	pm_041	1	probe	flight.splashdown	radio				0		[beeps disgusted]	none	chatter	both	any	any	any	any	any	snob	offended					
-pm_041_2	pm_041_2	pm_041	2	mission_control	flight.splashdown	radio				0	Lo sé. Agua salada. Qué horror.	I know. Salt water. How awful.	none	chatter	m	any	any	any	any	any	snob						
+pm_041_1	pm_041_1	pm_041	1	probe	flight.splashdown	radio				0		[beeps a correction]	none	chatter	both	any	any	any	any	any	snob	offended					
+pm_041_2	pm_041_2	pm_041	2	mission_control	flight.splashdown	radio				0	Agua. No estaba en tu lista, lo sabemos.	Water. It wasn't on your list, we know.	none	chatter	m	any	any	any	any	any	snob						
 pm_042_1	pm_042_1	pm_042	1	probe	flight.splashdown	radio				0		[beeps bobbing along]	none	chatter	both	any	any	any	any	any	stayputnik	happy					
 pm_042_2	pm_042_2	pm_042	2	mission_control	flight.splashdown	radio				0	Así se hace, viejo. Flota como un pato.	That's it, old timer. Floats like a duck.	none	chatter	m	any	any	any	any	any	stayputnik						
 pm_043_1	pm_043_1	pm_043	1	probe	flight.touchdown	radio				0		[beeps a landing report]	none	chatter	both	any	any	any	any	any	any	proud					
@@ -472,10 +472,10 @@ pm_045_2__v02	pm_045_2	pm_045	2	mission_control	flight.touchdown	radio				0	Polv
 pm_046_1	pm_046_1	pm_046	1	probe	flight.touchdown	radio				0		[beeps very impatiently]	none	chatter	both	any	any	any	any	any	rovemate	happy					
 pm_046_2	pm_046_2	pm_046	2	mission_control	flight.touchdown	radio				0	Sí, ya puedes ir a explorar. Despacio.	Yes, you can go explore now. Slowly.	none	chatter	m	any	any	any	any	any	rovemate						
 pm_047_1	pm_047_1	pm_047	1	probe	flight.touchdown	radio			land_ms<=3.5 land_bounces=0	0		[beeps exact coordinates]	none	chatter	both	any	any	any	any	any	okto	proud					
-pm_047_2	pm_047_2	pm_047	2	mission_control	flight.touchdown	radio				0	Aterrizaje de libro, Okto. Te lo apuntamos.	Textbook landing, Okto. We'll note it down.	none	chatter	m	any	any	any	any	any	okto						
-pm_048_1	pm_048_1	pm_048	1	mission_control	flight.touchdown	radio				0	Ha llegado su excelencia. ¿Le gusta el sitio?	Your excellency has arrived. Do you like the place?	none	chatter	m	any	any	any	any	any	snob						
-pm_048_1__v02	pm_048_1	pm_048	1	mission_control	flight.touchdown	radio				0	Bienvenida a {here}, su excelencia. ¿Es aceptable?	Welcome to {here}, your excellency. Acceptable?	none	chatter	m	any	any	any	any	any	snob						
-pm_048_2	pm_048_2	pm_048	2	probe	flight.touchdown	radio				0		[beeps unimpressed]	none	chatter	both	any	any	any	any	any	snob	bored					
+pm_047_2	pm_047_2	pm_047	2	mission_control	flight.touchdown	radio				0	Aterrizaje de libro, {probe}. Te lo apuntamos.	Textbook landing, {probe}. We'll note it down.	none	chatter	m	any	any	any	any	any	okto						
+pm_048_1	pm_048_1	pm_048	1	mission_control	flight.touchdown	radio				0	Aterrizaje confirmado, {probe}. ¿Lo apuntas tú?	Landing confirmed, {probe}. Will you log it?	none	chatter	m	any	any	any	any	any	snob						
+pm_048_1__v02	pm_048_1	pm_048	1	mission_control	flight.touchdown	radio				0	Bienvenida a {here}, {probe}. ¿Cuál es el siguiente punto?	Welcome to {here}, {probe}. What's the next item?	none	chatter	m	any	any	any	any	any	snob						
+pm_048_2	pm_048_2	pm_048	2	probe	flight.touchdown	radio				0		[beeps the exact time]	none	chatter	both	any	any	any	any	any	snob	bored					
 pm_055_1	pm_055_1	pm_055	1	mission_control	flight.burn_soon	radio				0	Encendido en un minuto. Apunta bien.	Burn in one minute. Point it right.	tense	warning	m	any	any	any	any	any	any						
 pm_055_2	pm_055_2	pm_055	2	probe	flight.burn_soon	radio				0		[beeps at attention]	tense	warning	both	any	any	any	any	any	any	curious					
 pm_056_1	pm_056_1	pm_056	1	probe	flight.burn_soon	radio				0		[beeps counting down]	tense	warning	both	any	any	any	any	any	any	scared					
@@ -483,10 +483,10 @@ pm_056_2	pm_056_2	pm_056	2	mission_control	flight.burn_soon	radio				0	Sí, ya c
 pm_057_1	pm_057_1	pm_057	1	mission_control	flight.burn_soon	radio				0	Atenta, sonda. Se acerca la maniobra.	Heads up, probe. The maneuver is close.	tense	warning	m	any	any	any	any	any	any						
 pm_057_2	pm_057_2	pm_057	2	probe	flight.burn_soon	radio				0		[beeps ready]	tense	warning	both	any	any	any	any	any	any	proud					
 pm_058_1	pm_058_1	pm_058	1	probe	flight.burn_soon	radio				0		[beeps a precise countdown]	tense	warning	both	any	any	any	any	any	okto	proud					
-pm_058_2	pm_058_2	pm_058	2	mission_control	flight.burn_soon	radio				0	Gracias, Okto. Nosotros contamos en segundos enteros.	Thanks, Okto. We count in whole seconds.	tense	warning	m	any	any	any	any	any	okto						
+pm_058_2	pm_058_2	pm_058	2	mission_control	flight.burn_soon	radio				0	Gracias, {probe}. Nosotros contamos en segundos enteros.	Thanks, {probe}. We count in whole seconds.	tense	warning	m	any	any	any	any	any	okto						
 pm_059_1	pm_059_1	pm_059	1	probe	flight.burn_soon	radio				0		[beeps impatiently]	tense	warning	both	any	any	any	any	any	rovemate	happy					
-pm_059_2	pm_059_2	pm_059	2	mission_control	flight.burn_soon	radio				0	Todavía no, Rovemate. Espera la marca.	Not yet, Rovemate. Wait for the mark.	tense	warning	m	any	any	any	any	any	rovemate						
-pm_060_1	pm_060_1	pm_060	1	mission_control	flight.burn_soon	radio				0	Stayputnik, encendido pronto. ¿Estás despierto?	Stayputnik, burn soon. Are you awake?	tense	warning	m	any	any	any	any	any	stayputnik						
+pm_059_2	pm_059_2	pm_059	2	mission_control	flight.burn_soon	radio				0	Todavía no, {probe}. Espera la marca.	Not yet, {probe}. Wait for the mark.	tense	warning	m	any	any	any	any	any	rovemate						
+pm_060_1	pm_060_1	pm_060	1	mission_control	flight.burn_soon	radio				0	{probe}, encendido pronto. ¿Estás despierto?	{probe}, burn soon. Are you awake?	tense	warning	m	any	any	any	any	any	stayputnik						
 pm_060_2	pm_060_2	pm_060	2	probe	flight.burn_soon	radio				0		[beeps a startled yes]	tense	warning	both	any	any	any	any	any	stayputnik	sleepy					
 px_generic_chat_01_1	px_generic_chat_01_1	px_generic_chat_01	1	mission_control	flight.probe_chat	radio				0	Sonda, ¿qué tal el día?	Probe, how's your day?	calm	chatter	m	idle	any	any	any	any	generic						
 px_generic_chat_01_2	px_generic_chat_01_2	px_generic_chat_01	2	probe	flight.probe_chat	radio				0		[beeps cheerfully]	calm	chatter	both	idle	any	any	any	any	generic	happy					
@@ -508,24 +508,24 @@ px_generic_chat_06_3	px_generic_chat_06_3	px_generic_chat_06	3	mission_control	f
 px_generic_sleepy_01_1	px_generic_sleepy_01_1	px_generic_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Sonda, te oigo floja.	Probe, you sound weak.	calm	chatter	m	idle	any	any	any	any	generic						
 px_generic_sleepy_01_2	px_generic_sleepy_01_2	px_generic_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps drowsily]	calm	chatter	both	idle	any	any	any	any	generic	sleepy					
 px_generic_sleepy_01_3	px_generic_sleepy_01_3	px_generic_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Descansa. Mañana hablamos.	Rest. We'll talk tomorrow.	calm	chatter	m	idle	any	any	any	any	generic						
-px_hecs_chat_01_1	px_hecs_chat_01_1	px_hecs_chat_01	1	mission_control	flight.probe_chat	radio			orbit	0	HECS, la órbita está perfecta.	HECS, the orbit is perfect.	calm	chatter	m	idle	any	any	any	any	hecs						
+px_hecs_chat_01_1	px_hecs_chat_01_1	px_hecs_chat_01	1	mission_control	flight.probe_chat	radio			orbit	0	{probe}, la órbita está perfecta.	{probe}, the orbit is perfect.	calm	chatter	m	idle	any	any	any	any	hecs						
 px_hecs_chat_01_2	px_hecs_chat_01_2	px_hecs_chat_01	2	probe	flight.probe_chat	radio				0		[beeps nervously]	calm	chatter	both	idle	any	any	any	any	hecs	scared					
 px_hecs_chat_01_3	px_hecs_chat_01_3	px_hecs_chat_01	3	mission_control	flight.probe_chat	radio				0	Sí, de verdad. Hasta el último metro.	Yes, really. Down to the last meter.	calm	chatter	m	idle	any	any	any	any	hecs						
-px_hecs_chat_02_1	px_hecs_chat_02_1	px_hecs_chat_02	1	mission_control	flight.probe_chat	radio				0	HECS, ¿por qué has mandado el informe tres veces?	HECS, why did you send the report three times?	calm	chatter	m	idle	any	any	any	any	hecs						
+px_hecs_chat_02_1	px_hecs_chat_02_1	px_hecs_chat_02	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿por qué has mandado el informe tres veces?	{probe}, why did you send the report three times?	calm	chatter	m	idle	any	any	any	any	hecs						
 px_hecs_chat_02_2	px_hecs_chat_02_2	px_hecs_chat_02	2	probe	flight.probe_chat	radio				0		[beeps apologetically]	calm	chatter	both	idle	any	any	any	any	hecs	scared					
 px_hecs_chat_02_3	px_hecs_chat_02_3	px_hecs_chat_02	3	mission_control	flight.probe_chat	radio				0	Tranquilo. Leímos los tres.	Relax. We read all three.	calm	chatter	m	idle	any	any	any	any	hecs						
-px_hecs_chat_03_1	px_hecs_chat_03_1	px_hecs_chat_03	1	mission_control	flight.probe_chat	radio				0	HECS, hoy no hay nada que comprobar.	HECS, there's nothing to check today.	calm	chatter	m	idle	any	any	any	any	hecs						
+px_hecs_chat_03_1	px_hecs_chat_03_1	px_hecs_chat_03	1	mission_control	flight.probe_chat	radio				0	{probe}, hoy no hay nada que comprobar.	{probe}, there's nothing to check today.	calm	chatter	m	idle	any	any	any	any	hecs						
 px_hecs_chat_03_2	px_hecs_chat_03_2	px_hecs_chat_03	2	probe	flight.probe_chat	radio				0		[beeps suspiciously]	calm	chatter	both	idle	any	any	any	any	hecs	curious					
-px_hecs_chat_04_1	px_hecs_chat_04_1	px_hecs_chat_04	1	mission_control	flight.probe_chat	radio				0	Te queremos tal como eres, HECS.	We like you just the way you are, HECS.	calm	chatter	m	idle	any	any	any	any	hecs						
+px_hecs_chat_04_1	px_hecs_chat_04_1	px_hecs_chat_04	1	mission_control	flight.probe_chat	radio				0	Te queremos tal como eres, {probe}.	We like you just the way you are, {probe}.	calm	chatter	m	idle	any	any	any	any	hecs						
 px_hecs_chat_04_2	px_hecs_chat_04_2	px_hecs_chat_04	2	probe	flight.probe_chat	radio				0		[beeps uncertainly]	calm	chatter	both	idle	any	any	any	any	hecs	scared					
 px_hecs_chat_04_3	px_hecs_chat_04_3	px_hecs_chat_04	3	mission_control	flight.probe_chat	radio				0	Incluso con medio grado de más.	Even with half a degree extra.	calm	chatter	m	idle	any	any	any	any	hecs						
-px_hecs_chat_05_1	px_hecs_chat_05_1	px_hecs_chat_05	1	mission_control	flight.probe_chat	radio				0	HECS, ¿cómo va la batería?	HECS, how's the battery?	calm	chatter	m	idle	any	any	any	any	hecs						
+px_hecs_chat_05_1	px_hecs_chat_05_1	px_hecs_chat_05	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿cómo va la batería?	{probe}, how's the battery?	calm	chatter	m	idle	any	any	any	any	hecs						
 px_hecs_chat_05_2	px_hecs_chat_05_2	px_hecs_chat_05	2	probe	flight.probe_chat	radio				0		[beeps a long list]	calm	chatter	both	idle	any	any	any	any	hecs	curious					
 px_hecs_chat_05_3	px_hecs_chat_05_3	px_hecs_chat_05	3	mission_control	flight.probe_chat	radio				0	Te pedí un número, no un libro.	I asked for a number, not a book.	calm	chatter	m	idle	any	any	any	any	hecs						
-px_hecs_chat_06_1	px_hecs_chat_06_1	px_hecs_chat_06	1	mission_control	flight.probe_chat	radio				0	HECS, un error pequeño no es el fin del mundo.	HECS, a small error isn't the end of the world.	calm	chatter	m	idle	any	any	any	any	hecs						
+px_hecs_chat_06_1	px_hecs_chat_06_1	px_hecs_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, un error pequeño no es el fin del mundo.	{probe}, a small error isn't the end of the world.	calm	chatter	m	idle	any	any	any	any	hecs						
 px_hecs_chat_06_2	px_hecs_chat_06_2	px_hecs_chat_06	2	probe	flight.probe_chat	radio				0		[beeps in panic]	calm	chatter	both	idle	any	any	any	any	hecs	scared					
 px_hecs_chat_06_3	px_hecs_chat_06_3	px_hecs_chat_06	3	mission_control	flight.probe_chat	radio				0	No, no he dicho que haya uno. Era un ejemplo.	No, I didn't say there is one. It was an example.	calm	chatter	m	idle	any	any	any	any	hecs						
-px_hecs_sleepy_01_1	px_hecs_sleepy_01_1	px_hecs_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	HECS, apaga las comprobaciones un rato.	HECS, switch off the checks for a while.	calm	chatter	m	idle	any	any	any	any	hecs						
+px_hecs_sleepy_01_1	px_hecs_sleepy_01_1	px_hecs_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, apaga las comprobaciones un rato.	{probe}, switch off the checks for a while.	calm	chatter	m	idle	any	any	any	any	hecs						
 px_hecs_sleepy_01_2	px_hecs_sleepy_01_2	px_hecs_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps reluctantly]	calm	chatter	both	idle	any	any	any	any	hecs	sleepy					
 px_hecs_sleepy_01_3	px_hecs_sleepy_01_3	px_hecs_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Nosotros vigilamos. Duerme.	We'll keep watch. Sleep.	calm	chatter	m	idle	any	any	any	any	hecs						
 px_mk2drone_chat_01_1	px_mk2drone_chat_01_1	px_mk2drone_chat_01	1	mission_control	flight.probe_chat	radio				0	Drone, ¿qué opinas de los pilotos?	Drone, what do you think of pilots?	calm	chatter	m	idle	any	any	any	any	mk2drone						
@@ -549,133 +549,133 @@ px_mk2drone_chat_06_3	px_mk2drone_chat_06_3	px_mk2drone_chat_06	3	mission_contro
 px_mk2drone_sleepy_01_1	px_mk2drone_sleepy_01_1	px_mk2drone_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Drone, ¿te vas a desconectar un rato?	Drone, going offline for a bit?	calm	chatter	m	idle	any	any	any	any	mk2drone						
 px_mk2drone_sleepy_01_2	px_mk2drone_sleepy_01_2	px_mk2drone_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps in standby]	calm	chatter	both	idle	any	any	any	any	mk2drone	sleepy					
 px_mk2drone_sleepy_01_3	px_mk2drone_sleepy_01_3	px_mk2drone_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Bien. Todos dormiremos mejor.	Good. We'll all sleep better.	calm	chatter	m	idle	any	any	any	any	mk2drone						
-px_mpo_chat_01_1	px_mpo_chat_01_1	px_mpo_chat_01	1	mission_control	flight.probe_chat	radio				0	MPO, ¿hace bastante calor ahí?	MPO, is it warm enough out there?	calm	chatter	m	idle	any	any	any	any	mpo						
+px_mpo_chat_01_1	px_mpo_chat_01_1	px_mpo_chat_01	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿hace bastante calor ahí?	{probe}, is it warm enough out there?	calm	chatter	m	idle	any	any	any	any	mpo						
 px_mpo_chat_01_2	px_mpo_chat_01_2	px_mpo_chat_01	2	probe	flight.probe_chat	radio				0		[beeps grumpily]	calm	chatter	both	idle	any	any	any	any	mpo	bored					
 px_mpo_chat_01_3	px_mpo_chat_01_3	px_mpo_chat_01	3	mission_control	flight.probe_chat	radio			stock	0	Ya, no es Moho. Lo sabemos.	Right, it's not Moho. We know.	calm	chatter	m	idle	any	any	any	any	mpo						
-px_mpo_chat_02_1	px_mpo_chat_02_1	px_mpo_chat_02	1	mission_control	flight.probe_chat	radio				0	MPO, tu antena ha tapado otra señal.	MPO, your antenna drowned out another signal.	calm	chatter	m	idle	any	any	any	any	mpo						
+px_mpo_chat_02_1	px_mpo_chat_02_1	px_mpo_chat_02	1	mission_control	flight.probe_chat	radio				0	{probe}, tu antena ha tapado otra señal.	{probe}, your antenna drowned out another signal.	calm	chatter	m	idle	any	any	any	any	mpo						
 px_mpo_chat_02_2	px_mpo_chat_02_2	px_mpo_chat_02	2	probe	flight.probe_chat	radio				0		[beeps loudly]	calm	chatter	both	idle	any	any	any	any	mpo	proud					
 px_mpo_chat_02_3	px_mpo_chat_02_3	px_mpo_chat_02	3	mission_control	flight.probe_chat	radio				0	Sí, es muy grande. Baja un poco el volumen.	Yes, it's very big. Turn it down a little.	calm	chatter	m	idle	any	any	any	any	mpo						
-px_mpo_chat_03_1	px_mpo_chat_03_1	px_mpo_chat_03	1	mission_control	flight.probe_chat	radio				0	MPO, ¿qué has visto hoy?	MPO, what have you seen today?	calm	chatter	m	idle	any	any	any	any	mpo						
+px_mpo_chat_03_1	px_mpo_chat_03_1	px_mpo_chat_03	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿qué has visto hoy?	{probe}, what have you seen today?	calm	chatter	m	idle	any	any	any	any	mpo						
 px_mpo_chat_03_2	px_mpo_chat_03_2	px_mpo_chat_03	2	probe	flight.probe_chat	radio				0		[beeps a long report]	calm	chatter	both	idle	any	any	any	any	mpo	happy					
 px_mpo_chat_03_3	px_mpo_chat_03_3	px_mpo_chat_03	3	mission_control	flight.probe_chat	radio				0	Todo eso antes de comer. Bien.	All that before lunch. Good.	calm	chatter	m	idle	any	any	any	any	mpo						
-px_mpo_chat_04_1	px_mpo_chat_04_1	px_mpo_chat_04	1	mission_control	flight.probe_chat	radio				0	MPO, hoy el sol está más fuerte.	MPO, the sun is stronger today.	calm	chatter	m	idle	any	any	any	any	mpo						
+px_mpo_chat_04_1	px_mpo_chat_04_1	px_mpo_chat_04	1	mission_control	flight.probe_chat	radio				0	{probe}, hoy el sol está más fuerte.	{probe}, the sun is stronger today.	calm	chatter	m	idle	any	any	any	any	mpo						
 px_mpo_chat_04_2	px_mpo_chat_04_2	px_mpo_chat_04	2	probe	flight.probe_chat	radio				0		[beeps contentedly]	calm	chatter	both	idle	any	any	any	any	mpo	happy					
 px_mpo_chat_04_3	px_mpo_chat_04_3	px_mpo_chat_04	3	mission_control	flight.probe_chat	radio				0	Te gusta, ¿eh? Raro, pero bonito.	You like it, huh? Strange, but nice.	calm	chatter	m	idle	any	any	any	any	mpo						
-px_mpo_chat_05_1	px_mpo_chat_05_1	px_mpo_chat_05	1	mission_control	flight.probe_chat	radio				0	MPO, a los científicos les encantan tus datos.	MPO, the scientists love your data.	calm	chatter	m	idle	any	any	any	any	mpo						
+px_mpo_chat_05_1	px_mpo_chat_05_1	px_mpo_chat_05	1	mission_control	flight.probe_chat	radio				0	{probe}, a los científicos les encantan tus datos.	{probe}, the scientists love your data.	calm	chatter	m	idle	any	any	any	any	mpo						
 px_mpo_chat_05_2	px_mpo_chat_05_2	px_mpo_chat_05	2	probe	flight.probe_chat	radio				0		[beeps proudly]	calm	chatter	both	idle	any	any	any	any	mpo	proud					
-px_mpo_chat_06_1	px_mpo_chat_06_1	px_mpo_chat_06	1	mission_control	flight.probe_chat	radio				0	MPO, ¿qué tal la vista desde aquí?	MPO, how's the view from here?	calm	chatter	m	idle	any	any	any	any	mpo						
+px_mpo_chat_06_1	px_mpo_chat_06_1	px_mpo_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿qué tal la vista desde aquí?	{probe}, how's the view from here?	calm	chatter	m	idle	any	any	any	any	mpo						
 px_mpo_chat_06_2	px_mpo_chat_06_2	px_mpo_chat_06	2	probe	flight.probe_chat	radio				0		[beeps thoughtfully]	calm	chatter	both	idle	any	any	any	any	mpo	curious					
 px_mpo_chat_06_3	px_mpo_chat_06_3	px_mpo_chat_06	3	mission_control	flight.probe_chat	radio			stock	0	Ya lo sé. Moho se ve más grande de cerca.	I know. Moho looks bigger up close.	calm	chatter	m	idle	any	any	any	any	mpo						
-px_mpo_sleepy_01_1	px_mpo_sleepy_01_1	px_mpo_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	MPO, ¿te has quedado a la sombra?	MPO, stuck in the shade?	calm	chatter	m	idle	any	any	any	any	mpo						
+px_mpo_sleepy_01_1	px_mpo_sleepy_01_1	px_mpo_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, ¿te has quedado a la sombra?	{probe}, stuck in the shade?	calm	chatter	m	idle	any	any	any	any	mpo						
 px_mpo_sleepy_01_2	px_mpo_sleepy_01_2	px_mpo_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps sleepily]	calm	chatter	both	idle	any	any	any	any	mpo	sleepy					
 px_mpo_sleepy_01_3	px_mpo_sleepy_01_3	px_mpo_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	El sol vuelve pronto. Aguanta.	The sun comes back soon. Hang on.	calm	chatter	m	idle	any	any	any	any	mpo						
-px_mtm_chat_01_1	px_mtm_chat_01_1	px_mtm_chat_01	1	mission_control	flight.probe_chat	radio				0	MTM, ¿cómo va el motor iónico?	MTM, how's the ion engine?	calm	chatter	m	idle	any	any	any	any	mtm						
+px_mtm_chat_01_1	px_mtm_chat_01_1	px_mtm_chat_01	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿cómo va el motor iónico?	{probe}, how's the ion engine?	calm	chatter	m	idle	any	any	any	any	mtm						
 px_mtm_chat_01_2	px_mtm_chat_01_2	px_mtm_chat_01	2	probe	flight.probe_chat	radio				0		[beeps patiently]	calm	chatter	both	idle	any	any	any	any	mtm	proud					
 px_mtm_chat_01_3	px_mtm_chat_01_3	px_mtm_chat_01	3	mission_control	flight.probe_chat	radio				0	Despacio pero seguro. Como siempre.	Slow but steady. As always.	calm	chatter	m	idle	any	any	any	any	mtm						
-px_mtm_chat_02_1	px_mtm_chat_02_1	px_mtm_chat_02	1	mission_control	flight.probe_chat	radio				0	MTM, el MPO dice que vas lento.	MTM, the MPO says you're slow.	calm	chatter	m	idle	any	any	any	any	mtm						
+px_mtm_chat_02_1	px_mtm_chat_02_1	px_mtm_chat_02	1	mission_control	flight.probe_chat	radio				0	{probe}, el MPO dice que vas lento.	{probe}, the MPO says you're slow.	calm	chatter	m	idle	any	any	any	any	mtm						
 px_mtm_chat_02_2	px_mtm_chat_02_2	px_mtm_chat_02	2	probe	flight.probe_chat	radio				0		[beeps calmly]	calm	chatter	both	idle	any	any	any	any	mtm	offended					
 px_mtm_chat_02_3	px_mtm_chat_02_3	px_mtm_chat_02	3	mission_control	flight.probe_chat	radio				0	Tienes razón. Sin ti no llega a ningún sitio.	You're right. Without you it gets nowhere.	calm	chatter	m	idle	any	any	any	any	mtm						
-px_mtm_chat_03_1	px_mtm_chat_03_1	px_mtm_chat_03	1	mission_control	flight.probe_chat	radio				0	MTM, ¿te pesa la carga?	MTM, is the cargo heavy?	calm	chatter	m	idle	any	any	any	any	mtm						
+px_mtm_chat_03_1	px_mtm_chat_03_1	px_mtm_chat_03	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿te pesa la carga?	{probe}, is the cargo heavy?	calm	chatter	m	idle	any	any	any	any	mtm						
 px_mtm_chat_03_2	px_mtm_chat_03_2	px_mtm_chat_03	2	probe	flight.probe_chat	radio				0		[beeps steadily]	calm	chatter	both	idle	any	any	any	any	mtm	proud					
-px_mtm_chat_04_1	px_mtm_chat_04_1	px_mtm_chat_04	1	mission_control	flight.probe_chat	radio				0	MTM, hoy es tu día libre.	MTM, today is your day off.	calm	chatter	m	idle	any	any	any	any	mtm						
+px_mtm_chat_04_1	px_mtm_chat_04_1	px_mtm_chat_04	1	mission_control	flight.probe_chat	radio				0	{probe}, hoy es tu día libre.	{probe}, today is your day off.	calm	chatter	m	idle	any	any	any	any	mtm						
 px_mtm_chat_04_2	px_mtm_chat_04_2	px_mtm_chat_04	2	probe	flight.probe_chat	radio				0		[beeps in confusion]	calm	chatter	both	idle	any	any	any	any	mtm	curious					
 px_mtm_chat_04_3	px_mtm_chat_04_3	px_mtm_chat_04	3	mission_control	flight.probe_chat	radio				0	Ya. Nunca has tenido uno.	Right. You've never had one.	calm	chatter	m	idle	any	any	any	any	mtm						
-px_mtm_chat_05_1	px_mtm_chat_05_1	px_mtm_chat_05	1	mission_control	flight.probe_chat	radio				0	MTM, los ingenieros te han puesto un mote.	MTM, the engineers gave you a nickname.	calm	chatter	m	idle	any	any	any	any	mtm						
+px_mtm_chat_05_1	px_mtm_chat_05_1	px_mtm_chat_05	1	mission_control	flight.probe_chat	radio				0	{probe}, los ingenieros te han puesto un mote.	{probe}, the engineers gave you a nickname.	calm	chatter	m	idle	any	any	any	any	mtm						
 px_mtm_chat_05_2	px_mtm_chat_05_2	px_mtm_chat_05	2	probe	flight.probe_chat	radio				0		[beeps curiously]	calm	chatter	both	idle	any	any	any	any	mtm	curious					
 px_mtm_chat_05_3	px_mtm_chat_05_3	px_mtm_chat_05	3	mission_control	flight.probe_chat	radio				0	El camión. Con cariño.	The truck. With love.	calm	chatter	m	idle	any	any	any	any	mtm						
-px_mtm_chat_06_1	px_mtm_chat_06_1	px_mtm_chat_06	1	mission_control	flight.probe_chat	radio				0	MTM, ¿te aburres en los viajes largos?	MTM, do you get bored on long trips?	calm	chatter	m	idle	any	any	any	any	mtm						
+px_mtm_chat_06_1	px_mtm_chat_06_1	px_mtm_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿te aburres en los viajes largos?	{probe}, do you get bored on long trips?	calm	chatter	m	idle	any	any	any	any	mtm						
 px_mtm_chat_06_2	px_mtm_chat_06_2	px_mtm_chat_06	2	probe	flight.probe_chat	radio				0		[beeps very slowly]	calm	chatter	both	idle	any	any	any	any	mtm	bored					
 px_mtm_chat_06_3	px_mtm_chat_06_3	px_mtm_chat_06	3	mission_control	flight.probe_chat	radio				0	Yo también me aburriría. Gracias por aguantar.	I'd be bored too. Thanks for sticking with it.	calm	chatter	m	idle	any	any	any	any	mtm						
-px_mtm_sleepy_01_1	px_mtm_sleepy_01_1	px_mtm_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	MTM, apaga el motor un rato.	MTM, switch the engine off for a while.	calm	chatter	m	idle	any	any	any	any	mtm						
+px_mtm_sleepy_01_1	px_mtm_sleepy_01_1	px_mtm_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, apaga el motor un rato.	{probe}, switch the engine off for a while.	calm	chatter	m	idle	any	any	any	any	mtm						
 px_mtm_sleepy_01_2	px_mtm_sleepy_01_2	px_mtm_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps very sleepily]	calm	chatter	both	idle	any	any	any	any	mtm	sleepy					
 px_mtm_sleepy_01_3	px_mtm_sleepy_01_3	px_mtm_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Buen descanso. El viaje sigue mañana.	Rest well. The trip goes on tomorrow.	calm	chatter	m	idle	any	any	any	any	mtm						
-px_okto_chat_01_1	px_okto_chat_01_1	px_okto_chat_01	1	mission_control	flight.probe_chat	radio			has_node=1	0	Okto, ¿cuánto falta para el próximo nodo?	Okto, how long until the next node?	calm	chatter	m	idle	any	any	any	any	okto						
+px_okto_chat_01_1	px_okto_chat_01_1	px_okto_chat_01	1	mission_control	flight.probe_chat	radio			has_node=1	0	{probe}, ¿cuánto falta para el próximo nodo?	{probe}, how long until the next node?	calm	chatter	m	idle	any	any	any	any	okto						
 px_okto_chat_01_2	px_okto_chat_01_2	px_okto_chat_01	2	probe	flight.probe_chat	radio				0		[beeps very precisely]	calm	chatter	both	idle	any	any	any	any	okto	proud					
 px_okto_chat_01_3	px_okto_chat_01_3	px_okto_chat_01	3	mission_control	flight.probe_chat	radio				0	Con decimales. Cómo no.	With decimals. Of course.	calm	chatter	m	idle	any	any	any	any	okto						
-px_okto_chat_02_1	px_okto_chat_02_1	px_okto_chat_02	1	mission_control	flight.probe_chat	radio				0	Okto, ¿quieres jugar al ajedrez?	Okto, want to play chess?	calm	chatter	m	idle	any	any	any	any	okto						
+px_okto_chat_02_1	px_okto_chat_02_1	px_okto_chat_02	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿quieres jugar al ajedrez?	{probe}, want to play chess?	calm	chatter	m	idle	any	any	any	any	okto						
 px_okto_chat_02_2	px_okto_chat_02_2	px_okto_chat_02	2	probe	flight.probe_chat	radio				0		[beeps smugly]	calm	chatter	both	idle	any	any	any	any	okto	proud					
 px_okto_chat_02_3	px_okto_chat_02_3	px_okto_chat_02	3	mission_control	flight.probe_chat	radio				0	¿Ya has ganado? Si todavía no he movido.	You already won? I haven't even moved.	calm	chatter	m	idle	any	any	any	any	okto						
 px_okto_chat_03_1	px_okto_chat_03_1	px_okto_chat_03	1	mission_control	flight.probe_chat	radio				0	Los ingenieros han revisado tus cálculos.	The engineers checked your math.	calm	chatter	m	idle	any	any	any	any	okto						
 px_okto_chat_03_2	px_okto_chat_03_2	px_okto_chat_03	2	probe	flight.probe_chat	radio				0		[beeps indignantly]	calm	chatter	both	idle	any	any	any	any	okto	offended					
 px_okto_chat_03_3	px_okto_chat_03_3	px_okto_chat_03	3	mission_control	flight.probe_chat	radio				0	No, no encontraron nada. Solo miraban.	No, they found nothing. They were just looking.	calm	chatter	m	idle	any	any	any	any	okto						
-px_okto_chat_04_1	px_okto_chat_04_1	px_okto_chat_04	1	mission_control	flight.probe_chat	radio				0	Okto, ¿sabes contar hasta diez?	Okto, can you count to ten?	calm	chatter	m	idle	any	any	any	any	okto						
+px_okto_chat_04_1	px_okto_chat_04_1	px_okto_chat_04	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿sabes contar hasta diez?	{probe}, can you count to ten?	calm	chatter	m	idle	any	any	any	any	okto						
 px_okto_chat_04_2	px_okto_chat_04_2	px_okto_chat_04	2	probe	flight.probe_chat	radio				0		[beeps in hexadecimal]	calm	chatter	both	idle	any	any	any	any	okto	bored					
 px_okto_chat_04_3	px_okto_chat_04_3	px_okto_chat_04	3	mission_control	flight.probe_chat	radio				0	Eso no es lo que te he pedido.	That's not what I asked for.	calm	chatter	m	idle	any	any	any	any	okto						
-px_okto_chat_05_1	px_okto_chat_05_1	px_okto_chat_05	1	mission_control	flight.probe_chat	radio				0	Okto, eres la sonda más lista que tenemos.	Okto, you're the smartest probe we have.	calm	chatter	m	idle	any	any	any	any	okto						
+px_okto_chat_05_1	px_okto_chat_05_1	px_okto_chat_05	1	mission_control	flight.probe_chat	radio				0	{probe}, eres la sonda más lista que tenemos.	{probe}, you're the smartest probe we have.	calm	chatter	m	idle	any	any	any	any	okto						
 px_okto_chat_05_2	px_okto_chat_05_2	px_okto_chat_05	2	probe	flight.probe_chat	radio				0		[beeps with fake modesty]	calm	chatter	both	idle	any	any	any	any	okto	proud					
 px_okto_chat_05_3	px_okto_chat_05_3	px_okto_chat_05	3	mission_control	flight.probe_chat	radio				0	Sí, ya. Muy humilde.	Sure. Very humble.	calm	chatter	m	idle	any	any	any	any	okto						
-px_okto_chat_06_1	px_okto_chat_06_1	px_okto_chat_06	1	mission_control	flight.probe_chat	radio				0	Okto, la calculadora de la oficina te saluda.	Okto, the office calculator says hi.	calm	chatter	m	idle	any	any	any	any	okto						
+px_okto_chat_06_1	px_okto_chat_06_1	px_okto_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, la calculadora de la oficina te saluda.	{probe}, the office calculator says hi.	calm	chatter	m	idle	any	any	any	any	okto						
 px_okto_chat_06_2	px_okto_chat_06_2	px_okto_chat_06	2	probe	flight.probe_chat	radio				0		[beeps dismissively]	calm	chatter	both	idle	any	any	any	any	okto	bored					
 px_okto_chat_06_3	px_okto_chat_06_3	px_okto_chat_06	3	mission_control	flight.probe_chat	radio				0	Qué frío eres. Es de la familia.	So cold. It's family.	calm	chatter	m	idle	any	any	any	any	okto						
-px_okto_sleepy_01_1	px_okto_sleepy_01_1	px_okto_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Okto, tus cálculos van más lentos.	Okto, your math is getting slower.	calm	chatter	m	idle	any	any	any	any	okto						
+px_okto_sleepy_01_1	px_okto_sleepy_01_1	px_okto_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, tus cálculos van más lentos.	{probe}, your math is getting slower.	calm	chatter	m	idle	any	any	any	any	okto						
 px_okto_sleepy_01_2	px_okto_sleepy_01_2	px_okto_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps drowsily]	calm	chatter	both	idle	any	any	any	any	okto	sleepy					
 px_okto_sleepy_01_3	px_okto_sleepy_01_3	px_okto_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Duerme. Los números seguirán ahí mañana.	Sleep. The numbers will still be there tomorrow.	calm	chatter	m	idle	any	any	any	any	okto						
-px_qbe_chat_01_1	px_qbe_chat_01_1	px_qbe_chat_01	1	mission_control	flight.probe_chat	radio				0	QBE, ¿cuánto pesas ahora?	QBE, how much do you weigh now?	calm	chatter	m	idle	any	any	any	any	qbe						
+px_qbe_chat_01_1	px_qbe_chat_01_1	px_qbe_chat_01	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿cuánto pesas ahora?	{probe}, how much do you weigh now?	calm	chatter	m	idle	any	any	any	any	qbe						
 px_qbe_chat_01_2	px_qbe_chat_01_2	px_qbe_chat_01	2	probe	flight.probe_chat	radio				0		[beeps proudly]	calm	chatter	both	idle	any	any	any	any	qbe	proud					
 px_qbe_chat_01_3	px_qbe_chat_01_3	px_qbe_chat_01	3	mission_control	flight.probe_chat	radio				0	Menos que mi bocadillo. Impresionante.	Less than my sandwich. Impressive.	calm	chatter	m	idle	any	any	any	any	qbe						
-px_qbe_chat_02_1	px_qbe_chat_02_1	px_qbe_chat_02	1	mission_control	flight.probe_chat	radio				0	QBE, la estación grande te saluda.	QBE, the big station says hi.	calm	chatter	m	idle	any	any	any	any	qbe						
+px_qbe_chat_02_1	px_qbe_chat_02_1	px_qbe_chat_02	1	mission_control	flight.probe_chat	radio				0	{probe}, la estación grande te saluda.	{probe}, the big station says hi.	calm	chatter	m	idle	any	any	any	any	qbe						
 px_qbe_chat_02_2	px_qbe_chat_02_2	px_qbe_chat_02	2	probe	flight.probe_chat	radio				0		[beeps shyly]	calm	chatter	both	idle	any	any	any	any	qbe	scared					
 px_qbe_chat_03_1	px_qbe_chat_03_1	px_qbe_chat_03	1	mission_control	flight.probe_chat	radio				0	Pequeño cubo, ¿te sientes solo?	Little cube, feeling lonely?	calm	chatter	m	idle	any	any	any	any	qbe						
 px_qbe_chat_03_2	px_qbe_chat_03_2	px_qbe_chat_03	2	probe	flight.probe_chat	radio				0		[beeps softly]	calm	chatter	both	idle	any	any	any	any	qbe	scared					
 px_qbe_chat_03_3	px_qbe_chat_03_3	px_qbe_chat_03	3	mission_control	flight.probe_chat	radio				0	Nosotros estamos aquí. Siempre.	We're right here. Always.	calm	chatter	m	idle	any	any	any	any	qbe						
-px_qbe_chat_04_1	px_qbe_chat_04_1	px_qbe_chat_04	1	mission_control	flight.probe_chat	radio				0	QBE, no gastes la batería en pitar.	QBE, don't waste battery on beeping.	calm	chatter	m	idle	any	any	any	any	qbe						
+px_qbe_chat_04_1	px_qbe_chat_04_1	px_qbe_chat_04	1	mission_control	flight.probe_chat	radio				0	{probe}, no gastes la batería en pitar.	{probe}, don't waste battery on beeping.	calm	chatter	m	idle	any	any	any	any	qbe						
 px_qbe_chat_04_2	px_qbe_chat_04_2	px_qbe_chat_04	2	probe	flight.probe_chat	radio				0		[beeps very quietly]	calm	chatter	both	idle	any	any	any	any	qbe	offended					
 px_qbe_chat_04_3	px_qbe_chat_04_3	px_qbe_chat_04	3	mission_control	flight.probe_chat	radio				0	Mejor. Gracias.	Better. Thanks.	calm	chatter	m	idle	any	any	any	any	qbe						
-px_qbe_chat_05_1	px_qbe_chat_05_1	px_qbe_chat_05	1	mission_control	flight.probe_chat	radio				0	QBE, los ingenieros quieren hacerte un hermano.	QBE, the engineers want to build you a sibling.	calm	chatter	m	idle	any	any	any	any	qbe						
+px_qbe_chat_05_1	px_qbe_chat_05_1	px_qbe_chat_05	1	mission_control	flight.probe_chat	radio				0	{probe}, los ingenieros quieren hacerte un hermano.	{probe}, the engineers want to build you a sibling.	calm	chatter	m	idle	any	any	any	any	qbe						
 px_qbe_chat_05_2	px_qbe_chat_05_2	px_qbe_chat_05	2	probe	flight.probe_chat	radio				0		[beeps excitedly]	calm	chatter	both	idle	any	any	any	any	qbe	happy					
 px_qbe_chat_05_3	px_qbe_chat_05_3	px_qbe_chat_05	3	mission_control	flight.probe_chat	radio				0	Igual de pequeño. No te preocupes.	Just as small. Don't worry.	calm	chatter	m	idle	any	any	any	any	qbe						
-px_qbe_chat_06_1	px_qbe_chat_06_1	px_qbe_chat_06	1	mission_control	flight.probe_chat	radio				0	QBE, ¿quieres volver a casa?	QBE, do you want to come home?	calm	chatter	m	idle	any	any	any	any	qbe						
+px_qbe_chat_06_1	px_qbe_chat_06_1	px_qbe_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿quieres volver a casa?	{probe}, do you want to come home?	calm	chatter	m	idle	any	any	any	any	qbe						
 px_qbe_chat_06_2	px_qbe_chat_06_2	px_qbe_chat_06	2	probe	flight.probe_chat	radio				0		[beeps hopefully]	calm	chatter	both	idle	any	any	any	any	qbe	curious					
 px_qbe_chat_06_3	px_qbe_chat_06_3	px_qbe_chat_06	3	mission_control	flight.probe_chat	radio				0	Tu ficha dice vuelta opcional. Ya veremos.	Your sheet says optional return. We'll see.	calm	chatter	m	idle	any	any	any	any	qbe						
-px_qbe_sleepy_01_1	px_qbe_sleepy_01_1	px_qbe_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	QBE, se te acaba la carga.	QBE, your charge is running out.	calm	chatter	m	idle	any	any	any	any	qbe						
+px_qbe_sleepy_01_1	px_qbe_sleepy_01_1	px_qbe_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, se te acaba la carga.	{probe}, your charge is running out.	calm	chatter	m	idle	any	any	any	any	qbe						
 px_qbe_sleepy_01_2	px_qbe_sleepy_01_2	px_qbe_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps very faintly]	calm	chatter	both	idle	any	any	any	any	qbe	sleepy					
 px_qbe_sleepy_01_3	px_qbe_sleepy_01_3	px_qbe_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Duerme, cubito. El sol te despertará.	Sleep, little cube. The sun will wake you.	calm	chatter	m	idle	any	any	any	any	qbe						
-px_rovemate_chat_01_1	px_rovemate_chat_01_1	px_rovemate_chat_01	1	mission_control	flight.probe_chat	radio				0	Rovemate, ¿quién quiere dar un paseo?	Rovemate, who wants to go for a ride?	calm	chatter	m	landed	any	any	any	any	rovemate						
+px_rovemate_chat_01_1	px_rovemate_chat_01_1	px_rovemate_chat_01	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿quién quiere dar un paseo?	{probe}, who wants to go for a ride?	calm	chatter	m	landed	any	any	any	any	rovemate						
 px_rovemate_chat_01_2	px_rovemate_chat_01_2	px_rovemate_chat_01	2	probe	flight.probe_chat	radio				0		[beeps lazily]	calm	chatter	both	landed	any	any	any	any	rovemate	bored					
 px_rovemate_chat_01_3	px_rovemate_chat_01_3	px_rovemate_chat_01	3	mission_control	flight.probe_chat	radio				0	Vale. Mañana.	Fine. Tomorrow.	calm	chatter	m	landed	any	any	any	any	rovemate						
-px_rovemate_chat_02_1	px_rovemate_chat_02_1	px_rovemate_chat_02	1	mission_control	flight.probe_chat	radio				0	Rovemate, ¿te has vuelto a parar?	Rovemate, stopped again?	calm	chatter	m	landed	any	any	any	any	rovemate						
+px_rovemate_chat_02_1	px_rovemate_chat_02_1	px_rovemate_chat_02	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿te has vuelto a parar?	{probe}, stopped again?	calm	chatter	m	landed	any	any	any	any	rovemate						
 px_rovemate_chat_02_2	px_rovemate_chat_02_2	px_rovemate_chat_02	2	probe	flight.probe_chat	radio				0		[beeps guiltily]	calm	chatter	both	landed	any	any	any	any	rovemate	sleepy					
-px_rovemate_chat_03_1	px_rovemate_chat_03_1	px_rovemate_chat_03	1	mission_control	flight.probe_chat	radio				0	Rovemate, mira qué roca tan bonita.	Rovemate, look at that nice rock.	calm	chatter	m	landed	any	any	any	any	rovemate						
+px_rovemate_chat_03_1	px_rovemate_chat_03_1	px_rovemate_chat_03	1	mission_control	flight.probe_chat	radio				0	{probe}, mira qué roca tan bonita.	{probe}, look at that nice rock.	calm	chatter	m	landed	any	any	any	any	rovemate						
 px_rovemate_chat_03_2	px_rovemate_chat_03_2	px_rovemate_chat_03	2	probe	flight.probe_chat	radio				0		[beeps excitedly]	calm	chatter	both	landed	any	any	any	any	rovemate	happy					
 px_rovemate_chat_03_3	px_rovemate_chat_03_3	px_rovemate_chat_03	3	mission_control	flight.probe_chat	radio				0	No, no es para ti. Es para la ciencia.	No, it's not for you. It's for science.	calm	chatter	m	landed	any	any	any	any	rovemate						
 px_rovemate_chat_04_1	px_rovemate_chat_04_1	px_rovemate_chat_04	1	mission_control	flight.probe_chat	radio				0	Si llegas a la colina te damos un premio.	Reach the hill and you get a treat.	calm	chatter	m	landed	any	any	any	any	rovemate						
 px_rovemate_chat_04_2	px_rovemate_chat_04_2	px_rovemate_chat_04	2	probe	flight.probe_chat	radio				0		[beeps hopefully]	calm	chatter	both	landed	any	any	any	any	rovemate	curious					
 px_rovemate_chat_04_3	px_rovemate_chat_04_3	px_rovemate_chat_04	3	mission_control	flight.probe_chat	radio				0	Sí, un premio de datos. Otra vez.	Yes, a data treat. Again.	calm	chatter	m	landed	any	any	any	any	rovemate						
-px_rovemate_chat_05_1	px_rovemate_chat_05_1	px_rovemate_chat_05	1	mission_control	flight.probe_chat	radio				0	Rovemate, ¿estás persiguiendo tu propia sombra?	Rovemate, are you chasing your own shadow?	calm	chatter	m	landed	any	any	any	any	rovemate						
+px_rovemate_chat_05_1	px_rovemate_chat_05_1	px_rovemate_chat_05	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿estás persiguiendo tu propia sombra?	{probe}, are you chasing your own shadow?	calm	chatter	m	landed	any	any	any	any	rovemate						
 px_rovemate_chat_05_2	px_rovemate_chat_05_2	px_rovemate_chat_05	2	probe	flight.probe_chat	radio				0		[beeps playfully]	calm	chatter	both	landed	any	any	any	any	rovemate	happy					
-px_rovemate_chat_06_1	px_rovemate_chat_06_1	px_rovemate_chat_06	1	mission_control	flight.probe_chat	radio				0	Rovemate, ¡sentado! Bueno, quieto.	Rovemate, sit! I mean, stop.	calm	chatter	m	landed	any	any	any	any	rovemate						
+px_rovemate_chat_06_1	px_rovemate_chat_06_1	px_rovemate_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, ¡sentado! Bueno, quieto.	{probe}, sit! I mean, stop.	calm	chatter	m	landed	any	any	any	any	rovemate						
 px_rovemate_chat_06_2	px_rovemate_chat_06_2	px_rovemate_chat_06	2	probe	flight.probe_chat	radio				0		[beeps obediently]	calm	chatter	both	landed	any	any	any	any	rovemate	proud					
 px_rovemate_chat_06_3	px_rovemate_chat_06_3	px_rovemate_chat_06	3	mission_control	flight.probe_chat	radio				0	Buen chico.	Good boy.	calm	chatter	m	landed	any	any	any	any	rovemate						
-px_rovemate_sleepy_01_1	px_rovemate_sleepy_01_1	px_rovemate_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Rovemate, ¿una siesta en mitad del camino?	Rovemate, a nap in the middle of the road?	calm	chatter	m	landed	any	any	any	any	rovemate						
+px_rovemate_sleepy_01_1	px_rovemate_sleepy_01_1	px_rovemate_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, ¿una siesta en mitad del camino?	{probe}, a nap in the middle of the road?	calm	chatter	m	landed	any	any	any	any	rovemate						
 px_rovemate_sleepy_01_2	px_rovemate_sleepy_01_2	px_rovemate_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps a yawn]	calm	chatter	both	landed	any	any	any	any	rovemate	sleepy					
 px_rovemate_sleepy_01_3	px_rovemate_sleepy_01_3	px_rovemate_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Vale. Que sea corta.	Okay. Keep it short.	calm	chatter	m	landed	any	any	any	any	rovemate						
-px_snob_chat_01_1	px_snob_chat_01_1	px_snob_chat_01	1	mission_control	flight.probe_chat	radio				0	Su excelencia, hoy tenemos café nuevo.	Your excellency, we have new coffee today.	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_chat_01_2	px_snob_chat_01_2	px_snob_chat_01	2	probe	flight.probe_chat	radio				0		[beeps unimpressed]	calm	chatter	both	idle	any	any	any	any	snob	bored					
-px_snob_chat_01_3	px_snob_chat_01_3	px_snob_chat_01	3	mission_control	flight.probe_chat	radio				0	Ya. No le llega hasta ahí.	Right. It doesn't reach you out there.	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_chat_02_1	px_snob_chat_02_1	px_snob_chat_02	1	mission_control	flight.probe_chat	radio				0	Su excelencia, ¿le molesta la radiación?	Your excellency, is the radiation bothering you?	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_chat_02_2	px_snob_chat_02_2	px_snob_chat_02	2	probe	flight.probe_chat	radio				0		[beeps haughtily]	calm	chatter	both	idle	any	any	any	any	snob	offended					
-px_snob_chat_03_1	px_snob_chat_03_1	px_snob_chat_03	1	mission_control	flight.probe_chat	radio				0	Su excelencia, el Stayputnik pregunta por usted.	Your excellency, the Stayputnik asks after you.	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_chat_03_2	px_snob_chat_03_2	px_snob_chat_03	2	probe	flight.probe_chat	radio				0		[beeps coldly]	calm	chatter	both	idle	any	any	any	any	snob	bored					
-px_snob_chat_03_3	px_snob_chat_03_3	px_snob_chat_03	3	mission_control	flight.probe_chat	radio				0	Le diré que está ocupado.	I'll say you're busy.	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_chat_04_1	px_snob_chat_04_1	px_snob_chat_04	1	mission_control	flight.probe_chat	radio				0	Su excelencia, le hemos dado la mejor órbita.	Your excellency, we gave you the best orbit.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_01_1	px_snob_chat_01_1	px_snob_chat_01	1	mission_control	flight.probe_chat	radio				0	Hay café nuevo en la sala de control, {probe}.	There's new coffee in the control room, {probe}.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_01_2	px_snob_chat_01_2	px_snob_chat_01	2	probe	flight.probe_chat	radio				0		[beeps a long list]	calm	chatter	both	idle	any	any	any	any	snob	bored					
+px_snob_chat_01_3	px_snob_chat_01_3	px_snob_chat_01	3	mission_control	flight.probe_chat	radio				0	Tienes razón. Primero la lista.	You're right. Checklist first.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_02_1	px_snob_chat_02_1	px_snob_chat_02	1	mission_control	flight.probe_chat	radio				0	¿Repetimos la ronda, {probe}? Acabamos de hacerla.	Poll the room again, {probe}? We just did.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_02_2	px_snob_chat_02_2	px_snob_chat_02	2	probe	flight.probe_chat	radio				0		[beeps once more]	calm	chatter	both	idle	any	any	any	any	snob	offended					
+px_snob_chat_03_1	px_snob_chat_03_1	px_snob_chat_03	1	mission_control	flight.probe_chat	radio				0	{probe}, el becario ha tocado un botón.	{probe}, the intern touched a button.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_03_2	px_snob_chat_03_2	px_snob_chat_03	2	probe	flight.probe_chat	radio				0		[beeps in alarm]	calm	chatter	both	idle	any	any	any	any	snob	bored					
+px_snob_chat_03_3	px_snob_chat_03_3	px_snob_chat_03	3	mission_control	flight.probe_chat	radio				0	Ya se lo hemos dicho. Dos veces.	We told them already. Twice.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_04_1	px_snob_chat_04_1	px_snob_chat_04	1	mission_control	flight.probe_chat	radio				0	{probe}, todos los puestos dicen que sí.	{probe}, every station says go.	calm	chatter	m	idle	any	any	any	any	snob						
 px_snob_chat_04_2	px_snob_chat_04_2	px_snob_chat_04	2	probe	flight.probe_chat	radio				0		[beeps skeptically]	calm	chatter	both	idle	any	any	any	any	snob	curious					
-px_snob_chat_04_3	px_snob_chat_04_3	px_snob_chat_04	3	mission_control	flight.probe_chat	radio				0	Bueno, la segunda mejor.	Well, the second best.	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_chat_05_1	px_snob_chat_05_1	px_snob_chat_05	1	mission_control	flight.probe_chat	radio				0	Su excelencia, ¿podría mandar los datos?	Your excellency, could you send the data?	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_chat_05_2	px_snob_chat_05_2	px_snob_chat_05	2	probe	flight.probe_chat	radio				0		[beeps with disdain]	calm	chatter	both	idle	any	any	any	any	snob	bored					
-px_snob_chat_05_3	px_snob_chat_05_3	px_snob_chat_05	3	mission_control	flight.probe_chat	radio				0	Cuando le venga bien. Claro.	Whenever it suits you. Of course.	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_chat_06_1	px_snob_chat_06_1	px_snob_chat_06	1	mission_control	flight.probe_chat	radio				0	Su excelencia, hay un pequeño retraso.	Your excellency, there's a small delay.	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_chat_06_2	px_snob_chat_06_2	px_snob_chat_06	2	probe	flight.probe_chat	radio				0		[beeps very icily]	calm	chatter	both	idle	any	any	any	any	snob	offended					
-px_snob_chat_06_3	px_snob_chat_06_3	px_snob_chat_06	3	mission_control	flight.probe_chat	radio				0	Lo siento muchísimo. Hablaré con el becario.	I'm terribly sorry. I'll talk to the intern.	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_sleepy_01_1	px_snob_sleepy_01_1	px_snob_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Su excelencia, ¿desea retirarse?	Your excellency, do you wish to retire?	calm	chatter	m	idle	any	any	any	any	snob						
-px_snob_sleepy_01_2	px_snob_sleepy_01_2	px_snob_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps elegantly]	calm	chatter	both	idle	any	any	any	any	snob	sleepy					
-px_snob_sleepy_01_3	px_snob_sleepy_01_3	px_snob_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Buenas noches, su excelencia.	Good night, your excellency.	calm	chatter	m	idle	any	any	any	any	snob						
-px_stayputnik_chat_01_1	px_stayputnik_chat_01_1	px_stayputnik_chat_01	1	mission_control	flight.probe_chat	radio				0	Stayputnik, ¿qué tal la vista hoy?	Stayputnik, how's the view today?	calm	chatter	m	idle	any	any	any	any	stayputnik						
+px_snob_chat_04_3	px_snob_chat_04_3	px_snob_chat_04	3	mission_control	flight.probe_chat	radio				0	Bueno, aperitivos aún duda.	Well, snacks is still undecided.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_05_1	px_snob_chat_05_1	px_snob_chat_05	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿cómo va el papeleo?	{probe}, how's the paperwork?	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_05_2	px_snob_chat_05_2	px_snob_chat_05	2	probe	flight.probe_chat	radio				0		[beeps three times]	calm	chatter	both	idle	any	any	any	any	snob	bored					
+px_snob_chat_05_3	px_snob_chat_05_3	px_snob_chat_05	3	mission_control	flight.probe_chat	radio				0	¿Por triplicado? Claro.	In triplicate? Of course.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_06_1	px_snob_chat_06_1	px_snob_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, la reunión empieza tarde.	{probe}, the meeting is running late.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_chat_06_2	px_snob_chat_06_2	px_snob_chat_06	2	probe	flight.probe_chat	radio				0		[beeps the exact time]	calm	chatter	both	idle	any	any	any	any	snob	offended					
+px_snob_chat_06_3	px_snob_chat_06_3	px_snob_chat_06	3	mission_control	flight.probe_chat	radio				0	Sí, lo pondremos en el registro.	Yes, we'll put it in the log.	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_sleepy_01_1	px_snob_sleepy_01_1	px_snob_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Cambio de turno, {probe}. ¿Nos dejas los mandos?	Shift change, {probe}. Will you hand over?	calm	chatter	m	idle	any	any	any	any	snob						
+px_snob_sleepy_01_2	px_snob_sleepy_01_2	px_snob_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps like a captain]	calm	chatter	both	idle	any	any	any	any	snob	sleepy					
+px_snob_sleepy_01_3	px_snob_sleepy_01_3	px_snob_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Relevo aceptado. Descansa.	Handover accepted. Get some rest.	calm	chatter	m	idle	any	any	any	any	snob						
+px_stayputnik_chat_01_1	px_stayputnik_chat_01_1	px_stayputnik_chat_01	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿qué tal la vista hoy?	{probe}, how's the view today?	calm	chatter	m	idle	any	any	any	any	stayputnik						
 px_stayputnik_chat_01_2	px_stayputnik_chat_01_2	px_stayputnik_chat_01	2	probe	flight.probe_chat	radio				0		[beeps excitedly]	calm	chatter	both	idle	any	any	any	any	stayputnik	happy					
 px_stayputnik_chat_01_3	px_stayputnik_chat_01_3	px_stayputnik_chat_01	3	mission_control	flight.probe_chat	radio				0	Lo mismo que ayer, ¿verdad? Pero con ganas.	Same as yesterday, right? But with feeling.	calm	chatter	m	idle	any	any	any	any	stayputnik						
 px_stayputnik_chat_02_1	px_stayputnik_chat_02_1	px_stayputnik_chat_02	1	mission_control	flight.probe_chat	radio				0	Hoy hemos lanzado una sonda nueva.	We launched a new probe today.	calm	chatter	m	idle	any	any	any	any	stayputnik						
 px_stayputnik_chat_02_2	px_stayputnik_chat_02_2	px_stayputnik_chat_02	2	probe	flight.probe_chat	radio				0		[beeps jealously]	calm	chatter	both	idle	any	any	any	any	stayputnik	offended					
 px_stayputnik_chat_02_3	px_stayputnik_chat_02_3	px_stayputnik_chat_02	3	mission_control	flight.probe_chat	radio				0	Tranquilo. Tú sigues siendo el primero.	Relax. You're still the first.	calm	chatter	m	idle	any	any	any	any	stayputnik						
-px_stayputnik_chat_03_1	px_stayputnik_chat_03_1	px_stayputnik_chat_03	1	mission_control	flight.probe_chat	radio				0	Stayputnik, los becarios quieren una foto contigo.	Stayputnik, the interns want a photo with you.	calm	chatter	m	idle	any	any	any	any	stayputnik						
+px_stayputnik_chat_03_1	px_stayputnik_chat_03_1	px_stayputnik_chat_03	1	mission_control	flight.probe_chat	radio				0	{probe}, los becarios quieren una foto contigo.	{probe}, the interns want a photo with you.	calm	chatter	m	idle	any	any	any	any	stayputnik						
 px_stayputnik_chat_03_2	px_stayputnik_chat_03_2	px_stayputnik_chat_03	2	probe	flight.probe_chat	radio				0		[beeps proudly]	calm	chatter	both	idle	any	any	any	any	stayputnik	proud					
 px_stayputnik_chat_04_1	px_stayputnik_chat_04_1	px_stayputnik_chat_04	1	mission_control	flight.probe_chat	radio				0	¿Te acuerdas de tu primer lanzamiento?	Do you remember your first launch?	calm	chatter	m	idle	any	any	any	any	stayputnik						
 px_stayputnik_chat_04_2	px_stayputnik_chat_04_2	px_stayputnik_chat_04	2	probe	flight.probe_chat	radio				0		[beeps nostalgically]	calm	chatter	both	idle	any	any	any	any	stayputnik	happy					
@@ -683,9 +683,9 @@ px_stayputnik_chat_04_3	px_stayputnik_chat_04_3	px_stayputnik_chat_04	3	mission_
 px_stayputnik_chat_05_1	px_stayputnik_chat_05_1	px_stayputnik_chat_05	1	mission_control	flight.probe_chat	radio				0	Veterano, ¿todo en orden?	Veteran, all in order?	calm	chatter	m	idle	any	any	any	any	stayputnik						
 px_stayputnik_chat_05_2	px_stayputnik_chat_05_2	px_stayputnik_chat_05	2	probe	flight.probe_chat	radio				0		[beeps twice]	calm	chatter	both	idle	any	any	any	any	stayputnik	proud					
 px_stayputnik_chat_05_3	px_stayputnik_chat_05_3	px_stayputnik_chat_05	3	mission_control	flight.probe_chat	radio				0	Dos pitidos. Lo tomo como un sí.	Two beeps. I'll take that as a yes.	calm	chatter	m	idle	any	any	any	any	stayputnik						
-px_stayputnik_chat_06_1	px_stayputnik_chat_06_1	px_stayputnik_chat_06	1	mission_control	flight.probe_chat	radio				0	Stayputnik, ¿sigues dando vueltas sin control?	Stayputnik, still tumbling around?	calm	chatter	m	idle	any	any	any	any	stayputnik						
+px_stayputnik_chat_06_1	px_stayputnik_chat_06_1	px_stayputnik_chat_06	1	mission_control	flight.probe_chat	radio				0	{probe}, ¿sigues dando vueltas sin control?	{probe}, still tumbling around?	calm	chatter	m	idle	any	any	any	any	stayputnik						
 px_stayputnik_chat_06_2	px_stayputnik_chat_06_2	px_stayputnik_chat_06	2	probe	flight.probe_chat	radio				0		[beeps stubbornly]	calm	chatter	both	idle	any	any	any	any	stayputnik	offended					
 px_stayputnik_chat_06_3	px_stayputnik_chat_06_3	px_stayputnik_chat_06	3	mission_control	flight.probe_chat	radio				0	Vale. Es un giro con estilo.	Fine. It's a stylish spin.	calm	chatter	m	idle	any	any	any	any	stayputnik						
-px_stayputnik_sleepy_01_1	px_stayputnik_sleepy_01_1	px_stayputnik_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	Stayputnik, se te nota cansado.	Stayputnik, you sound tired.	calm	chatter	m	idle	any	any	any	any	stayputnik						
+px_stayputnik_sleepy_01_1	px_stayputnik_sleepy_01_1	px_stayputnik_sleepy_01	1	mission_control	flight.probe_sleepy	radio				0	{probe}, se te nota cansado.	{probe}, you sound tired.	calm	chatter	m	idle	any	any	any	any	stayputnik						
 px_stayputnik_sleepy_01_2	px_stayputnik_sleepy_01_2	px_stayputnik_sleepy_01	2	probe	flight.probe_sleepy	radio				0		[beeps very slowly]	calm	chatter	both	idle	any	any	any	any	stayputnik	sleepy					
 px_stayputnik_sleepy_01_3	px_stayputnik_sleepy_01_3	px_stayputnik_sleepy_01	3	mission_control	flight.probe_sleepy	radio				0	Descansa. Te lo has ganado.	Rest. You've earned it.	calm	chatter	m	idle	any	any	any	any	stayputnik						

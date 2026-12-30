@@ -134,7 +134,9 @@ namespace Lonapse
             string full = v != null ? Names.Of(v) : null;   // stock craft are named #autoLOC_...
             string say = full != null && !full.StartsWith("#", StringComparison.Ordinal) ? RuntimeLines.VesselSpeakable(full) : null;
             if (say == null) return null;
-            return new[] { RuntimeSpeech.Respell(say), RuntimeLines.CleanName(full) };
+            string spoken = RuntimeSpeech.Respell(say), clean = RuntimeLines.CleanName(full);
+            RuntimeSpeech.Written(spoken, clean);
+            return new[] { spoken, clean };
         }
 
         // ---------------- lines from the table ----------------
@@ -193,7 +195,7 @@ namespace Lonapse
             }
             // Every spoken scene line is synthesized, including fixed wording.
             var n = CopyEntry(e, e.ClipKey + "_speech" + (++runtimeAsked));
-            n.Spanish = RuntimeSpeech.Unmarked(spanish);
+            n.Spanish = RuntimeSpeech.Readable(spanish);
             n.LonapseText = RuntimeSpeech.Spoken(spanish);
             n.English = english;
             var rt = new RuntimeLine { entry = n, kind = kind, required = required };
@@ -316,6 +318,12 @@ namespace Lonapse
                 clip = ClipLibrary.Next(ScreamRules.Folder(Scream.Yelp, speaker.isFemale), rng);
                 return clip == null ? TurnSkip : TurnGo;
             }
+            if (speaker != null && speaker.band != Band.Panic && u.entry != null && u.entry.Band == "panic" && u.entry.Event == "chatter")
+            {
+                Log.Info("Runtime voice: " + u.entry.ClipKey + " skipped, the danger is over");
+                return TurnSkip;
+            }
+            CalmDown(u, speaker);
             RuntimeLine rt = u.rt;
             if (rt == null)
             {
@@ -336,6 +344,16 @@ namespace Lonapse
             }
             u.rt = null;
             return rt.required ? TurnSkip : TurnGo;
+        }
+
+        /// <summary>A line got its voice when it was queued. When the kerbal is no longer scared at its turn, a tense line is made
+        /// again in a tense voice.</summary>
+        void CalmDown(Utterance u, KerbalVoice speaker)
+        {
+            if (u.rt == null || speaker == null || speaker.band == Band.Panic || u.entry == null || u.entry.Band != "tense"
+                || !u.rt.kind.EndsWith(".panic", StringComparison.Ordinal)) return;
+            RuntimeLine again = PlanLine(u.entry, speaker, null);
+            if (again != null) u.rt = again;
         }
 
         /// <summary>The head item keys up a transmission: the radio opens, Mission Control's bed, burst or quindar in,
@@ -361,6 +379,7 @@ namespace Lonapse
                 Utterance n = queue[(head + i) % Capacity];
                 if (n.who == UttKind.RadioClose || n.who == UttKind.BedStop || n.who == UttKind.RogerBeep) return false;
                 if (n.who != UttKind.CrewLine && n.who != UttKind.ControlLine && n.who != UttKind.IntercomLine) continue;
+                CalmDown(n, n.speaker);
                 RuntimeLine rt = n.rt;
                 if (rt == null || rt.clip != null || rt.failed) return false;
                 if (rt.waitFrom < 0f) rt.waitFrom = clock;
@@ -558,8 +577,7 @@ namespace Lonapse
             if (vn != null) names["vessel"] = vn;
             try
             {
-                string pn = host.probeMode ? RuntimeLines.CleanName(host.ProbeDisplayName) : null;
-                if (!string.IsNullOrEmpty(pn)) names["probe"] = new[] { RuntimeSpeech.Respell(pn), pn };
+                if (host.probeMode && !string.IsNullOrEmpty(host.ProbeDisplayName)) names["probe"] = ProbeNames();
             }
             catch (Exception) { }
             try { if (v.mainBody != null) nums["at_home"] = v.mainBody == FlightGlobals.GetHomeBody() ? 1 : 0; } catch (Exception) { }
@@ -1483,7 +1501,7 @@ namespace Lonapse
                 {
                     ClipKey = chat[i].Id + "_" + (++runtimeAsked), DialogueRole = chat[i].Role, Event = "chatter", Severity = chat[i].Dialogue != null ? chat[i].Dialogue.Get("severity") : "chatter", Band = chat[i].Dialogue != null ? chat[i].Dialogue.Get("band") : "calm", Role = "crew",
                     Scene = chat[0].Id, Seq = i + 1, Gender = "both", Phase = "any", Cause = "any",
-                    Spanish = RuntimeSpeech.Unmarked(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en, Emotion = chat[i].Emotion(vi), Cue = chat[i].Kind,
+                    Spanish = RuntimeSpeech.Readable(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en, Emotion = chat[i].Emotion(vi), Cue = chat[i].Kind,
                 };
                 e.Folder = PhraseTable.FolderFor(e.Role, e.Severity, e.Band, e.Event);
                 if (chat[0].AboutWarp && host.warpChatter) MarkWarpOnly(e.ClipKey);
@@ -1774,7 +1792,7 @@ namespace Lonapse
             {
                 ClipKey = t.Id + "_" + (++runtimeAsked), Event = "chatter", Severity = t.Dialogue != null ? t.Dialogue.Get("severity") : "chatter", Band = t.Dialogue != null ? t.Dialogue.Get("band") : "calm", Role = "mc",
                 Scene = t.Id, Seq = 1, Gender = "m", Phase = "any", Cause = "any",
-                Spanish = RuntimeSpeech.Unmarked(spanish), LonapseText = RuntimeSpeech.Spoken(spanish), English = english, Emotion = t.Emotion(vi), Cue = t.Kind,
+                Spanish = RuntimeSpeech.Readable(spanish), LonapseText = RuntimeSpeech.Spoken(spanish), English = english, Emotion = t.Emotion(vi), Cue = t.Kind,
             };
             if (t.Kind == "arrival" || t.Kind == "arrival_probe")
             {
@@ -1928,7 +1946,7 @@ namespace Lonapse
             {
                 ClipKey = t.Id + "_" + (++runtimeAsked), Event = "chatter", Severity = t.Dialogue != null ? t.Dialogue.Get("severity") : "chatter", Band = t.Dialogue != null ? t.Dialogue.Get("band") : "calm", Role = "crew",
                 Scene = line.Id, Seq = 2, Gender = "both", Phase = "any", Cause = "any",
-                Spanish = RuntimeSpeech.Unmarked(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en, Emotion = t.Emotion(vi), Cue = t.Kind,
+                Spanish = RuntimeSpeech.Readable(sp), LonapseText = RuntimeSpeech.Spoken(sp), English = en, Emotion = t.Emotion(vi), Cue = t.Kind,
             };
             e.Folder = PhraseTable.FolderFor(e.Role, e.Severity, e.Band, e.Event);
             e.IsReply = true;

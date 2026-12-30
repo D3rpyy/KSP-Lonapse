@@ -1,5 +1,5 @@
 // A probe that flies as a plane. Nobody aboard can call a tower, so Mission Control stays the one it talks to and asks
-// the tower for it. PlaneRadio decides when, the events probe_ready, probe_takeoff, probe_approach, probe_go_around,
+// the tower for it. PlaneRadio decides when, the events probe_ready, probe_parked, probe_again, probe_takeoff, probe_approach, probe_go_around,
 // probe_touch_go and probe_passing in Phrases/Probe/events.tsv hold the lines. The landing is in ChatterDirector.Moments.
 using System;
 using UnityEngine;
@@ -20,9 +20,10 @@ namespace Lonapse
             if (call == PlaneCall.Landed) { landedPlane = v.id; NoteLandingPlace(v); }
             // a new plane gets its clearance once, after a landing PlaneRadio asks for the next one
             probeStandFor = i.runway && v.situation == Vessel.Situations.PRELAUNCH ? probeStandFor + Time.deltaTime : 0f;
-            if (probeStandFor > ProbeRunwayWait && padSaid.Add(v.id)) call = PlaneCall.Ready;
-            else if (call == PlaneCall.Ready) landedPlane = Guid.Empty;
-            string ev = InWreck(v) || AftermathOn ? null : PlaneRadio.ProbeEvent(call, NearField || (call == PlaneCall.Ready && i.runway));
+            bool fresh = probeStandFor > ProbeRunwayWait && padSaid.Add(v.id);
+            if (call == PlaneCall.Ready) landedPlane = Guid.Empty;
+            if (call == PlaneCall.Parked && moments.WasEmergency) call = PlaneCall.None;
+            string ev = InWreck(v) || AftermathOn ? null : fresh ? "probe_ready" : PlaneRadio.ProbeEvent(call, NearField || (call == PlaneCall.Ready && i.runway));
             if (ev != null)
             {
                 planeEvent = ev;
@@ -30,9 +31,9 @@ namespace Lonapse
                 rtNumbersAt = -100f;   // near_field is one of those
                 Log.Info("Probe plane: " + ev + " at " + w.height.ToString("0") + " m" + (NearField ? ", near " + field.Id : ""));
             }
-            if (RollsUncleared(v, s, w) && !hold && ProbeSay("probe_clear")) { runwayCleared = true; planeEvent = null; }
+            if (RollsUncleared(v, s, w) && !hold && ProbeSay("probe_clear")) { runwayCleared = true; planeEvent = null; planeRadio.Cleared(); landedPlane = Guid.Empty; }
             if (planeEvent == null) return;
-            bool ready = planeEvent == "probe_ready";
+            bool goes = planeEvent == "probe_ready" || planeEvent == "probe_again", ready = goes || planeEvent == "probe_parked";
             string why = ready ? (!w.onGround || w.speed > 5 ? "already on its way" : null) : w.onGround ? "already on the ground" : null;
             if (why == null && clock - planeEventAt > (ready ? ClearanceMaxWait : PlaneCallMaxWait)) why = "no free radio";
             if (InWreck(v) || AftermathOn) why = "it is a wreck now";
@@ -40,8 +41,8 @@ namespace Lonapse
             holdoff = Math.Max(holdoff, 0.5f);
             if (hold || !ProbeSay(planeEvent)) return;
             planeEvent = null;
-            if (ready) runwayCleared = true;
-            if (ready) probeListAt = clock + U(0.5f, 1.5f);
+            if (goes) runwayCleared = true;
+            if (goes) probeListAt = clock + U(0.5f, 1.5f);
         }
 
         const float ProbePadWait = 8f;      // s on the launch pad before the checklist, the scene has to settle

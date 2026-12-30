@@ -82,7 +82,7 @@ public static partial class Tests
                     string[] kv = pair.Split('=');
                     nums[kv[0]] = double.Parse(kv[1], System.Globalization.CultureInfo.InvariantCulture);
                 }
-                var names = new Dictionary<string, string[]> { { "other", new[] { "Bob", "Bob" } }, { "vessel", new[] { "Nave", "Ship" } }, { "body", new[] { "Mun", "the Mun" } } };
+                var names = new Dictionary<string, string[]> { { "other", new[] { "Bob", "Bob" } }, { "vessel", new[] { "Nave", "Ship" } }, { "body", new[] { "Mun", "the Mun" } }, { "probe", new[] { "Sonda", "Probe" } } };
                 List<DialogueLine> own;
                 if (!lines.TryGetValue(scene, out own) || own.TrueForAll(x => x.Matching(nums, names).Count > 0) != want) bad += " " + scene + (want ? " never plays" : " plays too early");
             }

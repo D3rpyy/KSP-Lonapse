@@ -9,7 +9,7 @@ namespace Lonapse
     [KSPAddon(KSPAddon.Startup.Flight, false)]
     public class LonapseAddon : MonoBehaviour, ISettingsHost
     {
-        public const string Version = "1.4.0";
+        public const string Version = "1.5.0";
 
         // gate reasons (constant strings, no per-frame allocation)
         public const string GateOpenReason = "open";
@@ -27,6 +27,7 @@ namespace Lonapse
         public VoiceChannel control, controlBed, staticCh, blackoutBedCh, blackoutBurstCh;
         public VoiceChannel crewBed;   // static loop under crew radio lines (radioStatic)
         public VoiceChannel[] beep = new VoiceChannel[0];
+        public VoiceChannel computerCh;       // the beeps of MechJeb, apart so they do not wait for the talk
         public VoiceChannel[] allChannels = new VoiceChannel[0];
 
         public ChatterDirector director;
@@ -240,6 +241,10 @@ namespace Lonapse
             get { return started && gateOpen && !paused && settings != null; }
         }
 
+        /// <summary>MechJeb also beeps in time warp, when the talk is off: it is often MechJeb that warps.</summary>
+        public bool ComputerMayBeep { get { return CanStartAudio || started && WarpCloses && !paused && settings != null; } }
+        private bool WarpCloses { get { return ReferenceEquals(gateReason, RWarp); } }
+
         /// <summary>Director Mode closed the gate. Nobody talks by themselves, but the sounds of the ship and the suit go on.</summary>
         private bool ScenePlays { get { return ReferenceEquals(gateReason, RScenePlays); } }
         /// <summary>CanStartAudio for the sounds of the ship and the suit.</summary>
@@ -397,6 +402,7 @@ namespace Lonapse
             beep = new VoiceChannel[2];
             for (int i = 0; i < 2; i++)
                 beep[i] = new VoiceChannel(t, "beep" + i, ChannelKind.Beep, 100, 250f, 6000f, 0.08f, false);
+            computerCh = new VoiceChannel(t, "computer", ChannelKind.Beep, 100, 250f, 6000f, 0.08f, false);
             staticCh = new VoiceChannel(t, "static", ChannelKind.Static, 100, 200f, 5000f, 0.4f, false);
             blackoutBedCh = new VoiceChannel(t, "blackoutBed", ChannelKind.Sfx, 101, 200f, 5000f, 0.4f, false);
             blackoutBurstCh = new VoiceChannel(t, "blackoutBurst", ChannelKind.Sfx, 101, 200f, 5000f, 0.4f, false);
@@ -418,7 +424,7 @@ namespace Lonapse
             cabinSeparationCh = new VoiceChannel(t, "cabinSeparation", ChannelKind.Sfx, 94, 10f, 22000f, 0f, false);
             warnings = new CockpitWarnings(this, t);
             var all = new List<VoiceChannel>(crew);
-            all.AddRange(new VoiceChannel[] { warnings.voice, warnings.shaker, control, controlBed, beep[0], beep[1], staticCh, blackoutBedCh, blackoutBurstCh, crewBed, clickCh, calloutCh, keyCh, breathCh, alarmCh, sfxCh, airlockCh, thrustCh, groundCh, stepCh, cabinCh, cabinDownCh, cabinRattleCh, cabinSeparationCh });
+            all.AddRange(new VoiceChannel[] { warnings.voice, warnings.shaker, control, controlBed, beep[0], beep[1], computerCh, staticCh, blackoutBedCh, blackoutBurstCh, crewBed, clickCh, calloutCh, keyCh, breathCh, alarmCh, sfxCh, airlockCh, thrustCh, groundCh, stepCh, cabinCh, cabinDownCh, cabinRattleCh, cabinSeparationCh });
             allChannels = all.ToArray();
         }
 
@@ -542,6 +548,7 @@ namespace Lonapse
             GameEvents.onDockingComplete.Remove(OnDockingComplete);
             GameEvents.onCrewTransferred.Remove(OnCrewTransferred);
             GameEvents.onStageActivate.Remove(OnStageActivate);
+            if (mechJeb != null) mechJeb.Dispose();
             GameEvents.onVesselSituationChange.Remove(OnSituationChange);
             GameEvents.onPartDie.Remove(OnPartDie);
             GameEvents.onGamePause.Remove(OnGamePause);
@@ -1017,7 +1024,7 @@ namespace Lonapse
                 stagePoll.Activated(Time.unscaledTime);
                 PlayCabinSeparation(stage);
                 if (face != null) face.Happened("staging");
-                beeps.OnStage(stage, null); // checks the gate itself and logs every outcome
+                beeps.OnStage(stage, null, mechJeb != null && mechJeb.Staged()); // checks the gate itself and logs every outcome
             }
             catch (Exception e) { Log.Exception("OnStageActivate", e); }
         }
@@ -1407,6 +1414,7 @@ namespace Lonapse
                 if (c.kind == ChannelKind.Beep) c.userGain = c.probeBeep ? Math.Max(1f, settings.beepVolume) : 1f;   // the slider above 100% is linear gain
                 float mul = finalCall && ReferenceEquals(c, control) ? settings.masterVolume * gameGain : globalMul;
                 if (ReferenceEquals(c, staticCh) && Time.unscaledTime < crashStaticUntil) mul = settings.masterVolume * gameGain;
+                if (WarpCloses && ReferenceEquals(c, computerCh)) mul = settings.masterVolume * gameGain;
                 if (c.kind == ChannelKind.Sfx) mul = sfxMul;   // sfxCh, airlockCh, thrustCh, groundCh and stepCh
                 if (ScenePlays && IsShipSound(c)) mul = settings.masterVolume * gameGain * (ReferenceEquals(c, breathCh) && evaMode ? settings.evaRadioVolume : 1f);
                 c.Update(dt, CategoryVolume(c), mul);
@@ -1557,17 +1565,26 @@ namespace Lonapse
             get
             {
                 if (ProbeIsComputer && !string.IsNullOrEmpty(probeModuleName)) return probeModuleName;
+                // the ship is the probe and the probe is MechJeb, so a rename of the ship counts for all three
+                string ship = ProbeIsComputer && probeMode && director != null ? director.GivenName : null;
+                if (ship != null) return ship;
                 VesselNaming n = mechJebPart != null ? mechJebPart.vesselNaming : null;
                 return MechJebRules.NameOf(n != null ? n.vesselName : null);
             }
         }
 
+        /// <summary>What everybody calls the probe: the name the player gave it in flight, else the name of its core.</summary>
+        public string ProbeDisplayName
+        {
+            get { return (probeMode && director != null ? director.GivenName : null) ?? ProbeCoreName; }
+        }
+
         /// <summary>
-        /// Subtitle name of the probe: the ModuleLonapse displayName of the deciding part when it has one, else the
+        /// The name of the core: the ModuleLonapse displayName of the deciding part when it has one, else the
         /// voice's display name. The unchanged generic voice (a core Lonapse does not know) and a voice without a name
         /// use the part's own title, like "Probodobodyne OKTO" or a mod's name.
         /// </summary>
-        public string ProbeDisplayName
+        public string ProbeCoreName
         {
             get
             {
@@ -1859,13 +1876,14 @@ namespace Lonapse
 
         // ---------------------------------------------------------------- pollers
 
-        /// <summary>Req 10: panic only after a real failure while the launch is below launchCapAlt.</summary>
+        /// <summary>Panic only in a real danger, and while the launch is below launchCapAlt only after a real failure.</summary>
         private void UpdateLaunchCap()
         {
             Tuning tu = settings.tuning;
             if (launchPhase && sample.valid && sample.h >= tu.launchCapAlt) launchPhase = false;
             bool fail = stress.fuelFear > 0f || StressModel.RealFailure(sample.heatRatio, tu.heatHi, sample.engineOut, stress.lossOfControlTime);
             roster.maxBand = launchPhase ? KerbalVoice.LaunchMaxBand(tu.launchCap >= 0.5f, sample.h, tu.launchCapAlt, fail) : Band.Panic;
+            if (!stress.realDanger) roster.maxBand = Band.Tense;
         }
 
         private void PollThrottle(Vessel v, float dt)
@@ -2078,6 +2096,7 @@ namespace Lonapse
             for (int i = 0; i < allChannels.Length; i++)
             {
                 if (ReferenceEquals(why, RScenePlays) && IsShipSound(allChannels[i])) continue;
+                if (ReferenceEquals(why, RWarp) && ReferenceEquals(allChannels[i], computerCh)) continue;   // it tells about the warp
                 try { allChannels[i].Stop(); } catch (Exception e) { Log.Exception("HardSilence", e); }
             }
             gateGain = 0f;
@@ -2543,7 +2562,10 @@ namespace Lonapse
                 for (int i = 0; i < crew.Length; i++) if (crew[i].intercom) crew[i].FadeOutOnce(0.3f);
             }
             if (!settings.beepsEnabled)
+            {
                 for (int i = 0; i < beep.Length; i++) beep[i].FadeOutOnce(0.2f);
+                computerCh.FadeOutOnce(0.2f);
+            }
         }
 
         /// <summary>Blackout: fade every radio channel except static.</summary>
@@ -2556,6 +2578,7 @@ namespace Lonapse
             calloutCh.FadeOut(seconds);
             keyCh.FadeOut(seconds);
             for (int i = 0; i < beep.Length; i++) beep[i].FadeOut(seconds);
+            if (probeMode) computerCh.FadeOut(seconds);
         }
 
         // ---------------------------------------------------------------- hotkey and settings

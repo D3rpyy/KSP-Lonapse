@@ -30,6 +30,14 @@ namespace Lonapse
         public float steadyEase;   // plane: 0..1, how far the crew got used to steady fast flight
         public float lossOfControlTime; // seconds the spin component has been at or above LossOfControlSpin
 
+        /// <summary>Something outside can really kill the crew, or did a moment ago. Only then a kerbal may panic. Pressure, plasma,
+        /// staging and a low tank are part of a normal flight, and together they still are.</summary>
+        public bool realDanger;
+        private float dangerLeft;
+        public const float DangerHold = 3f;     // s the fear stays after the danger
+        public const float HitHold = 6f;        // s a lost part or a hard dock counts
+        public const float CrushingG = 0.5f, WildDrive = 0.7f, SuitDanger = 0.5f;   // components that count as danger
+
         // CommNet blackout thresholds (set by the addon from PhysicsGlobals, these are the Physics.cfg defaults)
         public double qvMin = 500, qvMax = 2500, tempForBlackout = 1100, densityForBlackout = 5e-5;
 
@@ -48,6 +56,8 @@ namespace Lonapse
             lossOfControlTime = fuelFear = 0f;
             evaSettleLeft = 0f;
             steadyEase = 0f;
+            realDanger = false;
+            dangerLeft = 0f;
             qv = 0;
             warmupLeft = tu.warmup;
         }
@@ -77,6 +87,19 @@ namespace Lonapse
             if (x <= 0f || float.IsNaN(x)) return;
             if (motionQuietLeft > 0f && !critical) return; // gentle couple/dock jolts are not stress
             impulse = DcMath.Clamp01(impulse + x);
+            if (critical) dangerLeft = Math.Max(dangerLeft, HitHold);
+        }
+
+        /// <summary>A danger has to get clearly smaller before it is over, like in DangerWatch.</summary>
+        void WatchDanger(ref FlightSample s, float dt)
+        {
+            float k = realDanger ? DangerWatch.OffShare : 1f;
+            bool now = comp[GForce] >= CrushingG * k || comp[Rover] >= WildDrive * k || comp[Eva] >= SuitDanger * k
+                || weight[Spin] >= 0.5f * tu.wSpin && comp[Spin] >= DangerWatch.SpinOn * k   // a kerbal who tumbles on a jetpack is fine
+                || DangerWatch.Worst(new DangerInput { ground = comp[Ground], heat = comp[Heat], engineOut = s.engineOut && !s.landed,
+                                                       vs = s.vs, fuelFear = s.landed ? 0f : fuelFear }, realDanger) != null;
+            dangerLeft = now ? Math.Max(dangerLeft, DangerHold) : Math.Max(0f, dangerLeft - dt);
+            realDanger = dangerLeft > 0f;
         }
 
         /// <summary>Probabilistic OR: 1 - prod(1 - w_i * c_i).</summary>
@@ -271,6 +294,8 @@ namespace Lonapse
             // sudden events only: impulses and an imminent ground impact
             for (int i = 0; i < fastComp.Length; i++) fastComp[i] = (i == Impulse || i == Ground) ? comp[i] : 0f;
             float rawFast = Combine(fastComp, weight);
+
+            WatchDanger(ref s, dt);
 
             // slow attack for lasting stress, fast attack for sudden events, peak hold, slow decay
             if (raw > stress)

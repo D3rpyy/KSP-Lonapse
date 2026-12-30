@@ -93,7 +93,8 @@ mouth is (`MouthState.Weight`). Which mouth it is stays ours (`MouthState.Shape`
 smile into a creepy row of teeth. Under a
 feeling that is not good `FaceMath.NoGrin` takes the stock grin away. While the crew mourns every mouth is sad, whatever the mood was. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
 the head pose with the same numbers as the mouth. The poses of the men repeat without end and those of the women play once, so men with a
-feeling kept bobbing their heads. `FaceDriver.Steady` lets the head only drift along, too slow for a bob. A scared man keeps
+feeling kept bobbing their heads. `FaceDriver.Steady` lets the head only drift along, too slow for a bob. That also
+left the head in one pose until the mood was over, so `HeadLooks` turns it a few degrees every 2.5 to 7 seconds. A scared man keeps
 the shaking, but `FaceMath.Level` takes the lean to the sides out of it. `Emotions.LidLimit` keeps bored and doubtful lids off the pupils. Nothing is saved. After a load, a
 revert or a scene change a `start_` event gives everybody a feeling that fits the place of the ship. `moodStrength` is in the Kerbals tab, and you can try every event in the Debug tab.
 

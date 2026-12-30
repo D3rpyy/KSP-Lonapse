@@ -472,6 +472,58 @@ static class ScreamTests
         var spin = new ScreamInput { ready = true, height = 50000, vs = 10, gravity = 9 };
         int spins = 0, early = 0;
         for (double t = 0; t < 40; t += 0.02) { spin.spinTime = t; if (r.Update(spin, 0.02) == Scream.Spin) { spins++; if (t < 2) early++; } }
+        // a spin that goes on gets a long scream now and then, and it is no crash
+        var dizzy = new ScreamRules(); var dizzyIn = spin; dizzyIn.stress = 0.8; var starts = new List<double>(); double heldFor = 0; bool dizzyCrash = false;
+        for (double t = 0; t < 100; t += 0.02)
+        {
+            dizzyIn.spinTime = t;
+            if (dizzy.Update(dizzyIn, 0.02) == Scream.Fall) starts.Add(t);
+            if (dizzy.LongSpin) heldFor += 0.02;
+            dizzyCrash |= dizzy.Holding || dizzy.Certain;
+        }
+        check(starts.Count == 2 && Math.Abs(starts[0] - 10) < 0.1 && Math.Abs(starts[1] - 70) < 0.2 && Math.Abs(heldFor - 12) < 0.2 && !dizzyCrash,
+              "scream: a long spin gets a long scream after 10 s and again after 60 s", starts.Count + " " + heldFor);
+        Func<bool, double, double> stopsAfter = (spinning, falls) =>
+        {
+            var stops = new ScreamRules(); var o = spin; o.stress = 0.8; double last = 0;
+            for (double t = 0; t < 10.5; t += 0.02) { o.spinTime = t; stops.Update(o, 0.02); }
+            if (!stops.LongSpin) return -1;
+            for (double t = 0; t < 8; t += 0.02)
+            {
+                o.spinTime = spinning ? 10.5 + t : 0; o.stress = Math.Max(0, o.stress - falls * 0.02);
+                stops.Update(o, 0.02);
+                if (stops.Long) last = t;
+            }
+            return last;
+        };
+        double bySpin = stopsAfter(false, 0), byStress = stopsAfter(true, 0.08), wobble = stopsAfter(true, 0.005);
+        check(bySpin > 0.8 && bySpin < 1.1, "scream: the long one stops soon after the spin", bySpin.ToString());
+        check(byStress > 1 && byStress < 2.5 && wobble > 5, "scream: the long one stops when the stress goes down, and not for a small wobble", byStress + " " + wobble);
+        var easing = new ScreamRules(); var easingIn = spin; bool easingLong = false;
+        for (double t = 0; t < 14; t += 0.02) { easingIn.spinTime = t; easingIn.stress = Math.Max(0.1, 0.9 - 0.06 * t); easingLong |= easing.Update(easingIn, 0.02) == Scream.Fall; }
+        check(!easingLong, "scream: no long one starts while the stress goes down", null);
+        var alarm = new ScreamRules(); var alarmIn = spin; alarmIn.longWait = true; bool alarmCut = false, alarmLater = false;
+        for (double t = 0; t < 30; t += 0.02) { alarmIn.spinTime = t; alarmCut |= alarm.Update(alarmIn, 0.02) == Scream.Fall; }
+        alarmIn.longWait = false;
+        for (double t = 30; t < 34; t += 0.02) { alarmIn.spinTime = t; alarmLater |= alarm.Update(alarmIn, 0.02) == Scream.Fall; }
+        check(!alarmCut && alarmLater, "scream: the long one of a spin waits for a mayday", null);
+        var ground = new ScreamRules(); var groundIn = spin;
+        for (double t = 0; t < 12; t += 0.02) { groundIn.spinTime = t; ground.Update(groundIn, 0.02); }
+        groundIn.height = 300; groundIn.vs = -150; groundIn.air = true; bool goesOn = ground.LongSpin;
+        for (double t = 12; t < 13.5; t += 0.02) { groundIn.spinTime = t; groundIn.height -= 3; ground.Update(groundIn, 0.02); goesOn &= ground.Long; }
+        check(goesOn && ground.Holding && !ground.LongSpin, "scream: the scream of a spin goes over into the one of a crash", null);
+        // alone in a long spin: the cooldown of 30 s must not cost every other scream
+        var solo = new ScreamRules(); var soloIn = spin; double lastSpin = -99; int soloSpins = 0;
+        for (double t = 0; t < 100; t += 0.02)
+        {
+            soloIn.spinTime = t; soloIn.spinWait = t - lastSpin < 30;
+            if (solo.Update(soloIn, 0.02) == Scream.Spin) { soloSpins++; lastSpin = t; }
+        }
+        check(soloSpins == 4, "screams: one kerbal in a long spin screams every 30 s", soloSpins.ToString());
+        check(PacingRules.PanicWait(45f, 1f) == 12f && PacingRules.PanicWait(45f, 2f) == 6f && PacingRules.PanicWait(45f, 0.5f) == 24f, "panic: the wait of one kerbal follows the radio amount", null);
+        var oldScream = new Settings(); oldScream.tuning.screamCooldown = 60f; oldScream.MigrateValues(21);
+        var ownScream = new Settings(); ownScream.tuning.screamCooldown = 90f; ownScream.MigrateValues(21);
+        check(oldScream.tuning.screamCooldown == 30f && ownScream.tuning.screamCooldown == 90f, "screams: a saved old default moves to 30 s, an own value stays", null);
         check(spins == 2 && early == 0, "scream: a ship out of control gets one scream in 25 s, and not at once", spins + " spins");
 
         Gasps(check);

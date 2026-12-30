@@ -760,7 +760,7 @@ public static partial class Tests
             Check(RadioNoise.Gain(2f) == 2f * RadioNoise.Gain(1f), "volume: radio static has the same doubled headroom", null);
         }
         Settings old = new Settings(); old.tuningVersion = Tuning.CurrentVersion;
-        Check(old.MigrateValues(Tuning.CurrentVersion).Count == 0 && Tuning.CurrentVersion == 21, "settings: no migration needed at the current version", null);
+        Check(old.MigrateValues(Tuning.CurrentVersion).Count == 0 && Tuning.CurrentVersion == 22, "settings: no migration needed at the current version", null);
         {
             Settings v20 = new Settings(); v20.tuning.genderPitchMale = 1.08f;
             v20.MigrateValues(20);

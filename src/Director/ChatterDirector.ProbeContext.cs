@@ -68,7 +68,7 @@ namespace Lonapse
             if (v == null) return;
             var nums = new Dictionary<string, double>(); var names = new Dictionary<string, string[]>();
             CollectValues(v, SituationOf(v) ?? "other", nums, names);
-            names["probe"] = new[] { RuntimeSpeech.Respell(host.ProbeDisplayName), host.ProbeDisplayName };
+            names["probe"] = ProbeNames();
             if (ContextExchange("relief", "Todo más tranquilo, {probe}. Buen trabajo.", "Things have settled down, {probe}. Good work.",
                     ProbeContext.Mood("relief"), nums, names, false, null, null, null, () => !ProbeTense, () => Remember("relieved")))
                 Log.Info("Probe relief exchange queued");
@@ -83,7 +83,7 @@ namespace Lonapse
         bool TopicReady(string topic)
         {
             // The SOI watcher already handles duplicate arrivals. A different body can follow in warp.
-            if (topic == "arrival" || topic == "arrival_peer") return true;
+            if (topic == "arrival" || topic == "arrival_peer" || topic == "renamed") return true;
             float at;
             return !probeTopics.TryGetValue(topic, out at) || clock - at > 240f;
         }
@@ -200,7 +200,7 @@ namespace Lonapse
                     var entry = new PhraseEntry { ClipKey = scene + "_" + i, Role = beep ? "probe" : cabin ? "crew" : "mc",
                         Event = stressTalk ? ProbeRules.StressEvent : "probe_chat", Scene = scene, Seq = i + 1, Core = core,
                         Band = band, Severity = "chatter", Phase = "any", Beep = line.Mood,
-                        Spanish = RuntimeSpeech.Unmarked(line.Spanish), LonapseText = RuntimeSpeech.Spoken(line.Spanish),
+                        Spanish = RuntimeSpeech.Readable(line.Spanish), LonapseText = RuntimeSpeech.Spoken(line.Spanish),
                         English = line.English, Emotion = line.Emotion, Gender = cabin || beep ? "both" : "m" };
                     entry.Folder = PhraseTable.FolderFor(entry.Role, entry.Severity, entry.Band, entry.Event);
                     if (!beep) PhraseClips.SetRuntimeClip(entry, clips[spokenIndex++]);
@@ -261,7 +261,7 @@ namespace Lonapse
             if (v == null) return false;
             var nums = new Dictionary<string, double>(); var names = new Dictionary<string, string[]>();
             CollectValues(v, SituationOf(v) ?? "other", nums, names);
-            names["probe"] = new[] { RuntimeSpeech.Respell(host.ProbeDisplayName), host.ProbeDisplayName };
+            names["probe"] = ProbeNames();
             if (topic == "docking" && !DockValues(v, nums, names)) return false;
             return ContextExchange(topic, "{probe}, actualización recibida. Todo queda registrado.",
                 "{probe}, update received. Everything is logged.", ProbeContext.Mood(topic), nums, names, false);
@@ -274,7 +274,7 @@ namespace Lonapse
             var nums = new Dictionary<string, double>(); var names = new Dictionary<string, string[]>();
             string sit = SituationOf(v) ?? "other";
             CollectValues(v, sit, nums, names);
-            names["probe"] = new[] { RuntimeSpeech.Respell(host.ProbeDisplayName), host.ProbeDisplayName };
+            names["probe"] = ProbeNames();
             double ec = nums.ContainsKey("ec") ? nums["ec"] : 100;
             string topic = ProbeContext.Topic(ec, Known("low-power") && !Known("power-recovered"), host.settings.probePlanTalk && nums.ContainsKey("node_min"),
                 host.settings.probeStressTalk && v.angularVelocity.magnitude > 0.5, v.LandedOrSplashed, names.ContainsKey("biome"));

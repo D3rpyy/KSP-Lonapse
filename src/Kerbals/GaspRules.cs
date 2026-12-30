@@ -24,6 +24,7 @@ namespace Lonapse
         public const double GiveUp = 15;                    // s that a whimper waits for silence
         public const double StressLevel = 0.75, StressTime = 8, StressSilence = 5, StressGap = 60;
         public const double StallOver = 5;                  // s without a stall before the next one counts
+        public const float SameKerbal = 60;                 // s, at least, before the same kerbal does it again
         public const double Gap = 6;
 
         double quiet, flying, engineFor, air, sinkSeen, sinceClose, touched, sincePart, whimperIn, waited, stressFor, silentFor, sinceStress;

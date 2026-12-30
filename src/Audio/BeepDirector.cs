@@ -172,11 +172,18 @@ namespace Lonapse
         /// and as the fallback when no callout could be spoken. Allowed as soon as the gate is open (the chatter
         /// holdoff after scene load does not apply). Every outcome is logged.
         /// </summary>
-        public void OnStage(int stage, string source)
+        public void OnStage(int stage, string source, bool computer = false)
         {
             string tag = "stage " + stage + (source != null ? " (" + source + ")" : "");
             if (!host.CanStartAudio) { Log.Info("Stage callout skipped, " + tag + ": gate " + (host.paused ? "paused" : host.gateReason)); return; }
             if (host.director.radioSilent) { Log.Info("Stage callout skipped, " + tag + ": radio blackout"); return; }
+            // MechJeb staged and beeps about it, so the crew or the probe checks it after the beep and does not call it out too
+            if (computer)
+            {
+                Log.Info("Stage callout skipped, " + tag + ": MechJeb beeps, somebody checks it after that");
+                if (host.settings.stageTone) PlayStageTone(tag);
+                return;
+            }
             // a stage of parachutes only: the parachute callout says it when they open
             if (host.StageOnlyChutes(stage))
             {

@@ -62,6 +62,8 @@ namespace Lonapse
             {
                 string choicePath = Path.Combine(KSPUtil.ApplicationRootPath, "GameData/Lonapse/Phrases/choices.tsv");
                 DialogueChoices.Configure(File.Exists(choicePath) ? File.ReadAllLines(choicePath, System.Text.Encoding.UTF8) : null, errors);
+                string wordsPath = Path.Combine(KSPUtil.ApplicationRootPath, "GameData/Lonapse/Phrases/subtitles_es.tsv");
+                if (File.Exists(wordsPath)) SubtitleWords.Shipped = SubtitleWords.Parse(File.ReadAllLines(wordsPath, System.Text.Encoding.UTF8), errors);
                 var rows = new List<string>();
                 string crewDir = Path.Combine(KSPUtil.ApplicationRootPath, RuntimeRel);
                 string[] scenePaths = Directory.Exists(crewDir) ? Directory.GetFiles(crewDir, "*.tsv") : new string[0];
@@ -465,6 +467,11 @@ namespace Lonapse
         public static string Subtitle(PhraseEntry e)
         {
             return e == null ? null : e.SubtitleText;
+        }
+
+        public static string Subtitle(PhraseEntry e, Settings s)
+        {
+            return e != null && s != null && s.spanishSubtitles ? e.SpanishSubtitle : Subtitle(e);
         }
     }
 }

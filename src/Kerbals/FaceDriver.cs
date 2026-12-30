@@ -134,6 +134,7 @@ namespace Lonapse
             public Quaternion animPose;
             public Quaternion steady;          // the Animator pose without the jumps, see Steady
             public bool steadied;
+            public HeadLooks looks;            // looks around while we hold the head
             public bool man;
             public float level;             // 0..1, how much the lean of a scared head is taken away
             public float headSpeed, steadyLeft, settle;  // settle: seconds that it still comes back quickly after a fright
@@ -775,6 +776,8 @@ namespace Lonapse
                 f.calmStress = Math.Min(f.stress, host.stress != null ? host.stress.stress : 0f);
                 // smoothed for the face, so a short stress jump does not make it twitch (about 0.7 s to follow)
                 float shown = f.stress;
+                // the voice is tense at most without a real danger, so the face is not scared either
+                if (kv != null && host.stress != null && !host.stress.realDanger) shown = Math.Min(shown, (kv.tenseAt + kv.panicAt) / 2f);
                 if (f.directed)
                 {
                     // the emotion of a scene goes first: no smile that fades in a rough flight, and real fear on a quiet pad
@@ -1210,6 +1213,7 @@ namespace Lonapse
                 if (f.head == null || f.root == null) continue;
                 Observe(f, true);
                 Steady(f, dt);
+                LookAround(f, !test, dt);
                 if (!headOn) f.yawTarget = 0f;
                 else if (test) f.yawTarget = testYaw;
                 else if (f.lookAt != null && f.lookAt.lookSource != null) f.yawTarget = AngleTo(f, f.lookAt.lookSource.position, tu);
@@ -1237,7 +1241,7 @@ namespace Lonapse
                 KeepAnimating(f, f.Moved || f.steadied || f.needFinal);
                 if (f.Moved || f.steadied || f.needFinal)
                 {
-                    bool ours = f.Moved || !f.steadied;
+                    bool ours = f.Moved || !f.steadied || f.looks.Moving;
                     Write(f, Compose(f, f.Yaw, f.Nod, tu));
                     if (ours && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
                 }
@@ -1380,6 +1384,7 @@ namespace Lonapse
         private static Quaternion Compose(Face f, float yaw, float nod, Tuning tu)
         {
             Quaternion from = f.steadied ? f.steady : f.animPose;
+            if (f.steadied && f.looks != null) { yaw += f.looks.Yaw; nod += f.looks.Nod; }
             if (yaw == 0f && nod == 0f && f.tilt == 0f) return from;
             Transform p = f.head.parent;
             Vector3 axisW = AxisWorld(f, tu);
@@ -1440,6 +1445,19 @@ namespace Lonapse
             float step = f.settle > 0f ? FaceMath.HeadStep(angle, ref f.headSpeed, dt) : FaceMath.HeadStep(angle, ref f.headSpeed, dt, FaceMath.DriftPull, FaceMath.DriftTop);
             step += (angle - step) * free;
             f.steady = angle > 1e-3f ? Quaternion.Slerp(f.steady, to, step / angle) : to;
+        }
+
+        /// <summary>
+        /// The held head looks around a bit, or it stays in one pose until the feeling is over. Not while it looks at somebody, and a
+        /// scream has its own moves. When we let go it is back at the pose of KSP before Steady is.
+        /// </summary>
+        private void LookAround(Face f, bool on, float dt)
+        {
+            if (f.looks == null) f.looks = new HeadLooks(f.name);
+            if (!f.steadied) { f.looks.Reset(); return; }
+            if (host.paused) dt = 0f;
+            bool quiet = f.showing == Emotion.Sad || f.showing == Emotion.Bored;
+            f.looks.Update(on && f.awake && exprPass && f.lookAt == null && !f.outCold && f.scream == Scream.None, quiet ? 0.6f : 1f, dt);
         }
 
         /// <summary>A bone value different from our last write came from the Animator: it is the new Animator pose.</summary>
@@ -1534,6 +1552,7 @@ namespace Lonapse
                 if (f.armsWritten && f.leftArm.Alive && f.rightArm.Alive && (f.evaBody == null || !f.evaBody.isRagdoll)) ResetArms(f);
                 f.listenNodT = -1f;
                 f.steadied = false;
+                if (f.looks != null) f.looks.Reset();
                 f.steadyLeft = 0f;
                 f.needFinal = false;
             }

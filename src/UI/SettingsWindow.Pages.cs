@@ -323,6 +323,7 @@ namespace Lonapse
             Card("Subtitles");
             Switch(ref s.subtitles, "Show subtitles");
             GUI.enabled = s.subtitles;
+            Switch(ref s.spanishSubtitles, "In Spanish", "Shows the Spanish that loñapsE is made of, instead of English. Numbers are written as words. Your own words in Director Mode stay as you typed them.");
             Switch(ref s.subtitleSpeaker, "Name of the speaker");
             Switch(ref s.subtitleColors, "A colour per speaker");
             if (GUILayout.Button("Preview") && host.subtitles != null)

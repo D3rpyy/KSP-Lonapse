@@ -29,7 +29,7 @@ namespace Lonapse
         public static readonly string[] Columns = { "event", "trait", "emotion", "strength", "seconds", "until" };
         /// <summary>Everything the mod reports. A row for another name would never do anything.</summary>
         public static readonly string[] Events = { "launch", "space", "orbit", "arrive", "land", "splash", "dock", "eva", "board", "flag", "experiment",
-            "engine_start", "staging", "node_plan", "node_close", "descent", "tipped", "entry", "chute", "stranded", "rescued", "comatose", "revived",
+            "engine_start", "staging", "node_plan", "node_close", "node_gone", "descent", "tipped", "entry", "chute", "stranded", "rescued", "comatose", "revived",
             "start_pad", "start_ground", "start_air", "start_space", "start_stuck", "roof",
             "part_lost", "crash", "crew_lost", "power_low", "power_ok", "signal_lost", "signal_back", "contract_done", "contract_failed",
             "jump", "rolled", "upright", "wheel", "wheel_fixed",
@@ -114,6 +114,7 @@ namespace Lonapse
         /// <summary>How often somebody takes an event in their own way.</summary>
         public const float OwnShare = 0.25f;
         const float AlmostGone = 0.3f;
+        const float EndedFade = 8f;     // s, a feeling whose reason is gone does not linger
         const float Switch = 0.08f;     // another feeling must be this much stronger to take over, or the face would flicker
 
         struct Feeling
@@ -193,7 +194,7 @@ namespace Lonapse
         public void Happened(string ev, MoodTable table, Persona p)
         {
             if (string.IsNullOrEmpty(ev) || table == null) return;
-            for (int i = 0; i < all.Length; i++) if (all[i].until == ev) { all[i].hold = 0f; all[i].until = ""; }
+            for (int i = 0; i < all.Length; i++) if (all[i].until == ev) { all[i].hold = 0f; all[i].fall = Math.Min(all[i].fall, EndedFade); all[i].until = ""; }
             string trait = table.TraitFor(ev, p);
             // two feelings of one event must not push each other away, so that is done once with the strongest
             float good = 0f, bad = 0f, most = 0f;
@@ -360,13 +361,16 @@ namespace Lonapse
         public const double PlaneTime = 40, PlaneHigh = 300, PlaneFlare = 30;
         /// <summary>The descent comes again so often, so the feeling stays until the ground and ends soon after it.</summary>
         const float DescentAgain = 3f;
-        float off, descentWait, entryWait;
+        /// <summary>The engine can start a little after the maneuver point, so a point that passed is only over after this long.</summary>
+        const float NodeOver = 4f;
+        float off, descentWait, entryWait, overFor;
+        int closeNodes = -1;    // how many maneuvers there were when one came close, -1 when none is
         bool descent;
         int chute = -1;
         int nodes = -1;
         double last = -1;
 
-        public void Reset() { off = descentWait = entryWait = 0f; chute = nodes = -1; last = -1; descent = false; }
+        public void Reset() { off = descentWait = entryWait = 0f; chute = nodes = closeNodes = -1; last = -1; overFor = 0f; descent = false; }
 
         /// <summary>height in m above the ground and vs in m/s, up is positive.</summary>
         public void Fall(float dt, bool onGround, double height, double vs, List<string> into, bool plane = false)
@@ -401,7 +405,15 @@ namespace Lonapse
             }
             else off = first ? EngineRest : off + Math.Max(0f, dt);
             if (!first && count > nodes) into.Add("node_plan");
-            if (!first && next >= 0 && next <= Close && last > Close) into.Add("node_close");
+            if (!first && next >= 0 && next <= Close && last > Close) { into.Add("node_close"); closeNodes = count; overFor = 0f; }
+            if (closeNodes >= 0)
+            {
+                // burned, deleted or passed. As long as the engine runs the maneuver is still going on
+                closeNodes = Math.Max(closeNodes, count);
+                bool removed = count < closeNodes, over = !thrust && (removed || next < 0 || next > Close);
+                overFor = over ? overFor + Math.Max(0f, dt) : 0f;
+                if (over && (removed || overFor >= NodeOver)) { into.Add("node_gone"); closeNodes = -1; }
+            }
             nodes = count;
             last = next;
         }

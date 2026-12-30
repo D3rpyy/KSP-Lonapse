@@ -9,6 +9,7 @@ namespace Lonapse
     public static class ProbeCores
     {
         public const string Stayputnik = "stayputnik", Okto = "okto", Hecs = "hecs", RoveMate = "rovemate", Snob = "snob", Generic = "generic";
+        // snob is the flight director of the RC guidance units. The key stays, saved settings and other mods use it
         // own cores for parts that had the stayputnik or snob character before
         public const string Qbe = "qbe", Mk2Drone = "mk2drone", Mpo = "mpo", Mtm = "mtm";
 

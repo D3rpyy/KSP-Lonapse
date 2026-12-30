@@ -340,7 +340,7 @@ namespace Lonapse
                 c.SetIntercomFilters(timbre, 0f, tu);
             }
             if (s.clip != null) { playing = c; seconds = c.duration; }
-            if (settings.subtitles) subtitles.Show(s.who, s.line.English, seconds);
+            if (settings.subtitles) subtitles.Show(s.who, settings.spanishSubtitles && !string.IsNullOrEmpty(s.line.Spanish) ? RuntimeSpeech.Readable(s.line.Spanish) : s.line.English, seconds);
             Log.Debug("Space Center: " + s.who + ", " + s.line.Id);
         }
 

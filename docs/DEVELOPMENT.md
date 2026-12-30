@@ -112,6 +112,7 @@ GameData/Lonapse/
   Sounds/countdown/*.ogg    (twelve fixed launch control clips)
   Fonts/                    (RPM Unicode glyphs and license notices)
   Phrases/moods.tsv         (how the crew feels after something happens)
+  Phrases/subtitles_es.tsv  (Spanish for beeps, telemetry and warnings in the subtitles)
   Phrases/choices.tsv       (shared paired Spanish and English fragments)
   Phrases/Crew/*.tsv        (crew and Mission Control dialogue)
   Phrases/Probe/*.tsv       (probe dialogue, linesets and contextual exchanges)

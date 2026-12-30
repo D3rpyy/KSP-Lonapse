@@ -55,7 +55,7 @@ namespace Lonapse
             if (!s.plane) return false;
             if (!w.onGround) { if (w.height > 10) runwayCleared = stoodStill = false; return false; }
             if (w.speed < 3) stoodStill = true;
-            return stoodStill && !runwayCleared && w.speed >= 3 && w.speed < 40 && s.throttle > 0.3 && !AftermathOn && !InWreck(v) && OnTowerRunway(v);
+            return stoodStill && !runwayCleared && w.speed >= 3 && w.speed < 40 && planeRadio.RollsOff(w.speed, s.throttle) && !AftermathOn && !InWreck(v) && OnTowerRunway(v);
         }
 
         void ResetTakeoff()

@@ -553,7 +553,7 @@ namespace Lonapse
                     }
                     if (c.Cutoff) { activeCutoff = c; cutoffClip = clip; }
                     if (clips.Length < 2) return;
-                    countSteps = new CountSteps(en, k != null ? k.Pitch : 1f, c.Lead);
+                    countSteps = new CountSteps(host.settings.spanishSubtitles ? es : en, k != null ? k.Pitch : 1f, c.Lead);
                     countClip = clip;
                     countChannel = null;
                 });
@@ -869,7 +869,7 @@ namespace Lonapse
             bool held = lateBurn.HoldNumbers;
             lateBurn.Update(late, dt, readCalls);
             if (held && !lateBurn.HoldNumbers && late.engineOn) landing.MissedHeight();
-            bool free = !lateBurn.HoldNumbers && !screams.Holding && !fuelOut.Active && !fuelShort.Active
+            bool free = !lateBurn.HoldNumbers && !screams.Long && !fuelOut.Active && !fuelShort.Active
                 && TakeoffAirFree && !RadioAudible && readRendering == 0 && readUrgent == null;
             if (readCalls.Exists(c => c.LandingHeight) && (!free || readCalls.Exists(c => c.Rank == ReadRank.Urgent)))
             {

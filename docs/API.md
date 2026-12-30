@@ -390,10 +390,18 @@ Flight actions:
   `Compat/MechJeb2/mechjeb.tsv` (`mechjeb.ascent_on`, `mechjeb.ascent_off`, `mechjeb.rdv_on`, `mechjeb.rdv_done`,
   `mechjeb.rdv_off`, `mechjeb.dock_on`, `mechjeb.dock_off`, `mechjeb.land_on`, `mechjeb.land_off` and `mechjeb.node_on`). A probe
   plays `flight.probe_autopilot` for them, with the part after the dot as `topic`, such as `ascent_on`.
-- MechJeb beeps itself too, with its own voice and its name in the subtitle. It does so at these events, and at every burn an autopilot
-  starts (`mechjeb.burn` for a node or a rendezvous, `mechjeb.burn_orbit` in an ascent and `mechjeb.burn_land` in a landing). The probe
-  or the crew then only checks its work, at most three times per job. In `flight.probe_autopilot` the first line of a scene is that
-  beep, and its id starts with `mechjeb_says_`. A `LONAPSE_PROBE_VOICE` with the name `mechjeb` changes how it sounds.
+- MechJeb beeps itself at everything it does, with its own voice and its name in the subtitle. Those are the lines of
+  `flight.probe_autopilot` whose id starts with `mechjeb_says_`. The `topic` is one of the events above, or `burn` (a node or a
+  rendezvous), `burn_climb`, `burn_orbit`, `burn_land`, `burn_end`, `stage`, `plan` (a new maneuver node), `warp_on`, `warp_off`,
+  `point` (Smart A.S.S.), `gear`, `chute`, `panels`, `plane_on`, `plane_off`, `drive_on` or `drive_off`. The beeps have a sound
+  channel of their own and do not wait for the talk. A `LONAPSE_PROBE_VOICE` with the name `mechjeb` changes how it sounds.
+- The other lines of such a scene are what a probe and Mission Control say about it. For a crew they are the mod events
+  `mechjeb.<topic>` in `Compat/MechJeb2/mechjeb.tsv`. Topic `praise` is talk about how good the autopilot is,
+  and `stage_check` is the check after a stage by MechJeb, in place of the staging callout. Every stage gets one. This talk waits for
+  free air and plays at most five times per job. `burn_end`, `warp_off`, `panels` and the plane and rover topics get no talk.
+- A probe checks what MechJeb does with one beep right after it, the probe line of the same scene, and Mission Control then says
+  the last line of that scene. Now and then MechJeb beeps back first. Those are the scenes of topic `answer`: line 1 is MechJeb
+  (`mechjeb_says_`), then maybe the probe and Mission Control. That is at most once every 25 s and eight times per job.
 - `{computer}` is the name of the autopilot. That is MechJeb, or the name the player gave the MechJeb part with "Configure Vessel
   Naming". Use it in place of the word MechJeb. When that part is the only probe core of a ship, the probe and MechJeb are the same
   computer, so Mission Control answers it with the scenes of topic `computer`.
@@ -407,6 +415,8 @@ Flight actions:
   A line that says the fuel is fine or good only plays with at least 25% in that stage, also without a condition.
 - `flight.mayday` is the emergency call of a plane and `mayday_down` the exchange after it landed. Use `engine_out=1` for an engine
   and `engine_out=0` for lost parts, and `tower_air=1` when a tower has the air. A probe has `probe_mayday` and `probe_mayday_down`.
+- `flight.tower_parked` plays once when the plane stands still on the runway after a landing, and `tower_again` when the pilot then opens the
+  throttle for another flight. A probe has `probe_parked` and `probe_again`.
 - `flight.tower_landed_out` takes the place of `tower_landed` when the plane came down near an airfield but not on it.
 - `flight.probe_ready`, `probe_takeoff`, `probe_approach`, `probe_go_around`, `probe_touch_go` and `probe_passing` are a probe plane with
   Mission Control. Use `near_field=1` in `when` near an airfield with a tower and `off_runway=1` in `probe_landing` for a landing next to it.

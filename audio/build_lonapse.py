@@ -224,7 +224,8 @@ TOPICS_BY_EVENT = {
     "probe_milestone": ["any", "day1", "day10", "day100", "day365", "orbit", "landing"],
     "probe_rover": ["any", "fast", "air", "tilt", "bump", "slide", "idle"],
     "probe_goodbye": ["any", "data", "away"],
-    "probe_autopilot": ["any", "ascent_on", "ascent_off", "rdv_on", "rdv_done", "rdv_off", "dock_on", "dock_off", "land_on", "land_off", "node_on"],
+    "probe_autopilot": ["any", "ascent_on", "ascent_off", "rdv_on", "rdv_done", "rdv_off", "dock_on", "dock_off", "land_on", "land_off", "node_on", "burn", "burn_orbit", "burn_land",
+                        "burn_climb", "burn_end", "stage", "stage_check", "answer", "warp_on", "warp_off", "plan", "point", "gear", "chute", "panels", "plane_on", "plane_off", "drive_on", "drive_off", "praise", "computer"],
     # probe_crew staging: a tourist calls the stage, the probe reacts. Same as PhraseTable.ProbeCrewTopics in C#.
     # The other topics are what tourists talk about, same as TouristWatch.Events in C#.
     "probe_crew": ["any", "staging", "tour_liftoff", "tour_space", "tour_orbit", "tour_arrive", "tour_docked", "tour_part_lost", "tour_landed", "tour_splashed"],

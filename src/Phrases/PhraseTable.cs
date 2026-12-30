@@ -73,6 +73,17 @@ namespace Lonapse
             get { return !string.IsNullOrEmpty(English) ? English : LonapseText; }
         }
 
+        /// <summary>The Spanish the voice says (it reverses it into loñapsE), for the Spanish subtitles. English when there is none,
+        /// like for a beep.</summary>
+        public string SpanishSubtitle
+        {
+            get
+            {
+                string es = RuntimeSpeech.Readable(RuntimeSpanish ?? SpanishRtVersion(0) ?? Spanish);
+                return es.Length > 0 ? es : SubtitleText;
+            }
+        }
+
         // GameDatabase URL of one clip, gender "m" or "f": Lonapse/Sounds/crew/calm/chatter_calm_01_f
         public string ClipUrl(string gender)
         {
@@ -90,7 +101,7 @@ namespace Lonapse
             // atmospheric entry and the vessel at rest on the home body after a trip to space
             "launch_pad", "liftoff", "orbit_reached", "fuel_low", "reentry_heat", "welcome_home",
             // planes: the tower at the space center, and Mission Control everywhere else
-            "tower_ready", "tower_clear", "tower_airborne", "tower_handoff", "tower_approach", "tower_runway", "tower_final", "tower_go_around", "tower_passing", "tower_touch_go", "tower_landed", "tower_landed_out",
+            "tower_ready", "tower_clear", "tower_airborne", "tower_handoff", "tower_approach", "tower_runway", "tower_final", "tower_go_around", "tower_passing", "tower_touch_go", "tower_landed", "tower_parked", "tower_again", "tower_landed_out",
             "control_handoff", "tower_checkin", "tower_departure", "tower_transfer",
             "plane_checkin", "plane_takeoff", "plane_approach", "plane_go_around", "plane_touch_go", "plane_landed",
             "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
@@ -128,7 +139,7 @@ namespace Lonapse
             // probe mode: the probe beeps to itself in a reentry blackout, nothing gets through the plasma
             "probe_blackout",
             // probe mode: after a crash, and a few words more when the probe is gone
-            "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing", "probe_autopilot",
+            "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_parked", "probe_again", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing", "probe_autopilot",
             // The probe and the crew on one vessel talk in the cabin
             ProbeCrewEvent };
         /// <summary>
@@ -147,7 +158,7 @@ namespace Lonapse
             "probe_burn_late", "probe_burn_short", "probe_burn_done", "probe_burn_over", "probe_orbit_apoapsis", "probe_orbit_done", "probe_orbit_low", "probe_entry_ease", "probe_entry_shield", "probe_entry_steep",
             "probe_entry_skip", "probe_entry_chute_safe", "probe_entry_chute_now", "probe_entry_back", "probe_sci_done", "probe_refuel_open", "probe_refuel_done", "probe_tanks_move",
             "probe_chat", "probe_sleepy", "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk",
-            "probe_data", "probe_blackout", "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing", "probe_autopilot" };
+            "probe_data", "probe_blackout", "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_parked", "probe_again", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing", "probe_autopilot" };
         // Existing events that also have probe scenes (marked by a core or a probe-mode role).
         // Same as PROBE_VARIANT_EVENTS in audio/build_lonapse.py.
         public static readonly string[] ProbeVariantEvents = {
@@ -365,7 +376,8 @@ namespace Lonapse
         public static readonly string[] GoodbyeTopics = { "any", "data", "away" };
         public static readonly string[] MilestoneTopics = { "any", "day1", "day10", "day100", "day365", "orbit", "landing" };
         /// <summary>What a MechJeb autopilot does: the mod events mechjeb.*, for a probe.</summary>
-        public static readonly string[] AutopilotTopics = { "any", "ascent_on", "ascent_off", "rdv_on", "rdv_done", "rdv_off", "dock_on", "dock_off", "land_on", "land_off", "node_on", "burn", "burn_orbit", "burn_land", MechJebRules.AloneTopic };
+        public static readonly string[] AutopilotTopics = { "any", "ascent_on", "ascent_off", "rdv_on", "rdv_done", "rdv_off", "dock_on", "dock_off", "land_on", "land_off", "node_on", "burn", "burn_orbit", "burn_land",
+            "burn_climb", "burn_end", "stage", "stage_check", ProbeChecks.AnswerTopic, "warp_on", "warp_off", "plan", "point", "gear", "chute", "panels", "plane_on", "plane_off", "drive_on", "drive_off", "praise", MechJebRules.AloneTopic };
         public static readonly string[] RoverTopics = { "any", "fast", "air", "tilt", "bump", "slide", "idle" };
         // probe_crew topic staging: a tourist calls the stage, the probe reacts (only tourists aboard, at a staging)
         public const string StagingJokeTopic = "staging";

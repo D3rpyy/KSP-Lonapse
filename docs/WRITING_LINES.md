@@ -49,7 +49,7 @@ The first scene is `pip_chat_01`. It has three rows, so three lines after each o
 - `trigger` is `flight.probe_chat`, so it plays as small talk with a probe.
 - `phase` is `idle`, so it only comes in the quiet parts of a flight.
 - `core` is `pip`. That is the set of lines that `example_lineset.cfg` registers. Only a probe that uses `pip` says them.
-- `{probe}` becomes the name of the probe.
+- `{probe}` becomes the name of the probe. Use it in the lines of one core too, because a player or a mod can give that core another name.
 - The probe row has no Spanish, because a probe doesn't speak. `beep` picks the mood of the sound and `english` is what
   the subtitle shows.
 

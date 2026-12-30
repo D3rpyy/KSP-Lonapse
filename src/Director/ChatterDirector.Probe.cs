@@ -23,6 +23,9 @@ namespace Lonapse
         private bool ProbeAsleep { get { return host.probeSleepState == ProbeSleepState.Asleep; } }
         private bool ProbeDrowsy { get { return host.probeSleepState == ProbeSleepState.Drowsy; } }
         private bool ProbeTense { get { return host.stress.stress >= Tu.mcTenseHi; } }
+        /// <summary>Scared beeps are for a real danger, like the scared voice of a kerbal.</summary>
+        private bool ProbeScared { get { return ProbeTense && host.stress.realDanger; } }
+        private bool ProbePanics { get { return host.stress.realDanger && host.stress.stress >= 0.75f; } }
         private bool ProbeStationChecks
         {
             get { return host.probeMode && ProbeRules.StationChecks(host.stationMode, host.settings.stationStyle,
@@ -102,6 +105,8 @@ namespace Lonapse
         {
             if (sc == null || !probeRepeat.Allowed(sc.Id, sc.Event, sc.Cause, clock, Tu.causeRepeatGap, Tu.calmRepeatGap)) return false;
             List<PhraseEntry> lines = PlayLines(sc);
+            if (checkSaidIt) lines = lines.FindAll(l => l.Role != PhraseTable.RoleProbe);
+            if (computerSaidIt) lines = lines.FindAll(l => !MechJebRules.IsBeep(l.ClipKey));
             if (lines.Count == 0) return false;
             ProbeShape shape = ProbeRules.ShapeOf(lines);
             if (shape.crew > 0) return false;
@@ -190,7 +195,7 @@ namespace Lonapse
                     // u.folder: a mood set by the director (fallback beep, "say again?" repeat), else the row's mood
                     bool data = u.folder == ProbeCores.DataFolder || (e != null && e.Event == ProbeRules.DataEvent);
                     string rowMood = (u.folder != null && !data) ? u.folder : (e != null ? e.Beep : null);
-                    string mood = data ? "happy" : ProbeRules.BeepMood(rowMood, ProbeTense);
+                    string mood = data ? "happy" : ProbeRules.BeepMood(rowMood, ProbeScared);
                     string text = u.text != null ? u.text : data ? (e != null ? PhraseClips.Subtitle(e) : ProbeRules.DataSubtitle)
                                 : (e != null && (mood == rowMood || IsActionBeep(e))) ? PhraseClips.Subtitle(e) : ProbeRules.BeepSubtitle(mood);
                     string who = host.ProbeDisplayName;
@@ -233,7 +238,7 @@ namespace Lonapse
             if (b.Busy) return StartResult.Wait;
             string mood = string.IsNullOrEmpty(u.entry.Beep) ? ProbeRules.HappyMood : u.entry.Beep;
             string text = PhraseClips.Subtitle(u.entry), who = host.ComputerName;
-            ProbeVoiceSpec voice = host.ProbeIsComputer && host.probeVoice != null ? host.probeVoice : host.probeVoices.Get(MechJebRules.VoiceName) ?? computerVoice;
+            ProbeVoiceSpec voice = ComputerVoice;
             AudioClip clip = host.settings.beepsEnabled ? VoiceClip(voice, mood) : null;
             if (clip == null) { ShowProbeSubtitle(who, text, 2.5f); return StartResult.Instant; }
             RadioProfile p = Profile;
@@ -354,7 +359,7 @@ namespace Lonapse
             PhraseScene sc = null;
             // Under stress Mission Control calms the probe about the main cause (heat, spin, g, ...)
             if (ProbeTense && cfg.probeStressTalk) sc = PickProbeCause(ProbeRules.StressEvent, DominantCause, fits);
-            if (sc == null && ProbeTense) sc = PickProbe(ev, x => fits(x) && HasProbeMood(x, ProbeRules.ScaredMood));
+            if (sc == null && ProbeScared) sc = PickProbe(ev, x => fits(x) && HasProbeMood(x, ProbeRules.ScaredMood));
             if (sc == null && danger.On) return true;   // no pet talk in danger
             // what happened to the probe a while ago still colours its beeps
             string wish = sc == null && ev == "probe_chat" && host.face != null ? host.face.ProbeBeepMood(rng.NextDouble()) : null;

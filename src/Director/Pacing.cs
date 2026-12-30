@@ -269,6 +269,12 @@ namespace Lonapse
             return panicking && lineBand == "tense" ? "panic" : lineBand;
         }
 
+        /// <summary>The wait between two panic lines of one kerbal. The radio amount scales it, twice as much talk is half the wait.</summary>
+        public static float PanicWait(float setting, float radioAmount)
+        {
+            return Math.Min(setting, PanicMaxCooldown) / DcMath.Clamp(radioAmount, 0.25f, 4f);
+        }
+
         // May a panic line start now? Global minimum gap and the per-speaker cooldown.
         public static bool PanicAllowed(float now, float lastPanic, float minGap, bool speakerReady)
         {

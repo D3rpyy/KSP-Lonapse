@@ -56,7 +56,7 @@ namespace Lonapse
         VoiceChannel control, beep;
         VoiceChannel[] all = None;
         readonly Dictionary<VoiceChannel, Cue> cueOn = new Dictionary<VoiceChannel, Cue>();
-        readonly Subtitles subtitles = new Subtitles();
+        readonly Subtitles subtitles = new Subtitles { ownWords = true };
         Settings settings;
         LonapseAddon lastHost;
         double lastUt;

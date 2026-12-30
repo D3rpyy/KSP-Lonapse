@@ -115,7 +115,7 @@ namespace Lonapse
             // the raw name, so the field can be cleared while typing. An unknown core shows its part title.
             // A part with a ModuleLonapse displayName keeps that name: the field shows it and cannot change it.
             bool partNamed = have && !string.IsNullOrEmpty(flight.probeModuleName);
-            string shownName = !have ? "" : partNamed || flight.probeVoiceWhy == ProbeVoicePick.Why.Generic ? flight.ProbeDisplayName : (v.DisplayName ?? "");
+            string shownName = !have ? "" : partNamed || flight.probeVoiceWhy == ProbeVoicePick.Why.Generic ? flight.ProbeCoreName : (v.DisplayName ?? "");
             GUI.enabled = have && !partNamed;
             string typedName = GUILayout.TextField(shownName, 32);
             GUI.enabled = have;

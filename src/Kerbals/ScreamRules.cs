@@ -22,6 +22,9 @@ namespace Lonapse
         public double stopAccel;     // m/s2 at full thrust, NaN or 0 when nothing can brake
         public double stopSpeed;     // m/s the fuel can still take away, NaN when unknown
         public double wallTime;      // s until a plane flies into a slope or a building, 0 for none. Measured a few times a second
+        public bool spinWait;        // everybody who could scream about the spin did so a moment ago
+        public bool longWait;        // a mayday is on the air, the long scream of a spin must not cut it off
+        public double stress;        // 0..1, of the ship
         public double spinTime;      // s that the ship is out of control (StressModel.lossOfControlTime)
     }
 
@@ -132,6 +135,11 @@ namespace Lonapse
         public const double FallGap = 2.5, YelpGap = 15, SpinGap = 25;   // FallGap: who does not scream yet joins in
         public const double SafeAfter = 1, DownAfter = 0.15;   // s until a held scream stops, after a rescue and on the ground
 
+        public const double LongSpinAfter = 10, LongSpinGap = 60, LongSpinTime = 6;   // s of spinning, between two starts, and how long it is held
+
+        public const double StressDrop = 0.06, PeakFades = 0.02;   // so far under its recent peak the stress goes down. The peak fades per s, so an old bang is forgotten
+
+        double sinceLong, longLeft, peak;
         double wallSeen, wallLeft, wallFor, doomedFor, safeFor, sinceFall, sinceYelp, sinceSpin, quiet, calmFor;
         bool impactDone;
 
@@ -145,13 +153,20 @@ namespace Lonapse
         /// moment later, because the height and the wall are not steady. Sliding wreckage can still be dangerous.</summary>
         public bool Holding { get; private set; }
 
+        /// <summary>The long scream of a spin that goes on and on. Nobody is about to crash, so the talk is not cut off for it.</summary>
+        public bool LongSpin { get { return longLeft > 0 && !Holding; } }
+
+        /// <summary>Any long scream goes on.</summary>
+        public bool Long { get { return Holding || LongSpin; } }
+
         public ScreamRules() { Reset(); }
 
         public void Reset()
         {
             doomedFor = safeFor = quiet = wallSeen = wallFor = 0;
             wallLeft = double.PositiveInfinity;
-            sinceFall = sinceYelp = sinceSpin = 1e6;
+            sinceFall = sinceYelp = sinceSpin = sinceLong = 1e6;
+            longLeft = peak = 0;
             calmFor = 0;
             impactDone = Certain = Holding = false;
         }
@@ -243,6 +258,11 @@ namespace Lonapse
         public Scream Update(ScreamInput i, double dt)
         {
             if (!(dt > 0)) return Scream.None;
+            sinceLong += dt;
+            peak = Math.Max(i.stress, peak - PeakFades * dt);
+            // the spin stopped or they calm down, so the scream ends too, a short moment later
+            if (longLeft > 0 && (!i.ready || i.down || !(i.spinTime > 0) || Calms(i))) longLeft = Math.Min(longLeft, i.down ? DownAfter : SafeAfter);
+            longLeft = Math.Max(0, longLeft - dt);
             Scream s = Pick(i, dt);
             bool movingWreck = i.ready && i.down && (Math.Abs(i.vs) > 5 || i.side > 15 || i.spinTime > 0);
             if (movingWreck && i.partLost && !Holding)
@@ -251,9 +271,23 @@ namespace Lonapse
                 s = Say(Scream.Impact);
             }
             calmFor = Certain || movingWreck ? 0 : calmFor + dt;
-            if (s == Scream.Fall || s == Scream.Impact) { Holding = true; calmFor = 0; }
+            if (s == Scream.None && LongSpinStarts(i))
+            {
+                sinceLong = sinceSpin = 0;
+                longLeft = LongSpinTime;
+                return Say(Scream.Fall);
+            }
+            if (s == Scream.Fall || s == Scream.Impact) { Holding = true; longLeft = 0; calmFor = 0; }
             else if (calmFor > (i.down ? DownAfter : SafeAfter)) Holding = false;
             return s;
+        }
+
+        bool Calms(ScreamInput i) { return i.stress < peak - StressDrop; }
+
+        bool LongSpinStarts(ScreamInput i)
+        {
+            return i.ready && !i.down && !i.longWait && i.spinTime >= LongSpinAfter && sinceLong > LongSpinGap && quiet <= 0
+                   && !Holding && !Certain && !impactDone && !Calms(i);
         }
 
         Scream Pick(ScreamInput i, double dt)
@@ -287,14 +321,14 @@ namespace Lonapse
             if (!impactDone && (wall || left <= ImpactLead)) { impactDone = true; return Say(Scream.Impact); }
             if (quiet > 0 || impactDone) return Scream.None;
             if (Holding && !Certain) return Scream.None;
-            if (!Holding && i.partLost && sinceYelp > YelpGap) { sinceYelp = 0; return Say(Scream.Yelp); }
+            if (!Long && i.partLost && sinceYelp > YelpGap) { sinceYelp = 0; return Say(Scream.Yelp); }
             // a short moment first, the height under a ship jumps at a cliff
             if (Certain && sinceFall > FallGap && left > ImpactLead + 1)
             {
                 sinceFall = 0;
                 return Say(Scream.Fall);
             }
-            if (!Holding && !i.down && i.spinTime >= StressModel.LossOfControlTime && sinceSpin > SpinGap) { sinceSpin = 0; return Say(Scream.Spin); }
+            if (!Long && !i.down && !i.spinWait && i.spinTime >= StressModel.LossOfControlTime && sinceSpin > SpinGap) { sinceSpin = 0; return Say(Scream.Spin); }
             return Scream.None;
         }
 

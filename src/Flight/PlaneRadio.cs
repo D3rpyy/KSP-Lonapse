@@ -1,11 +1,11 @@
 // When a plane calls on the radio: takeoff, approach, final, go-around, touch and go, landing,
-// and once more when it is ready for the next flight. Pure C#, no Unity or KSP, so the offline tests
+// once it stands still, and when the pilot wants to go again. Pure C#, no Unity or KSP, so the offline tests
 // can fly it. ChatterDirector.Planes picks the lines. The limits are reasoned starting values, not tuned in the game.
 using System;
 
 namespace Lonapse
 {
-    public enum PlaneCall { None, Takeoff, Handoff, Inbound, Transfer, Approach, InSight, Final, GoAround, PassBy, TouchAndGo, Landed, Ready }
+    public enum PlaneCall { None, Takeoff, Handoff, Inbound, Transfer, Approach, InSight, Final, GoAround, PassBy, TouchAndGo, Landed, Parked, Ready }
 
     /// <summary>One moment of the flight. Meters, m/s and seconds.</summary>
     public struct PlaneRadioInput
@@ -16,6 +16,7 @@ namespace Lonapse
         public GearState gear;
         public double height;       // wheels above the ground
         public double vs, speed;
+        public double throttle;     // 0 to 1
         public double towerDist;    // along the ground to the airfield with a tower, infinity when there is none here
         public int field;           // which airfield that is, the distance jumps when it changes
         public double scale;        // PlaneRadio.Scale of the planet, 0 counts as 1
@@ -38,7 +39,10 @@ namespace Lonapse
         public const double PassedBy = 5000;       // m further away than the closest point: the plane flew on
         public const double StopTime = 3;          // s on the ground without a break that end a flight, shorter is a bounce
 
-        public const double ReadyTime = 20;        // s standing still on the runway after a landing before the next clearance
+        public const double ParkTime = 8;          // s standing still on the runway after a landing before the tower talks about it
+        // Standing on the runway after a landing says nothing about another flight. The throttle does: closed, then open and kept open
+        public const double PowerDown = 0.1, PowerUp = 0.6, PowerTime = 1;
+        public const double TaxiSpeed = 15;        // m/s, slower with the throttle open can still be a plane that taxis
         public const double StandSpeed = 1;        // m/s, slower is standing still
 
         public const double StockRadius = 600000;  // m, the Kerbin that all these distances were made for
@@ -57,7 +61,16 @@ namespace Lonapse
         public bool Settling { get { return tookOff && groundFor > 0; } }
 
         /// <summary>This plane has landed before and may get another clearance. For a vessel the player comes back to.</summary>
-        public void LandedBefore() { landedOnce = true; }
+        public void LandedBefore() { landedOnce = parked = true; }
+
+        /// <summary>The next flight is cleared, also when the plane was faster than the radio.</summary>
+        public void Cleared() { landedOnce = false; }
+
+        /// <summary>A plane that rolls means to take off. After a landing it can also be on its way to the hangar.</summary>
+        public bool RollsOff(double speed, double throttle)
+        {
+            return landedOnce ? powerFor >= PowerTime && speed > TaxiSpeed : throttle > 0.3;
+        }
 
         /// <summary>The crew has its hands full: leaving the ground, the last part of a landing and the roll after it.</summary>
         public bool Critical { get; private set; }
@@ -76,7 +89,10 @@ namespace Lonapse
         private bool sighted;       // the runway was called in sight on this approach
         private bool touched;       // the wheels touched, and the plane has not climbed away or settled since
         private bool rolling;       // landed and not stopped yet, a takeoff now is a touch and go
-        private bool landedOnce;
+        private bool landedOnce;    // landed, and not cleared for another flight yet
+        private bool parked;        // the stop after that landing was called
+        private bool idled;         // the throttle was closed while it stood there
+        private double powerFor;
         private double edge = ZoneOut;     // the way out of the radius, further for a plane that called from far
         private double inboundFor;
         private int field;
@@ -88,8 +104,8 @@ namespace Lonapse
             leavingFor = 0;
             edge = ZoneOut;
             inboundFor = 0;
-            Zone = known = tookOff = approached = final = low = touched = rolling = landedOnce = false;
-            standFor = groundFor = airTime = sinceCall = approachFor = climbFor = wait = closing = 0;
+            Zone = known = tookOff = approached = final = low = touched = rolling = landedOnce = parked = idled = false;
+            powerFor = standFor = groundFor = airTime = sinceCall = approachFor = climbFor = wait = closing = 0;
             lowest = lastDist = double.PositiveInfinity;
         }
 
@@ -153,17 +169,27 @@ namespace Lonapse
                 if (landed)
                 {
                     rolling = landedOnce = true;
+                    parked = idled = false;
+                    powerFor = 0;
                     return Call(PlaneCall.Landed);
                 }
                 if (standFor > 0) rolling = false;
-                if (landedOnce && i.runway && standFor >= ReadyTime)
+                if (!landedOnce) return PlaneCall.None;
+                idled |= standFor > 0 && i.throttle <= PowerDown;
+                powerFor = idled && i.throttle >= PowerUp ? powerFor + dt : 0;
+                if (i.runway && standFor > 0 && powerFor >= PowerTime)
                 {
                     landedOnce = false;
                     return Call(PlaneCall.Ready);
                 }
+                if (!parked && i.runway && standFor >= ParkTime && powerFor <= 0)
+                {
+                    parked = true;
+                    return Call(PlaneCall.Parked);
+                }
                 return PlaneCall.None;
             }
-            groundFor = standFor = 0;
+            groundFor = standFor = powerFor = 0;
             airTime += dt;
 
             if (!double.IsInfinity(i.towerDist) && !double.IsInfinity(lastDist))
@@ -288,7 +314,8 @@ namespace Lonapse
                 case PlaneCall.GoAround: return tower ? "tower_go_around" : "plane_go_around";
                 case PlaneCall.PassBy: return tower ? "tower_passing" : null;
                 case PlaneCall.TouchAndGo: return tower ? "tower_touch_go" : "plane_touch_go";
-                case PlaneCall.Ready: return tower ? "tower_ready" : null;
+                case PlaneCall.Parked: return tower ? "tower_parked" : null;
+                case PlaneCall.Ready: return tower ? "tower_again" : null;
                 case PlaneCall.Landed: return tower ? "tower_landed" : "plane_landed";
                 default: return null;
             }
@@ -300,7 +327,8 @@ namespace Lonapse
         {
             switch (c)
             {
-                case PlaneCall.Ready: return atField ? "probe_ready" : null;
+                case PlaneCall.Parked: return atField ? "probe_parked" : null;
+                case PlaneCall.Ready: return atField ? "probe_again" : null;
                 case PlaneCall.Takeoff: return "probe_takeoff";
                 case PlaneCall.Approach: return "probe_approach";
                 case PlaneCall.GoAround: return "probe_go_around";

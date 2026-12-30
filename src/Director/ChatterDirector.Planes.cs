@@ -153,7 +153,7 @@ namespace Lonapse
         {
             var i = new PlaneRadioInput
             {
-                plane = s.plane, ready = w.ready && w.inAir, onGround = w.onGround, gear = w.gear, height = w.height, vs = w.vs, speed = w.speed,
+                plane = s.plane, ready = w.ready && w.inAir, onGround = w.onGround, gear = w.gear, height = w.height, vs = w.vs, speed = w.speed, throttle = s.throttle,
             };
             if (s.plane)
             {
@@ -211,7 +211,8 @@ namespace Lonapse
                 Log.Info("Plane radio: " + (tower ? "inside the radius of the tower" : "Mission Control has the air"));
             }
             if ((call == PlaneCall.Handoff || call == PlaneCall.Inbound || call == PlaneCall.Transfer) && !host.settings.towerRadio) call = PlaneCall.None;
-            if (call == PlaneCall.Ready && InWreck(v)) call = PlaneCall.None;
+            if ((call == PlaneCall.Ready || call == PlaneCall.Parked) && InWreck(v)) call = PlaneCall.None;
+            if (call == PlaneCall.Parked && (AftermathOn || moments.WasEmergency)) call = PlaneCall.None;   // no small talk after that
             if (call == PlaneCall.Landed) landedPlane = v.id;
             else if (call == PlaneCall.Ready) landedPlane = Guid.Empty;
             if (call == PlaneCall.Landed && v.situation == Vessel.Situations.SPLASHED) call = PlaneCall.None;   // has its own exchange
@@ -232,10 +233,12 @@ namespace Lonapse
                 planeEvent = null;
                 PlayLaunchScene("tower_clear", 0f);
                 runwayCleared = true;
+                planeRadio.Cleared();
+                landedPlane = Guid.Empty;
             }
             if (s.plane) TakeoffTick(v, w, hold);
             if (planeEvent == null) return;
-            bool ready = planeEvent == "tower_ready";
+            bool ready = planeEvent == "tower_again" || planeEvent == "tower_parked";   // the plane stands still
             if (ready && (!w.onGround || w.speed > 5)) { planeEvent = null; return; }   // already on its way
             bool down = w.onGround && !ready && !IsLandedEvent(planeEvent);
             if (down || clock - planeEventAt > (IsCheckin(planeEvent) ? CheckinMaxWait : ready ? ClearanceMaxWait : PlaneCallMaxWait))
@@ -261,7 +264,7 @@ namespace Lonapse
             if (!IsCheckin(ev))
             {
                 PlayLaunchScene(ev, 0f);
-                if (ev == "tower_ready") ChecklistSoon();
+                if (ev == "tower_again") ChecklistSoon();
                 else if (ev == "tower_airborne" || ev == "plane_takeoff" || ev == "tower_touch_go") ClimbTalkSoon();
                 return;
             }

@@ -534,6 +534,7 @@ namespace Lonapse
             get
             {
                 if (host.clickCh != null && host.clickCh.Busy) return true;
+                if (host.computerCh != null && host.computerCh.Busy) return true;   // MechJeb beeps, nobody starts through it
                 for (int i = 0; i < host.crew.Length; i++) if (host.crew[i].Busy && host.crew[i].intercom) return true;
                 if (cabinBeepCh != null)
                 {
@@ -1008,7 +1009,7 @@ namespace Lonapse
         private bool PanicOk(KerbalVoice sp)
         {
             Tuning tu = Tu;
-            bool ready = sp == null || cool.Ready("panic:" + sp.CooldownKey, clock, Math.Min(tu.panicCooldown, PacingRules.PanicMaxCooldown));
+            bool ready = sp == null || cool.Ready("panic:" + sp.CooldownKey, clock, PacingRules.PanicWait(tu.panicCooldown, host.settings.rateMultiplier));
             return PacingRules.PanicAllowed(clock, lastPanic, tu.panicMinGap, ready);
         }
 
@@ -1032,7 +1033,7 @@ namespace Lonapse
         {
             if (e == null || !host.settings.subtitles || host.subtitles == null) return;
             if (CountStarts(who, c)) return;
-            host.subtitles.Show(who, PhraseClips.Subtitle(e), seconds);
+            host.subtitles.Show(who, PhraseClips.Subtitle(e, host.settings), seconds);
         }
 
         private StartResult Start(Utterance u, bool overlapping, out VoiceChannel ch)

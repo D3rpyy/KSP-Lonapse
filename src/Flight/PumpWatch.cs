@@ -25,7 +25,7 @@ namespace Lonapse
         /// <summary>The player opens the next tank, so a pause this long is not the end, s.</summary>
         public const double Pause = 12;
         /// <summary>So long after a talk about it nobody starts again, s.</summary>
-        public const double Again = 180;
+        public const double Again = 90;
 
         readonly Dictionary<int, double[]> flows = new Dictionary<int, double[]>();
         double[] before = new double[0];

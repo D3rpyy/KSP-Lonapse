@@ -43,7 +43,7 @@ namespace Lonapse
             for (int k = 0; k < Lines.Length; k++)
             {
                 string d = ReadWords.Digits(sentences[k]);
-                Lines[k] = d.EndsWith(" in.", StringComparison.Ordinal) ? d + ".." : d;   // the number is still to come
+                Lines[k] = d.EndsWith(" in.", StringComparison.Ordinal) || d.EndsWith(" en.", StringComparison.Ordinal) ? d + ".." : d;   // the number is still to come
                 Starts[k] = Start(k, pitch, lead);
             }
         }

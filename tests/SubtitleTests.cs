@@ -167,8 +167,94 @@ public static partial class Tests
               "rpm: a blank line is not shown", null);
     }
 
+    static void RenameTests()
+    {
+        // a mod or the player can give a core another name, so its own lines never write the stock one out
+        string fixedName = ""; int coreRows = 0;
+        foreach (string file in System.IO.Directory.GetFiles(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse/Phrases/Probe"), "*.tsv"))
+        {
+            string[] rows = System.IO.File.ReadAllLines(file), head = rows[0].Split('\t');
+            int core = Array.IndexOf(head, "core"), es = Array.IndexOf(head, "spanish"), en = Array.IndexOf(head, "english");
+            for (int r = 1; r < rows.Length; r++)
+            {
+                string[] c = rows[r].Split('\t'); int k = Array.IndexOf(ProbeCores.Keys, c[core]);
+                if (k < 0 || ProbeCores.DisplayNames[k] == "Probe") continue;
+                coreRows++;
+                if (System.Text.RegularExpressions.Regex.IsMatch(c[es] + " " + c[en], @"\b" + ProbeCores.DisplayNames[k] + @"\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) fixedName += c[0] + " ";
+            }
+        }
+        Check(coreRows > 500 && fixedName == "", "probe name: the lines of a core say {probe} and not its stock name (" + coreRows + ")", fixedName);
+
+        Guid ship = Guid.NewGuid(), other = Guid.NewGuid();
+        var w = new RenameWatch(); string said = "";
+        Action<double, double, Guid, string, int> fly = (a, b, id, name, parts) => { for (double t = a; t < b; t += 0.1) if (w.Update(t, id, name, parts)) said += w.Old + ">" + w.New + " "; };
+        fly(0, 10, ship, "Ship", 10); fly(10, 10.8, ship, "Shop", 10); fly(10.8, 20, ship, "Hopper", 10);
+        Check(said == "Ship>Hopper ", "rename: one reaction from the first to the last name, also after a typo", said);
+        said = ""; fly(20, 21, ship, "Hoppr", 10); fly(21, 30, ship, "Hopper", 10);
+        Check(said == "", "rename: back to the old name is no news", said);
+        fly(30, 30.5, ship, "Hopper", 25); fly(30.5, 40, ship, "Station", 25); fly(40, 50, ship, "Lander", 8); fly(50, 60, other, "Else", 8);
+        Check(said == "", "rename: docking, undocking and another vessel are no rename", said);
+        fly(60, 70, other, "Mine", 8);
+        Check(said == "Else>Mine ", "rename: a rename after that counts again", said);
+
+        string dir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse/Phrases/");
+        var files = new List<KeyValuePair<string, IList<string>>>(); var errors = new List<string>();
+        files.Add(new KeyValuePair<string, IList<string>>("Crew/events.tsv", System.IO.File.ReadAllLines(dir + "Crew/events.tsv")));
+        List<RuntimeTemplate> all = RuntimeLines.ParseAll(files, errors);
+        ModEventInfo info = ModEvents.Info(all, "lonapse.renamed");
+        int probe = ProbeRuntimeTable.Parse(System.IO.File.ReadAllLines(dir + "Probe/reports.tsv"), "Probe/reports.tsv", errors).Templates.FindAll(t => t.On.Contains("probe.renamed") && t.ProbeLines != null).Count;
+        Check(errors.Count == 0 && info.HasChat && info.HasMc && info.Cooldown == 15 && probe == 8, "rename: the crew, Mission Control and a probe have lines",
+              info.HasChat + " " + info.HasMc + " " + info.Cooldown + " " + probe + " " + string.Join(", ", errors.ToArray()));
+        var nums = new Dictionary<string, double>(); var names = new Dictionary<string, string[]> { { "x_old", new[] { "Uno", "One" } }, { "x_new", new[] { "Dos", "Two" } }, { "other", new[] { "Bob", "Bob" } } };
+        string bad = "";
+        foreach (RuntimeTemplate t in all)
+            if (t.On.Contains("lonapse.renamed") && t.Kind != "meta")
+                for (int i = 0; i < t.Versions.Count; i++)
+                { string es, en; if (!RuntimeLines.Fill(t, i, nums, names, out es, out en) || en.Contains("{")) bad += t.Id + " "; }
+        Check(bad == "", "rename: every line can be filled with the two names", bad);
+    }
+
+    static void SpanishSubtitleTests()
+    {
+        string phrases = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse/Phrases");
+        var errors = new List<string>();
+        SubtitleWords w = SubtitleWords.Parse(System.IO.File.ReadAllLines(System.IO.Path.Combine(phrases, "subtitles_es.tsv")), errors);
+        Check(errors.Count == 0 && w.Count > 900, "spanish: the table of fixed subtitles is clean", string.Join(", ", errors.ToArray()));
+        var missing = new SortedSet<string>();
+        foreach (string file in System.IO.Directory.GetFiles(phrases, "*.tsv", System.IO.SearchOption.AllDirectories))
+        {
+            string[] rows = System.IO.File.ReadAllLines(file);
+            int en = Array.IndexOf(rows[0].Split('\t'), "english");
+            if (en < 0) continue;
+            foreach (string row in rows)
+            {
+                string[] f = row.Split('\t');
+                if (row.StartsWith("#") || f.Length <= en || !f[en].StartsWith("[")) continue;
+                if (w.Spanish(f[en]) == f[en]) missing.Add(f[en]);
+            }
+        }
+        foreach (string mood in BeepMoods) if (w.Spanish(ProbeRules.BeepSubtitle(mood)) == ProbeRules.BeepSubtitle(mood)) missing.Add(mood);
+        foreach (PlaneWarning p in Enum.GetValues(typeof(PlaneWarning)))
+            foreach (bool feet in new[] { false, true })
+            { string t = PlaneWarnings.Subtitle(p, feet); if (t != null && w.Spanish(t) == t) missing.Add(t); }
+        for (int i = 0; i < 4; i++)
+            foreach (bool link in new[] { false, true })
+            { string t = SubtitleLayout.TelemetryLine(i, 0.85f, link); if (w.Spanish(t) == t) missing.Add(t); }
+        Check(missing.Count == 0, "spanish: every beep, warning and ping has Spanish", string.Join(", ", new List<string>(missing).ToArray()));
+        Check(w.Spanish("[beeps 500]") == "[pita 500]" && w.Spanish("[beeps like a mod]") == "[beeps like a mod]", "spanish: numbers stay, unknown text stays English", null);
+
+        string yeb = RuntimeSpeech.Respell("Jebediah");
+        var e = new PhraseEntry { English = "Gilly, Jebediah.", RuntimeSpanish = "Hola, " + RuntimeSpeech.MarkRaw(yeb) + ", mira " + RuntimeSpeech.MarkRaw(RuntimeLines.BodySpoken("Gilly")) + "." };
+        Check(yeb != "Jebediah" && e.SpanishSubtitle == "Hola, Jebediah, mira Gilly.", "spanish: names are written as they are, not as the voice says them", e.SpanishSubtitle);
+        Check(RuntimeSpeech.Readable(RuntimeSpeech.MarkRaw(RuntimeLines.BodySpoken("Mun"))) == "la Mun", "spanish: the Mun keeps its article", null);
+        Check(new PhraseEntry { English = "[beeps proudly]", Spanish = "" }.SpanishSubtitle == "[beeps proudly]", "spanish: a beep has no Spanish of its own", null);
+    }
+    static readonly string[] BeepMoods = ProbeCores.Moods;
+
     static void SubtitleSlotTests()
     {
+        SpanishSubtitleTests();
+        RenameTests();
         var perr = new List<string>();
         SlotPools pools = SlotPools.Parse(new List<string> {
             "# comment", "pool\tenglish", "thing\thelmet", "thing\tsock", "thing\thelmet", "food\tcheese",

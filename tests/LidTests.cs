@@ -222,6 +222,35 @@ static class LidTests
             if (n > 500) { low = Math.Min(low, head); high = Math.Max(high, head); }
         }
         check(high - low < 1f, "face: a head with a feeling does not bob along", (high - low).ToString("0.00") + " degrees");
+        // the head of a kerbal with a feeling, for five minutes, and then the feeling goes
+        float longest = 0f, widest = 0f, fastest = 0f, left = 0f, small = 0f;
+        foreach (string who in new[] { "Jebediah Kerman", "Valentina Kerman", "Bob Kerman" })
+        {
+            var looks = new HeadLooks(who);
+            var down = new HeadLooks(who);
+            float stillAt = 0f, still = 0f, before = 0f;
+            for (int n = 0; n < 15000; n++)
+            {
+                looks.Update(true, 1f, 0.02f);
+                down.Update(true, 0.6f, 0.02f);
+                fastest = Math.Max(fastest, Math.Abs(looks.Yaw - before) / 0.02f);
+                before = looks.Yaw;
+                widest = Math.Max(widest, Math.Max(Math.Abs(looks.Yaw) / HeadLooks.MaxYaw, Math.Abs(looks.Nod) / HeadLooks.MaxNod));
+                small = Math.Max(small, Math.Abs(down.Yaw) / HeadLooks.MaxYaw);
+                if (Math.Abs(looks.Yaw - stillAt) > 3f) { stillAt = looks.Yaw; still = 0f; }
+                longest = Math.Max(longest, still += 0.02f);
+            }
+            // Steady lets go in 2 s
+            for (int n = 0; n < 100; n++) looks.Update(false, 1f, 0.02f);
+            left = Math.Max(left, Math.Abs(looks.Yaw) + Math.Abs(looks.Nod));
+            float yawAt = looks.Yaw;
+            looks.Update(true, 1f, 0f);
+            check(looks.Yaw == yawAt && !looks.Moving, "face: the head keeps still in a pause", who);
+        }
+        check(longest < HeadLooks.LongWait + 1f, "face: a head with a feeling never stays in one pose for long", longest.ToString("0.0") + " s");
+        check(widest <= 1.001f && small <= 0.601f && fastest < 36f, "face: the looks around are small and slow",
+              widest.ToString("0.00") + " " + small.ToString("0.00") + " " + fastest.ToString("0") + " degrees/s");
+        check(left < 0.1f, "face: the head is back before KSP gets it", left.ToString("0.000") + " degrees");
         i = Calm; i.somber = true;
         LidPose m2 = At(i);
         i = Calm; i.mood = -1f;

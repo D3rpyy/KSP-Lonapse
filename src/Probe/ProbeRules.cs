@@ -131,8 +131,8 @@ namespace Lonapse
                 case "probe_rover_go": case "probe_rover_fixed": case "probe_rover_upright": case "probe_rover_back": return HappyMood;
                 case "probe_rover_mark": case "probe_rescue": return "proud";
                 case "probe_rover_arrive": case "probe_rover_talk": return "curious";
-                case "probe_mayday_down": case "probe_scare_over": case "probe_takeoff": case "probe_touch_go": return HappyMood;
-                case "probe_ready": case "probe_checklist": case "probe_clear": case "probe_approach": case "probe_go_around": case "probe_passing": return "curious";
+                case "probe_mayday_down": case "probe_scare_over": case "probe_takeoff": case "probe_touch_go": case "probe_parked": return HappyMood;
+                case "probe_ready": case "probe_again": case "probe_checklist": case "probe_clear": case "probe_approach": case "probe_go_around": case "probe_passing": return "curious";
                 case Docked: return HappyMood;
                 // the calls around the numbers
                 case "probe_land_tipped": case "probe_land_late_now": case "probe_fuel_out": case "probe_fuel_out_fall": case "probe_fuel_out_last":

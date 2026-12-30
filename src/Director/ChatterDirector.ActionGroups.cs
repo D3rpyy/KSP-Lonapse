@@ -271,7 +271,7 @@ namespace Lonapse
                 ClipKey = "action_" + def.Key + "_" + (++runtimeAsked), Event = "chatter", Severity = urgent ? "warning" : "chatter",
                 Band = urgent ? "tense" : "calm", Role = mc ? "mc" : "crew", Scene = "action_" + def.Key, Seq = 1,
                 Gender = mc ? "m" : "both", Phase = "any", Cause = "any",
-                Spanish = RuntimeSpeech.Unmarked(template), LonapseText = RuntimeSpeech.Spoken(template), English = english,
+                Spanish = RuntimeSpeech.Readable(template), LonapseText = RuntimeSpeech.Spoken(template), English = english,
             };
             e.Folder = PhraseTable.FolderFor(e.Role, e.Severity, e.Band, e.Event);
             return e;

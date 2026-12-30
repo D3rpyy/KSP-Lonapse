@@ -464,6 +464,7 @@ public static partial class Tests
             foreach (string slot in Slots.Numbers) allNativeValues[slot] = 50;
             var allNativeNames = new Dictionary<string, string[]>();
             foreach (string slot in RuntimeLines.NameSlots) allNativeNames[slot] = new[] { "Test", "Test" };
+            allNativeNames["x_old"] = allNativeNames["x_new"] = new[] { "Test", "Test" };   // a rename
             foreach (RuntimeTemplate template in rtAll)
                 if (template.ProbeLines != null) foreach (var speechLine in template.ProbeLines)
                     if (speechLine.Role != "probe") for (int version = 0; version < speechLine.Speech.Versions.Count; version++)
@@ -733,6 +734,7 @@ public static partial class Tests
         foreach (var value in ProbeContext.StressValues(Calm(), 0.8f, true)) full[value.Key] = value.Value;
         var fullN = new Dictionary<string, string[]>();
         foreach (string k in RuntimeLines.NameSlots) fullN[k] = new[] { "Nombre", "Name" };
+        fullN["x_old"] = fullN["x_new"] = new[] { "Nombre", "Name" };   // a rename
         var badT = new List<string>();
         foreach (RuntimeTemplate t in rtAll)
         for (int v = 0; v < t.Versions.Count; v++)

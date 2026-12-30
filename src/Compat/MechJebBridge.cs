@@ -3,7 +3,8 @@
 // node burn has no event: the bridge sets mechjeb_ascent=1, mechjeb_land=1 or mechjeb_burn=1 while that autopilot flies
 // and for a moment after, and the scenes written for it go first in Lonapse's own orbit_reached, land_done, touchdown and
 // burn_done (MechJebRules). A probe gets the same events with its own scenes, probe_autopilot in Phrases/Probe/events.tsv.
-// Every burn that an autopilot starts is a beep of MechJeb itself (AutopilotBurns), and the probe or the crew checks it.
+// MechJeb beeps itself at everything it does: a burn, a stage, a planned node, time warp, holding a direction, the gear, the
+// parachutes and the panels. KSP tells that a stage or a node came, and the call stack tells if MechJeb asked for it.
 // MechJeb is found through reflection, there is no dependency.
 #if !DC_OFFLINE_TEST
 using System;
@@ -33,6 +34,13 @@ namespace Lonapse
         private PropertyInfo enabledProp;
         private readonly List<Pilot> pilots = new List<Pilot>();
         private readonly AutopilotBurns burns = new AutopilotBurns();
+        private readonly AutopilotWarp warp = new AutopilotWarp();
+        private readonly AutopilotGaps gaps = new AutopilotGaps();
+        private Assembly mechJeb;
+        private bool warpAsked, stopAsked, wasFast;
+        private int pointing, holds, chutesOut = -1, legsOut = -1, panelsOut = -1;
+        private float piecesAt;
+        private readonly Dictionary<string, FieldInfo> fields = new Dictionary<string, FieldInfo>();
         private Vessel vessel;
         private float clock, pollLeft, settleUntil, contactAt = -100f;
         private bool failed;
@@ -98,13 +106,19 @@ namespace Lonapse
                 foreach (AssemblyLoader.LoadedAssembly la in AssemblyLoader.loadedAssemblies)
                 {
                     if (la == null || la.assembly == null || la.assembly.GetName().Name != "MechJeb2") continue;
+                    mechJeb = la.assembly;
                     Type ext = la.assembly.GetType("MuMech.VesselExtensions", false);
                     if (ext != null) getMaster = ext.GetMethod("GetMasterMechJeb", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(Vessel) }, null);
                     Type cm = la.assembly.GetType("MuMech.ComputerModule", false);
                     if (cm != null) enabledProp = cm.GetProperty("Enabled", BindingFlags.Public | BindingFlags.Instance);
                     break;
                 }
-                if (Active) Log.Info("MechJeb found: autopilot lines on");
+                if (Active)
+                {
+                    Log.Info("MechJeb found: autopilot lines on");
+                    GameEvents.onManeuverAdded.Add(OnNode);
+                    GameEvents.onTimeWarpRateChanged.Add(OnWarp);
+                }
                 else Log.Warn("MechJeb is installed but GetMasterMechJeb or ComputerModule.Enabled is missing: no autopilot lines (a new MechJeb version?)");
             }
             catch (Exception e) { getMaster = null; Log.Exception("MechJebBridge.Init", e); }
@@ -116,6 +130,7 @@ namespace Lonapse
         public void Tick(float dt)
         {
             clock += dt;
+            if (host != null && host.director != null) host.director.ComputerTick(clock);
             if (!Active) return;
             // every frame, a bounce can be short
             if (vessel != null && vessel.LandedOrSplashed) contactAt = clock;
@@ -139,7 +154,7 @@ namespace Lonapse
                 vessel = v;
                 settleUntil = clock + SettleAfterSwitch;
                 contactAt = -100f;
-                burns.Reset();
+                NewShip();
                 foreach (Pilot p in pilots) { p.doneAt = -100f; p.talk.Reset(false); }
             }
             if (v == null || v.isEVA || !HighLogic.LoadedSceneIsFlight) return;
@@ -155,7 +170,7 @@ namespace Lonapse
                 if (changed) { if (p.state.On) Engaged(p, v); else Released(p, v); }
                 else if (p.state.On && was != on) { if (on) p.talk.Back(); else p.talk.Dropped(); }
             }
-            if (settling) burns.Reset(); else Burn(v);
+            Actions(v, core, settling);
         }
 
         /// <summary>The node executor also flies the burns of the others, so another autopilot goes first.</summary>
@@ -166,14 +181,155 @@ namespace Lonapse
             return key;
         }
 
-        private void Burn(Vessel v)
+        public void Dispose()
         {
+            GameEvents.onManeuverAdded.Remove(OnNode);
+            GameEvents.onTimeWarpRateChanged.Remove(OnWarp);
+        }
+
+        private void NewShip()
+        {
+            burns.Reset(); warp.Reset(); gaps.Reset();
+            warpAsked = stopAsked = false;
+            if (host != null && host.director != null) host.director.ComputerReset();
+        }
+
+        /// <summary>MechJeb is somewhere in the calls that led here. KSP sends these events inside the call itself, so a stage or a
+        /// node of the player does not have it.</summary>
+        private bool ByMechJeb()
+        {
+            if (!Counts || clock < settleUntil) return false;
+            var frames = new System.Diagnostics.StackTrace(false).GetFrames();
+            if (frames == null) return false;
+            foreach (System.Diagnostics.StackFrame f in frames)
+            {
+                MethodBase m = f != null ? f.GetMethod() : null;
+                if (m != null && m.DeclaringType != null && ReferenceEquals(m.DeclaringType.Assembly, mechJeb)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>Called when a stage fires. True when MechJeb did it, and then it beeps.</summary>
+        public bool Staged()
+        {
+            try
+            {
+                if (!ByMechJeb()) return false;
+                Did(vessel.situation == Vessel.Situations.PRELAUNCH ? "burn_climb" : "stage", true);
+                return true;
+            }
+            catch (Exception e) { Log.Exception("MechJebBridge.Staged", e); return false; }
+        }
+
+        private void OnNode(Vessel v, PatchedConicSolver solver)
+        {
+            try { if (ReferenceEquals(v, vessel) && ByMechJeb()) Did("plan", true); }
+            catch (Exception e) { Log.Exception("MechJebBridge.OnNode", e); }
+        }
+
+        private void OnWarp()
+        {
+            try
+            {
+                if (!ByMechJeb()) return;
+                // the new rate is already set here. MechJeb can also stop a warp that the player starts
+                if (TimeWarp.CurrentRateIndex > 0) warpAsked = true; else stopAsked = true;
+            }
+            catch (Exception e) { Log.Exception("MechJebBridge.OnWarp", e); }
+        }
+
+        /// <summary>MechJeb did something: it beeps, and somebody may say something about it.</summary>
+        private void Did(string topic, bool talk)
+        {
+            if (!Counts || host == null || host.director == null || !gaps.Take(topic, clock)) return;
+            Log.Info("MechJeb does " + topic);
+            host.director.ComputerSays(topic, clock);
+            if (talk) host.director.ComputerComment(topic, Flying(), clock);
+        }
+
+        private void Actions(Vessel v, object core, bool settling)
+        {
+            bool fast = TimeWarp.CurrentRateIndex > 0;
+            int nowPointing = core != null ? Pointing(core) : 0, nowHolds = core != null ? Holds(core) : 0;
+            if (settling)
+            {
+                burns.Reset(); warp.Reset();
+                pointing = nowPointing; holds = nowHolds; wasFast = fast; warpAsked = stopAsked = false;
+                chutesOut = legsOut = panelsOut = -1;
+                return;
+            }
             string key = Flying();
             bool throttle = v.ctrlState != null && v.ctrlState.mainThrottle > 0.01f;
             string topic = burns.Step(key, throttle, key != null && throttle && Pushes(v), High(v), clock);
-            if (topic == null || !Counts || host == null || host.director == null) return;
-            bool check = burns.WantsCheck;
-            if (host.director.ComputerBurn(topic, ref check)) burns.Played(check, clock);
+            if (topic != null) Did(topic, true);
+            topic = warp.Step(warpAsked, stopAsked, fast, wasFast, clock);
+            warpAsked = stopAsked = false; wasFast = fast;
+            if (topic != null) Did(topic, true);
+            if (nowPointing != pointing) { pointing = nowPointing; if (pointing != 0) Did("point", true); }
+            for (int bit = 1; bit <= 2; bit <<= 1)
+                if (((nowHolds ^ holds) & bit) != 0) Did((bit == 1 ? "plane" : "drive") + ((nowHolds & bit) != 0 ? "_on" : "_off"), false);
+            holds = nowHolds;
+            if (clock >= piecesAt) { piecesAt = clock + 1f; Pieces(v, core); }
+        }
+
+        /// <summary>The direction the player asked from Smart A.S.S., 0 for off. AUTO is another autopilot that steers.</summary>
+        private int Pointing(object core)
+        {
+            object m = Module(core, "MechJebModuleSmartASS"), t = Field(m, "target");
+            if (t == null) return 0;
+            string name = t.ToString();
+            return name == "OFF" || name == "AUTO" ? 0 : Convert.ToInt32(t);
+        }
+
+        /// <summary>1 when MechJeb steers a plane, 2 when it drives a rover. Their modules can be on without holding anything.</summary>
+        private int Holds(object core)
+        {
+            int n = 0;
+            if (Any(core, "MechJebModuleAirplaneAutopilot", "HeadingHoldEnabled", "AltitudeHoldEnabled", "VertSpeedHoldEnabled", "SpeedHoldEnabled", "RollHoldEnabled")) n |= 1;
+            if (Any(core, "MechJebModuleRoverController", "ControlHeading", "ControlSpeed") && (n & 1) == 0) n |= 2;
+            return n;
+        }
+
+        private bool Any(object core, string type, params string[] names)
+        {
+            if (!ModuleOn(core, type)) return false;
+            foreach (string f in names) if (Equals(Field(Module(core, type), f), true)) return true;
+            return false;
+        }
+
+        private object Field(object m, string name)
+        {
+            if (m == null) return null;
+            string id = m.GetType().Name + "." + name;
+            FieldInfo f;
+            if (!fields.TryGetValue(id, out f)) fields[id] = f = m.GetType().GetField(name, BindingFlags.Public | BindingFlags.Instance);
+            return f != null ? f.GetValue(m) : null;
+        }
+
+        /// <summary>The landing autopilot opens the gear and the parachutes, and MechJeb can open the panels and antennas after an
+        /// ascent. KSP does not tell who did it, so what opens while MechJeb has that job counts as its work.</summary>
+        private void Pieces(Vessel v, object core)
+        {
+            bool landing = false, panels = false;
+            foreach (Pilot p in pilots) if (p.state.On) { landing |= p.key == MechJebRules.Landing; panels |= p.key == MechJebRules.Ascent; }
+            if (core != null) foreach (string t in new[] { "MechJebModuleSolarPanelController", "MechJebModuleDeployableAntennaController" })
+                panels |= Equals(Field(Module(core, t), "autoDeploy"), true);
+            int chutes = 0, legs = 0, open = 0;
+            if (landing || panels)
+                foreach (Part p in v.parts)
+                    foreach (PartModule m in p.Modules)
+                    {
+                        var c = m as ModuleParachute;
+                        if (c != null) { if (c.deploymentState != ModuleParachute.deploymentStates.STOWED) chutes++; continue; }
+                        var g = m as ModuleWheels.ModuleWheelDeployment;
+                        if (g != null) { if (g.fsm != null && g.fsm.Started && g.fsm.CurrentState != g.st_retracted) legs++; continue; }
+                        var d = m as ModuleDeployablePart;
+                        if (d != null && (d.deployState == ModuleDeployablePart.DeployState.EXTENDING || d.deployState == ModuleDeployablePart.DeployState.EXTENDED)) open++;
+                    }
+            if (landing && chutesOut >= 0 && chutes > chutesOut) Did("chute", true);
+            if (landing && legsOut >= 0 && legs > legsOut) Did("gear", true);
+            if (panels && panelsOut >= 0 && open > panelsOut) Did("panels", false);
+            chutesOut = landing ? chutes : -1; legsOut = landing ? legs : -1; panelsOut = panels ? open : -1;
         }
 
         private static bool Pushes(Vessel v)
@@ -186,6 +342,12 @@ namespace Lonapse
 
         private bool ModuleOn(object core, string type)
         {
+            object m = Module(core, type);
+            return m != null && (bool)enabledProp.GetValue(m, null);
+        }
+
+        private object Module(object core, string type)
+        {
             object m;
             // a name this MechJeb does not have is only searched for in the first seconds
             if (!modules.TryGetValue(type, out m) || m == null && clock < searchUntil)
@@ -195,7 +357,7 @@ namespace Lonapse
                 if (getModule == null) throw new MissingMethodException("MechJebCore.GetComputerModule is missing (a new MechJeb version?)");
                 modules[type] = m = getModule.Invoke(core, new object[] { type });
             }
-            return m != null && (bool)enabledProp.GetValue(m, null);
+            return m;
         }
 
         private bool OtherOn(Pilot self)
@@ -249,6 +411,7 @@ namespace Lonapse
         private void Offer(string ev)
         {
             if (host == null || host.director == null || vessel == null) return;
+            Did(MechJebRules.ProbeTopic(ev), false);
             string why = host.director.OfferModEvent(ev, vessel, null, null, null);
             Log.Info("MechJeb " + ev + (why == null ? "" : " (not played: " + why + ")"));
         }

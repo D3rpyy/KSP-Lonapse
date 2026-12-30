@@ -64,13 +64,13 @@ namespace Lonapse
             return null;
         }
 
-        /// <summary>The topic of a burn that this autopilot starts, null when MechJeb has nothing to say about it. An ascent only
-        /// counts with the top of its path in space, or the liftoff would raise the orbit.</summary>
+        /// <summary>The topic of a burn that this autopilot starts, null when MechJeb has nothing to say about it. An ascent climbs
+        /// until the top of its path is in space, and raises the orbit after that.</summary>
         public static string BurnTopic(string key, bool high)
         {
             switch (key)
             {
-                case Ascent: return high ? "burn_orbit" : null;
+                case Ascent: return high ? "burn_orbit" : "burn_climb";
                 case Landing: return "burn_land";
                 case Rendezvous: case Node: return "burn";
                 default: return null;
@@ -173,42 +173,201 @@ namespace Lonapse
         }
     }
 
-    /// <summary>MechJeb beeps when it starts a burn. Every burn counts, but an engine that goes on and off all the time is one
-    /// burn, and only the first few of a job get an answer.</summary>
+    /// <summary>MechJeb beeps when it starts a burn and when it is done with one. An engine that goes on and off all the time is
+    /// one burn.</summary>
     public sealed class AutopilotBurns
     {
-        /// <summary>The throttle was closed this long before, seconds between two beeps, and how late a beep may still come.</summary>
-        public const float MinClosed = 2f, MinGap = 20f, Late = 8f;
-        /// <summary>So many burns of one job get a check from the probe or the crew, also with a lot of radio talk.</summary>
-        public const int MaxChecks = 3;
+        /// <summary>The throttle was closed this long before, and how long an engine may take to push.</summary>
+        public const float MinClosed = 1f, Late = 8f;
+        /// <summary>Seconds between two beeps. A landing burns in pulses, so there it is longer.</summary>
+        public const float MinGap = 5f, LandingGap = 10f;
+        /// <summary>A burn this long gets a beep at its end, when the throttle stays closed for a moment.</summary>
+        public const float LongEnough = 3f;
 
-        private string job;
-        private bool open = true, waiting;
-        private float closedAt, openedAt, beepAt = -100f;
-        private int checks;
+        private bool open = true, waiting, ending;
+        private float closedAt = -100f, openedAt, beepAt = -100f;
+        private string burning;
 
         /// <summary>Another ship or a load. A burn that already runs is not a new one.</summary>
-        public void Reset() { job = null; open = true; waiting = false; checks = 0; beepAt = -100f; }
+        public void Reset() { open = true; waiting = ending = false; burning = null; closedAt = beepAt = -100f; }
 
         /// <summary>A new reading: which autopilot flies (null for none), the throttle, and if an engine really pushes. Returns the
-        /// topic of the beep that is due, and again until Played or until it is too late.</summary>
+        /// topic of the beep that is due now, or null.</summary>
         public string Step(string key, bool throttle, bool pushes, bool high, float now)
         {
-            if (key != job) { job = key; checks = 0; }
             if (!throttle)
             {
-                if (open) { open = false; closedAt = now; }
+                if (open)
+                {
+                    open = false; closedAt = now;
+                    // the ground ends a landing burn, and the touchdown has its own talk
+                    ending = burning != null && burning != "burn_land" && now - openedAt >= LongEnough;
+                    burning = null;
+                }
                 waiting = false;
-                return null;
+                if (!ending || now - closedAt < MinClosed) return null;
+                ending = false;
+                return "burn_end";
             }
-            if (!open) { open = true; openedAt = now; waiting = now - closedAt >= MinClosed && now - beepAt >= MinGap; }
+            ending = false;
+            if (!open)
+            {
+                open = true; openedAt = now;
+                waiting = now - closedAt >= MinClosed && now - beepAt >= (key == MechJebRules.Landing ? LandingGap : MinGap);
+            }
             if (waiting && now - openedAt > Late) waiting = false;
-            return waiting && pushes && key != null ? MechJebRules.BurnTopic(key, high) : null;
+            if (!waiting || !pushes || key == null) return null;
+            waiting = false;
+            burning = MechJebRules.BurnTopic(key, high);
+            if (burning != null) beepAt = now;
+            return burning;
+        }
+    }
+
+    /// <summary>Time warp by MechJeb. It changes the rate all the time, so only the start and the end count.</summary>
+    public sealed class AutopilotWarp
+    {
+        /// <summary>MechJeb often stops for a moment between two warps.</summary>
+        public const float MinStopped = 1f;
+
+        private bool warping, stopping;
+        private float stoppedAt;
+
+        public void Reset() { warping = stopping = false; }
+
+        /// <summary>A new reading. up and down: MechJeb asked for a warp or for its end since the last one. Returns warp_on, warp_off
+        /// or null.</summary>
+        public string Step(bool up, bool down, bool fast, bool wasFast, float now)
+        {
+            if (fast)
+            {
+                stopping = false;
+                if (warping || !up || wasFast) return null;
+                warping = true;
+                return "warp_on";
+            }
+            // MechJeb also stops a warp of the player, before a burn for example
+            if (!stopping && (warping || down && wasFast)) { stopping = true; stoppedAt = now; }
+            if (!stopping || now - stoppedAt < MinStopped) return null;
+            warping = stopping = false;
+            return "warp_off";
+        }
+    }
+
+    /// <summary>The same beep not twice in a row for one thing: MechJeb stages twice in one moment and places a node again.</summary>
+    public sealed class AutopilotGaps
+    {
+        private readonly System.Collections.Generic.Dictionary<string, float> last = new System.Collections.Generic.Dictionary<string, float>();
+
+        public static float GapOf(string topic)
+        {
+            switch (topic)
+            {
+                case "stage": return 1.5f;
+                case "burn_end": return 5f;
+                case "plan": case "warp_on": case "warp_off": case "point": return 1f;
+                case "burn_climb": return 10f;   // the liftoff is a stage and a burn
+                case "burn": case "burn_orbit": case "burn_land": return AutopilotBurns.MinGap;
+                default: return 5f;
+            }
         }
 
-        public bool WantsCheck { get { return checks < MaxChecks; } }
+        public void Reset() { last.Clear(); }
 
-        public void Played(bool check, float now) { waiting = false; beepAt = now; if (check) checks++; }
+        public bool Take(string topic, float now)
+        {
+            float t;
+            if (last.TryGetValue(topic, out t) && now - t < GapOf(topic)) return false;
+            last[topic] = now;
+            return true;
+        }
+    }
+
+    /// <summary>What people say about the work of MechJeb. The beeps have no maximum, this talk has a fixed one that a lot of radio
+    /// talk does not raise.</summary>
+    public sealed class AutopilotComments
+    {
+        /// <summary>So many comments for one job, seconds between two, and seconds before the same thing gets another one.</summary>
+        public const int MaxPerJob = 5;
+        public const float MinGap = 35f, SameGap = 150f;
+        /// <summary>A job without an autopilot, such as a planned node, starts over after this long without a comment.</summary>
+        public const float NewJob = 600f;
+        /// <summary>A comment that found no free air in this time is too late.</summary>
+        public const float Late = 12f;
+
+        /// <summary>Topics people talk about. The others are only a beep.</summary>
+        public static readonly string[] Topics = { "burn", "burn_climb", "burn_orbit", "burn_land", "stage", "warp_on", "plan", "point", "gear", "chute", Praise };
+        /// <summary>Talk about how good the autopilot is, in place of a comment on what it just did.</summary>
+        public const string Praise = "praise";
+
+        /// <summary>The check after a stage by MechJeb. It takes the place of the callout, so every stage gets one and it does not
+        /// count for the maximum.</summary>
+        public const string StageCheck = "stage_check";
+
+        private readonly System.Collections.Generic.Dictionary<string, float> said = new System.Collections.Generic.Dictionary<string, float>();
+        private string job;
+        private int count;
+        private float lastAt = -1000f;
+
+        public void Reset() { said.Clear(); job = null; count = 0; lastAt = -1000f; }
+
+        /// <summary>The autopilot that flies now. A new one starts a new count, no autopilot keeps the old one.</summary>
+        public void Job(string key) { if (key != null && key != job) { job = key; count = 0; } }
+
+        public bool Wants(string topic, float now)
+        {
+            if (Array.IndexOf(Topics, topic) < 0) return false;
+            if (now - lastAt >= NewJob) count = 0;
+            float t;
+            return count < MaxPerJob && now - lastAt >= MinGap && !(said.TryGetValue(topic, out t) && now - t < SameGap);
+        }
+
+        public void Said(string topic, float now) { said[topic] = now; lastAt = now; count++; }
+    }
+
+    /// <summary>A probe checks what MechJeb just did with one beep, and sometimes MechJeb beeps back. The radio amount has no say in this.</summary>
+    public sealed class ProbeChecks
+    {
+        /// <summary>Topic of the scenes in which MechJeb beeps back at the probe.</summary>
+        public const string AnswerTopic = "answer";
+        /// <summary>Seconds between two checks, before the same topic is checked again, and between two answers of MechJeb.</summary>
+        public const float MinGap = 4f, SameGap = 12f, AnswerGap = 25f;
+        /// <summary>So many answers for one job. It starts over like the comments do.</summary>
+        public const int MaxAnswers = 8;
+        /// <summary>A check that found no free air in this time does not come any more.</summary>
+        public const float Late = 6f;
+
+        private readonly System.Collections.Generic.Dictionary<string, float> done = new System.Collections.Generic.Dictionary<string, float>();
+        private string job;
+        private int answers;
+        private float lastCheck = -1000f, lastAnswer = -1000f;
+
+        public void Reset() { done.Clear(); job = null; answers = 0; lastCheck = lastAnswer = -1000f; }
+
+        public void Job(string key) { if (key != null && key != job) { job = key; answers = 0; } }
+
+        /// <summary>An autopilot that goes on or off has a talk of its own, and that has the check in it.</summary>
+        public static bool HasOwnTalk(string topic)
+        {
+            foreach (string beepOnly in new[] { "warp_", "plane_", "drive_" }) if (topic.StartsWith(beepOnly, StringComparison.Ordinal)) return false;
+            return true
+                   && (topic.EndsWith("_on", StringComparison.Ordinal) || topic.EndsWith("_off", StringComparison.Ordinal) || topic.EndsWith("_done", StringComparison.Ordinal));
+        }
+
+        public bool Wants(string topic, float now)
+        {
+            float t;
+            return !HasOwnTalk(topic) && now - lastCheck >= MinGap && !(done.TryGetValue(topic, out t) && now - t < SameGap);
+        }
+
+        public bool WantsAnswer(float now)
+        {
+            if (now - lastAnswer >= AutopilotComments.NewJob) answers = 0;
+            return answers < MaxAnswers && now - lastAnswer >= AnswerGap;
+        }
+
+        public void Checked(string topic, float now) { done[topic] = now; lastCheck = now; }
+        public void Answered(float now) { lastAnswer = now; answers++; }
     }
 
     /// <summary>One autopilot: its raw state from MechJeb and the state that counts after MechJebRules.Settle.</summary>

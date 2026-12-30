@@ -224,7 +224,7 @@ namespace Lonapse
         {
             PhraseScene sc = PickScene(ev, null, x => !x.IsIntercom);
             bool ok = EnqueueRadioScene(sc, sp, delay);
-            if (ok && (ev == "tower_ready" || ev == "tower_clear")) runwayCleared = true;
+            if (ok && (ev == "tower_ready" || ev == "tower_again" || ev == "tower_clear")) runwayCleared = true;
             Log.Info("Exchange " + ev + (ok ? ": " + sc.Id + " queued" : ": no fitting scene"));
         }
     }

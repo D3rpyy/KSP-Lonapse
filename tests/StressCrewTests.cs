@@ -126,6 +126,32 @@ public static partial class Tests
             Tests.Run(lc, spin, 1f, 0.1f);
             Check(StressModel.RealFailure(0, 0.92f, false, lc.lossOfControlTime), "loss of control: 2.5 s at 4.5 rad/s is a failure", "time " + lc.lossOfControlTime.ToString("0.00"));
 
+            // ---- only a real danger is scary ----
+            StressModel busy = Fresh();
+            FlightSample climb = Calm(); climb.throttle = 1; climb.g = 3.5; climb.qKPa = 40; climb.fuelFrac = 0.01;
+            for (int i = 0; i < 3; i++) { busy.AddImpulse(t.impulseStage); Tests.Run(busy, climb, 1f, 0.1f); }
+            Check(busy.stress > 0.5f && !busy.realDanger, "danger: pressure, G, staging and a low tank together are no danger", "stress " + busy.stress.ToString("0.00"));
+            StressModel tumble = Fresh();
+            FlightSample wild = Calm(); wild.omega = 4.5;
+            Tests.Run(tumble, wild, 10f, 0.1f);
+            Check(tumble.realDanger && tumble.stress > 0.8f, "danger: a tumble is one", null);
+            Tests.Run(tumble, Calm(), 2f, 0.1f);
+            Check(tumble.realDanger, "danger: the fear stays for a moment", null);
+            Tests.Run(tumble, Calm(), 2f, 0.1f);
+            Check(!tumble.realDanger, "danger: over 4 s after the tumble", null);
+            StressModel part = Fresh(); part.AddImpulse(t.impulsePartDie, true); Tests.Run(part, Calm(), 1f, 0.1f);
+            Check(part.realDanger, "danger: a lost part counts", null);
+            Tests.Run(part, Calm(), 6f, 0.1f);
+            Check(!part.realDanger, "danger: a lost part is old news after 6 s", null);
+            StressModel falls = Fresh();
+            FlightSample drop = Calm(); drop.vs = -150; drop.h = 600; drop.gravity = 9.81;
+            Tests.Run(falls, drop, 0.2f, 0.1f);
+            Check(falls.realDanger, "danger: falling at the ground counts at once", null);
+            StressModel suit = Fresh();
+            FlightSample jetSpin = Calm(); jetSpin.eva = true; jetSpin.omega = 4.5; jetSpin.evaPropFrac = 1; jetSpin.evaEcFrac = 1;
+            Tests.Run(suit, jetSpin, 5f, 0.1f);
+            Check(!suit.realDanger, "danger: a spin on the jetpack is none", null);
+
             // ---- gender pitch and cooldown key ----
             // the ranges of the English voices, the loñapsE voices have their own below
             bool wasEnglish = RuntimeSpeech.English;

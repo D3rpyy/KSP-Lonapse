@@ -98,7 +98,8 @@ These keys are not all in the window, but you can edit them in the file:
 | `signalMode` | `auto` | `auto` (CommNet, RemoteTech, distance to KSC), `off` (static ignores the signal), `fixed`. With CommNet off in the game (and no RemoteTech) the signal is full everywhere, like the game. The distance fallback only runs when CommNet is on but unreadable |
 | `signalFixed` | `0.7` | Signal value for `fixed`, 0 to 1 |
 | `signalOcclusion` | `True` | Distance fallback: no signal when Kerbin blocks the line to KSC |
-| `subtitles` | `True` | Show an English subtitle for each line ("Show subtitles" in the window) |
+| `subtitles` | `True` | Show a subtitle for each line ("Show subtitles" in the window) |
+| `spanishSubtitles` | `False` | The subtitles are in Spanish instead of English ("In Spanish") |
 | `countdownAutoStage` | `False` | Launch countdown: activate the next stage on the liftoff call |
 | `rogerBeep` | `True` | Short beep when the crew lets go of the key |
 | `lightDelay` | `False` | MC answers later far from Kerbin. `lightDelayMax` (1 to 30 s, default 10) is reached near the outer planets, Duna gets about 80% of it and the Mun under 10%. A faint hiss fills waits from 1.5 s, and from 3 s scenes with one round trip are preferred |

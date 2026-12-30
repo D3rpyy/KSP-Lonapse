@@ -314,7 +314,7 @@ public static partial class Tests
         foreach (string w in new[] { "touch_ms<1.5 bounces=0", "touch_ms>=1.5 touch_ms<3.5 bounces=0", "touch_ms>=3.5 touch_ms<7 bounces=0", "touch_ms>=7", "bounces>=1 touch_ms<7" })
             foreach (string e in new[] { "landing_rating intercom ", "landing_rating radio ", "probe_landing radio " }) need.Add(e + w);
         foreach (string e in new[] { "engine_out=0", "engine_out=1" }) { need.Add("mayday radio " + e + " tower_air=0"); need.Add("mayday radio " + e + " tower_air=1"); need.Add("probe_mayday radio " + e); }
-        need.AddRange(new[] { "probe_ready radio ", "probe_takeoff radio ", "probe_approach radio near_field=1", "probe_approach radio near_field=0", "probe_go_around radio ",
+        need.AddRange(new[] { "probe_ready radio ", "probe_parked radio ", "probe_again radio ", "probe_takeoff radio ", "probe_approach radio near_field=1", "probe_approach radio near_field=0", "probe_go_around radio ",
                               "probe_touch_go radio ", "probe_passing radio ", "probe_landing radio off_runway=1 touch_ms<7" });
         string silent = "";
         foreach (PlaneCall call in Enum.GetValues(typeof(PlaneCall)))
@@ -472,15 +472,24 @@ public static partial class Tests
         f.said.Clear(); f.Leg(60, 0, 4000).Leg(12, -6, 1500); f.i.onGround = true; f.i.height = 0; f.Leg(8, 0, 1400); f.i.onGround = false; f.Leg(10, 8, 2000);
         Check(f.Said.EndsWith("tower_landed tower_touch_go", StringComparison.Ordinal), "plane radio: a long roll and off again is a touch and go", f.Said);
 
-        // a full stop on the runway: one more clearance, then a normal takeoff
-        f = new RadioFlight(1000, false); f.i.height = 20; f.Leg(5, -1, 1000); f.i.onGround = true; f.i.height = 0; f.i.runway = true; f.Leg(30, 0, 1000);
-        bool rollOn = f.Said == "tower_landed"; f.i.speed = 0; f.Leg(18, 0, 1000); rollOn &= f.Said == "tower_landed"; f.Leg(60, 0, 1000);
-        Check(rollOn && f.Said == "tower_landed tower_ready", "plane radio: one new clearance after standing still for a while", f.Said);
+        // a full stop on the runway: one exchange about that, and no clearance until the pilot opens the throttle
+        f = new RadioFlight(1000, false); f.i.height = 20; f.Leg(5, -1, 1000); f.i.onGround = true; f.i.height = 0; f.i.runway = true; f.i.throttle = 0.8; f.Leg(30, 0, 1000);
+        bool rollOn = f.Said == "tower_landed"; f.i.speed = 0; f.i.throttle = 0; f.Leg(6, 0, 1000); rollOn &= f.Said == "tower_landed"; f.Leg(600, 0, 1000);
+        Check(rollOn && f.Said == "tower_landed tower_parked", "plane radio: standing still after a landing asks for no takeoff", f.Said);
+        f.i.speed = 10; f.i.throttle = 0.4; f.Leg(60, 0, 1000); bool taxi = !f.radio.RollsOff(10, 0.4); f.i.throttle = 1; f.Leg(3, 0, 1000); taxi &= !f.radio.RollsOff(10, 1) && f.radio.RollsOff(20, 1);
+        f.i.speed = 0; f.i.throttle = 0; f.Leg(60, 0, 1000);
+        Check(taxi && f.Said == "tower_landed tower_parked", "plane radio: a plane that taxis after a landing is not taking off, full throttle at speed is", f.Said);
+        f.i.throttle = 1; f.Leg(0.5, 0, 1000); f.i.throttle = 0; f.Leg(5, 0, 1000); bool tap = f.Said == "tower_landed tower_parked"; f.i.throttle = 1; f.Leg(30, 0, 1000);
+        Check(tap && f.Said == "tower_landed tower_parked tower_again", "plane radio: the throttle open on the runway is one new clearance, a tap is none", f.Said);
         f.i.speed = 100; f.i.onGround = false; f.Leg(10, 8, 2000);
-        Check(f.Said == "tower_landed tower_ready tower_airborne", "plane radio: after a stop it is a normal takeoff", f.Said);
-        f = new RadioFlight(1000, true); f.i.speed = 0; f.i.runway = true; f.Leg(60, 0, 1000); bool fresh = f.Said == ""; f.i.runway = false; f.radio.LandedBefore(); f.Leg(60, 0, 1000);
-        bool parked = f.Said == ""; f.i.runway = true; f.Leg(1, 0, 1000);
-        Check(fresh && parked && f.Said == "tower_ready", "plane radio: no second clearance before a flight or off the runway", f.Said);
+        Check(f.Said == "tower_landed tower_parked tower_again tower_airborne", "plane radio: after a stop it is a normal takeoff", f.Said);
+        f = new RadioFlight(1000, false); f.i.height = 20; f.Leg(5, -1, 1000); f.i.onGround = true; f.i.height = 0; f.i.throttle = 1; f.Leg(5, 0, 1000); f.i.speed = 0; f.i.runway = true; f.Leg(5, 0, 1000);
+        Check(f.Said == "tower_landed", "plane radio: a throttle still open from the landing, or from braking with it, asks for nothing", f.Said);
+        f = new RadioFlight(1000, true); f.i.speed = 0; f.i.runway = true; f.Leg(60, 0, 1000); bool fresh = f.Said == "" && f.radio.RollsOff(5, 0.4); f.i.runway = false; f.radio.LandedBefore(); f.Leg(60, 0, 1000); f.i.throttle = 1; f.Leg(5, 0, 1000);
+        bool parked = f.Said == ""; f.i.runway = true; f.i.throttle = 0; f.Leg(20, 0, 1000); parked &= f.Said == ""; f.i.throttle = 1; f.Leg(2, 0, 1000);
+        Check(fresh && parked && f.Said == "tower_again", "plane radio: no second clearance before a flight or off the runway", f.Said);
+        f = new RadioFlight(1000, true); f.i.speed = 0; f.i.runway = true; f.radio.LandedBefore(); f.radio.Cleared(); f.Leg(5, 0, 1000); f.i.throttle = 1; f.Leg(5, 0, 1000);
+        Check(f.Said == "", "plane radio: cleared while it rolled is not cleared again", f.Said);
         f = new RadioFlight(1000, true); f.i.plane = false; takeoff(f); f.Leg(60, 100, 5000);
         Check(f.Said == "", "plane radio: a rocket never calls the tower", f.Said);
         Check(Math.Abs(PlaneRadio.GroundDistance(0, -74.5, 0, -73.5, 600000) - 10472) < 1 && PlaneRadio.GroundDistance(10, 179.9, 10, -179.9, 600000) < 2100,
@@ -690,7 +699,7 @@ public static partial class Tests
             int n; lines[ev].TryGetValue(key, out n); lines[ev][key] = n + 1;
         }
         string thin = "";
-        foreach (string ev in new[] { "tower_ready", "tower_airborne", "tower_handoff", "tower_approach", "tower_runway", "tower_final", "tower_go_around", "tower_passing", "tower_touch_go", "tower_landed", "tower_landed_out",
+        foreach (string ev in new[] { "tower_ready", "tower_airborne", "tower_handoff", "tower_approach", "tower_runway", "tower_final", "tower_go_around", "tower_passing", "tower_touch_go", "tower_landed", "tower_parked", "tower_again", "tower_landed_out",
                                       "control_handoff", "tower_checkin", "tower_departure", "crew_ready", "crew_plane",
                                       "plane_checkin", "plane_takeoff", "plane_approach", "plane_go_around", "plane_touch_go", "plane_landed", "cruise_radio", "cruise_intercom" })
         {

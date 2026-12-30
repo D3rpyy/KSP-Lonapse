@@ -1140,7 +1140,7 @@ namespace Lonapse
             if (string.IsNullOrEmpty(bodyName)) return "";
             string s;
             string n = NoArticle(CleanName(bodyName));
-            if (StockSpoken.TryGetValue(n.ToLowerInvariant(), out s)) return s;
+            if (StockSpoken.TryGetValue(n.ToLowerInvariant(), out s)) { RuntimeSpeech.Written(s, n == "Mun" ? "la Mun" : n); return s; }
             return RuntimeSpeech.Respell(n);
         }
 

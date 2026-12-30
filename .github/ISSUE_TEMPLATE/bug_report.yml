@@ -21,7 +21,7 @@ body:
     id: lonapse
     attributes:
       label: Lonapse version
-      placeholder: "1.4.0"
+      placeholder: "1.5.0"
     validations:
       required: true
   - type: input

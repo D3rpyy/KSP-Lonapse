@@ -1,10 +1,40 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
+
+### New
+
+- **Spanish subtitles.** You can now read the Spanish that loñapsE is made of instead of English. Switch it on in the Subtitles tab.
+
+- **New names get noticed.** Rename a vessel in flight and the crew, Mission Control or the probe reacts, with the old and the new name.
+
+- **MechJeb support.** The crew, Mission Control and the probe know when a MechJeb autopilot flies. MechJeb beeps itself when it burns, stages, plans a maneuver, warps, steers or opens the gear, with its own voice and subtitle. Crew & probes react to what it is doing. Thanks to 10restart.
+
+### Changed
+
+- The crew calms down more smoothly after danger. They go from scared to tense to calm, and don't stay scared long after it is over.
+
+- Long spins are scarier. After 10 seconds of spinning everybody aboard but the badasses screams together with a long scream, until they calm down. 
+
+- The Radio amount slider now also changes how often a kerbal can say a panicked line.
+
+- The cooldown where the crew talks about pumping fuel went down to 90s from 180s.
+
+- The RC guidance units (snob category) are no longer treated like royalty. They are now strict little flight directors who want a go or no-go for everything.
+
+- Rocket launches no longer talk about a tower, now that planes have a real one.
+
+- The tower no longer claims things it can't know, like clear airspace, calm wind or a ready ground crew.
 
 ### Fixed
 
+- Nervous kerbals no longer look worried about a maneuver node that is already burned or deleted.
+- The tower no longer clears you for takeoff because you stand still on the runway or taxi away after a landing.
+- Some subtitles had "HECS", "MPO" or another stock name of a probe hardcoded. A probe that you rename in flight now goes by its new name.
 - The heads of the crew twitched in the portraits on KSP Retooled.
+- The head of a kerbal could stay stuck in one position for as long as a mood lasted. They now look around a bit.
+- Nervous kerbals could sound scared in a normal flight, for example after a few stages in a row.
+- A line could still sound scared when the danger was already over.
 
 ## 1.4.0
 

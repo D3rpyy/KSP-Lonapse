@@ -109,6 +109,7 @@ namespace Lonapse
         public static int SceneGeneration;
         public static readonly PhraseTable table = new PhraseTable();
         public static string Subtitle(PhraseEntry entry) { return entry.ClipKey; }
+        public static string Subtitle(PhraseEntry entry, Settings settings) { return entry.ClipKey; }
     }
     public enum RadioVoice { Control }
     public class VoiceChannel

@@ -13,11 +13,11 @@ namespace Lonapse
             Vessel v = ActiveVessel;
             if (v == null) return false;
             string cause = ProbeContext.StressCause(DominantCause);
-            bool panic = host.stress.stress >= 0.75f;
+            bool panic = ProbePanics;
             string band = panic ? "panic" : "tense";
             var nums = ProbeContext.StressValues(host.sample, host.stress.stress, panic);
             var names = new Dictionary<string, string[]>();
-            names["probe"] = new[] { RuntimeSpeech.Respell(host.ProbeDisplayName), host.ProbeDisplayName };
+            names["probe"] = ProbeNames();
             string[] body = BodyNames(BodyName);
             if (body != null) names["body"] = body;
             string es, en;
@@ -37,7 +37,7 @@ namespace Lonapse
             WarmOnce(RuntimeDelivery.KindFor("mc", band, "chatter", ProbeRules.StressEvent));
             return ContextExchange("stress-" + cause, es, en, ProbeRules.ScaredMood, nums, names, false,
                 null, null, null,
-                () => host.settings.probeStressTalk && ProbeTense && (host.stress.stress >= 0.75f) == panic
+                () => host.settings.probeStressTalk && ProbeTense && ProbePanics == panic
                     && ProbeContext.StressCause(DominantCause) == cause
                     && ProbeContext.StressReadingFresh(nums, ProbeContext.StressValues(host.sample, host.stress.stress, panic), cause),
                 null, cause, band);

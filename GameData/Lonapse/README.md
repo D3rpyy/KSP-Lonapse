@@ -4,7 +4,7 @@
 </picture>
 
 [![KSP 1.12.x](https://img.shields.io/badge/KSP-1.12.x-blue)](https://www.kerbalspaceprogram.com/)
-[![Version 1.4.0](https://img.shields.io/badge/version-1.4.0-green)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/CHANGELOG.md)
+[![Version 1.5.0](https://img.shields.io/badge/version-1.5.0-green)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/CHANGELOG.md)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/LICENSE)
 [![Audio: CC BY 4.0](https://img.shields.io/badge/audio-CC%20BY%204.0-lightgrey)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/LICENSE-CC-BY-4.0)
 [![Runtime voice: GPL-3.0 and others](https://img.shields.io/badge/runtime%20voice-GPL--3.0%20%2B%20MIT%20%2B%20others-lightgrey)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/runtime/licenses/README.md)
@@ -43,7 +43,7 @@ Check out [Everything Lonapse does](https://github.com/D3rpyy/KSP-Lonapse/blob/m
 
 Install Lonapse with CKAN, or do it by hand:
 
-1. Download `Lonapse-1.4.0.zip` from the [releases page](https://github.com/D3rpyy/KSP-Lonapse/releases) or
+1. Download `Lonapse-1.5.0.zip` from the [releases page](https://github.com/D3rpyy/KSP-Lonapse/releases) or
    [SpaceDock](https://spacedock.info/mod/4786/Lonapse). Don't copy `GameData` out of this repo, because the voices are
    only in the zip.
 2. Copy the `GameData/Lonapse` folder into the `GameData` folder of your KSP install.

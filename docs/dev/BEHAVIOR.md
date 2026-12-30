@@ -42,7 +42,8 @@ cause a burst of calls.
   channel. Any chatter that is playing fades out in 0.15 s and waits until the callout is done. Warnings (a hard dock,
   a burn coming up) also cut the chatter, but never a callout.
 - **One kerbal on the radio.** In a talk with Mission Control one crew member speaks. Intercom chats use two.
-- **Panic stays special.** At most one panic line every `panicMinGap` seconds, and one per kerbal per `panicCooldown`.
+- **Panic stays special.** At most one panic line every `panicMinGap` seconds, and one per kerbal per `panicCooldown`,
+  with a cap of 12 s (`PanicMaxCooldown`). The radio amount divides that last one, so 2x is 6 s.
   Every panic line also makes the next one a little harder (`panicEscStep`). A token bucket (`talkBurst`,
   `talkPerMinute`) stops the radio from flooding.
 - **No broken record.** Once the crew has talked about a cause (like vibration, spin or heat), they don't bring up the
@@ -52,6 +53,11 @@ cause a burst of calls.
   intercom chats don't play, and news about the battery, the signal or science waits. The crew, Mission Control and the probe
   talk about the worst problem first: the ground, a spin, heat, a dead engine, then fuel. The talk about falling without fuel
   (`fuel_out_fall`) still has jokes.
+- **A new name in flight** (`RenameWatch`) gives one reaction through the mod event queue, `lonapse.renamed` for a crew and `probe.renamed` for a
+  probe, with `{x_old}` and `{x_new}`. KSP renames a vessel by itself when it docks or splits, so a name that changes around that is ignored.
+- **Only real danger is scary.** `StressModel.realDanger` is on for a spin, heat, a fall, crushing G, a dead engine on the way
+  down, no fuel left, wild driving, suit trouble, a lost part or a hard dock, and 3 s after it. Without it a kerbal is tense at most. A tense
+  line that was made scared is made again when the danger is over before its turn, and a panic line is dropped then.
 - **Launches are tense, not panicky.** Up to `launchCapAlt` the crew stays at tense at most, unless something is really
   wrong: heat, losing control for 2 s, or an engine flameout with fuel left.
 - **Hard docks.** Touching faster than `dockHardSpeed` gives a stress kick and a warning from Mission Control.
@@ -62,7 +68,10 @@ cause a burst of calls.
   and calmly.
 - **Screams have a reason.** They are recordings, and `ScreamRules` decides when one plays: a part that breaks off, 2 s out
   of control, a fall that nothing can stop anymore, and the last 0.9 s before the crash. Static cuts that last one off at the first part that hits the ground. A
-  kerbal screams about a spin or a broken part at most once a minute (`screamCooldown`), and a badass never does.
+  kerbal screams about a spin or a broken part at most once every 30 s (`screamCooldown`), and a badass never does.
+  A spin of 10 s gets one long scream of at most 6 s from everybody else aboard, at most once a minute (`LongSpin`). It ends a
+  second after the spin stops or the stress goes down. It does not cut off the talk like a crash does, and it waits for a
+  mayday. A probe strings its trills together for as long.
   When the crash is certain the talk stops and everybody aboard screams, up to six at once. For a plane
   that is also a mountain or a building 1.1 s ahead. A badass waits for the last
   second. A

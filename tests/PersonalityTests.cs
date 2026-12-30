@@ -510,25 +510,49 @@ public static partial class Tests
                     for (float t = 0; t < end; t += 0.25f)
                     {
                         string topic = b.Step(job, lit(t), lit(t) && pushes, high, t);
-                        if (topic == null) continue;
-                        bool check = b.WantsCheck; b.Played(check, t);
-                        said += topic + (check ? "+ " : " ");
+                        if (topic != null) said += topic + " ";
                     }
                     return said.Trim();
                 };
                 Func<float, bool> twice = t => t > 10 && t < 40 || t > 100 && t < 130;
-                Check(fly("node", true, true, twice, 200) == "burn+ burn+" && fly("rdv", true, true, twice, 200) == "burn+ burn+" && fly("land", true, false, twice, 200) == "burn_land+ burn_land+",
-                      "MechJeb: every burn of an autopilot is one beep", fly("node", true, true, twice, 200));
-                Check(fly("ascent", true, false, twice, 200) == "" && fly("ascent", true, true, twice, 200) == "burn_orbit+ burn_orbit+" && fly("dock", true, true, twice, 200) == ""
-                      && fly(null, true, true, twice, 200) == "" && fly("node", false, true, twice, 200) == "" && fly("node", true, true, t => true, 200) == "",
-                      "MechJeb: no beep for the liftoff, a burn of the player, an engine that does not push or a burn that ran at the load", null);
-                Check(fly("land", true, false, t => t > 10 && t % 2 < 1, 40) == "burn_land+" && fly("land", true, false, t => t > 10 && t % 6 < 3, 40).Split(' ').Length == 2,
-                      "MechJeb: a throttle that goes on and off does not keep beeping", fly("land", true, false, t => t > 10 && t % 6 < 3, 40));
-                Check(fly("rdv", true, true, t => t % 60 > 30, 600) == "burn+ burn+ burn+ burn burn burn burn burn burn burn",
-                      "MechJeb: every burn beeps, but only three of a job get a check", fly("rdv", true, true, t => t % 60 > 30, 600));
-                var late = new AutopilotBurns(); late.Step("node", false, false, true, 0);
-                late.Step("node", true, true, true, 10); string soon = late.Step("node", true, true, true, 15), gone = late.Step("node", true, true, true, 19);
-                Check(soon == "burn" && gone == null, "MechJeb: a beep waits for free air, but not for long", soon + " " + gone);
+                Check(fly("node", true, true, twice, 200) == "burn burn_end burn burn_end" && fly("land", true, false, twice, 200) == "burn_land burn_land"
+                      && fly("ascent", true, false, twice, 200) == "burn_climb burn_end burn_climb burn_end" && fly("ascent", true, true, twice, 200) == "burn_orbit burn_end burn_orbit burn_end",
+                      "MechJeb: every burn beeps at its start and its end, also in the climb, and the ground ends a landing burn", fly("ascent", true, false, twice, 200));
+                Check(fly("dock", true, true, twice, 200) == "" && fly(null, true, true, twice, 200) == "" && fly("node", false, true, twice, 200) == "" && fly("node", true, true, t => true, 200) == "",
+                      "MechJeb: no beep for docking, a burn of the player, an engine that does not push or a burn that ran at the load", null);
+                Check(fly("node", true, true, t => t > 10 && t < 11 || t > 16 && t < 17, 40) == "burn burn", "MechJeb: short burns close together both beep", fly("node", true, true, t => t > 10 && t < 11 || t > 16 && t < 17, 40));
+                Check(fly("land", true, false, t => t > 10 && t % 6 < 3, 40) == "burn_land burn_land burn_land" && fly("land", true, false, t => t > 10 && t % 1 < 0.5f, 40) == "burn_land",
+                      "MechJeb: a landing engine that pulses does not keep beeping", fly("land", true, false, t => t > 10 && t % 6 < 3, 40));
+                // time warp: MechJeb asks for a rate at some seconds, the rate is fast in others
+                Func<Func<float, bool>, Func<float, bool>, string> warps = (asks, quick) =>
+                {
+                    var w = new AutopilotWarp(); string said = ""; bool was = false;
+                    for (float t = 0; t < 60; t += 0.25f) { string topic = w.Step(asks(t) && quick(t), asks(t) && !quick(t), quick(t), was, t); was = quick(t); if (topic != null) said += topic + " "; }
+                    return said.Trim();
+                };
+                Func<float, bool> warped = t => t >= 10 && t < 30;
+                Check(warps(t => t % 1 == 0, warped) == "warp_on warp_off" && warps(t => t == 10, t => warped(t) && t != 20) == "warp_on warp_off"
+                      && warps(t => false, warped) == "" && warps(t => t == 30, warped) == "warp_off" && warps(t => t == 9, warped) == "",
+                      "MechJeb: a warp beeps once at its start and its end, not for the player, and once when MechJeb stops the player's", warps(t => t % 1 == 0, warped));
+                var gap = new AutopilotGaps();
+                Check(gap.Take("stage", 0) && !gap.Take("stage", 0.03f) && gap.Take("plan", 0.1f) && gap.Take("stage", 3), "MechJeb: two stages in one moment are one beep", null);
+                var probeChecks = new ProbeChecks(); int answers = 0, stages = 0;
+                probeChecks.Job("ascent");
+                for (float t = 0; t < 600; t += 1)
+                {
+                    if (probeChecks.Wants("stage", t)) { probeChecks.Checked("stage", t); stages++; }
+                    if (probeChecks.WantsAnswer(t)) { probeChecks.Answered(t); answers++; }
+                }
+                bool rested = !probeChecks.WantsAnswer(600); probeChecks.Job("node");
+                Check(stages == 50 && answers == ProbeChecks.MaxAnswers && rested && probeChecks.WantsAnswer(600), "MechJeb: a probe checks a stage every 12 s at most, and MechJeb beeps back a limited number of times", stages + " " + answers);
+                Check(!probeChecks.Wants("ascent_on", 900) && !probeChecks.Wants("land_done", 900) && probeChecks.Wants("warp_on", 900) && probeChecks.Wants("plane_off", 900) && probeChecks.Wants("drive_on", 900) && probeChecks.Wants("plan", 900), "MechJeb: an autopilot that goes on has its own talk with the probe", null);
+                var talkOf = new AutopilotComments(); int spoken = 0;
+                talkOf.Job("ascent");
+                for (float t = 0; t < 500; t += 1) foreach (string topic in AutopilotComments.Topics) if (talkOf.Wants(topic, t)) { talkOf.Said(topic, t); spoken++; }
+                bool full = spoken == AutopilotComments.MaxPerJob;
+                talkOf.Job(null); bool still = !talkOf.Wants("stage", 510); talkOf.Job("node");
+                Check(full && still && talkOf.Wants("stage", 510) && !talkOf.Wants("burn_end", 510) && !new AutopilotComments().Wants("panels", 0),
+                      "MechJeb: the talk about its work has a maximum per job, and some beeps get none", spoken.ToString());
                 Check(MechJebRules.NameOf("Otto") == "Otto" && MechJebRules.NameOf(null) == "MechJeb" && MechJebRules.NameOf("") == "MechJeb" && MechJebRules.NameOf("#autoLOC_501232") == "MechJeb"
                       && MechJebRules.IsPart("mumech.MJ2.AR202") && !MechJebRules.IsPart("probeCoreHex.v2") && !MechJebRules.IsPart(null),
                       "MechJeb: it goes by the name of its part, and only the MechJeb case is that part", MechJebRules.NameOf("Otto"));
@@ -576,13 +600,18 @@ public static partial class Tests
                         bool asks = l.Alternatives.Count > 0 && l.Alternatives.TrueForAll(a => MechJebRules.AsksMechJeb(a.When));
                         string k = l.Get("trigger") == "flight.probe_autopilot" ? l.Get("topic") : asks ? l.Get("trigger") : null;
                         if (k == null) continue;
-                        if (l.Get("trigger") == "flight.probe_autopilot" && k != MechJebRules.AloneTopic && !l.Alternatives.TrueForAll(x => MechJebRules.IsBeep(x.Id))) missing.Add("beep " + l.Id);
+                        if (l.Get("trigger") == "flight.probe_autopilot" && k != MechJebRules.AloneTopic && k != ProbeChecks.AnswerTopic && k != AutopilotComments.Praise && k != AutopilotComments.StageCheck && !l.Alternatives.TrueForAll(x => MechJebRules.IsBeep(x.Id))) missing.Add("beep " + l.Id);
                         int n; probeScenes.TryGetValue(k, out n); probeScenes[k] = n + 1;
                     }
                 foreach (string k in new List<string>(PhraseTable.AutopilotTopics) { "flight.touchdown", "flight.probe_burn_done", "flight.probe_land_done" })
                 {
                     int n; probeScenes.TryGetValue(k, out n);
                     if (k != "any" && n < 3) missing.Add("probe " + k);
+                }
+                foreach (string k in new List<string>(AutopilotComments.Topics) { AutopilotComments.StageCheck })
+                {
+                    if (!mjTable.Lines.Exists(l => l.Get("trigger") == "meta" && l.Get("on") == "mechjeb." + k)) missing.Add("crew " + k);
+                    if (!mjTable.Lines.Exists(l => l.Get("trigger") == "chat" && l.Get("on") == "mechjeb." + k)) missing.Add("chat " + k);
                 }
                 foreach (DialogueLine l in mjTable.Lines)
                     if (l.Get("trigger") == "meta" && Array.IndexOf(PhraseTable.AutopilotTopics, MechJebRules.ProbeTopic(l.Get("on"))) < 0) missing.Add("topic " + l.Get("on"));

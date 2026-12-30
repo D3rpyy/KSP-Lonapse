@@ -116,7 +116,7 @@ namespace Lonapse
         // Launch cap on the panic band (0 or 1) and altitude where it stops
         public float launchCap = 1f, launchCapAlt = 10000f;
         // Panic pacing and escalation
-        public float panicMinGap = 8f, panicCooldown = 45f, screamCooldown = 60f, speakerCooldown = 8f, talkBurst = 4f, talkPerMinute = 8f;
+        public float panicMinGap = 8f, panicCooldown = 45f, screamCooldown = 30f, speakerCooldown = 8f, talkBurst = 4f, talkPerMinute = 8f;
         public float panicEscTau = 40f, panicEscStep = 0.04f, panicEscCap = 0.16f;
         // EVA stress. evaSpinWeight is a factor on wSpin and wG while on EVA (0 while ragdolled).
         // evaSettleTime: seconds after a ragdoll in which EVA spin and G still count as nothing.
@@ -234,7 +234,7 @@ namespace Lonapse
         public static readonly string[] SignedFields = { "faceExpressionSign" };
 
         /// <summary>Schema version of the saved TUNING node. Bump when defaults of existing fields change.</summary>
-        public const int CurrentVersion = 21;
+        public const int CurrentVersion = 22;
 
         /// <summary>
         /// Fields whose defaults changed in version 3. A file written by an older version gets these reset to
@@ -482,6 +482,7 @@ namespace Lonapse
         public float signalFixed = 0.7f;            // 0..1
         public bool signalOcclusion = true;         // a body between vessel and Kerbin weakens the signal
         public bool subtitles = true;               // on by default
+        public bool spanishSubtitles = false;       // the Spanish that loñapsE is made of, instead of English
         public bool countdownAutoStage = false;     // launch countdown: activate the next stage on liftoff
         public bool countdownDown = false;          // count 10 .. 1 instead of 1 .. 10
         public bool rogerBeep = true;               // short beep when the crew lets go of the key
@@ -753,6 +754,7 @@ namespace Lonapse
                 // is two semitones higher now at the same tempo, so the slider goes back. Only that build's default moves.
                 ResetIfOld(reset, "genderPitchMale", 1.08f, 1.08f);
             }
+            if (fromVersion < 22) ResetIfOld(reset, "screamCooldown", 60f, 60f);   // 30 s, a long spin got too quiet
             tuningVersion = Tuning.CurrentVersion;
             return reset;
         }
@@ -1019,6 +1021,7 @@ namespace Lonapse
                 n.TryGetValue("signalFixed", ref s.signalFixed);
                 n.TryGetValue("signalOcclusion", ref s.signalOcclusion);
                 n.TryGetValue("subtitles", ref s.subtitles);
+                n.TryGetValue("spanishSubtitles", ref s.spanishSubtitles);
                 n.TryGetValue("countdownAutoStage", ref s.countdownAutoStage);
                 n.TryGetValue("countdownDown", ref s.countdownDown);
                 n.TryGetValue("rogerBeep", ref s.rogerBeep);
@@ -1234,6 +1237,7 @@ namespace Lonapse
                 n.AddValue("signalFixed", F(signalFixed));
                 n.AddValue("signalOcclusion", signalOcclusion);
                 n.AddValue("subtitles", subtitles);
+                n.AddValue("spanishSubtitles", spanishSubtitles);
                 n.AddValue("countdownAutoStage", countdownAutoStage);
                 n.AddValue("countdownDown", countdownDown);
                 n.AddValue("rogerBeep", rogerBeep);

@@ -15,8 +15,8 @@ probe_docking_core_qbe_1	probe_docking_core_qbe_1	probe_docking_core_qbe	1	missi
 probe_docking_core_qbe_2	probe_docking_core_qbe_2	probe_docking_core_qbe	2	probe	probe	radio	probe.docking			0		[beeps curiously]	calm	chatter	both	any	any	any	any	any	qbe	curious					
 probe_docking_core_rovemate_1	probe_docking_core_rovemate_1	probe_docking_core_rovemate	1	mission_control	probe	radio	probe.docking			0	Acércate despacio. No hay prisa por aparcar, {probe}.	Come in slowly. No rush to park, {probe}.	calm	chatter	both	any	any	any	any	any	rovemate						
 probe_docking_core_rovemate_2	probe_docking_core_rovemate_2	probe_docking_core_rovemate	2	probe	probe	radio	probe.docking			0		[beeps curiously]	calm	chatter	both	any	any	any	any	any	rovemate	curious					
-probe_docking_core_snob_1	probe_docking_core_snob_1	probe_docking_core_snob	1	mission_control	probe	radio	probe.docking			0	Una aproximación elegante, {probe}. Procura no estropearla al final.	An elegant approach, {probe}. Try not to spoil it at the end.	calm	chatter	both	any	any	any	any	any	snob						
-probe_docking_core_snob_2	probe_docking_core_snob_2	probe_docking_core_snob	2	probe	probe	radio	probe.docking			0		[beeps curiously]	calm	chatter	both	any	any	any	any	any	snob	curious					
+probe_docking_core_snob_1	probe_docking_core_snob_1	probe_docking_core_snob	1	mission_control	probe	radio	probe.docking			0	Aproximación en marcha. Esperamos tu visto bueno, {probe}.	Approach underway. Waiting for your go, {probe}.	calm	chatter	both	any	any	any	any	any	snob						
+probe_docking_core_snob_2	probe_docking_core_snob_2	probe_docking_core_snob	2	probe	probe	radio	probe.docking			0		[beeps after checking]	calm	chatter	both	any	any	any	any	any	snob	curious					
 probe_docking_core_stayputnik_1	probe_docking_core_stayputnik_1	probe_docking_core_stayputnik	1	mission_control	probe	radio	probe.docking			0	Distancia de atraque en seguimiento. Ajustes pequeños, {probe}.	Docking range is being tracked. Small corrections, {probe}.	calm	chatter	both	any	any	any	any	any	stayputnik						
 probe_docking_core_stayputnik_2	probe_docking_core_stayputnik_2	probe_docking_core_stayputnik	2	probe	probe	radio	probe.docking			0		[beeps curiously]	calm	chatter	both	any	any	any	any	any	stayputnik	curious					
 pk_mk2drone_dock_1	pk_mk2drone_dock_1	pk_mk2drone_dock	1	probe	flight.docked	radio				0		[beeps at the port]	none	chatter	both	any	any	any	any	any	mk2drone	curious					
@@ -24,9 +24,9 @@ pk_mk2drone_dock_2	pk_mk2drone_dock_2	pk_mk2drone_dock	2	mission_control	flight.
 pk_mpo_dock_1	pk_mpo_dock_1	pk_mpo_dock	1	probe	flight.docked	radio				0		[beeps at the port]	none	chatter	both	any	any	any	any	any	mpo	curious					
 pk_mpo_dock_2	pk_mpo_dock_2	pk_mpo_dock	2	mission_control	flight.docked	radio				0	Acoplado. ¿Vienes a enseñarle tus datos a alguien?	Docked. Here to show someone your data?	none	chatter	m	any	any	any	any	any	mpo						
 pk_mtm_dock_1	pk_mtm_dock_1	pk_mtm_dock	1	probe	flight.docked	radio				0		[beeps at the port]	none	chatter	both	any	any	any	any	any	mtm	happy					
-pk_mtm_dock_2	pk_mtm_dock_2	pk_mtm_dock	2	mission_control	flight.docked	radio				0	Acoplado, MTM. ¿Recoges otra carga?	Docked, MTM. Picking up another load?	none	chatter	m	any	any	any	any	any	mtm						
+pk_mtm_dock_2	pk_mtm_dock_2	pk_mtm_dock	2	mission_control	flight.docked	radio				0	Acoplado, {probe}. ¿Recoges otra carga?	Docked, {probe}. Picking up another load?	none	chatter	m	any	any	any	any	any	mtm						
 pk_qbe_dock_1	pk_qbe_dock_1	pk_qbe_dock	1	probe	flight.docked	radio				0		[beeps at the port]	none	chatter	both	any	any	any	any	any	qbe	curious					
-pk_qbe_dock_2	pk_qbe_dock_2	pk_qbe_dock	2	mission_control	flight.docked	radio				0	¿Te han recogido, QBE? Así que el regreso sí era una opción.	Someone picked you up, QBE? So return was an option after all.	none	chatter	m	any	any	any	any	any	qbe						
+pk_qbe_dock_2	pk_qbe_dock_2	pk_qbe_dock	2	mission_control	flight.docked	radio				0	¿Te han recogido, {probe}? Así que el regreso sí era una opción.	Someone picked you up, {probe}? So return was an option after all.	none	chatter	m	any	any	any	any	any	qbe						
 pm_049_1	pm_049_1	pm_049	1	probe	flight.docked	radio				0		[beeps at the neighbor]	none	chatter	both	any	any	any	any	any	any	happy					
 pm_049_2	pm_049_2	pm_049	2	mission_control	flight.docked	radio				0	Acoplamiento completo. Ya tienes compañía.	Docking complete. You've got company.	none	chatter	m	any	any	any	any	any	any						
 pm_050_1	pm_050_1	pm_050	1	mission_control	flight.docked	radio				0	Acoplados. Suave como una pluma.	Docked. Soft as a feather.	none	chatter	m	any	any	any	any	any	any						
@@ -34,11 +34,11 @@ pm_050_2	pm_050_2	pm_050	2	probe	flight.docked	radio				0		[beeps proudly]	none	
 pm_051_1	pm_051_1	pm_051	1	probe	flight.docked	radio				0		[beeps through the port]	none	chatter	both	any	any	any	any	any	any	curious					
 pm_051_2	pm_051_2	pm_051	2	mission_control	flight.docked	radio				0	Sí, ahora sois una sola nave. Portaos bien.	Yes, you're one ship now. Behave.	none	chatter	m	any	any	any	any	any	any						
 pm_052_1	pm_052_1	pm_052	1	probe	flight.docked	radio				0		[beeps hello hello hello]	none	chatter	both	any	any	any	any	any	rovemate	happy					
-pm_052_2	pm_052_2	pm_052	2	mission_control	flight.docked	radio				0	No hace falta saludar tanto, Rovemate.	You don't need to greet it that much, Rovemate.	none	chatter	m	any	any	any	any	any	rovemate						
-pm_053_1	pm_053_1	pm_053	1	probe	flight.docked	radio				0		[beeps at the neighbor]	none	chatter	both	any	any	any	any	any	snob	offended					
-pm_053_2	pm_053_2	pm_053	2	mission_control	flight.docked	radio				0	Sí, es más vieja que tú. Sé amable.	Yes, it's older than you. Be nice.	none	chatter	m	any	any	any	any	any	snob						
+pm_052_2	pm_052_2	pm_052	2	mission_control	flight.docked	radio				0	No hace falta saludar tanto, {probe}.	You don't need to greet it that much, {probe}.	none	chatter	m	any	any	any	any	any	rovemate						
+pm_053_1	pm_053_1	pm_053	1	probe	flight.docked	radio				0		[beeps a full checklist]	none	chatter	both	any	any	any	any	any	snob	offended					
+pm_053_2	pm_053_2	pm_053	2	mission_control	flight.docked	radio				0	No, esa no trabaja para ti.	No, that one doesn't work for you.	none	chatter	m	any	any	any	any	any	snob						
 pm_054_1	pm_054_1	pm_054	1	probe	flight.docked	radio				0		[beeps at the port]	none	chatter	both	any	any	any	any	any	stayputnik	curious					
-pm_054_2	pm_054_2	pm_054	2	mission_control	flight.docked	radio				0	Eso es un puerto de acoplamiento, Stayputnik. Te lo explico luego.	That's a docking port, Stayputnik. I'll explain later.	none	chatter	m	any	any	any	any	any	stayputnik						
+pm_054_2	pm_054_2	pm_054	2	mission_control	flight.docked	radio				0	Eso es un puerto de acoplamiento, {probe}. Te lo explico luego.	That's a docking port, {probe}. I'll explain later.	none	chatter	m	any	any	any	any	any	stayputnik						
 probe_docking_core_generic_1__v02	probe_docking_core_generic_1	probe_docking_core_generic	1	mission_control	probe	radio	probe.docking			0	Te vemos bien. Sigue así.	Looking good. Keep it up.	calm	chatter	both	any	any	any	any	any	generic						
 probe_docking_core_hecs_1__v02	probe_docking_core_hecs_1	probe_docking_core_hecs	1	mission_control	probe	radio	probe.docking			0	Buena aproximación. Sigue así.	Good approach. Keep it up.	calm	chatter	both	any	any	any	any	any	hecs						
 probe_docking_core_mk2drone_1__v02	probe_docking_core_mk2drone_1	probe_docking_core_mk2drone	1	mission_control	probe	radio	probe.docking		dist_m>=2	0	{target} a {dist_m} metros. Con calma.	{target} at {dist_m} meters. Take it easy.	calm	chatter	both	any	any	any	any	any	mk2drone						

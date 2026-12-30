@@ -28,6 +28,35 @@ namespace Lonapse
 
         public static string MarkRaw(string name) { return RawOpen + (name ?? "") + RawClose; }
 
+        static readonly Dictionary<string, string> written = new Dictionary<string, string>();
+
+        /// <summary>Remembers how a name is really written, for the Spanish subtitles: "Yebedia" is Jebediah.</summary>
+        public static void Written(string spoken, string name)
+        {
+            if (string.IsNullOrEmpty(spoken) || string.IsNullOrEmpty(name)) return;
+            lock (written)
+            {
+                if (written.Count > 2000) written.Clear();
+                written[spoken] = name;
+            }
+        }
+
+        /// <summary>The Spanish as a player reads it: without the marks, and with every name as it is really written.</summary>
+        public static string Readable(string template)
+        {
+            if (string.IsNullOrEmpty(template)) return template ?? "";
+            var sb = new StringBuilder(template.Length);
+            for (int i = 0; i < template.Length; i++)
+            {
+                int end = template[i] == RawOpen ? template.IndexOf(RawClose, i) : -1;
+                if (end < 0) { sb.Append(template[i]); continue; }
+                string said = template.Substring(i + 1, end - i - 1), name;
+                lock (written) sb.Append(written.TryGetValue(said, out name) ? name : said);
+                i = end;
+            }
+            return Unmarked(sb.ToString());
+        }
+
         /// <summary>The template with the marks removed (the Spanish as text, for the table entry).</summary>
         public static string Unmarked(string template)
         {
@@ -173,7 +202,9 @@ namespace Lonapse
                 sb.Append(RespellWord(name.Substring(i, j - i)));
                 i = j;
             }
-            return sb.ToString();
+            string said = sb.ToString();
+            if (said != name) Written(said, name);
+            return said;
         }
 
         static string RespellWord(string word)
