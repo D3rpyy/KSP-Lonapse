@@ -84,6 +84,11 @@ file is checked against the pinned sha256), packs the zip with `pack_zip.sh` and
 the release. That zip is the only file on the release, so CKAN always picks it. Locally `package.sh` uses the same
 `pack_zip.sh`. It stops when an English voice ends up in the zip.
 
+After that it uploads the same zip to SpaceDock with `tools/spacedock_upload.py`, together with the Markdown of that
+version from `CHANGELOG.md`. CKAN reads both sites and gives an inflation error while their newest versions differ.
+Only the latest full release goes to SpaceDock, and a version that is already there is skipped. The login comes from
+the repository secrets `SPACEDOCK_USERNAME` and `SPACEDOCK_PASSWORD`.
+
 The English voices are a separate mod with its own repo, https://github.com/D3rpyy/KSP-Lonapse-EnglishVoices.
 `pack_english.sh <version> <checkout of that repo>` zips them with the README and `.version` file of that repo. Its
 release workflow checks out this repo at the ref in its `LONAPSE_REF` file and runs `fetch_runtime.sh` and

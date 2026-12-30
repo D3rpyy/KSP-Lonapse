@@ -99,3 +99,27 @@ jobs:
         run: gh release upload "$TAG" "dist/Lonapse-$VERSION.zip" --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+
+      # CKAN reads both GitHub and SpaceDock and gives an inflation error while their newest versions differ.
+      # The script comes from the commit of the workflow, so a manual run also works for a tag without the script.
+      - name: Get the SpaceDock script
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: workflow-src
+          sparse-checkout: tools
+          persist-credentials: false
+
+      - name: Upload to SpaceDock
+        run: |
+          # an upload becomes the default download on SpaceDock, so only the latest full release goes there
+          LATEST="$(gh release view --json tagName --jq .tagName)"
+          if [ "$TAG" != "$LATEST" ]; then
+            echo "::notice::$TAG is not the latest release ($LATEST), so it does not go to SpaceDock."
+            exit 0
+          fi
+          python3 -I workflow-src/tools/spacedock_upload.py "$VERSION" "dist/Lonapse-$VERSION.zip"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPACEDOCK_USERNAME: ${{ secrets.SPACEDOCK_USERNAME }}
+          SPACEDOCK_PASSWORD: ${{ secrets.SPACEDOCK_PASSWORD }}
