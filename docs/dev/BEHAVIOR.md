@@ -151,7 +151,8 @@ What stress changes:
 - **Every kerbal is different**: the name sets a fixed pitch, wobble and timbre, so Jeb always sounds like Jeb.
   Courage and stupidity change how strongly a kerbal reacts and when they move to tense or panic. Badass kerbals
   never panic. They have the same stress, but say everything in the calm voice, without the pitch, shake and grit of
-  stress (`VoiceStress`). In danger they use their own lines from `Phrases/Crew/badass.tsv`. Kerbals that black out from G stay silent.
+  stress (`VoiceStress`). In danger they use their own lines from `Phrases/Crew/badass.tsv`. Those have the
+  same waits as panic lines (`panicCooldown`, `panicMinGap`). Kerbals that black out from G stay silent.
 - **G strain**: high G makes the crew voices lower, muffled and shaky.
 
 Beeps: slow telemetry pings in orbit and while coasting. Soft descent blips below 500 m while you come down
@@ -258,6 +259,8 @@ A ship that comes in from above 1000 m or from another world and lands within 1 
 `rescue_empty` from Mission Control. That also works when the player switches before the ship stands still (`TakeArrival`). It needs a free seat and an engine that works.
 Without that engine it is a place to wait, and they get `haven_base` or `haven_dark` instead.
 That one also comes when a cabin already stands within 10 km, for a kerbal who did not climb out of a cabin since the scene was loaded.
+A ship without engine fuel is not stranded in space when its path already leads into the air of home, or when its RCS fuel gives enough
+speed to get there (`WayHome`).
 After a load a stranded kerbal starts worried (`start_stuck` in moods.tsv), or focused with a cabin with power in reach (`roof`). Nobody is greeted twice in a
 flight, and kerbals with another ship that flies within 10 km or out for a walk at their base are not greeted. In the game I have seen the greeting of a
 ship with a crew and the lines about a base with and without power. The greeting of a ship without a crew is not tested yet.

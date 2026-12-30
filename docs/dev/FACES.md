@@ -72,6 +72,7 @@ sound, only as a subtitle, does not move the face. `emotionStrength` is in the K
 
 ## Moods
 
+A happy or excited line does not break through a bad mood (`Emotions.Under`). A worried kerbal looks focused while they say or hear it, and every such line takes some of the worry away.
 After the voice a speaker holds the emotion for 2.5 to 4 seconds, and then the face glides to the mood in about three seconds. [Moods.cs](../../src/Kerbals/Moods.cs) keeps how somebody feels after that, and it needs no line.
 `FaceDriver.Happened("land")` tells it that something happened. The flight log and `GameEventHub` do that, also when the lines about it
 are switched off. `Phrases/moods.tsv` says which feelings an event gives, how strong, for how long, and which later event ends them. Rows

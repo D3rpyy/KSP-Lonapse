@@ -97,7 +97,8 @@ signal_back		relieved	0.45	30
 stranded		worried	0.8	150	rescued
 stranded		focused	0.5	300	rescued
 stranded	badass	doubtful	0.7	40	rescued
-stranded	badass	focused	0.6	240	rescued
+stranded	badass	sad	0.6	240	rescued
+stranded	badass	focused	0.5	300	rescued
 stranded	nervous	scared	0.9	8	
 stranded	nervous	worried	0.8	300	rescued
 rescued		relieved	0.95	8	

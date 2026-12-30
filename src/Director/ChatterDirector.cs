@@ -656,7 +656,7 @@ namespace Lonapse
             probeMeasurements.Clear();
             cool.Clear();
             bucket = null;
-            lastPanic = -1e9f;
+            lastPanic = lastBadass = -1e9f;
             esc.Decay(1f, 0f);
             lastSceneId = null;
             probeRepeat.Clear();
@@ -1013,8 +1013,28 @@ namespace Lonapse
             return PacingRules.PanicAllowed(clock, lastPanic, tu.panicMinGap, ready);
         }
 
+        private float lastBadass = -1e9f;
+
+        /// <summary>A badass never panics, so the waits between panic lines did not count for them and they talked through a whole spin.
+        /// In trouble they wait as long as the others, after their own line and after one of another badass.</summary>
+        private bool BadassRests(KerbalVoice k)
+        {
+            if (k == null || !k.BadassEffective || k.band == Band.Calm) return false;
+            Tuning tu = Tu;
+            return !PacingRules.PanicAllowed(clock, lastBadass, tu.panicMinGap,
+                                             cool.Ready("panic:" + k.CooldownKey, clock, PacingRules.PanicWait(tu.panicCooldown, host.settings.rateMultiplier)));
+        }
+
+        private void StampBadass(KerbalVoice k)
+        {
+            if (k == null || !k.BadassEffective || k.band == Band.Calm) return;
+            lastBadass = clock;
+            cool.Stamp("panic:" + k.CooldownKey, clock);
+        }
+
         private void StampLine(KerbalVoice sp, bool panic)
         {
+            StampBadass(sp);
             if (sp != null) cool.Stamp(sp.CooldownKey, clock);
             if (!panic) return;
             lastPanic = clock;
@@ -1766,8 +1786,8 @@ namespace Lonapse
             {
                 KerbalVoice k = host.roster.PickSpeaker(rng);
                 if (k == null) return null;
-                if (first == null) first = k;
-                if (cool.Ready(k.CooldownKey, clock, cd)) return k;
+                if (first == null || BadassRests(first)) first = k;
+                if (cool.Ready(k.CooldownKey, clock, cd) && !BadassRests(k)) return k;
             }
             return first;
         }
@@ -1851,6 +1871,7 @@ namespace Lonapse
             {
                 // burst at high stress: one extra crew line over the running exchange, no MC
                 KerbalVoice extra = PickRested();
+                if (BadassRests(extra)) return true;
                 PhraseScene one = null;
                 PhraseEntry e1 = null;
                 if (PhraseClips.Loaded)
@@ -1865,6 +1886,7 @@ namespace Lonapse
                 Utterance u = Enqueue(UttKind.CrewLine, null, DcMath.Lerp(0.6f, 0.05f, s),
                                       rng.NextDouble() < tu.overlapMax * DcMath.Smooth(s, 0.6, 1.0) ? U(0.5f, 0.8f) : 0f, extra);
                 if (u != null && e1 != null) u.entry = e1;
+                if (u != null) StampBadass(extra);
                 return true;
             }
 
@@ -1874,6 +1896,7 @@ namespace Lonapse
 
             KerbalVoice sp = PickRested();
             if (sp == null && RuntimeDelivery.TowerOnAir) return false;
+            if (BadassRests(sp)) return true;    // nobody else to talk, so it is quiet for a moment
             if (s < tu.quietBand) PingBeforeTalk(0.3);
             if (sp == null)
             {
@@ -1891,6 +1914,7 @@ namespace Lonapse
                 if (sc == null) sc = PickSceneFor("chatter", band, sp, x => !x.IsIntercom);
                 if (EnqueueRadioScene(sc, sp, U(0f, 0.3f)))
                 {
+                    StampBadass(sp);
                     // a single crew line sometimes gets a short MC acknowledgement
                     if (sc.McLines == 0 && rng.NextDouble() < McP(0.5))
                     {

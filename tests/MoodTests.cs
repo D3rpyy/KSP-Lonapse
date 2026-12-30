@@ -255,6 +255,15 @@ static class MoodTests
         }
 
         // lines
+        check(Emotions.Under(Emotion.Happy, Emotion.Worried) == Emotion.Focused && Emotions.Under(Emotion.Excited, Emotion.Scared) == Emotion.Focused
+              && Emotions.Under(Emotion.Happy, Emotion.Sad) == Emotion.Sad && Emotions.Under(Emotion.Relieved, Emotion.Worried) == Emotion.Relieved
+              && Emotions.Under(Emotion.Happy, Emotion.Bored) == Emotion.Happy && Emotions.Under(Emotion.Worried, Emotion.Happy) == Emotion.Worried, "moods: no smile in the middle of a worry", null);
+        {
+            var bob = new Mood("Bob"); bob.Line(Emotion.Scared, false, Plain); bob.Update(0.1f, false, false);
+            bool worried = bob.Shown == Emotion.Worried, never = true; float before = bob.Level;
+            for (int i = 0; i < 3; i++) { bob.Line(Emotion.Happy, false, Plain, true); bob.Update(0.1f, false, false); never &= bob.Shown != Emotion.Happy; }
+            check(worried && never && bob.Level < before * 0.6f, "moods: glad lines take a worry away bit by bit", before + " " + bob.Level + " " + bob.Shown);
+        }
         b.Of("Kim").Line(Emotion.Excited, false, Plain);
         Wait(b, "Kim", 30f, Plain);
         check(b.Of("Kim").Shown == Emotion.Happy && b.Of("Kim").Level > 0.5f, "moods: a happy line leaves a happy face", b.Of("Kim").Shown.ToString());

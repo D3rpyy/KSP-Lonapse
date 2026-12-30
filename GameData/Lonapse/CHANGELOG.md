@@ -33,7 +33,9 @@
 - Nervous kerbals no longer look worried about a maneuver node that is already burned or deleted.
 - The tower no longer clears you for takeoff because you stand still on the runway or taxi away after a landing.
 - Some subtitles had "HECS", "MPO" or another stock name of a probe hardcoded. A probe that you rename in flight now goes by its new name.
-- The heads of the crew twitched in the portraits on KSP Retooled.
+- The heads of the crew twitched in the portraits on KSP Retooled, mostly when their expression changed.
+- A ship without fuel on its way out of the Mun didn't count as stranded when there was a bit of RCS fuel left. Lonapse now works out if that is enough to get home, and if the path already leads there.
+- A worried kerbal looked happy during a calm line and worried again right after it. They now stay serious, and a few good lines take the worry away.
 - The head of a kerbal could stay stuck in one position for as long as a mood lasted. They now look around a bit.
 - Nervous kerbals could sound scared in a normal flight, for example after a few stages in a row.
 - A line could still sound scared when the danger was already over.

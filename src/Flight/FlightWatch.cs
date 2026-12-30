@@ -245,6 +245,35 @@ namespace Lonapse
 
     public enum StrandCall { None, Open, Talk, Bridge }
 
+    /// <summary>How much speed a ship still needs to get home, so a little RCS fuel does not count as a way back.</summary>
+    public static class WayHome
+    {
+        /// <summary>m/s to leave the body from here, or from the lowest point of the orbit where that is cheaper. a is negative on an
+        /// escape, that costs nothing. All distances from the center, in m.</summary>
+        public static double Escape(double mu, double r, double pe, double lowest, double a)
+        {
+            if (!(mu > 0) || !(r > 0) || a < 0) return 0;
+            double here = Gap(mu, r, a);
+            return pe > lowest ? Math.Min(here, Gap(mu, pe, a)) : here;
+        }
+
+        static double Gap(double mu, double r, double a) { return Math.Max(0, Math.Sqrt(2 * mu / r) - Math.Sqrt(Math.Max(0, mu * (2 / r - 1 / a)))); }
+
+        /// <summary>m/s at the highest point to bring the lowest one down to the air. 0 when it is there already.</summary>
+        public static double Lower(double mu, double ap, double pe, double air)
+        {
+            if (pe <= air) return 0;
+            if (!(mu > 0) || !(ap >= pe)) return double.PositiveInfinity;   // it flies past
+            return Math.Sqrt(2 * mu * (1 / ap - 1 / (ap + pe))) - Math.Sqrt(2 * mu * (1 / ap - 1 / (ap + air)));
+        }
+
+        /// <summary>m/s that the fuel gives. mass and fuel in t.</summary>
+        public static double Speed(double mass, double fuel, double isp)
+        {
+            return mass > 0 && fuel > 0 && fuel < mass && isp > 0 ? isp * 9.81 * Math.Log(mass / (mass - fuel)) : 0;
+        }
+    }
+
     /// <summary>No way to come back. First the crash gets its talk, when there was one. Then they talk about the rescue, and
     /// after a few minutes one exchange leads back to the normal chatter.</summary>
     public sealed class StrandWatch

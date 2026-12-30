@@ -47,7 +47,9 @@ namespace Lonapse
         private static bool Afraid(PhraseEntry l)
         {
             Emotion e = Emotions.Of(l);
-            return e == Emotion.Worried || e == Emotion.Scared;
+            // a badass can have worries, like everybody who waits for a rescue. Only the fear in danger is not theirs
+            bool danger = (l.Band == "tense" || l.Band == "panic") && !(l.Event ?? "").StartsWith("stranded", StringComparison.Ordinal);
+            return e == Emotion.Scared || e == Emotion.Worried && danger;
         }
 
         /// <summary>The tourist rules (Persona.RadioFits): a radio scene or callout only when it suits a tourist, and

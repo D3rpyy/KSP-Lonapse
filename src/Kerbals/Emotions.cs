@@ -133,6 +133,16 @@ namespace Lonapse
         /// <summary>What a badass shows. Fear becomes focus, the rest stays.</summary>
         public static Emotion Fearless(Emotion e) { return e == Emotion.Worried || e == Emotion.Scared ? Emotion.Focused : e; }
 
+        /// <summary>
+        /// How a line looks on somebody with this mood. A worried kerbal who makes a joke is not happy for three seconds and then worried
+        /// again, they only pull themselves together for a moment. Sorrow and anger stay. Relief is real, it takes the worry away.
+        /// </summary>
+        public static Emotion Under(Emotion line, Emotion mood)
+        {
+            if (line != Emotion.Happy && line != Emotion.Excited || !Bad(mood)) return line;
+            return mood == Emotion.Worried || mood == Emotion.Scared ? Emotion.Focused : mood;
+        }
+
         /// <summary>How good or bad it feels, -1 fear to 1 grin. A badass has no fear and shows half of the rest of the bad side.</summary>
         public static float Mood(Emotion e, bool badass)
         {

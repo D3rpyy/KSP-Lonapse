@@ -244,8 +244,9 @@ namespace Lonapse
         /// <summary>The coast is over.</summary>
         void Awake() { quiet = 0f; stage = 0; coastTo = 0f; }
 
-        /// <summary>A line leaves something behind with who said it, and less with who heard it.</summary>
-        public void Line(Emotion e, bool heard, Persona p)
+        /// <summary>A line leaves something behind with who said it, and less with who heard it. tempered is for a glad line that the
+        /// mood did not let through (Emotions.Under). It takes some of the bad feeling away, and after a few of those they smile again.</summary>
+        public void Line(Emotion e, bool heard, Persona p, bool tempered = false)
         {
             float strength = 0.55f, seconds = 45f;
             switch (e)
@@ -263,8 +264,8 @@ namespace Lonapse
             // in the middle of a boring coast a joke helps, but not for long
             if (coastLevel > 0f && e != coast) { coastLevel *= 1f - strength; seconds *= 0.4f; }
             int tone = Tone(e);
-            Push(tone > 0 ? strength * 0.3f : 0f, tone < 0 ? strength * 0.3f : 0f, strength);
-            Raise(e, strength * Nerves(e, p), seconds, "", "a line", 0f);
+            Push(tone > 0 ? strength * (e == Emotion.Relieved ? 0.8f : tempered ? 0.5f : 0.3f) : 0f, tone < 0 ? strength * 0.3f : 0f, strength);
+            if (!tempered) Raise(e, strength * Nerves(e, p), seconds, "", "a line", 0f);
         }
 
         /// <summary>Good news pushes the bad feelings away and the other way round. Sorrow does not go that easily.</summary>

@@ -42,6 +42,9 @@ namespace Lonapse
         private const float PrefetchEvery = 2f;    // seconds between resolves of the active crew
         private const float MoodRise = 0.35f;      // seconds for the mood weight 0 -> 1 when a line starts
         private const float MoodFall = 0.9f;       // seconds for the mood weight 1 -> 0 after the line
+        private const float StayAwake = 3f;        // seconds that we keep a kerbal out of the idle state after the last need for it
+        private const float PortraitStep = 0.4f;   // degrees that a head turns before its portrait needs a new render
+        private const float JumpDeg = 5f;          // degrees in one frame that nobody turns a head
         private const float YawEps = 0.05f;        // degrees: below this a returning head counts as back at 0
         private const string HeadBone = "bn_headPivot_b01";
         private const float ListenNodTime = 0.5f;  // seconds of a listener's nod
@@ -60,6 +63,7 @@ namespace Lonapse
             public bool hasVar;                // the Animator has both variances, they choose the kind of mouth
             public bool hasIdle;               // the Animator of a kerbal inside: its idle state does nothing with the expression
             public bool awake;                 // we keep it out of that idle state
+            public float awakeUntil;
             public readonly MouthState mouth = new MouthState();
             public float stockVar, stockSecond, ourVar = -1f, ourSecond = -1f;
             public bool hasExpr;               // the Animator has the float parameter
@@ -109,6 +113,7 @@ namespace Lonapse
             public Mood feels;
             public Emotion lastSaid;           // the emotion of the line of last frame, it leaves something behind
             public bool lastHeard, panicked;
+            public bool tempered;              // the mood is too bad for the smile of this line
             public bool strained;              // too much stress for a smile
             public bool mourns;                // knows about the death that everybody mourns now
             public Emotion held;               // the emotion of the last line, it stays a few seconds after the voice
@@ -139,6 +144,9 @@ namespace Lonapse
             public bool man;
             public float level;             // 0..1, how much the lean of a scared head is taken away
             public float headSpeed, steadyLeft, settle;  // settle: seconds that it still comes back quickly after a fright
+            public Quaternion portraitHead;    // the head in the last portrait we asked for
+            public Quaternion lastHead;        // the head at the end of the last frame, see NoteJump
+            public bool hasLastHead;
             public Quaternion lastWritten;
             public bool hasWritten;
             public bool needFinal;
@@ -426,9 +434,20 @@ namespace Lonapse
             // the own line goes before what they think of the answer
             if (holds && !f.heldHears && f.hearsLine) { f.emotion = Emotion.None; f.hearsLine = false; f.feelLine = null; }
             // what a kerbal acts in a scene is not how the flight makes them feel
-            if (!test && !f.directed && f.lastSaid != Emotion.None && f.lastSaid != f.emotion) f.feels.Line(f.lastSaid, f.lastHeard, p);
+            if (!test && !f.directed && f.lastSaid != Emotion.None && f.lastSaid != f.emotion) f.feels.Line(f.lastSaid, f.lastHeard, p, f.tempered);
             f.lastSaid = test || f.directed ? Emotion.None : f.emotion;
             f.lastHeard = f.hearsLine;
+            f.tempered = false;
+            if (!test && !f.directed && activeTuning.moodStrength > 0f)
+            {
+                Emotion under = f.strained ? Emotion.Worried : f.feels.Shown, shows = Emotions.Under(f.emotion, f.badass ? Emotions.Fearless(under) : under);
+                if (shows != f.emotion)
+                {
+                    f.tempered = true;
+                    f.emotion = shows;
+                    f.moodTarget = Math.Min(f.moodTarget, Emotions.Mood(shows, f.badass));
+                }
+            }
             if (f.emotion != Emotion.None && !test)
             {
                 f.held = f.emotion;
@@ -862,8 +881,11 @@ namespace Lonapse
                     // between lines the stress still caps the face, so it does not grin between two scared lines
                     float lw = FaceMath.Smooth01(f.moodW);
                     mood = FaceMath.FaceMood(f.moodTarget, lw, stockMood, f.faceStress, f.tenseAt, f.panicAt);
-                    if (lw <= 0f && feel <= 0f && grin <= 0f && straight <= 0f && Math.Abs(mood - stockMood) < 1e-4f
-                        && stockMood >= FaceMath.LimitFear(-1f, f.calmStress)) { f.awake = false; continue; }
+                    bool idle = lw <= 0f && feel <= 0f && grin <= 0f && straight <= 0f && Math.Abs(mood - stockMood) < 1e-4f
+                        && stockMood >= FaceMath.LimitFear(-1f, f.calmStress);
+                    // not at once: a face on the edge went in and out of the idle state of KSP, and the kerbal jumped every time
+                    if (!idle) f.awakeUntil = Time.unscaledTime + StayAwake;
+                    else if (Time.unscaledTime >= f.awakeUntil) { f.awake = false; continue; }
                     // under stress the stock face (a grin at speed and G) no longer waters the fear down
                     w = FaceMath.StressWeight(exprWeight, f.faceStress, f.tenseAt, f.panicAt);
                 }
@@ -1253,13 +1275,20 @@ namespace Lonapse
                 }
                 if (TickArms(f, tu, armsOn && !test) && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null)
                     host.portraits.Request(f.kerbal);
-                KeepAnimating(f, f.Moved || f.steadied || f.needFinal);
+                KeepAnimating(f, true);
                 if (f.Moved || f.steadied || f.needFinal)
                 {
-                    bool ours = f.Moved || !f.steadied || f.looks.Moving;
-                    Write(f, Compose(f, f.Yaw, f.Nod, tu));
-                    if (ours && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null) host.portraits.Request(f.kerbal);
+                    Quaternion q = Compose(f, f.Yaw, f.Nod, tu);
+                    // a slow drift needs it too: with only the 10 portraits per second of the game the head goes in steps
+                    bool ours = f.Moved || !f.steadied || f.looks.Moving || Quaternion.Angle(q, f.portraitHead) > PortraitStep;
+                    Write(f, q);
+                    if (ours && f.kerbal != null && tu.portraitRefresh > 0.5f && host.portraits != null)
+                    {
+                        f.portraitHead = q;
+                        host.portraits.Request(f.kerbal);
+                    }
                 }
+                NoteJump(f, dt);
             }
             // the portrait camera and avatarTexture may appear after the face was resolved (same check as MouthDriver)
             if (now >= portraitCheckAt)
@@ -1277,7 +1306,8 @@ namespace Lonapse
         /// <summary>
         /// KSP Retooled switches a portrait camera on for one frame at a time, so a kerbal inside keeps going in and out of view. The
         /// stock Animator only moves the bones while a camera sees them, and the head twitched with Crew Portrait Updates on 0.1 s and
-        /// not on Every Frame. While we hold the head the Animator runs every frame, so our pose always comes after it.
+        /// not on Every Frame. So the Animator runs every frame, and our pose always comes after it. Not only while we hold the head,
+        /// because the body jumped to its new pose whenever a feeling came or went.
         /// </summary>
         private static void KeepAnimating(Face f, bool on)
         {
@@ -1287,6 +1317,22 @@ namespace Lonapse
             if (f.anim == null) return;
             if (on) { f.stockCulling = f.anim.cullingMode; f.anim.cullingMode = AnimatorCullingMode.AlwaysAnimate; }
             else f.anim.cullingMode = f.stockCulling;
+        }
+
+        private int jumps;
+
+        /// <summary>A head that still jumps goes to the log with everything that can move it, a few times per flight.</summary>
+        private void NoteJump(Face f, float dt)
+        {
+            Quaternion q = f.head.localRotation;
+            float angle = f.hasLastHead ? Quaternion.Angle(q, f.lastHead) : 0f;
+            f.lastHead = q;
+            f.hasLastHead = true;
+            if (angle < JumpDeg || dt > 0.05f || f.screamW > 0f || f.eva || jumps >= 12) return;
+            jumps++;
+            Log.Info("Face: the head of " + f.name + " jumped " + angle.ToString("0.0") + " deg, shows " + Emotions.Name(f.showing) + ", expression " + f.lastExpr.ToString("0.00")
+                     + (f.steadied ? ", held " + f.steadyLeft.ToString("0.0") : ", not held") + (f.awake ? ", awake" : ", idle") + (f.speaking ? ", speaks" : "")
+                     + ", yaw " + f.Yaw.ToString("0.0") + ", nod " + f.Nod.ToString("0.0") + ", tilt " + f.tilt.ToString("0.0"));
         }
 
         /// <summary>The arms in a scream (ScreamPose). True when they were moved or put back this frame.</summary>
@@ -1426,7 +1472,7 @@ namespace Lonapse
         /// Inside a ship KSP picks the turn of the head with the same numbers as the mouth. So every new mouth of ours also
         /// picked another head pose and the head jumped there. The head poses of the men also start again and again, and the women
         /// have them once, so a man with a feeling kept bobbing. While we steer the mouth the head only drifts toward that pose, too
-        /// slow for a bob. The shaking of a scared head and a scream stay as fast as they are, but a scared man does not lean to the sides, and after that it comes back quickly.
+        /// slow for a bob. Only a scream comes through as fast as it is. A scared head shakes along quickly but without the jumps between two poses, a scared man does not lean to the sides, and after that it comes back quickly.
         /// </summary>
         private void Steady(Face f, float dt)
         {
@@ -1441,9 +1487,9 @@ namespace Lonapse
                 f.headSpeed = 0f;
                 return;
             }
-            // free is how much of the pose comes through at once: with fear, and in the end when we let go of the head
+            // free is how much of the pose comes through at once: in a scream, and in the end when we let go of the head
             float fear = FaceMath.Clamp01((-exprSign * f.lastExpr - 0.6f) / 0.3f);
-            float free = Math.Max(Math.Max(FaceMath.Smooth01(f.screamW), f.awake ? fear : 0f), FaceMath.Smooth01(1f - f.steadyLeft / letGo));
+            float free = Math.Max(FaceMath.Smooth01(f.screamW), FaceMath.Smooth01(1f - f.steadyLeft / letGo));
             // one of the fear poses rocks the head 20 degrees to both sides, and a man does that without end
             f.level = FaceMath.Ramp(f.level, f.man && f.awake && (f.showing == Emotion.Scared || fear > 0f), dt, 0.2f, 0.6f);
             Quaternion to = f.animPose;
@@ -1455,7 +1501,7 @@ namespace Lonapse
                 FaceMath.Level(ref to.x, ref to.y, ref to.z, ref to.w, ahead.x, ahead.y, ahead.z, FaceMath.Smooth01(f.level));
             }
             float angle = Quaternion.Angle(f.steady, to);
-            if (free > 0f) f.settle = 1.5f;
+            if (free > 0f || f.awake && fear > 0f) f.settle = 1.5f;
             else f.settle -= dt;
             float step = f.settle > 0f ? FaceMath.HeadStep(angle, ref f.headSpeed, dt) : FaceMath.HeadStep(angle, ref f.headSpeed, dt, FaceMath.DriftPull, FaceMath.DriftTop);
             step += (angle - step) * free;

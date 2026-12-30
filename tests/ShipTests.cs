@@ -390,6 +390,13 @@ static class ShipTests
         Check(StrandWatch.LongFall(false, true, 511) && !StrandWatch.LongFall(true, true, 511)
               && !StrandWatch.LongFall(false, false, 511) && !StrandWatch.LongFall(false, true, 42),
               "stranded: a long dry fall in space away from home leaves time to call for help");
+        // Kerbin: 3.5316e12, 600 km, 70 km of air. The Mun: 6.5138e10, 200 km
+        double low = WayHome.Lower(3.5316e12, 700000, 700000, 670000), far = WayHome.Lower(3.5316e12, 12000000, 3000000, 670000);
+        Check(WayHome.Lower(3.5316e12, 12000000, 640000, 670000) == 0 && low > 10 && low < 40 && far > 100 && far < 300
+              && double.IsInfinity(WayHome.Lower(3.5316e12, double.NaN, 3000000, 670000)), "stranded: the speed to come down at home", low + " " + far);
+        double leave = WayHome.Escape(6.5138e10, 210000, 210000, 200000, 210000), little = WayHome.Speed(4.5, 0.12, 240);
+        Check(leave > 200 && leave < 260 && WayHome.Escape(6.5138e10, 210000, 210000, 200000, -300000) == 0
+              && little > 50 && little < 80 && WayHome.Speed(4.5, 0, 240) == 0, "stranded: the RCS fuel of a capsule does not leave an orbit of the Mun", leave + " " + little);
         var w = new StrandWatch { HadEngines = true };
         bool probe = w.Counts(false, false, false, true, false);
         w.NewShip();
