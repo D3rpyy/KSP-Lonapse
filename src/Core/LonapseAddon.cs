@@ -997,7 +997,8 @@ namespace Lonapse
                 if (v != null && ReferenceEquals(v, FlightGlobals.ActiveVessel))
                 {
                     // a probe that blew up, not one that was recovered or removed: Mission Control lost it
-                    bool crashed = probeMode && !v.isEVA && Time.unscaledTime - activePartDiedAt < CrashPartWindow;
+                    bool broke = !v.isEVA && Time.unscaledTime - activePartDiedAt < CrashPartWindow, crashed = probeMode && broke;
+                    if (broke && director != null) director.NoteCrash(v);
                     destroyedVessel = v;
                     gateOpen = false;
                     gateReason = RDestroyed;
@@ -1122,6 +1123,8 @@ namespace Lonapse
             {
                 if (!started || p == null || GameEventHub.IsClamp(p)) return;
                 Vessel pv = p.vessel;
+                // a ship that the player just left still comes down by itself
+                if (pv != null && !ReferenceEquals(pv, FlightGlobals.ActiveVessel) && ReferenceEquals(p, pv.rootPart) && director != null) director.NoteCrash(pv);
                 if (pv != null && ReferenceEquals(pv, FlightGlobals.ActiveVessel))
                 {
                     activePartDiedAt = Time.unscaledTime;

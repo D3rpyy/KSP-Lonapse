@@ -55,6 +55,8 @@ namespace Lonapse
             wreckShip = v.isEVA ? Guid.Empty : v.id;
             // who fell off a moment before the crash also lost a rover
             wreckRover = host.sample.rover || (v.isEVA && seatFalls.Recent(clock));
+            // nobody was in it, so the ones who were already stuck still are
+            if (flownEmpty == v.id) return;
             stuckShip = wreckShip;
             stuckCrew.Clear();
             if (!host.probeMode && v.mainBody != null && !v.mainBody.isHomeWorld) stuckCrew.UnionWith(wreckCrew);
@@ -243,6 +245,7 @@ namespace Lonapse
             nums["rescue_crew"] = rescueCrew.Count;
             nums["rescue_room"] = rescueRoom;
             nums["rescue_fits"] = rescueRoom >= rescueCrew.Count ? 1 : 0;
+            nums["crash_ride"] = crashRide ? 1 : 0;
             nums["haven_base"] = h != Haven.None && havenBase ? 1 : 0;
             nums["haven_km"] = h != Haven.None && havenDist >= 1000 ? Math.Round(havenDist / 1000) : 0;
         }
@@ -295,6 +298,8 @@ namespace Lonapse
         void GotInside(Vessel v)
         {
             if (v.mainBody == null || v.mainBody.isHomeWorld || !v.LandedOrSplashed || PieceOfWreck(v)) { boardedAt = -1000f; return; }
+            // back in their own ship, that is no new place
+            if (wreckCraft == 0 && lastOutside == boarded && lastOutsideFrom != 0 && v.parts.Exists(p => p != null && p.missionID == lastOutsideFrom)) { boardedAt = -1000f; return; }
             Refuge r;
             try { r = ReadRefuge(v, true); }
             catch (Exception e) { Log.Exception("GotInside", e); boardedAt = -1000f; return; }
@@ -334,6 +339,7 @@ namespace Lonapse
         void RescueTick(Vessel v, bool hold, float dt)
         {
             if (v == null || v.mainBody == null || host.railsWarp || host.sample.packed) return;
+            NoteFlown(v);
             if (!v.isEVA)
             {
                 if (!ReferenceEquals(v, arrivalShip)) TakeArrival(v);
@@ -343,8 +349,9 @@ namespace Lonapse
             // the player often switches to the ones who wait before the ship stands still
             else if (arrival.Coming) Arrives(arrivalShip, arrival, dt);
             if (leftArrival.Coming) Arrives(leftShip, leftArrival, dt);
+            if (CrashSeen(v, hold)) return;
             if (rescueShip == null) RoofStands(v);
-            if (rescueShip == null) return;
+            if (rescueShip == null) { TellWaiting(v, hold); return; }
             if (clock - rescueAt > RescueLate || clock < rescueAt || !rescueShip.LandedOrSplashed) { rescueShip = null; return; }
             // small talk can wait for a moment, this can not
             if (clock - rescueAt < 20f) holdoff = Math.Max(holdoff, 0.5f);
@@ -367,7 +374,153 @@ namespace Lonapse
                 foreach (KerbalVoice k in host.roster.voices) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
                 foreach (KerbalVoice k in host.roster.radio) if (rescueCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
             }
+            if (ride && way == ReadWay.Probe)
+            {
+                // the ones who wait heard nothing of that
+                foundShip = rescueShip;
+                foundCrew.Clear();
+                foundCrew.UnionWith(rescueCrew);
+                foundAt = clock;
+                toldVessel = null;
+            }
             rescueShip = null;
+        }
+
+        const float TellFor = 300f;     // s after a probe found them in which the crew still gets the news
+        const float TellTime = 5f;      // s, a switch to another ship before that cuts the call off, so it comes again
+        readonly HashSet<string> foundCrew = new HashSet<string>();
+        Vessel foundShip, toldVessel, foundFor;
+        float foundAt, toldAt, foundForAt;
+
+        /// <summary>A probe found them and Mission Control only told the probe. When the player switches to somebody who waits, they get
+        /// the call too.</summary>
+        void TellWaiting(Vessel v, bool hold)
+        {
+            if (foundShip == null) return;
+            if (toldVessel != null)
+            {
+                if (ReferenceEquals(v, toldVessel)) { if (clock - toldAt > TellTime) foundShip = null; return; }
+                toldVessel = null;
+            }
+            if (clock - foundAt > TellFor || clock < foundAt || !foundShip.LandedOrSplashed || foundShip.RealCrew().Count > 0) { foundShip = null; return; }
+            if (!ReferenceEquals(v, foundFor)) { foundFor = v; foundForAt = clock; }
+            if (host.probeMode || ReferenceEquals(v, foundShip) || Waiting(v, foundCrew) == null) return;
+            holdoff = Math.Max(holdoff, 0.5f);
+            if (hold || clock - foundForAt < 1.5f || !TakeoffAirFree || RadioAudible || airEventPrio > 0 || pendingEvents.Count > 0 || readRendering > 0) return;
+            if (TalkWay(true) == ReadWay.None || !SayEvent("rescue_empty", ReadSignal ? ReadWay.Control : ReadWay.Alone)) return;
+            Log.Info("Rescue: the crew knows it now too");
+            toldVessel = v;
+            toldAt = clock;
+            if (host.face == null) return;
+            foreach (KerbalVoice k in host.roster.voices) if (foundCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
+            foreach (KerbalVoice k in host.roster.radio) if (foundCrew.Contains(k.name)) host.face.HappenedTo(k, "rescued");
+        }
+
+        const double CrashSeenAt = 2300;     // m, as far as KSP loads the ones on the ground
+        const float CrashNews = 180f;        // s in which the crash is still news
+        readonly HashSet<string> crashCrew = new HashSet<string>();
+        Guid flown, flownEmpty, hopeShip, crashShip;     // hopeShip came down without a crew, had room and could fly
+        bool crashRide;
+        float hopeCheck, crashAt, crashForAt;
+        Vessel crashFor;
+
+        /// <summary>After a crash the parts and the crew are gone, so this is remembered before it.</summary>
+        void NoteFlown(Vessel v)
+        {
+            if (v.isEVA)
+            {
+                if (host.roster.Own != null) { lastOutside = host.roster.Own.name; lastOutsideFrom = CraftOf(v); }
+                return;
+            }
+            int crew = v.RealCrewCount();
+            if (v.id != flown) { flown = v.id; flownEmpty = crew == 0 ? v.id : Guid.Empty; hopeCheck = -100f; }
+            else if (crew > 0) flownEmpty = Guid.Empty;
+            if (flownEmpty != v.id || hopeShip == v.id || !arrival.Coming || !ReferenceEquals(v, arrivalShip) || (clock - hopeCheck < 2f && clock >= hopeCheck)) return;
+            hopeCheck = clock;
+            try
+            {
+                Refuge r = ReadRefuge(v, true);
+                if (r.flies && r.room > 0) hopeShip = v.id;
+            }
+            catch (Exception e) { Log.Exception("NoteFlown", e); }
+        }
+
+        /// <summary>A ship without a crew crashed. Kerbals on the ground close to it saw that, and maybe it came to pick them up.</summary>
+        public void NoteCrash(Vessel v)
+        {
+            if (v == null || v.isEVA || v.id == crashShip || (v.id != flownEmpty && v.id != hopeShip)) return;
+            if (v.mainBody == null || v.mainBody.isHomeWorld || FlightSampler.Height(v) > 200) return;
+            try
+            {
+                var saw = new HashSet<string>();
+                bool ride = false;
+                Vector3d here = v.GetWorldPos3D();
+                foreach (Vessel o in FlightGlobals.VesselsLoaded)
+                {
+                    if (o == null || ReferenceEquals(o, v) || !o.LandedOrSplashed || Vector3d.Distance(o.GetWorldPos3D(), here) > CrashSeenAt) continue;
+                    if (!o.isEVA && o.RealCrewCount() == 0)
+                    {
+                        // they have another ship to go home with
+                        if (o.vesselType != VesselType.Debris && o.vesselType != VesselType.Flag) { Refuge r = ReadRefuge(o, true); ride |= r.flies && r.room > 0; }
+                        continue;
+                    }
+                    foreach (ProtoCrewMember m in o.RealCrew()) if (m != null) saw.Add(m.name);
+                    if (!o.isEVA) ride |= ReadRefuge(o, true).flies;
+                }
+                if (saw.Count == 0) return;
+                crashShip = v.id;
+                crashRide = v.id == hopeShip && !ride;
+                crashCrew.Clear();
+                crashCrew.UnionWith(saw);
+                crashAt = clock;
+                crashFor = null;
+                Log.Info("Rescue: an empty ship crashed near " + saw.Count + " kerbals" + (crashRide ? ", and it was their way home" : ""));
+            }
+            catch (Exception e) { Log.Exception("NoteCrash", e); }
+        }
+
+        /// <summary>The player is with somebody who saw the crash: one exchange about it. True while that is still to come.</summary>
+        bool CrashSeen(Vessel v, bool hold)
+        {
+            if (crashCrew.Count == 0) return false;
+            if (clock - crashAt > CrashNews || clock < crashAt) { crashCrew.Clear(); return false; }
+            if (host.probeMode || v.id == crashShip || Waiting(v, crashCrew) == null) return false;
+            if (!ReferenceEquals(v, crashFor)) { crashFor = v; crashForAt = clock; }
+            holdoff = Math.Max(holdoff, 0.5f);
+            if (hold || clock - crashForAt < 1.5f || !TakeoffAirFree || RadioAudible || airEventPrio > 0 || pendingEvents.Count > 0 || readRendering > 0) return true;
+            ReadWay way = TalkWay(true);
+            if (way == ReadWay.None) return true;
+            if (way == ReadWay.Pair && ReadSignal && rng.NextDouble() < 0.5) way = ReadWay.Control;
+            rtNumbersAt = -100f;
+            string kind = crashRide ? "_ride_" : "_near_";
+            if (SayEvent("rescue_crash", way, x => x.Id.Contains(kind)) && crashRide && host.face != null)
+            {
+                foreach (KerbalVoice k in host.roster.voices) if (crashCrew.Contains(k.name)) host.face.HappenedTo(k, "stranded");
+                foreach (KerbalVoice k in host.roster.radio) if (crashCrew.Contains(k.name)) host.face.HappenedTo(k, "stranded");
+            }
+            crashCrew.Clear();
+            return true;
+        }
+
+        /// <summary>KSP gives a kerbal outside the mission number of the ship they came out of, and saves it. So this also works
+        /// after a load, when nobody saw them climb out.</summary>
+        static bool CameFrom(Vessel kerbal, Vessel ship)
+        {
+            if (kerbal == null || ship == null || !kerbal.isEVA) return false;
+            uint from = CraftOf(kerbal);
+            if (from == 0) return false;
+            if (ship.loaded) return ship.parts.Exists(p => p != null && p.missionID == from);
+            return ship.protoVessel != null && ship.protoVessel.protoPartSnapshots.Exists(p => p != null && p.missionID == from);
+        }
+
+        string lastOutside;
+        uint lastOutsideFrom;
+
+        /// <summary>Somebody of this crew in the active vessel who waits for a ride, outside or in a ship that can not leave.</summary>
+        KerbalVoice Waiting(Vessel v, HashSet<string> crew)
+        {
+            if (v.isEVA) return host.roster.Own != null && crew.Contains(host.roster.Own.name) ? host.roster.Own : null;
+            return host.roster.voices.Find(k => k != null && CanChat(k) && crew.Contains(k.name));
         }
 
         void Arrives(Vessel ship, ArrivalWatch watch, float dt)
@@ -415,6 +568,8 @@ namespace Lonapse
             if (own == null || roofGreeted.Contains(own.name) || leftCabin.Contains(own.name)) return;
             Haven h = HavenNow(v);
             if ((h != Haven.Shelter && h != Haven.Dark) || havenShip == null) return;
+            // their own ship is no discovery
+            if (CameFrom(v, havenShip)) return;
             rescueCrew.Clear();
             rescueCrew.Add(own.name);
             // who stands next to this one hears it as well
@@ -422,7 +577,7 @@ namespace Lonapse
             {
                 if (k == null || !k.onEva || leftCabin.Contains(k.name)) continue;
                 Vessel o = VesselOf(k);
-                if (o != null && Vector3d.Distance(o.GetWorldPos3D(), v.GetWorldPos3D()) <= ArrivalWatch.Near) rescueCrew.Add(k.name);
+                if (o != null && !CameFrom(o, havenShip) && Vector3d.Distance(o.GetWorldPos3D(), v.GetWorldPos3D()) <= ArrivalWatch.Near) rescueCrew.Add(k.name);
             }
             rescueEvent = HavenEvent(h);
             rescueShip = havenShip;
@@ -436,21 +591,31 @@ namespace Lonapse
             Vessel v = VesselOf(k);
             // the ship is there, but nobody told them yet. The greeting makes them happy
             if (rescueShip != null && rescueEvent == "rescue" && rescueCrew.Contains(k.name)) return "start_stuck";
+            if (foundShip != null && toldVessel == null && foundCrew.Contains(k.name)) return "start_stuck";
             if (v == null || v.mainBody == null || v.mainBody.isHomeWorld || !v.LandedOrSplashed || leftCabin.Contains(k.name)) return null;
             try
             {
                 if (!v.isEVA)
                 {
                     Refuge own = ReadRefuge(v, true);
-                    if (own.cabin || own.flies) return null;
+                    if (own.flies) return null;
+                    // a cabin is a home, but not when it is their own ship that can not take off anymore
+                    if (own.cabin && Lives(v, own)) return null;
                 }
                 Haven h = HavenNow(v);
                 bool rescue = h == Haven.Ride && ComingIn(havenShip);   // it only just came down, so the greeting is still to come
                 // the next look is for the active vessel again
                 havenAt = -100f;
-                return rescue && !ownFlies ? "start_stuck" : ownFlies || h == Haven.Ride ? null : h == Haven.Shelter ? "roof" : "start_stuck";
+                return rescue && !ownFlies ? "start_stuck" : ownFlies || h == Haven.Ride ? null
+                    : h == Haven.Shelter && !(CameFrom(v, havenShip) && !Lives(havenShip, ReadRefuge(havenShip, true))) ? "roof" : "start_stuck";
             }
             catch (Exception e) { Log.Exception("StuckMood", e); return null; }
+        }
+
+        /// <summary>A base, or a cabin that never had an engine. Not a ship that brought them there.</summary>
+        static bool Lives(Vessel v, Refuge r)
+        {
+            return !r.engines || v.vesselType == VesselType.Base || v.vesselType == VesselType.Station || v.vesselType == VesselType.Rover;
         }
 
         void LookForCrew(Vessel v)
@@ -520,8 +685,7 @@ namespace Lonapse
             if (pilot == null)
             {
                 // a probe brought it, so Mission Control talks to the one who waits
-                KerbalVoice own = host.roster.Own;
-                return v.isEVA && own != null && rescueCrew.Contains(own.name) && rescueShip.RealCrew().Count == 0
+                return !there && Waiting(v, rescueCrew) != null && rescueShip.RealCrew().Count == 0
                     && SayEvent("rescue_empty", ReadSignal ? ReadWay.Control : ReadWay.Alone);
             }
             PhraseScene sc = null;

@@ -6,15 +6,21 @@
 
 - **Spanish subtitles.** You can now read the Spanish that loñapsE is made of instead of English. Switch it on in the Subtitles tab.
 
-- **New names get noticed.** Rename a vessel in flight and the crew, Mission Control or the probe reacts, with the old and the new name.
+- **Dialogue for renaming**. Rename a vessel in flight and the crew, Mission Control or the probe reacts, with the old and the new name.
 
 - **MechJeb support.** The crew, Mission Control and the probe know when a MechJeb autopilot flies. MechJeb beeps itself when it burns, stages, plans a maneuver, warps, steers or opens the gear, with its own voice and subtitle. Crew & probes react to what it is doing. Thanks to 10restart.
+
+- **Crashes get noticed.** When an empty ship crashes close to kerbals on another world, they say something about it when you switch to them. They also know when it was their ride home.
 
 ### Changed
 
 - The crew calms down more smoothly after danger. They go from scared to tense to calm, and don't stay scared long after it is over.
 
-- Badass kerbals can't be scared anymore. They keep a calm voice and a cool face in every danger, and have more than 500 lines and conversations of their own, mostly jokes.
+- Badass kerbals can't be scared anymore. They keep a calm voice and a cool face in every danger, joke about it afterwards, and have more than 800 lines and conversations of their own, mostly jokes.
+
+- A kerbal alone without a signal now also says something after a close call, a crash or a loss.
+
+- Kerbals inside a ship have a crooked smile less often.
 
 - Long spins are scarier. After 10 seconds of spinning everybody aboard but the badasses screams together with a long scream, until they calm down. 
 
@@ -32,10 +38,16 @@
 
 - Nervous kerbals no longer look worried about a maneuver node that is already burned or deleted.
 - The tower no longer clears you for takeoff because you stand still on the runway or taxi away after a landing.
-- Some subtitles had "HECS", "MPO" or another stock name of a probe hardcoded. A probe that you rename in flight now goes by its new name.
+- Some subtitles had "HECS", "MPO" or another stock name of a probe hardcoded. 
 - The heads of the crew twitched in the portraits on KSP Retooled, mostly when their expression changed.
-- A ship without fuel on its way out of the Mun didn't count as stranded when there was a bit of RCS fuel left. Lonapse now works out if that is enough to get home, and if the path already leads there.
-- A worried kerbal looked happy during a calm line and worried again right after it. They now stay serious, and a few good lines take the worry away.
+- A ship without fuel on its way out of the Mun didn't count as stranded when there was a bit of RCS fuel left. Lonapse now works out if that is enough to get home, and if the path already leads there. This also works at other (modded) planets
+- A worried kerbal looked happy during a calm line and worried again right after it. They now stay worried, and a few good lines take the worry away.
+- A happy kerbal said something sad and grinned again a few seconds later. The good mood now waits a while.
+- When a probe came to rescue a crew, only the probe heard about it. The crew now gets a call from Mission Control too when you switch to them.
+- A stranded crew could look very happy after loading a save or going on EVA. They stay worried now until help is there.
+- Kerbals outside their own ship thought it was a new shelter after loading a save.
+- On EVA, a kerbal in another ship could call out the distance to an empty ship. Now only somebody aboard that ship does it, or else Mission Control.
+- Women could still sound very low with more than one of them aboard, mostly on the intercom.
 - The head of a kerbal could stay stuck in one position for as long as a mood lasted. They now look around a bit.
 - Nervous kerbals could sound scared in a normal flight, for example after a few stages in a row.
 - A line could still sound scared when the danger was already over.

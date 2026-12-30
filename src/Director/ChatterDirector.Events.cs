@@ -40,8 +40,31 @@ namespace Lonapse
         private static bool TooScared(PhraseScene sc, KerbalVoice k)
         {
             if (!k.BadassEffective || sc.Persona == "badass") return false;
+            // "that was scary" is not theirs either, they have their own lines for that
+            if (AfterScare(sc.Event)) return true;
             if (sc.Event == "chatter") return (sc.Band == "tense" || sc.Band == "panic") && sc.Persona != "brave" && sc.Persona != "veteran";
             return sc.Lines.Exists(l => l.Role == "crew" && Afraid(l) && (!sc.IsIntercom || l.DialogueRole != "partner"));
+        }
+
+        /// <summary>Talk about a danger that just ended well.</summary>
+        private static bool AfterScare(string ev) { return ev == "scare_over" || ev == "relief"; }
+
+        /// <summary>The same, or about what a crash left. Then a line that does not fit anybody aboard is not said at all.</summary>
+        private static bool AfterDanger(string ev) { return AfterScare(ev) || (ev != null && ev.StartsWith("after_", StringComparison.Ordinal)); }
+
+        /// <summary>Two kerbals can say this scene after a danger, and no badass has to sound scared in it. a opens.</summary>
+        private bool SuitsPair(PhraseScene sc, KerbalVoice a, KerbalVoice b)
+        {
+            if (a == null || b == null) return true;
+            bool own = sc.Persona == "badass";
+            if (own && !a.BadassEffective) return false;
+            if (!own && AfterScare(sc.Event)) return !a.BadassEffective && !b.BadassEffective;
+            foreach (PhraseEntry l in sc.Lines)
+            {
+                if (l.Role != "crew" || !(l.DialogueRole == "partner" ? b : a).BadassEffective) continue;
+                if (Afraid(l) || own && Emotions.Of(l) == Emotion.Worried) return false;
+            }
+            return true;
         }
 
         private static bool Afraid(PhraseEntry l)
@@ -62,6 +85,7 @@ namespace Lonapse
         /// <summary>Somebody conscious aboard can voice the scene's trait and persona. Scenes nobody fits are skipped.</summary>
         private bool CrewCanVoice(PhraseScene sc)
         {
+            if (AfterDanger(sc.Event) && sc.CrewLines > 0 && !sc.IsIntercom && !host.roster.AnyWithTrait(sc.Trait, k => !TooScared(sc, k))) return false;
             if (IsAnyKey(sc.Trait) && IsAnyKey(sc.Persona)) return true;
             if (!IsAnyKey(sc.Persona) && !Effects) return false;
             if (Persona.IsPairTrait(sc.Trait)) return sc.IsIntercom && host.roster.AnyWithTrait(Persona.Tourist, null);
@@ -77,7 +101,7 @@ namespace Lonapse
             // somebody else says the scared lines, and only a crew of badasses has nobody for that
             Predicate<KerbalVoice> fits = ok;
             if (host.roster.AnyWithTrait(sc.Trait, k => fits(k) && !TooScared(sc, k))) ok = k => fits(k) && !TooScared(sc, k);
-            else if (sc.Event == "chatter") return null;
+            else if (sc.Event == "chatter" || AfterDanger(sc.Event)) return null;
             string job = IsAnyKey(sc.Trait) ? Persona.JobFor(sc.Event) : null;
             if (job != null && rng.NextDouble() < Persona.JobShare && host.roster.AnyWithTrait(job, ok))
                 return host.roster.PickWithTrait(job, rng, ok);

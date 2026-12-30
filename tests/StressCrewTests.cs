@@ -186,11 +186,21 @@ public static partial class Tests
                 float w = KerbalVoice.Create("Test" + n + " Kerman", 0.5f, 0.5f, false, true).basePitch, g = KerbalVoice.Create("Test" + n + " Kerman", 0.5f, 0.5f, false, false).basePitch;
                 wLo = Math.Min(wLo, w); wHi = Math.Max(wHi, w); mLo = Math.Min(mLo, g); mHi = Math.Max(mHi, g);
             }
-            Check(wLo >= 0.925f && wLo < 0.93f && wHi <= 1.0801f && wHi > 1.07f && mLo >= 0.917f && mLo < 0.925f && mHi <= 1.0753f && mHi > 1.065f,
+            Check(wLo >= 0.98f && wLo < 0.985f && wHi <= 1.0801f && wHi > 1.07f && mLo >= 0.917f && mLo < 0.925f && mHi <= 1.0753f && mHi > 1.065f,
                   "gender: the loñapsE voices fill the range picked by ear", string.Format("women {0:0.000} to {1:0.000}, men {2:0.000} to {3:0.000}", wLo, wHi, mLo, mHi));
             Near(DcMath.CrewVoicePitch(0.5f, false, 0f, 1f, 0f, 1.12f, DcMath.GenderPitchFemale, DcMath.GenderPitchMale, 1f, false), 0.917, 1e-5, "gender: Noiro never goes under his floor, also under G");
-            Near(DcMath.CrewVoicePitch(0.5f, true, 0f, 1f, 0f, 1.12f, DcMath.GenderPitchFemale, DcMath.GenderPitchMale, 1f, false), 0.925, 1e-5, "gender: Seratna never goes under her floor, also under G");
+            Near(DcMath.CrewVoicePitch(0.5f, true, 0f, 1f, 0f, 1.12f, DcMath.GenderPitchFemale, DcMath.GenderPitchMale, 1f, false), 0.98, 1e-5, "gender: Seratna never goes under her floor, also under G");
             Check(1.07f * DcMath.CrewPairNudge(1.06f, true, 1.07f, true, 0.05f, 1.12f) <= 1.0801f, "gender: a talk between two women stays under Seratna's ceiling", null);
+            {
+                // three women aboard, with the pitches of a real crew
+                var crew = new List<KerbalVoice>();
+                foreach (string n in new[] { "Valentina Kerman", "Tangel Kerman", "Valpond Kerman" }) crew.Add(KerbalVoice.Create(n, 0.5f, 0.5f, false, true));
+                var own = crew.ConvertAll(k => k.basePitch).ToArray();
+                float[] mul = DcMath.SpreadPitches(own, DcMath.CrewPitchGap(true), DcMath.CrewFloor(true), DcMath.CrewTop(true));
+                string shown = ""; float lowest = 9f, moves = 0f;
+                for (int i = 0; i < own.Length; i++) { lowest = Math.Min(lowest, own[i] * mul[i]); moves = Math.Max(moves, Math.Abs(own[i] * mul[i] - own[i])); shown += own[i].ToString("0.000") + ">" + (own[i] * mul[i]).ToString("0.000") + " "; }
+                Check(lowest >= 1f && moves < 0.04f, "gender: three women aboard keep close to their own pitch", shown);
+            }
             float english = moved.basePitch; moved.PlacePitch();
             Near(moved.basePitch, KerbalVoice.Create("Valentina Kerman", 0.5f, 0.5f, true, true).basePitch, 1e-6, "gender: after a language change a kerbal moves to the range of the new voice");
             Check(moved.basePitch != english, "gender: the two languages have a different range", null);

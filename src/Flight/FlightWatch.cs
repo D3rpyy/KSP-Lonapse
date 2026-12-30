@@ -267,6 +267,17 @@ namespace Lonapse
             return Math.Sqrt(2 * mu * (1 / ap - 1 / (ap + pe))) - Math.Sqrt(2 * mu * (1 / ap - 1 / (ap + air)));
         }
 
+        /// <summary>An engine with less than this left is as good as empty.</summary>
+        public const double Drops = 30;     // m/s
+
+        /// <summary>Whether the ship can still do something about its path. needs is the speed that brings it home, NaN when that is not
+        /// known. engine and rcs are the speed they still give.</summary>
+        public static bool CanMove(bool burns, bool usable, double engine, bool rcsFuel, double rcs, bool down, double needs)
+        {
+            if (burns || usable && (down || !(engine < Drops))) return true;
+            return !down && (usable || rcsFuel) && !(rcs + (usable ? engine : 0) < needs);
+        }
+
         /// <summary>m/s that the fuel gives. mass and fuel in t.</summary>
         public static double Speed(double mass, double fuel, double isp)
         {

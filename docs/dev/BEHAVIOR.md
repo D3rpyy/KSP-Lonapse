@@ -147,12 +147,17 @@ What stress changes:
   lines. Below 0.2 stress, faces stay neutral or happy, with fear easing in above that point.
   A brave kerbal has later thresholds, so it keeps a calm face longer. A badass never looks scared. In trouble it
   looks focused, and past its own `panicAt` it grins.
+  A line does not change a worried, scared, sad or angry face, unless it is a bad one itself or a relieved one that is strong
+  enough to end the mood (`Emotions.Under`, `Mood.Relief`). After a sad or worried line the good mood waits for 12 to 25 s, or half
+  of that for who only heard it, and then comes back slowly (`Mood.Paused`). Good news or an own joke ends that sooner.
 - **Mission Control**: gets calmer and slower the more stressed the crew is, at a steady volume.
 - **Every kerbal is different**: the name sets a fixed pitch, wobble and timbre, so Jeb always sounds like Jeb.
   Courage and stupidity change how strongly a kerbal reacts and when they move to tense or panic. Badass kerbals
   never panic. They have the same stress, but say everything in the calm voice, without the pitch, shake and grit of
   stress (`VoiceStress`). In danger they use their own lines from `Phrases/Crew/badass.tsv`. Those have the
-  same waits as panic lines (`panicCooldown`, `panicMinGap`). Kerbals that black out from G stay silent.
+  same waits as panic lines (`panicCooldown`, `panicMinGap`). After a danger that ended well they also only use their own lines, and after a
+  crash they leave the lines with the emotion `scared` to the others (`SuitsPair`).
+  A kerbal alone without a signal has lines for all of that too, the rows with `link=0 crew<=1` are only for them. Kerbals that black out from G stay silent.
 - **G strain**: high G makes the crew voices lower, muffled and shaky.
 
 Beeps: slow telemetry pings in orbit and while coasting. Soft descent blips below 500 m while you come down
@@ -256,12 +261,16 @@ any ship within 500 m is help.
 
 A ship that comes in from above 1000 m or from another world and lands within 1 km of kerbals without a way home gets one exchange
 (`rescue`, or `probe_rescue` for a ship without a crew). When the player is already with somebody who waits, a ship without a crew gets
-`rescue_empty` from Mission Control. That also works when the player switches before the ship stands still (`TakeArrival`). It needs a free seat and an engine that works.
+`rescue_empty` from Mission Control. After a `probe_rescue` they get it too, when the player switches to them within 5 minutes (`TellWaiting`). That also works when the player switches before the ship stands still (`TakeArrival`). It needs a free seat and an engine that works.
 Without that engine it is a place to wait, and they get `haven_base` or `haven_dark` instead.
 That one also comes when a cabin already stands within 10 km, for a kerbal who did not climb out of a cabin since the scene was loaded.
+Their own ship never counts as a new place. KSP saves the mission number of the ship they came out of (`CameFrom`).
+A ship without a crew that crashes within 2300 m of kerbals on another world gives them one exchange (`rescue_crash`), when the player is with
+one of them within 3 minutes. The lines about a lost ride home only come when it had room and could fly, and nothing else there can.
 A ship without engine fuel is not stranded in space when its path already leads into the air of home, or when its RCS fuel gives enough
-speed to get there (`WayHome`).
-After a load a stranded kerbal starts worried (`start_stuck` in moods.tsv), or focused with a cabin with power in reach (`roof`). Nobody is greeted twice in a
+speed to get there (`WayHome`). Fuel for less than 30 m/s in the engine counts like RCS fuel. At another planet or around the sun no small push helps, only
+a path that already leads home.
+After a load a stranded kerbal starts worried (`start_stuck` in moods.tsv), also inside their own ship that can not take off, or focused with a cabin with power in reach (`roof`). Nobody is greeted twice in a
 flight, and kerbals with another ship that flies within 10 km or out for a walk at their base are not greeted. In the game I have seen the greeting of a
 ship with a crew and the lines about a base with and without power. The greeting of a ship without a crew is not tested yet.
 

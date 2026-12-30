@@ -181,8 +181,8 @@ namespace Lonapse
         public const float CrewPitchMinFemale = 0.95f;
 
         /// <summary>The range of the loñapsE voices, picked by ear. Noiro sounds too deep lower than 1.5 semitones down. Seratna
-        /// is raised more than the old voice, so high up she would sound like a chipmunk.</summary>
-        public const float NoiroPitchMin = 0.917f, SeratnaPitchMin = 0.925f, SeratnaPitchMax = 1.08f;
+        /// is raised more than the old voice, so high up she would sound like a chipmunk. At 0.925 she sounded far too low on the intercom.</summary>
+        public const float NoiroPitchMin = 0.917f, SeratnaPitchMin = 0.98f, SeratnaPitchMax = 1.08f;
 
         /// <summary>The English voices speak. RuntimeSpeech.English sets it, this file knows nothing about voices.</summary>
         public static volatile bool EnglishVoices;
@@ -193,6 +193,10 @@ namespace Lonapse
             if (EnglishVoices) return female ? CrewPitchMinFemale : CrewPitchMin;
             return female ? SeratnaPitchMin : NoiroPitchMin;
         }
+
+        /// <summary>Minimum pitch gap between two kerbals of the same gender aboard, about 1.5 semitones for men. The range of the women
+        /// is small, and with that gap three of them always ended up at both ends of it.</summary>
+        public static float CrewPitchGap(bool female) { return female ? 0.035f : 0.09f; }
 
         /// <summary>Highest pitch the spread of a gender uses, for the voices that speak now.</summary>
         public static float CrewTop(bool female) { return female && !EnglishVoices ? SeratnaPitchMax : CrewSpreadMax; }
@@ -414,6 +418,8 @@ namespace Lonapse
         {
             if (femaleA != femaleB || pitchB <= 0.01f) return 1f;
             if (femaleB && !EnglishVoices) maxPitch = Math.Min(maxPitch, SeratnaPitchMax);
+            // the crew is spread already, and more than that pushes a woman down on the intercom only
+            if (femaleB) minGap = Math.Min(minGap, CrewPitchGap(true));
             if (femaleB && Math.Abs(pitchB - pitchA) < minGap && pitchA + minGap <= maxPitch) return (pitchA + minGap) / pitchB;
             return PairPitchNudge(pitchA, pitchB, minGap, CrewFloor(femaleB), maxPitch);
         }

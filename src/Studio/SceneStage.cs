@@ -259,8 +259,8 @@ namespace Lonapse
                 var group = new List<KerbalVoice>();
                 foreach (KerbalVoice k in cast.Values) if (k.isFemale == female) group.Add(k);
                 if (group.Count == 0) continue;
-                float[] mul = DcMath.SpreadPitches(group.ConvertAll(k => k.basePitch).ToArray(), CrewRoster.CrewPitchGap,
-                                                   DcMath.CrewFloor(female), DcMath.CrewSpreadMax);
+                float[] mul = DcMath.SpreadPitches(group.ConvertAll(k => k.basePitch).ToArray(), DcMath.CrewPitchGap(female),
+                                                   DcMath.CrewFloor(female), DcMath.CrewTop(female));
                 for (int i = 0; i < group.Count; i++) group[i].pitchSpread = mul[i];
             }
         }

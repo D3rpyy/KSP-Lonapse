@@ -30,7 +30,7 @@ namespace Lonapse
         {
             Add(Emotion.Sad, "crew_lost vessel_lost after_loss contract_failed");
             Add(Emotion.Scared, "fuel_out_last");
-            Add(Emotion.Worried, "after_wreck after_split after_damage stranded stranded_open signal_lost power_low part_lost crash fuel_low fuel_short " +
+            Add(Emotion.Worried, "after_wreck after_split after_damage rescue_crash stranded stranded_open signal_lost power_low part_lost crash fuel_low fuel_short " +
                                  "fuel_out fuel_out_fall eva_low eva_empty eva_far engine_out tour_part_lost");
             // the road shows what they think of it by itself
             Add(Emotion.Worried, "rover_wheel rover_rolled");
@@ -134,13 +134,13 @@ namespace Lonapse
         public static Emotion Fearless(Emotion e) { return e == Emotion.Worried || e == Emotion.Scared ? Emotion.Focused : e; }
 
         /// <summary>
-        /// How a line looks on somebody with this mood. A worried kerbal who makes a joke is not happy for three seconds and then worried
-        /// again, they only pull themselves together for a moment. Sorrow and anger stay. Relief is real, it takes the worry away.
+        /// How a line looks on somebody with this mood. Somebody who feels bad keeps that face through a joke or a callout, or they
+        /// smile for three seconds and look worried again. A focused face is no way out, because half of those mouths grin a bit.
+        /// relief is true when a relieved line is strong enough to end the bad mood (Mood.Relief).
         /// </summary>
-        public static Emotion Under(Emotion line, Emotion mood)
+        public static Emotion Under(Emotion line, Emotion mood, bool relief)
         {
-            if (line != Emotion.Happy && line != Emotion.Excited || !Bad(mood)) return line;
-            return mood == Emotion.Worried || mood == Emotion.Scared ? Emotion.Focused : mood;
+            return !Bad(mood) || Bad(line) || line == Emotion.Relieved && relief ? line : mood;
         }
 
         /// <summary>How good or bad it feels, -1 fear to 1 grin. A badass has no fear and shows half of the rest of the bad side.</summary>

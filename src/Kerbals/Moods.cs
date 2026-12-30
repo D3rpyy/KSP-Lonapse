@@ -115,6 +115,10 @@ namespace Lonapse
         public const float OwnShare = 0.25f;
         const float AlmostGone = 0.3f;
         const float EndedFade = 8f;     // s, a feeling whose reason is gone does not linger
+        // after a sad or worried line the good feelings wait. This is how much of them counts and how long they take to come back
+        const float PausedShare = 0.35f, PauseBack = 6f, BigNews = 0.6f;
+        const string ALine = "a line";
+        const float LineStrength = 0.55f, HeardStrength = 0.7f, ReliefPush = 0.8f;
         const float Switch = 0.08f;     // another feeling must be this much stronger to take over, or the face would flicker
 
         struct Feeling
@@ -127,7 +131,8 @@ namespace Lonapse
         readonly float patience, late, phase, lasting;
         readonly string name;
         int news;                       // events so far, so somebody does not always take the same event in the same way
-        float quiet, burst, clock;
+        float quiet, burst, clock, pause;
+        bool stuck;                     // no way home
         // the feeling of a coast: what it is, how strong it is now, how strong it gets and how fast it comes up
         Emotion coast;
         float coastLevel, coastTo, coastRise = 60f, tired;
@@ -148,7 +153,15 @@ namespace Lonapse
         /// <summary>0..1, how tired a very long coast made them. A line wakes them up a bit.</summary>
         public float Tired { get { return coastTo > 0f ? tired * coastLevel / coastTo : 0f; } }
 
-        float LevelOf(int i) { return i == 0 ? 0f : i == (int)coast ? Math.Max(all[i].level, coastLevel) : all[i].level; }
+        /// <summary>They just said something sad or worried, so the good mood waits. Else they grin again three seconds later.</summary>
+        public bool Paused { get { return pause > PauseBack; } }
+
+        float LevelOf(int i)
+        {
+            if (i == 0) return 0f;
+            float level = i == (int)coast ? Math.Max(all[i].level, coastLevel) : all[i].level;
+            return pause > 0f && Emotions.Good((Emotion)i) ? level * (1f - (1f - PausedShare) * Math.Min(1f, pause / PauseBack)) : level;
+        }
         /// <summary>What gave the feeling, for the Debug tab.</summary>
         public string From { get { return shown == coast && coastLevel > all[(int)shown].level ? "the quiet" : all[(int)shown].from ?? ""; } }
         /// <summary>A big moment just happened, so the whole face shows it.</summary>
@@ -195,6 +208,10 @@ namespace Lonapse
         {
             if (string.IsNullOrEmpty(ev) || table == null) return;
             for (int i = 0; i < all.Length; i++) if (all[i].until == ev) { all[i].hold = 0f; all[i].fall = Math.Min(all[i].fall, EndedFade); all[i].until = ""; }
+            if (ev == "stranded" || ev == "start_stuck") stuck = true;
+            else if (ev == "rescued" || ev == "launch") stuck = false;
+            // a walk is no fun when there is no way home
+            if (stuck && ev == "eva") return;
             string trait = table.TraitFor(ev, p);
             // two feelings of one event must not push each other away, so that is done once with the strongest
             float good = 0f, bad = 0f, most = 0f;
@@ -221,6 +238,8 @@ namespace Lonapse
             }
             Awake();
             Push(good, bad, most);
+            // a landing or a docking is worth a smile at once. The heat of an entry comes every few seconds, so that is no news
+            if (good > BigNews && ev != "entry") EndPause();
             // a landing takes all of their attention. These two come again and again, and each time must be the same feeling
             bool own = trait == "" && ev != "descent" && ev != "entry" && p != null && StableHash.Unit(name + ev, 45 + news++ % 16) < OwnShare;
             // relief that goes over into happiness must not become only relief
@@ -245,10 +264,13 @@ namespace Lonapse
         void Awake() { quiet = 0f; stage = 0; coastTo = 0f; }
 
         /// <summary>A line leaves something behind with who said it, and less with who heard it. tempered is for a glad line that the
-        /// mood did not let through (Emotions.Under). It takes some of the bad feeling away, and after a few of those they smile again.</summary>
-        public void Line(Emotion e, bool heard, Persona p, bool tempered = false)
+        /// mood did not let through (Emotions.Under). It takes some of the bad feeling away, and after a few of those they smile again.
+        /// grave is for a bad line that a badass says with a cool face. It holds the smile back too.</summary>
+        public void Line(Emotion e, bool heard, Persona p, bool tempered = false, bool grave = false)
         {
-            float strength = 0.55f, seconds = 45f;
+            if (grave || Emotions.Bad(e)) pause = Math.Max(pause, PauseBack + (e == Emotion.Sad ? 25f : e == Emotion.Focused ? 12f : 18f) * (heard ? 0.5f : 1f));
+            else if (!heard && Emotions.Good(e)) EndPause();
+            float strength = LineStrength, seconds = 45f;
             switch (e)
             {
                 case Emotion.None: return;
@@ -260,12 +282,36 @@ namespace Lonapse
                 case Emotion.Angry: strength = 0.65f; break;
                 case Emotion.Sad: seconds = 60f; break;
             }
-            if (heard) { strength *= 0.7f; seconds *= 0.6f; }
+            if (heard) { strength *= HeardStrength; seconds *= 0.6f; }
             // in the middle of a boring coast a joke helps, but not for long
             if (coastLevel > 0f && e != coast) { coastLevel *= 1f - strength; seconds *= 0.4f; }
             int tone = Tone(e);
-            Push(tone > 0 ? strength * (e == Emotion.Relieved ? 0.8f : tempered ? 0.5f : 0.3f) : 0f, tone < 0 ? strength * 0.3f : 0f, strength);
-            if (!tempered) Raise(e, strength * Nerves(e, p), seconds, "", "a line", 0f);
+            Push(tone > 0 ? strength * (e == Emotion.Relieved ? ReliefPush : tempered ? 0.5f : 0.3f) : 0f, tone < 0 ? strength * 0.3f : 0f, strength);
+            if (!tempered) Raise(e, strength * Nerves(e, p), seconds, "", ALine, 0f);
+        }
+
+        /// <summary>The good mood may come back. What a line left behind goes away then, but only when there is a good mood.</summary>
+        void EndPause()
+        {
+            if (pause <= 0f) return;
+            pause = 0f;
+            bool glad = false;
+            for (int i = 1; i < all.Length; i++) glad |= Emotions.Good((Emotion)i) && LevelOf(i) >= AlmostGone;
+            if (!glad) return;
+            for (int i = 1; i < all.Length; i++)
+                if (!Emotions.Good((Emotion)i) && all[i].from == ALine) all[i] = new Feeling();
+        }
+
+        /// <summary>How easily a feeling is pushed away. A contract that is done by the landing does not put the ship upright again.</summary>
+        float Gives(int i) { return (Emotion)i == Emotion.Sad ? 0.3f : all[i].from == "tipped" && all[i].hold > 0f ? 0.1f : 0.9f; }
+
+        /// <summary>True when a relieved line takes the bad feelings away. With a bigger worry they would look worried again right after it.</summary>
+        public bool Relief(bool heard)
+        {
+            float strength = LineStrength * (heard ? HeardStrength : 1f);
+            for (int i = 1; i < all.Length; i++)
+                if (Emotions.Bad((Emotion)i) && all[i].level * (1f - strength * ReliefPush * Gives(i)) + Switch >= strength) return false;
+            return true;
         }
 
         /// <summary>Good news pushes the bad feelings away and the other way round. Sorrow does not go that easily.</summary>
@@ -276,9 +322,7 @@ namespace Lonapse
                 var e = (Emotion)i;
                 int tone = Tone(e);
                 float by = tone < 0 ? good : tone > 0 ? bad : e == Emotion.Bored ? any : 0f;
-                // a contract that is done by the landing does not put the ship upright again
-                bool stays = e == Emotion.Sad || all[i].from == "tipped" && all[i].hold > 0f;
-                all[i].level *= 1f - Math.Min(1f, by) * (stays ? e == Emotion.Sad ? 0.3f : 0.1f : 0.9f);
+                all[i].level *= 1f - Math.Min(1f, by) * Gives(i);
             }
         }
 
@@ -307,6 +351,8 @@ namespace Lonapse
             calm |= warp;
             clock += dt;
             burst = Math.Max(0f, burst - dt);
+            if (pause > 0f && pause <= dt) EndPause();
+            else pause = Math.Max(0f, pause - dt);
             if (!calm) Awake();
             coastLevel = coastTo > 0f ? Math.Min(coastTo, coastLevel + dt * coastTo / coastRise) : Math.Max(0f, coastLevel - dt / 5f);
             if (coastLevel <= 0f && coastTo <= 0f) coast = Emotion.None;

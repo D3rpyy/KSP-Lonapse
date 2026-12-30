@@ -584,9 +584,6 @@ namespace Lonapse
             return true;
         }
 
-        /// <summary>Minimum pitch gap between two kerbals of the same gender aboard (about 1.5 semitones).</summary>
-        public const float CrewPitchGap = 0.09f;
-
         /// <summary>Per gender (one voice model each): the pitches of the crew aboard pushed apart. Played the same on
         /// recorded and runtime lines, so a kerbal sounds the same in both.</summary>
         private void SpreadVoices()
@@ -597,7 +594,7 @@ namespace Lonapse
                 group.AddRange(radio.FindAll(k => k.isFemale == f));
                 var pitch = new float[group.Count];
                 for (int i = 0; i < group.Count; i++) { group[i].PlacePitch(); pitch[i] = group[i].basePitch; }
-                float[] mul = DcMath.SpreadPitches(pitch, CrewPitchGap, DcMath.CrewFloor(f), DcMath.CrewTop(f));
+                float[] mul = DcMath.SpreadPitches(pitch, DcMath.CrewPitchGap(f), DcMath.CrewFloor(f), DcMath.CrewTop(f));
                 for (int i = 0; i < group.Count; i++) group[i].pitchSpread = mul[i];
             }
         }

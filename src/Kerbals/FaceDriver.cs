@@ -112,7 +112,7 @@ namespace Lonapse
             public Emotion mood;               // the longer mood, only while no line gives an emotion
             public Mood feels;
             public Emotion lastSaid;           // the emotion of the line of last frame, it leaves something behind
-            public bool lastHeard, panicked;
+            public bool lastHeard, lastGrave, panicked;
             public bool tempered;              // the mood is too bad for the smile of this line
             public bool strained;              // too much stress for a smile
             public bool mourns;                // knows about the death that everybody mourns now
@@ -429,24 +429,32 @@ namespace Lonapse
                 if (!f.directed && Emotions.Good(f.emotion)) { f.emotion = Emotion.None; f.hearsLine = false; f.feelLine = null; }
                 if (!f.directed && Emotions.Good(f.held)) f.heldLeft = 0f;
             }
+            bool grave = Emotions.Bad(f.emotion);
             if (f.badass && !test) f.emotion = Emotions.Fearless(f.emotion);
             bool holds = !test && f.heldLeft > 0f && !f.speaking && f.scream == Scream.None && !f.outCold;
             // the own line goes before what they think of the answer
             if (holds && !f.heldHears && f.hearsLine) { f.emotion = Emotion.None; f.hearsLine = false; f.feelLine = null; }
             // what a kerbal acts in a scene is not how the flight makes them feel
-            if (!test && !f.directed && f.lastSaid != Emotion.None && f.lastSaid != f.emotion) f.feels.Line(f.lastSaid, f.lastHeard, p, f.tempered);
+            if (!test && !f.directed && f.lastSaid != Emotion.None && f.lastSaid != f.emotion) f.feels.Line(f.lastSaid, f.lastHeard, p, f.tempered, f.lastGrave);
             f.lastSaid = test || f.directed ? Emotion.None : f.emotion;
             f.lastHeard = f.hearsLine;
+            f.lastGrave = grave;
             f.tempered = false;
             if (!test && !f.directed && activeTuning.moodStrength > 0f)
             {
-                Emotion under = f.strained ? Emotion.Worried : f.feels.Shown, shows = Emotions.Under(f.emotion, f.badass ? Emotions.Fearless(under) : under);
+                Emotion under = f.strained ? Emotion.Worried : f.feels.Shown;
+                if (f.badass) under = Emotions.Fearless(under);
+                Emotion shows = Emotions.Under(f.emotion, under, !f.strained && f.feels.Relief(f.hearsLine));
                 if (shows != f.emotion)
                 {
+                    // no emotion of the line, so the mood just goes on
                     f.tempered = true;
-                    f.emotion = shows;
+                    f.emotion = Emotion.None;
+                    f.hearsLine = false;
                     f.moodTarget = Math.Min(f.moodTarget, Emotions.Mood(shows, f.badass));
                 }
+                // something bad happened right after a joke
+                if (Emotions.Bad(under) && !Emotions.Bad(f.held) && f.held != Emotion.Relieved) { f.heldLeft = 0f; holds = false; }
             }
             if (f.emotion != Emotion.None && !test)
             {
@@ -480,9 +488,11 @@ namespace Lonapse
             if (f.badass && !test)
             {
                 f.mood = Emotions.Fearless(f.mood);
-                if (f.thrill && !somber && f.emotion == Emotion.None && activeTuning.moodStrength > 0f && !Emotions.Bad(f.mood)) f.mood = Emotion.Excited;
+                if (f.thrill && !somber && !f.feels.Paused && f.emotion == Emotion.None && activeTuning.moodStrength > 0f && !Emotions.Bad(f.mood)) f.mood = Emotion.Excited;
             }
             Emotion now = f.emotion != Emotion.None ? f.emotion : f.mood;
+            // back to a smile without news goes slowly
+            if (!test && f.emotion == Emotion.None && Emotions.Good(now) && f.showing != Emotion.None && !Emotions.Good(f.showing)) f.easeLeft = EaseTime;
             f.showT = now == f.showing ? f.showT + dt : 0f;
             PickMouth(f, now);
             f.showing = now;

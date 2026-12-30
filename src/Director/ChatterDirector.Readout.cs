@@ -79,10 +79,15 @@ namespace Lonapse
             {
                 readPilot = host.roster.Own;
                 if (!CanChat(readPilot)) return ReadWay.None;
-                KerbalVoice engineer = host.roster.radio.Find(k => k != null && !k.onEva && CanChat(k) && k.persona.trait == "engineer");
+                // The distance is to the nearest ship, so only its own crew can read it. Somebody in another ship called out the way
+                // to an empty one
+                double far;
+                Vessel ship = ShipNear(ActiveVessel, out far);
+                Predicate<KerbalVoice> reads = k => k != null && !k.onEva && CanChat(k) && (ship == null || k.vesselId == ship.id);
+                KerbalVoice engineer = host.roster.radio.Find(k => reads(k) && k.persona.trait == "engineer");
                 if (engineer != null) readReader = engineer;
-                else if (readReader == null || readReader.onEva || !host.roster.radio.Contains(readReader) || !CanChat(readReader))
-                    readReader = host.roster.radio.Find(k => k != null && !k.onEva && CanChat(k) && !k.persona.IsTourist);
+                else if (!reads(readReader) || !host.roster.radio.Contains(readReader))
+                    readReader = host.roster.radio.Find(k => reads(k) && !k.persona.IsTourist);
                 if (!host.settings.radioEnabled) return ReadWay.None;
                 return readReader != null ? ReadWay.Pair : ReadSignal ? ReadWay.Control : ReadWay.Alone;
             }

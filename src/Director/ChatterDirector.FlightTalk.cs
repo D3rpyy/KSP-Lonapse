@@ -24,7 +24,7 @@ namespace Lonapse
         readonly LowWatch low = new LowWatch();
         readonly StrandWatch strand = new StrandWatch();
         bool rcsFuel;
-        double rcsSpeed;   // m/s that the RCS still gives
+        double rcsSpeed, engineSpeed;   // m/s that the RCS and the best engine still give
 
         /// <summary>The crew already talks about the ground that comes closer, the cockpit does not have to.</summary>
         public bool GroundIsKnown { get { return fuelOut.Active || fuelShort.Active || lateBurn.Waiting; } }
@@ -119,6 +119,7 @@ namespace Lonapse
         void ScanShip(Vessel v)
         {
             bool aboard = false, usable = false, off = false, burns = false, litUsable = false, oxygen = v.mainBody != null && v.mainBody.atmosphereContainsOxygen;
+            engineSpeed = 0;
             double solidNow = 0, solidMax = 0, solidLit = 0, solidIsp = 0;
             foreach (Part p in v.parts)
             {
@@ -145,6 +146,7 @@ namespace Lonapse
                     if (e.finalThrust > 0f) { burns = usable = litUsable = true; continue; }
                     if (FlightSampler.RanDry(p, e)) continue;
                     usable = true;
+                    engineSpeed = Math.Max(engineSpeed, SpeedLeft(p, e, v.totalMass));
                     if (e.EngineIgnited) litUsable = true; else off = true;
                 }
             }
@@ -152,14 +154,36 @@ namespace Lonapse
             solidSpare = false;
             if (FlightSampler.Push(mass, solidMax, solidIsp) >= FlightSampler.SmallSolid) aboard = true;
             if (FlightSampler.Push(mass, solidLit, solidIsp) >= FlightSampler.SmallSolid) burns = usable = litUsable = true;
-            if (FlightSampler.Push(mass, solidNow, solidIsp) >= FlightSampler.SmallSolid) usable = off = solidSpare = true;
+            if (FlightSampler.Push(mass, solidNow, solidIsp) >= FlightSampler.SmallSolid) { usable = off = solidSpare = true; engineSpeed = double.PositiveInfinity; }
             rcsFuel = false;
             rcsSpeed = 0;
-            if (!usable) RcsLands(v, mass, ref aboard, ref usable);
+            if (!usable || engineSpeed < WayHome.Drops)
+            {
+                bool lands = false;
+                RcsLands(v, mass, ref aboard, ref lands);
+                if (lands) { usable = true; engineSpeed = Math.Max(engineSpeed, rcsSpeed); }
+            }
             enginesAboard = aboard;
             engineUsable = usable;
             engineBurns = burns;
             engineOff = off && !litUsable;
+        }
+
+        /// <summary>m/s that this engine can still give with the fuel it reaches.</summary>
+        static double SpeedLeft(Part p, ModuleEngines e, double mass)
+        {
+            if (e.propellants == null || e.atmosphereCurve == null) return double.PositiveInfinity;
+            double fuel = 0;
+            foreach (Propellant pr in e.propellants)
+            {
+                PartResourceDefinition def = pr != null && pr.name != "IntakeAir" ? PartResourceLibrary.Instance.GetDefinition(pr.id) : null;
+                if (def == null) continue;
+                double amount, max;
+                p.GetConnectedResourceTotals(pr.id, pr.GetFlowMode(), out amount, out max, true);
+                fuel += amount * def.density;
+            }
+            // something without a weight, that says nothing about the speed
+            return fuel > 0 ? WayHome.Speed(mass, fuel, e.atmosphereCurve.Evaluate(0f)) : double.PositiveInfinity;
         }
 
         /// <summary>A small lander can come down on its RCS. One nozzle of every block counts, the others point elsewhere.</summary>
@@ -192,7 +216,9 @@ namespace Lonapse
             double fuel = 0;
             foreach (double t in rcsTanks.Values) fuel += t;
             rcsSpeed = fed > 0 ? WayHome.Speed(mass, fuel, isp) : 0;
-            double need = mass * host.sample.gravity * 1.1;
+            // the gravity on the ground. High above a planet it is so small that the RCS of a capsule looked like a landing engine
+            CelestialBody b = v.mainBody;
+            double need = mass * (b != null ? b.gravParameter / (b.Radius * b.Radius) : host.sample.gravity) * 1.1;
             if (all > need) aboard = true;
             if (fed > need) usable = true;
             rcsFuel = fed > 0;
@@ -338,7 +364,7 @@ namespace Lonapse
         readonly HashSet<string> strandDone = new HashSet<string>();   // ships that had the whole talk
 
         /// <summary>The least speed that this path still needs to come home, in m/s. 0: it comes down through the air of home by itself,
-        /// also after it leaves a moon. NaN when the path is not known.</summary>
+        /// also after it leaves a moon. NaN when the path is not known. Infinity far from home, where leaving the planet does not help.</summary>
         static double SpeedHome(Vessel v)
         {
             Orbit o = v.orbit;
@@ -351,11 +377,14 @@ namespace Lonapse
                 if (b.isHomeWorld) return WayHome.Lower(mu, o.eccentricity < 1 ? o.ApR : double.NaN, o.PeR, b.Radius + (b.atmosphere ? b.atmosphereDepth : 0));
                 if (o.patchEndTransition == Orbit.PatchTransitionType.ESCAPE || o.patchEndTransition == Orbit.PatchTransitionType.ENCOUNTER)
                 {
-                    if (o.nextPatch == null || o.nextPatch.referenceBody == null) return double.NaN;
+                    // KSP looks no further. Only from a moon of home, or in front of a planet, it may still go well
+                    if (o.nextPatch == null || !o.nextPatch.activePatch || o.nextPatch.referenceBody == null)
+                        return NextToHome(b) || IsSun(b) ? double.NaN : double.PositiveInfinity;
                     continue;
                 }
                 // around the sun nothing small helps
-                if (b.referenceBody == null || ReferenceEquals(b.referenceBody, b)) return double.PositiveInfinity;
+                // and who leaves Jool is not home yet
+                if (!NextToHome(b)) return double.PositiveInfinity;
                 if (o.eccentricity >= 1) return double.NaN;
                 double r = n == 0 ? b.Radius + v.altitude : o.ApR;
                 return Math.Max(1, WayHome.Escape(mu, r, o.PeR, b.Radius + (b.atmosphere ? b.atmosphereDepth : 0), o.semiMajorAxis));
@@ -363,9 +392,14 @@ namespace Lonapse
             return double.NaN;
         }
 
+        static bool IsSun(CelestialBody b) { return b.referenceBody == null || ReferenceEquals(b.referenceBody, b); }
+
+        /// <summary>A moon of home, so who leaves it is close to home.</summary>
+        static bool NextToHome(CelestialBody b) { return !IsSun(b) && b.referenceBody.isHomeWorld; }
+
         /// <summary>No engine and no RCS can bring the ship home: in space, or on another world, also as a wreck. Or a kerbal
-        /// is outside there without a ship. A ship with a little fuel left for its engine may still make it, that
-        /// is not worked out. The fuel of the RCS is, because every capsule has some.</summary>
+        /// is outside there without a ship. A ship with fuel left for its engine may still make it, that
+        /// is not worked out. The last drops and the fuel of the RCS are, because every capsule has some.</summary>
         void StrandTick(Vessel v, FlightSample s, float dt, bool hold)
         {
             if (!ReferenceEquals(v, strandVessel)) { strandVessel = v; strand.NewShip(); strandScanAt = -100f; }
@@ -378,7 +412,7 @@ namespace Lonapse
             if (!s.eva && (clock - strandScanAt > 2f || clock < strandScanAt))
             {
                 strandScanAt = clock;
-                try { ScanShip(v); homeNeeds = down ? double.NaN : SpeedHome(v); strandCanMove = engineUsable || (!down && rcsFuel && !(rcsSpeed < homeNeeds)); strand.HadEngines |= enginesAboard; }
+                try { ScanShip(v); homeNeeds = down ? double.NaN : SpeedHome(v); strandCanMove = WayHome.CanMove(engineBurns, engineUsable, engineSpeed, rcsFuel, rcsSpeed, down, homeNeeds); strand.HadEngines |= enginesAboard; }
                 catch (Exception e) { strandCanMove = true; Log.Exception("StrandTick", e); }
             }
             double far;
@@ -390,7 +424,7 @@ namespace Lonapse
             bool longFall = !down && !holds && !s.eva && !host.probeMode && StrandWatch.LongFall(home, s.alt > s.atmDepth,
                 FuelWatch.TimeLeft(new FuelInput { height = s.h, vs = s.vs, gravity = s.gravity }));
             Haven place = home || host.probeMode ? Haven.None : HavenNow(v);
-            var i = new StrandInput { ready = down ? !home : (holds || longFall) && (s.eva || homeNeeds != 0), after = longFall ? 5 : 20 };
+            var i = new StrandInput { ready = down ? !home : (holds || longFall) && (s.eva || homeNeeds != 0), after = longFall ? 5 : down || s.eva ? 20 : 10 };
             if (s.eva)
             {
                 i.counts = true;

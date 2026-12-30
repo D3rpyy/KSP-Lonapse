@@ -343,12 +343,15 @@ namespace Lonapse
         bool scared;
         double calmFor, sinceLast = 1e6;
 
+        /// <summary>What the scare was, so a line about a spin or a fall only comes after one. None when there is none to talk about.</summary>
+        public Scream About { get; private set; }
+
         /// <summary>The danger is over and the line still has to come.</summary>
         public bool Due { get { return scared && calmFor >= Calm; } }
         /// <summary>The same, or it is nearly over. Other talk waits for a moment.</summary>
         public bool Waiting { get { return scared && calmFor > 0; } }
 
-        public void Reset() { scared = false; calmFor = 0; }
+        public void Reset() { scared = false; calmFor = 0; About = Scream.None; }
 
         public void Done() { Reset(); sinceLast = 0; }
 
@@ -359,7 +362,7 @@ namespace Lonapse
             sinceLast += dt;
             if (broken) { Reset(); return; }
             // a yelp is about a part that is gone, and nobody is relieved about that
-            if ((kind == Scream.Fall || kind == Scream.Spin || kind == Scream.Impact) && sinceLast > Gap) { scared = true; calmFor = 0; }
+            if ((kind == Scream.Fall || kind == Scream.Spin || kind == Scream.Impact) && sinceLast > Gap) { scared = true; calmFor = 0; About = kind; }
             if (!scared) return;
             calmFor = danger ? 0 : calmFor + dt;
             if (calmFor > GiveUp) Reset();   // too late to mention it

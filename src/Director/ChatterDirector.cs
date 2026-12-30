@@ -2000,7 +2000,10 @@ namespace Lonapse
             // a blackout chat is not cut: a started chat holds the air and the relief follows when it ends (AirRules)
             ClearRadioQueue();
             Enqueue(UttKind.StaticBurst, null, 0f, 0f, null);
-            PhraseScene sc = PickScene("relief", null, null);
+            opens = host.roster.PickSpeaker(rng);
+            PhraseScene sc;
+            try { sc = PickScene("relief", null, null); }
+            finally { opens = null; }
             if (sc != null && sc.McLines == 0)
             {
                 // relief rows are mostly crew-only: MC calls first, the crew answers relieved

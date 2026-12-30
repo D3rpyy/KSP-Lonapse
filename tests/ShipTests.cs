@@ -397,6 +397,12 @@ static class ShipTests
         double leave = WayHome.Escape(6.5138e10, 210000, 210000, 200000, 210000), little = WayHome.Speed(4.5, 0.12, 240);
         Check(leave > 200 && leave < 260 && WayHome.Escape(6.5138e10, 210000, 210000, 200000, -300000) == 0
               && little > 50 && little < 80 && WayHome.Speed(4.5, 0, 240) == 0, "stranded: the RCS fuel of a capsule does not leave an orbit of the Mun", leave + " " + little);
+        double inf = double.PositiveInfinity, nan = double.NaN;
+        Check(!WayHome.CanMove(false, false, 0, true, 35, false, inf) && !WayHome.CanMove(false, true, 12, true, 35, false, inf)
+              && !WayHome.CanMove(false, false, 0, false, 0, false, nan), "stranded: RCS and the last drops do not bring a ship home from Jool");
+        Check(WayHome.CanMove(false, true, 500, false, 0, false, inf) && WayHome.CanMove(true, true, 0, false, 0, false, inf)
+              && WayHome.CanMove(false, true, 12, true, 35, false, 40) && WayHome.CanMove(false, false, 0, true, 35, false, nan)
+              && WayHome.CanMove(false, true, 12, false, 0, true, nan) && !WayHome.CanMove(false, false, 0, true, 35, true, nan), "stranded: with enough fuel nobody is");
         var w = new StrandWatch { HadEngines = true };
         bool probe = w.Counts(false, false, false, true, false);
         w.NewShip();

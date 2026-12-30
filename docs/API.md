@@ -368,6 +368,7 @@ Flight actions:
   `refuel_open` and `refuel_done` are for fuel that goes to another docked ship, `tanks_move` is for fuel between tanks of one ship.
   `after_burn=1` means this ship made a burn in space in the last five minutes.
   `screamed=1` means somebody aboard really screamed in the last ten minutes, `screamed=0` that nobody did.
+  In `scare_over`, `after_spin=1` means the scare was a spin and `after_fall=1` that it was a fall.
   `slope` is the steepest ground in degrees under the ship and along its path down, for example `slope<=5`. It has no value far from the ground.
   `fuel_call=1`, `fast_call=1`, `sunlit=1` and `heat_shield=1` work in `when`.
   `danger=1` means real danger (falling too fast, tumbling, overheating, a dead engine on the way down, or somebody panics). Give a joke
@@ -515,6 +516,8 @@ Probe dialogue:
 - `flight.rescue` is a ship that lands next to kerbals without a way home. `kerbal_a` is its pilot and `kerbal_b` somebody who waits.
   `rescue_crew` is how many wait, `rescue_room` the free seats and `rescue_fits` is 1 when all of them fit. A ship without a crew has
   `probe_rescue`, and `rescue_empty` when the player is with somebody who waits.
+- `flight.rescue_crash` is a ship without a crew that crashed close to kerbals on another world. `crash_ride` is 1 when it could have taken
+  them home.
 - `flight.rover_bump`, `rover_jump`, `rover_slope`, `rover_fast`, `rover_slide` and `rover_talk` are always on the `intercom`.
 - These work in `when` and as a variable in the rover events: `drive_km` (the distance that was reached, for `rover_mark`), `jump_s` (whole seconds of the
   last jump) and `wheels_broken`. `rover_said` is 1, 2 or 3 for the first, second and third time about the same trouble, `uphill` is 1 or

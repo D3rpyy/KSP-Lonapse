@@ -227,8 +227,17 @@ namespace Lonapse
                 KerbalVoice pilot, other;
                 bool cabin = CockpitPair(out pilot, out other) && host.IntercomOn && !host.evaMode;
                 bool radio = cfg.radioEnabled && !InBlackoutPhase;
-                sc = PickScene("scare_over", null, x => (x.IsIntercom ? cabin : radio) &&
-                    x.Id.StartsWith("scare_over_crash_", StringComparison.Ordinal) == survived);
+                // with a badass and somebody else, the badass jokes about it or the other one tells Mission Control
+                bool mixed = cabin && pilot.BadassEffective != other.BadassEffective, joke = !radio || rng.NextDouble() < 0.5;
+                if (mixed && pilot.BadassEffective != joke) { KerbalVoice k = pilot; pilot = other; other = k; }
+                rtNumbersAt = -100f;   // after_spin and after_fall
+                opens = pilot;
+                try
+                {
+                    sc = PickScene("scare_over", null, x => (x.IsIntercom ? cabin && SuitsPair(x, pilot, other) : radio) &&
+                        x.Id.Contains("scare_over_crash_") == survived);
+                }
+                finally { opens = null; }
                 if (sc != null && sc.IsIntercom)
                 {
                     var lines = PlayLines(sc);

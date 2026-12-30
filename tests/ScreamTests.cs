@@ -296,6 +296,51 @@ static class ScreamTests
         check(at > 10.5 && at < 11.5, "relief: a line when it has been calm for a moment", at.ToString("0.0"));
         check(line(Scream.Impact, 8) < 0, "relief: none after a real crash", null);
         check(line(Scream.Yelp, 99) < 0 && line(Scream.None, 99) < 0, "relief: none for a yelp or without a scream", null);
+        var kinds = new ReliefWatch();
+        kinds.Update(Scream.Spin, true, false, 0.1);
+        bool spin = kinds.About == Scream.Spin;
+        kinds.Done();
+        check(spin && kinds.About == Scream.None, "relief: it knows what the scare was, until it was talked about", null);
+        var own = new Dictionary<string, HashSet<string>>();
+        string loose = "";
+        foreach (string row in System.IO.File.ReadAllLines("GameData/Lonapse/Phrases/Crew/badass.tsv"))
+        {
+            string[] c = row.Split('\t');
+            if (c.Length < 29 || c[5] != "flight.scare_over") continue;
+            if (!own.ContainsKey(c[6])) own[c[6]] = new HashSet<string>();
+            own[c[6]].Add(c[2]);
+            if (System.Text.RegularExpressions.Regex.IsMatch(c[12], @"(?i)\bspin|\bturns\b") && !c[9].Contains("after_spin=1")
+                || System.Text.RegularExpressions.Regex.IsMatch(c[12], @"(?i)\bfell\b|\bfall") && !c[9].Contains("after_fall=1")
+                || System.Text.RegularExpressions.Regex.IsMatch(c[12], @"(?i)scream") && !c[9].Contains("screamed=1")
+                || c[4] == "kerbal_a" && (c[28] == "worried" || c[28] == "scared")) loose += c[0] + " ";
+        }
+        check(own.Count == 2 && own["radio"].Count >= 30 && own["intercom"].Count >= 30, "relief: a badass has enough lines of their own", null);
+        check(loose == "", "relief: a badass only talks about a spin, a fall or a scream that happened, and is never scared", loose);
+        // alone and without a signal nobody answers, so there have to be lines that need nobody
+        string quiet = "";
+        foreach (string ev in new[] { "scare_over", "relief", "after_wreck", "after_damage", "after_loss" })
+        {
+            int any = 0, badass = 0, lands = 0;
+            var alone = new Dictionary<string, int>();
+            var rows = new List<string[]>();
+            foreach (string f in new[] { "events", "badass" })
+                foreach (string row in System.IO.File.ReadAllLines("GameData/Lonapse/Phrases/Crew/" + f + ".tsv"))
+                {
+                    string[] c = row.Split('\t');
+                    if (c.Length < 29 || c[5] != "flight." + ev) continue;
+                    int n;
+                    alone[c[2]] = (alone.TryGetValue(c[2], out n) ? n : 0) + 1;
+                    rows.Add(c);
+                }
+            foreach (string[] c in rows)
+            {
+                if (alone[c[2]] != 1 || c[4] != "kerbal_a" || c[6] != "radio" || c[12].Contains("Control") || c[9].Contains("link=1")) continue;
+                if (c[2].Contains("scare_over_crash_")) { lands++; continue; }
+                if (c[19] == "badass") badass++; else if (c[19] == "any") any++;
+            }
+            if (any < 8 || (ev == "scare_over" || ev == "relief") && badass < 25 || ev == "scare_over" && lands < 20) quiet += ev + " " + any + "/" + badass + "/" + lands + " ";
+        }
+        check(quiet == "", "relief: a kerbal alone without a signal has lines after a danger", quiet);
         var again = new ReliefWatch();
         int lines = 0, late = 0;
         for (double t = 0; t < 130; t += 0.02)
@@ -308,14 +353,15 @@ static class ScreamTests
         check(lines == 2 && late == 0, "relief: not after every scream, and not much later", lines + " lines");
 
         // a line that says they did or did not scream needs to know it
-        string blind = "";
+        string blind = "", first = "";
         foreach (string file in System.IO.Directory.GetFiles("GameData/Lonapse/Phrases/Crew", "*.tsv"))
             foreach (string row in System.IO.File.ReadAllLines(file))
             {
                 string[] c = row.Split('\t');
-                if (c.Length < 13 || c[5] == "flight.scare_over") continue;
-                if (System.Text.RegularExpressions.Regex.IsMatch(c[12], @"(?i)\bnobody screamed|\bI screamed|\bI didn't scream|\bwe didn't scream|\bwe both screamed|\bwho screamed|\bone scream\b|is screaming!")
-                    && !c[9].Contains("screamed=")) blind += c[0] + " ";
+                if (c.Length < 13) continue;
+                if (c[3] == "1") first = c[9];
+                if (System.Text.RegularExpressions.Regex.IsMatch(c[12], @"(?i)\bnobody screamed|\bI screamed|\bI didn't scream|\bwe didn't scream|\bwe both screamed|\bwho screamed|\bone scream\b|is screaming!|\byou were screaming|\bdid you scream|\bscream even more|\byou didn't scream")
+                    && !(c[9] + first).Contains("screamed=")) blind += c[0] + " ";
             }
         check(blind == "", "relief: every line about their own screams checks if they did", blind);
 

@@ -619,7 +619,7 @@ public static partial class Tests
         Near(1.00f * DcMath.PairPitchNudge(1.00f, 1.00f, 0.05f), 1.05, 1e-4, "intercom pitch: identical pitches get the full gap");
         Near(0.86f * DcMath.PairPitchNudge(0.87f, 0.86f, 0.05f, DcMath.CrewPitchMin, 1.12f), 0.92, 1e-4, "intercom pitch: near the crew floor the second voice goes up, not down");
         Check(DcMath.CrewPairNudge(1.00f, false, 0.99f, true, 0.05f, 1.12f) == 1f, "intercom pitch: a woman keeps her own pitch next to a man", null);
-        Near(0.99f * DcMath.CrewPairNudge(1.00f, true, 0.99f, true, 0.05f, 1.12f), 1.05, 1e-4, "intercom pitch: of two women the second one goes up");
+        Near(0.99f * DcMath.CrewPairNudge(1.00f, true, 0.99f, true, 0.05f, 1.12f), 1.0 + DcMath.CrewPitchGap(true), 1e-4, "intercom pitch: of two women the second one goes up");
         Near(0.99f * DcMath.CrewPairNudge(1.00f, false, 0.99f, false, 0.05f, 1.12f), 0.95, 1e-4, "intercom pitch: men as before");
         Near(1.11f * DcMath.PairPitchNudge(1.10f, 1.11f, 0.05f, DcMath.CrewPitchMin, 1.12f), 1.05, 1e-4, "intercom pitch: near the top the second voice goes down");
         {

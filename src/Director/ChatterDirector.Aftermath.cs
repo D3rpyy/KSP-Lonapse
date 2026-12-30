@@ -56,6 +56,7 @@ namespace Lonapse
         /// <summary>From the events: the active vessel is a wreck. down: on the ground or in the water.</summary>
         public void StartWreck(bool down)
         {
+            if (down) NoteCrash(ActiveVessel);
             if (down)
             {
                 uint before = wreckCraft;
@@ -211,12 +212,13 @@ namespace Lonapse
             }
             if (sc == null) sc = PickAftermath(ev, x => !x.Id.StartsWith("contact_", StringComparison.Ordinal)
                 && !x.Id.StartsWith("checkback_", StringComparison.Ordinal)
-                && (x.IsIntercom ? cabin : host.settings.radioEnabled));
+                && (x.IsIntercom ? cabin && (SuitsPair(x, pilot, other) || SuitsPair(x, other, pilot)) : host.settings.radioEnabled));
             if (sc == null) return false;
             bool ok;
             if (sc.IsIntercom)
             {
                 var lines = PlayLines(sc);
+                if (!SuitsPair(sc, pilot, other)) { KerbalVoice k = pilot; pilot = other; other = k; }
                 // forced: the crew is under stress now, and that would end a normal chat
                 ok = lines.Count > 0 && QueueChatTurns(pilot, other, lines, lines.Count, null, true);
             }
@@ -256,7 +258,7 @@ namespace Lonapse
             foreach (KerbalVoice k in host.roster.radio)
                 if (CanChat(k) && !k.onEva && aftermathCrew.Contains(k.name)) { there = k; break; }
             if (here == null || there == null) return false;
-            PhraseScene sc = PickAftermath("after_split", x => true);
+            PhraseScene sc = PickAftermath("after_split", x => SuitsPair(x, here, there));
             if (sc == null) return false;
             var lines = PlayLines(sc);
             return AftermathQueued(sc, lines.Count > 0 && QueueRadioChat(here, there, lines));

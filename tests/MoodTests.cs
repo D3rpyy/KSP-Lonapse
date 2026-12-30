@@ -255,9 +255,65 @@ static class MoodTests
         }
 
         // lines
-        check(Emotions.Under(Emotion.Happy, Emotion.Worried) == Emotion.Focused && Emotions.Under(Emotion.Excited, Emotion.Scared) == Emotion.Focused
-              && Emotions.Under(Emotion.Happy, Emotion.Sad) == Emotion.Sad && Emotions.Under(Emotion.Relieved, Emotion.Worried) == Emotion.Relieved
-              && Emotions.Under(Emotion.Happy, Emotion.Bored) == Emotion.Happy && Emotions.Under(Emotion.Worried, Emotion.Happy) == Emotion.Worried, "moods: no smile in the middle of a worry", null);
+        string smiles = "";
+        foreach (Emotion line in (Emotion[])Enum.GetValues(typeof(Emotion)))
+            foreach (Emotion mood in (Emotion[])Enum.GetValues(typeof(Emotion)))
+            {
+                Emotion want = Emotions.Bad(mood) && !Emotions.Bad(line) ? mood : line;
+                if (Emotions.Under(line, mood, false) != want) smiles += line + " on " + mood + " ";
+            }
+        check(smiles == "" && Emotions.Under(Emotion.Relieved, Emotion.Worried, true) == Emotion.Relieved, "moods: a line without a worry does not change a worried face", smiles);
+        // a relieved line only shows when the face stays relieved after it
+        string relief = "";
+        foreach (string ev in new[] { "part_lost", "crash", "power_low", "stranded", "crew_lost", "tipped", "" })
+            foreach (bool hears in new[] { false, true })
+            {
+                string who = "relief " + ev + hears;
+                if (ev == "") b.Of(who).Line(Emotion.Worried, true, Plain); else b.Happened(who, ev, Plain);
+                Wait(b, who, 15f, Plain, false);
+                if (!Emotions.Bad(b.Of(who).Shown)) continue;     // some take it as focused, and that is no worry
+                bool ends = b.Of(who).Relief(hears);
+                b.Of(who).Line(Emotion.Relieved, hears, Plain, !ends);
+                Wait(b, who, 8f, Plain, false);
+                if (ends != (b.Of(who).Shown == Emotion.Relieved)) relief += who + " " + ends + " " + b.Of(who).Shown + " ";
+            }
+        check(relief == "", "moods: relief shows when it lasts", relief);
+        // a sad or worried line in a good mood
+        string soon = "", back = "";
+        foreach (Emotion line in new[] { Emotion.Sad, Emotion.Worried, Emotion.Scared, Emotion.Angry })
+            foreach (Persona p in new[] { Plain, Badass, Nervous })
+                foreach (string ev in new[] { "land", "orbit", "start_space" })
+                {
+                    string who = "grin " + line + ev + (p == Badass ? " badass" : p == Nervous ? " nervous" : "");
+                    b.Happened(who, ev, p);
+                    Wait(b, who, 20f, p, false);
+                    Emotion shows = p == Badass ? Emotions.Fearless(line) : line;
+                    b.Of(who).Line(shows, false, p, false, true);
+                    for (int i = 0; i < 100; i++) { b.Update(who, 0.1f, false, p); if (Emotions.Good(b.Of(who).Shown)) { soon += who + " "; break; } }
+                    if (!b.Of(who).Paused) soon += who + " short ";
+                    Wait(b, who, 25f, p, false);
+                    if (ev == "land" && !Emotions.Good(b.Of(who).Shown)) back += who + " " + b.Of(who).Shown + " ";
+                }
+        check(soon == "", "moods: no grin right after a sad or worried line", soon);
+        check(back == "", "moods: the joy of a landing comes back after it", back);
+        foreach (bool joke in new[] { false, true })
+        {
+            string who = "sad then " + joke;
+            b.Happened(who, "land", Plain);
+            Wait(b, who, 20f, Plain, false);
+            b.Of(who).Line(Emotion.Sad, false, Plain);
+            Wait(b, who, 5f, Plain, false);
+            bool sad = b.Of(who).Shown == Emotion.Sad;
+            if (joke) b.Of(who).Line(Emotion.Happy, false, Plain, true); else b.Happened(who, "dock", Plain);
+            Wait(b, who, 2f, Plain, false);
+            check(sad && Emotions.Good(b.Of(who).Shown), "moods: " + (joke ? "a joke" : "a docking") + " ends the pause of a sad line", b.Of(who).Shown.ToString());
+        }
+        {
+            b.Happened("Val", "crew_lost", Plain);
+            b.Of("Val").Line(Emotion.Sad, false, Plain);
+            Wait(b, "Val", 60f, Plain, false);
+            check(b.Of("Val").Shown == Emotion.Sad, "moods: real sorrow is not over after a line", b.Of("Val").Shown.ToString());
+        }
         {
             var bob = new Mood("Bob"); bob.Line(Emotion.Scared, false, Plain); bob.Update(0.1f, false, false);
             bool worried = bob.Shown == Emotion.Worried, never = true; float before = bob.Level;
@@ -330,7 +386,7 @@ static class MoodTests
                 for (int i = 0; i < FaceStyle.Count(Emotion.Focused); i++)
                 {
                     float x = new FaceStyle("Bill Kerman").Mouth(Emotion.Focused, kind, i, inside, false).expression;
-                    if (x < -0.01f || x > 0.4f) stern += x + " ";
+                    if (x < -0.01f || x > (kind == MouthKind.Talk ? 0.4f : 0.46f)) stern += x + " ";
                     if (x > 0.15f) grins++;
                     else straights++;
                 }
@@ -356,6 +412,18 @@ static class MoodTests
                             }
                         }
         check(crooked == "", "faces: nobody talks or worries with a crooked mouth", crooked);
+        string sideways = "";
+        foreach (Emotion e in (Emotion[])Enum.GetValues(typeof(Emotion)))
+        {
+            int n = 0;
+            for (int i = 0; e != Emotion.Doubtful && i < FaceStyle.Count(e); i++)
+            {
+                MouthPose p = new FaceStyle("Bill Kerman").Mouth(e, MouthKind.Quiet, i, true, false);
+                if (p.variance > 0.5f && Math.Abs(p.second - 0.5f) > 0.05f) n++;
+            }
+            if (n > (e == Emotion.Happy ? 1 : 0)) sideways += e + " " + n + " ";
+        }
+        check(sideways == "", "faces: a crooked smile is rare, only doubt has more of them", sideways);
         // variance 0 with a high second number is a flat row of teeth, inside and outside
         string teeth = "";
         foreach (bool inside in new[] { true, false })
@@ -385,6 +453,22 @@ static class MoodTests
             Wait(b, "crew" + i, 2f, Plain);
             crew.Add(b.Of("crew" + i).Shown);
         }
+        string cheery = "";
+        foreach (string ev in new[] { "stranded", "start_stuck" })
+            for (int i = 0; i < 20; i++)
+            {
+                string who = ev + i;
+                b.Happened(who, ev, Plain);
+                Wait(b, who, 5f, Plain);
+                b.Happened(who, "eva", Plain);
+                Wait(b, who, 5f, Plain);
+                if (Emotions.Good(b.Of(who).Shown)) cheery += who + " " + b.Of(who).Shown + ", ";
+                b.Happened(who, "rescued", Plain);
+                b.Happened(who, "eva", Plain);
+                Wait(b, who, 5f, Plain);
+                if (!Emotions.Good(b.Of(who).Shown)) cheery += who + " after the rescue " + b.Of(who).Shown + ", ";
+            }
+        check(cheery == "", "moods: nobody without a way home is glad to go outside, and after the rescue they are", cheery);
         check(crew.Count > 1 && late > 10 && late < 39, "faces: a crew does not react like one kerbal", crew.Count + " emotions, " + late + " of 40 later");
         check(wrong == "", "moods: no wide mouth while they talk", wrong);
     }
