@@ -91,6 +91,12 @@ namespace Lonapse
 
         /// <summary>The Piper voice of a kerbal: m or f, like the recorded clips. The kerbal's own pitch, timbre and
         /// tremolo come from the playback, the same for recorded and runtime lines.</summary>
+        /// <summary>The voice for a line of this kerbal that is made ahead of time.</summary>
+        static string KindFor(KerbalVoice sp, PhraseEntry e)
+        {
+            return RuntimeDelivery.KindFor(KindFor(sp), sp != null ? PacingRules.VoiceBand(e.Band, false, sp.BadassEffective) : e.Band, e.Severity, e.Event);
+        }
+
         static string KindFor(KerbalVoice sp) { return sp != null && sp.isFemale ? "f" : "m"; }
 
         /// <summary>For PhraseClips.Playable: a line without a clip can still play when Piper can speak it.</summary>
@@ -153,7 +159,7 @@ namespace Lonapse
             bool mc = e.Role == "mc";
             if (!mc && speaker == null) return null;
             // the delivery of the line's band, as in the build (tense and panic faster and higher, MC calm in a panic)
-            string band = mc ? e.Band : PacingRules.VoiceBand(e.Band, speaker.band == Band.Panic);
+            string band = mc ? e.Band : PacingRules.VoiceBand(e.Band, speaker.band == Band.Panic, speaker.BadassEffective);
             string kind = RuntimeDelivery.KindFor(mc ? "mc" : KindFor(speaker), band, e.Severity, e.Event);
             if (kind == null || RuntimeVoice.Missing(kind) != null) return null;
             bool required = true;
@@ -350,6 +356,13 @@ namespace Lonapse
         /// again in a tense voice.</summary>
         void CalmDown(Utterance u, KerbalVoice speaker)
         {
+            if (u.rt != null && speaker != null && speaker.BadassEffective && u.entry != null && (u.rt.kind.EndsWith(".tense", StringComparison.Ordinal) || u.rt.kind.EndsWith(".panic", StringComparison.Ordinal)))
+            {
+                // the line was made for somebody else
+                RuntimeLine calm = PlanLine(u.entry, speaker, null);
+                if (calm != null) u.rt = calm;
+                return;
+            }
             if (u.rt == null || speaker == null || speaker.band == Band.Panic || u.entry == null || u.entry.Band != "tense"
                 || !u.rt.kind.EndsWith(".panic", StringComparison.Ordinal)) return;
             RuntimeLine again = PlanLine(u.entry, speaker, null);
@@ -1524,18 +1537,18 @@ namespace Lonapse
             for (int i = 0; i < entries.Count; i++)
             {
                 int idx = i;
-                Voice.Request(RuntimeDelivery.KindFor(KindFor((chat[i].Role == "partner" || string.IsNullOrEmpty(chat[i].Role) && i % 2 != 0) ? b : a), entries[i].Band, entries[i].Severity, entries[i].Event), spanish[i], entries[i].English, r =>
+                Voice.Request(KindFor((chat[i].Role == "partner" || string.IsNullOrEmpty(chat[i].Role) && i % 2 != 0) ? b : a, entries[i]), spanish[i], entries[i].English, r =>
                 {
                     if (r.clip == null) failed = true;
                     clips[idx] = r.clip;
                     if (--left > 0) return;
                     runtimeChatPending = false;
-                    bool ok = !failed && CanChat(a) && CanChat(b) && !Somber && (!CriticalNow || ScienceInBurn) && (ev != null || (!FlightOnly && !TalkTooLate))
+                    bool ok = !failed && CanChat(a) && CanChat(b) && !Somber && (!CriticalNow || ScienceInBurn || ev == "mechjeb." + AutopilotComments.StageCheck) && (ev != null || (!FlightOnly && !TalkTooLate))
                               && (radio ? host.settings.radioEnabled && !radioSilent : host.IntercomOn);
                     if (ok)
                     {
                         for (int k = 0; k < entries.Count; k++) PhraseClips.SetRuntimeClip(entries[k], clips[k]);
-                        ok = radio ? QueueRadioChat(a, b, entries) : QueueChatTurns(a, b, entries, entries.Count, null, false);
+                        ok = radio ? QueueRadioChat(a, b, entries) : QueueChatTurns(a, b, entries, entries.Count, null, AboutMechJeb(ev));   // a launch is tense, and that would end a normal chat
                         if (ok) Mem.Stamp(chat[0].Id);
                     }
                     if (!ok)
@@ -1543,6 +1556,7 @@ namespace Lonapse
                         if (failed) runtimeFailed++;
                         foreach (var c in clips) if (c != null) UnityEngine.Object.Destroy(c);
                         Log.Info("Runtime voice: chat " + chat[0].Id + " dropped (" + (failed ? "Piper failed" : "the chat cannot start now") + ")");
+                        if (AboutMechJeb(ev)) CommentLost();
                     }
                     else
                     {
@@ -1843,7 +1857,7 @@ namespace Lonapse
                 Log.Info("Runtime voice: reply " + x.entry.ClipKey + " (" + x.speaker.displayName + ") to " + t.Id);
             };
             if (rp != null)
-                Voice.Request(RuntimeDelivery.KindFor(KindFor(rp.speaker), rp.entry.Band, rp.entry.Severity, rp.entry.Event), rp.spanish, rp.entry.English, r =>
+                Voice.Request(KindFor(rp.speaker, rp.entry), rp.spanish, rp.entry.English, r =>
                 {
                     if (rp == null) { if (r.clip != null) UnityEngine.Object.Destroy(r.clip); return; }
                     rp.clip = r.clip;
@@ -2144,7 +2158,7 @@ namespace Lonapse
             finally { reportKerbal = null; }
             if (rp == null) return;
             float asked = clock;
-            Voice.Request(RuntimeDelivery.KindFor(KindFor(rp.speaker), rp.entry.Band, rp.entry.Severity, rp.entry.Event), rp.spanish, rp.entry.English, r =>
+            Voice.Request(KindFor(rp.speaker, rp.entry), rp.spanish, rp.entry.English, r =>
             {
                 if (r.clip == null) { runtimeFailed++; return; }
                 if (clock - asked > RecordedReplyMaxWait || TalkTooLate || !CanChat(rp.speaker) || count + 4 > Capacity || radioSilent

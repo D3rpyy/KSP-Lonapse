@@ -55,12 +55,12 @@ namespace Lonapse
         /// <summary>
         /// Mood target of a line, -1 (fear) .. +1 (grin). band: calm, tense, panic (anything else counts as calm).
         /// ev and phase are the table columns of the line (may be null). intercom: the line plays on the intercom
-        /// preset. badass: the speaking kerbal is badass (never scared on a tense line, a little scared at panic).
+        /// preset. badass: the speaking kerbal is badass (never scared, a grin on a tense or panic line).
         /// </summary>
         public static float Mood(string band, string ev, string phase, bool intercom, bool badass)
         {
             band = band ?? "calm";
-            if (band == "panic") return badass ? MoodTense : MoodPanic;
+            if (band == "panic") return badass ? MoodBadass : MoodPanic;
             if (band == "tense") return badass ? MoodBadass : MoodTense;
             bool calm = intercom || ev == "chatter" || ev == "relief" || IsCalmPhase(phase);
             if (calm) return MoodGrin;

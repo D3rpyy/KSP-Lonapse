@@ -14,6 +14,8 @@
 
 - The crew calms down more smoothly after danger. They go from scared to tense to calm, and don't stay scared long after it is over.
 
+- Badass kerbals can't be scared anymore. They keep a calm voice and a cool face in every danger, and have more than 500 lines and conversations of their own, mostly jokes.
+
 - Long spins are scarier. After 10 seconds of spinning everybody aboard but the badasses screams together with a long scream, until they calm down. 
 
 - The Radio amount slider now also changes how often a kerbal can say a panicked line.

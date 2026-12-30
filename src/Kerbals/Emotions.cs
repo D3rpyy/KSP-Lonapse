@@ -130,9 +130,13 @@ namespace Lonapse
             return dice < along + other ? own : Emotion.None;
         }
 
-        /// <summary>How good or bad it feels, -1 fear to 1 grin. A badass shows half of the bad side.</summary>
+        /// <summary>What a badass shows. Fear becomes focus, the rest stays.</summary>
+        public static Emotion Fearless(Emotion e) { return e == Emotion.Worried || e == Emotion.Scared ? Emotion.Focused : e; }
+
+        /// <summary>How good or bad it feels, -1 fear to 1 grin. A badass has no fear and shows half of the rest of the bad side.</summary>
         public static float Mood(Emotion e, bool badass)
         {
+            if (badass) e = Fearless(e);
             float m = 0f;
             switch (e)
             {

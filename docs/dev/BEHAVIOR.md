@@ -145,11 +145,13 @@ What stress changes:
 - **Faces**: they follow the kerbal's own thresholds, the same that switch the voice. Below `tenseAt` the face is
   free, from there it gets more and more scared, clearly scared at `panicAt` and full fear at stress 1, also between
   lines. Below 0.2 stress, faces stay neutral or happy, with fear easing in above that point.
-  A brave or badass kerbal has later thresholds, so it keeps a calm face longer.
+  A brave kerbal has later thresholds, so it keeps a calm face longer. A badass never looks scared. In trouble it
+  looks focused, and past its own `panicAt` it grins.
 - **Mission Control**: gets calmer and slower the more stressed the crew is, at a steady volume.
 - **Every kerbal is different**: the name sets a fixed pitch, wobble and timbre, so Jeb always sounds like Jeb.
-  Courage and stupidity change how strongly a kerbal reacts and when they move to tense or panic. Badass kerbals stay
-  steadier. Kerbals that black out from G stay silent.
+  Courage and stupidity change how strongly a kerbal reacts and when they move to tense or panic. Badass kerbals
+  never panic. They have the same stress, but say everything in the calm voice, without the pitch, shake and grit of
+  stress (`VoiceStress`). In danger they use their own lines from `Phrases/Crew/badass.tsv`. Kerbals that black out from G stay silent.
 - **G strain**: high G makes the crew voices lower, muffled and shaky.
 
 Beeps: slow telemetry pings in orbit and while coasting. Soft descent blips below 500 m while you come down

@@ -365,7 +365,7 @@ namespace Lonapse
             if (!mc && sp == null) return;
             string template = ActionVoiceDefaults.SpokenFor(line);
             PhraseEntry e = ActionEntry(def, mc, template, line.Text);
-            string kind = mc ? RuntimeDelivery.PrepareControlVoice(e) : RuntimeDelivery.KindFor(KindFor(sp), e.Band, e.Severity, e.Event);
+            string kind = mc ? RuntimeDelivery.PrepareControlVoice(e) : KindFor(sp, e);
             string who = mc ? "Mission Control" : sp.displayName + (intercom ? ", intercom" : ", radio");
             string missing = kind != null ? RuntimeVoice.Missing(kind) : "no voice for this line";
             if (missing != null)

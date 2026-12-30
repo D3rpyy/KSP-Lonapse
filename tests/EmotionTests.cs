@@ -208,7 +208,7 @@ static class EmotionTests
         i = With(Emotion.Worried);
         LidInput tough = i; tough.badass = true;
         check(At(tough).slant > At(i).slant * 0.6f, "emotions: a badass shows half of the worry", Text(At(tough)));
-        check(Emotions.Mood(Emotion.Scared, true) == -0.5f && Emotions.Mood(Emotion.Happy, true) == Emotions.Mood(Emotion.Happy, false), "emotions: a badass still laughs", null);
+        check(Emotions.Mood(Emotion.Scared, true) >= 0f && Emotions.Mood(Emotion.Worried, true) >= 0f && Emotions.Fearless(Emotion.Angry) == Emotion.Angry && Emotions.Fearless(Emotion.Sad) == Emotion.Sad && Emotions.Mood(Emotion.Happy, true) == Emotions.Mood(Emotion.Happy, false), "emotions: a badass has no fear, but still laughs, mourns and gets angry", null);
         i = With(Emotion.Happy); i.emotionW = 0f;
         check(Same(At(i), At(Calm)), "emotions: strength 0 is off", null);
         i.emotionW = 1.5f; i.emotion = Emotion.Sad;

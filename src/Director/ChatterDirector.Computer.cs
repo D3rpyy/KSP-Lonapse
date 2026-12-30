@@ -20,7 +20,7 @@ namespace Lonapse
         float commentAt;
 
         /// <summary>Another ship: nothing that waits is about this one.</summary>
-        public void ComputerReset() { sayings.Clear(); replies.Clear(); commentTopic = checkTopic = null; comments.Reset(); checks.Reset(); }
+        public void ComputerReset() { sayings.Clear(); replies.Clear(); commentTopic = checkTopic = saidTopic = null; comments.Reset(); checks.Reset(); }
 
         /// <summary>MechJeb beeps about this topic as soon as its last beep is done.</summary>
         public void ComputerSays(string topic, float now)
@@ -195,21 +195,23 @@ namespace Lonapse
         void ComputerCommentTick()
         {
             if (commentTopic == null) return;
-            if (computerClock - commentAt > AutopilotComments.Late) { commentTopic = null; return; }
+            if (computerClock - commentAt > AutopilotComments.LateFor(commentTopic)) { Log.Info("MechJeb: nothing said about " + commentTopic + ", no free air"); commentTopic = null; return; }
             // first the beep, then what they think of it
             if (host.computerCh.Busy || sayings.Count > 0 || replies.Count > 0 || !host.CanStartAudio || radioSilent || runtimeChatPending || HasChatItems() || !AirFree) return;
             // whoever reads the numbers of the burn or the landing checks it already, but nobody else checks a stage
-            if (commentTopic != "stage" && (host.stress.stress >= Tu.burstBand || landing.Busy || burnRead.Hold || dockRead.Hold || entryRead.Hold)) return;
+            if (CommentHeld) return;
             string topic = commentTopic;
-            commentTopic = null;
+            float since = commentAt;
+            commentTopic = saidTopic = null;
             if (checkTopic == topic && computerClock - checkAt < AutopilotComments.Late + ProbeChecks.Late) { CloseCheck(topic); return; }
             if (topic == "stage" && (host.stress.stress >= Tu.burstBand || rng.NextDouble() >= StageJokeShare || !comments.Wants(topic, computerClock)))
             {
                 string check = PlayMod("mechjeb." + AutopilotComments.StageCheck, new ModData());
+                if (check != null) { saidTopic = topic; saidSince = since; saidCounts = false; }
                 Log.Info("MechJeb stage check: " + (check ?? "nothing fits now"));
                 return;
             }
-            string result = null;
+            string result = null, about = topic;
             if (rng.NextDouble() < PraiseShare && comments.Wants(AutopilotComments.Praise, computerClock))
             {
                 result = PlayMod("mechjeb." + AutopilotComments.Praise, new ModData());
@@ -218,8 +220,34 @@ namespace Lonapse
             if (result == null) result = PlayMod("mechjeb." + topic, new ModData());
             if (result == null) return;
             comments.Said(topic, computerClock);
+            saidTopic = about; saidSince = since; saidCounts = true;
             Log.Info("MechJeb comment on " + topic + ": " + result);
             NoteMod("mechjeb." + topic + ": " + result);
+        }
+
+        string saidTopic;      // the comment that is being made now, null when it can not come back anymore
+        float saidSince;
+        bool saidCounts;       // the check of a stage does not count for the maximum
+
+        /// <summary>Whoever reads the numbers of a burn or a landing goes first, and so does the liftoff.</summary>
+        bool CommentHeld
+        {
+            get { return commentTopic != "stage" && (!host.probeMode && (CriticalNow || Somber) || host.stress.stress >= Tu.burstBand || landing.Busy || burnRead.Hold || dockRead.Hold || entryRead.Hold); }
+        }
+
+        /// <summary>The crew is about to say something about MechJeb, so small talk waits for it.</summary>
+        bool CommentWaits { get { return !host.probeMode && commentTopic != null && !CommentHeld; } }
+
+        static bool AboutMechJeb(string ev) { return ev != null && ev.StartsWith("mechjeb.", StringComparison.Ordinal); }
+
+        /// <summary>A chat about MechJeb was made but could not start. It does not count, and it gets its turn again when it is not
+        /// too late.</summary>
+        void CommentLost()
+        {
+            if (saidTopic == null) return;
+            if (saidCounts) comments.Unsaid();
+            if (commentTopic == null) { commentTopic = saidTopic; commentAt = saidSince; }
+            saidTopic = null;
         }
 
         /// <summary>A probe and Mission Control about MechJeb (probe_autopilot, the topic is the event). The beep of MechJeb at the

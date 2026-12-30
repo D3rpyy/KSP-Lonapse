@@ -22,6 +22,8 @@ STAGE="$(mktemp -d "$REPO/dist/runtime_stage.XXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/GameData/Lonapse/PluginData"
 cp -r "$RUNTIME" "$STAGE/GameData/Lonapse/PluginData/Runtime"
+# a table that is open in LibreOffice has a lock file with the name of the user and the computer
+find "$STAGE" -name '.~lock.*' -type f -delete
 (cd "$STAGE" && zip -qr -X "$ZIP" GameData)
 
 # read the listing once (grep -q on a pipe closes it early, and with pipefail that looks like a failure)
@@ -32,7 +34,7 @@ for f in Icons/button.png Plugins/Lonapse.dll LICENSE-UNICODE.txt Fonts/unicode.
          PluginData/Runtime/windows/piper.exe PluginData/Runtime/linux/piper \
          PluginData/Runtime/espeak-ng-data/phondata PluginData/Runtime/espeak-ng-data/es_dict PluginData/Runtime/espeak-ng-data/en_dict \
          Phrases/choices.tsv Phrases/Crew/reports.tsv Phrases/Crew/launch.tsv Phrases/Probe/personalities.tsv \
-         Phrases/Crew/intercom_chatter.tsv Phrases/Crew/radio_chatter.tsv \
+         Phrases/Crew/intercom_chatter.tsv Phrases/Crew/radio_chatter.tsv Phrases/Crew/badass.tsv \
          Phrases/Probe/reports.tsv Phrases/Probe/science_talk.tsv \
          Phrases/Probe/science_contracts.tsv Phrases/Probe/docking.tsv \
          Phrases/Probe/warp.tsv Phrases/Probe/stress.tsv \

@@ -269,6 +269,12 @@ namespace Lonapse
             return panicking && lineBand == "tense" ? "panic" : lineBand;
         }
 
+        /// <summary>The same for this kerbal. The tense voice sounds a bit scared as well, so a badass says every line in the calm one.</summary>
+        public static string VoiceBand(string lineBand, bool panicking, bool badass)
+        {
+            return badass && (lineBand == "tense" || lineBand == "panic") ? "calm" : VoiceBand(lineBand, panicking);
+        }
+
         /// <summary>The wait between two panic lines of one kerbal. The radio amount scales it, twice as much talk is half the wait.</summary>
         public static float PanicWait(float setting, float radioAmount)
         {

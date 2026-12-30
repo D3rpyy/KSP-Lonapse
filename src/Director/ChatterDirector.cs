@@ -743,7 +743,7 @@ namespace Lonapse
             int before = count;
             KeepOnly(RadioFirst);
             ResetChat();
-            Log.Debug("Intercom chat dropped (" + why + "), " + (before - count) + " item(s)");
+            Log.Info("Intercom chat dropped (" + why + "), " + (before - count) + " item(s)");
         }
 
         private bool HasRadioItems()
@@ -941,7 +941,7 @@ namespace Lonapse
                     int dropped = 0;
                     while (count > 0 && IsChatItem(queue[head].who)) { Dequeue(); dropped++; }
                     ResetChat();
-                    Log.Debug("Intercom chat aborted, " + dropped + " item(s) dropped");
+                    Log.Info("Intercom chat stopped at stress " + host.stress.stress.ToString("0.00") + ", " + dropped + " item(s) dropped");
                     continue;
                 }
                 if (r == StartResult.Started)
@@ -1115,7 +1115,7 @@ namespace Lonapse
                     }
                     if (clip == null) { if (reply) Log.Info("Runtime voice: " + u.entry.ClipKey + " skipped, its clip is gone"); return StartResult.Skip; }
                     if (reply) Log.Info("Runtime voice: " + u.entry.ClipKey + " plays (" + sp.displayName + ")");
-                    float sk = sp.sk, gs = host.stress.gStrain;
+                    float sk = sp.VoiceStress, gs = host.stress.gStrain;
                     // a recorded panic clip gets no stress pitch on top (a runtime voice render has no panic delivery)
                     bool recordedPanic = panic && (rtClip == null || IsYelp(u.entry));
                     float pitch = CrewPlaybackPitch(sp, sp.Pitch, sk, gs, recordedPanic) * WarpPitch;
@@ -1166,7 +1166,7 @@ namespace Lonapse
                     AudioClip clip = rtClip ?? (u.entry != null ? PhraseClips.Clip(u.entry, sp.isFemale)
                                                      : ClipLibrary.NextFor(icFolder, sp.isFemale, sp.rng));
                     if (clip == null) return StartResult.Skip;
-                    float sk = sp.sk, gs = host.stress.gStrain;
+                    float sk = sp.VoiceStress, gs = host.stress.gStrain;
                     bool recordedPanic = IsYelp(u.entry) || rtClip == null && (u.entry != null ? u.entry.Band == "panic" : icFolder == "crew/panic");
                     float pitch = CrewPlaybackPitch(sp, sp.Pitch * u.pitchMul, sk, gs, recordedPanic) * WarpPitch;
                     float vol = DcMath.CrewVolume(sk) * (recordedPanic ? DcMath.PanicClipGain : 1f);
@@ -1575,8 +1575,20 @@ namespace Lonapse
         private System.Collections.Generic.List<PhraseScene> AutopilotFirst(System.Collections.Generic.List<PhraseScene> list)
         {
             if (list.Count < 2 || host.mechJeb == null || !host.mechJeb.Moment) return list;
-            var autopilot = list.FindAll(sc => sc.Lines.Count > 0 && MechJebRules.AsksMechJeb(sc.Lines[0].RuntimeWhen));
+            var autopilot = list.FindAll(sc => sc.Lines.Count > 0 && MechJebRules.AboutMechJeb(sc.Lines[0]));
             return autopilot.Count > 0 ? autopilot : list;
+        }
+
+        /// <summary>The one who opens the scene that is picked now, when that is known before the scene is.</summary>
+        private KerbalVoice opens;
+
+        /// <summary>A badass who flies has own lines about trouble, and those go first. Nobody else says them.</summary>
+        private System.Collections.Generic.List<PhraseScene> BadassFirst(System.Collections.Generic.List<PhraseScene> list, string ev)
+        {
+            if (ev == "chatter") return list;   // the speaker is checked there (FitsSpeaker)
+            if (opens == null || !opens.BadassEffective) { list.RemoveAll(sc => sc.Persona == "badass" && (opens != null || sc.IsIntercom)); return list; }
+            var own = list.FindAll(sc => sc.Persona == "badass");
+            return own.Count > 0 ? own : list;
         }
 
         /// <summary>The scenes PickCore picks from (after the repeat filters), null when the table is not loaded.</summary>
@@ -1596,6 +1608,7 @@ namespace Lonapse
                 var phaseLines = list.FindAll(sc => sc.Phase == phase);
                 if (phaseLines.Count > 0) list = phaseLines;
             }
+            list = BadassFirst(list, ev);
             list = AutopilotFirst(list);
             if (!intercom && host.LightDelay >= PacingRules.LongLightDelay)
             {
@@ -2281,7 +2294,7 @@ namespace Lonapse
 
             VoiceChannel c = host.calloutCh;
             Tuning tu = Tu;
-            float sk = sp.sk, gs = host.stress.gStrain;
+            float sk = sp.VoiceStress, gs = host.stress.gStrain;
             float pitch = CrewPlaybackPitch(sp, sp.Pitch, sk, gs, false);
             float vol = DcMath.CalloutVolume(sk);
             PreemptChatter();
@@ -2332,6 +2345,8 @@ namespace Lonapse
             PhraseScene sc = forced;
             if (sc == null && PhraseClips.Loaded)
             {
+                // in trouble the badass opens the chat, or that one would answer with a scared line
+                if (b.BadassEffective && !a.BadassEffective && a.band != Band.Calm && !a.persona.IsTourist) { KerbalVoice first = b; b = a; a = first; }
                 sc = PickChatScene(a, b, blackoutFirst);
                 // a pair with a tourist only has the tourist dialogues. When none fits now, two others aboard chat.
                 if (sc == null && (a.persona.IsTourist || b.persona.IsTourist))
@@ -2472,7 +2487,7 @@ namespace Lonapse
             GroundTick(dt, modHold || MaydayWaits);
             FlightTalkTick(dt, modHold || MaydayWaits);
             FuelTick(modHold || MaydayWaits);
-            if (modHold) holdoff = Math.Max(holdoff, 0.5f);
+            if (modHold || CommentWaits) holdoff = Math.Max(holdoff, 0.5f);
             if (!host.ModHoldsAir) UpdateEvents(modHold);
             if (!modHold) RuntimeTick();
             FactTick(dt);
@@ -2755,10 +2770,10 @@ namespace Lonapse
                     c.tremRate = sp.tremRate;
                     continue;
                 }
-                c.SetCrewFilters(sp.sk, sp.timbre, gs, tu);
+                c.SetCrewFilters(sp.VoiceStress, sp.timbre, gs, tu);
                 ApplyProfile(c);
                 c.extraDistortion = extra;
-                bool gDominant = 0.40f * gs >= 0.10f * DcMath.Smooth(sp.sk, 0.8, 1.0);
+                bool gDominant = 0.40f * gs >= 0.10f * DcMath.Smooth(sp.VoiceStress, 0.8, 1.0);
                 c.tremRate = gDominant ? sp.tremRate : 9f;
             }
             if (host.control.Busy)
@@ -2829,7 +2844,7 @@ namespace Lonapse
         /// </summary>
         private void RadioFxFilters(VoiceChannel c, KerbalVoice sp, float gs, Tuning tu)
         {
-            c.SetCrewFilters(sp.sk, sp.timbre, gs, tu);
+            c.SetCrewFilters(sp.VoiceStress, sp.timbre, gs, tu);
             ApplyProfile(c);
             c.baseDistortion = Math.Max(c.baseDistortion, 0.5f * Profile.Distortion);
         }

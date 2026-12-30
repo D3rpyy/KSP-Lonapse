@@ -463,7 +463,7 @@ namespace Lonapse
             return !fuelOut.Active && !fuelShort.Active && !engineWait.Waiting && !lateBurn.Open && !ReadoutHold && !CriticalNow && !launchCalls.Leaving
                    && waitingLaunch == LaunchCall.None && !(liftoffAt >= 0f && !liftoffDone) && planeEvent == null && momentEvent == null && clock >= quietUntil
                    && !planeRadio.Approaching && (climbTalkAt < 0f || climbTalkAt - clock > 10f)
-                   && (host.countdown == null || !host.countdown.Running) && host.stress.stress < LowTalkStress;
+                   && (host.countdown == null || !host.countdown.Running) && host.stress.stress < LowTalkStress && !CommentWaits && !runtimeChatPending;
         }
 
         void SayLow(LowCall call)

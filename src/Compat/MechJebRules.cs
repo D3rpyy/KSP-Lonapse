@@ -102,6 +102,15 @@ namespace Lonapse
         /// <summary>The topic of what Mission Control answers when MechJeb is the only probe core. It can not check itself.</summary>
         public const string AloneTopic = "computer";
 
+        /// <summary>The same for the first line of a scene. A line from the dialogue tables keeps its conditions with every
+        /// wording, and only a scene that asks for the autopilot in all of them is about it.</summary>
+        public static bool AboutMechJeb(PhraseEntry line)
+        {
+            if (line == null) return false;
+            if (line.Dialogue == null || line.Dialogue.Alternatives.Count == 0) return AsksMechJeb(line.RuntimeWhen);
+            return line.Dialogue.Alternatives.TrueForAll(a => AsksMechJeb(a.When));
+        }
+
         /// <summary>A scene written for an autopilot: its when asks for mechjeb=1 or for the job it did.</summary>
         public static bool AsksMechJeb(string when)
         {
@@ -289,11 +298,13 @@ namespace Lonapse
     {
         /// <summary>So many comments for one job, seconds between two, and seconds before the same thing gets another one.</summary>
         public const int MaxPerJob = 5;
-        public const float MinGap = 35f, SameGap = 150f;
+        public const float MinGap = 20f, SameGap = 90f;
         /// <summary>A job without an autopilot, such as a planned node, starts over after this long without a comment.</summary>
         public const float NewJob = 600f;
-        /// <summary>A comment that found no free air in this time is too late.</summary>
-        public const float Late = 12f;
+        /// <summary>A comment that found no free air in this time is too late. The check of a stage has to come soon, the rest may
+        /// wait until the rocket is off the pad and the liftoff call is done.</summary>
+        public const float Late = 12f, LateTalk = 20f;
+        public static float LateFor(string topic) { return topic == "stage" ? Late : LateTalk; }
 
         /// <summary>Topics people talk about. The others are only a beep.</summary>
         public static readonly string[] Topics = { "burn", "burn_climb", "burn_orbit", "burn_land", "stage", "warp_on", "plan", "point", "gear", "chute", Praise };
@@ -307,9 +318,10 @@ namespace Lonapse
         private readonly System.Collections.Generic.Dictionary<string, float> said = new System.Collections.Generic.Dictionary<string, float>();
         private string job;
         private int count;
-        private float lastAt = -1000f;
+        private float lastAt = -1000f, beforeAt = -1000f;
+        private string lastTopic;
 
-        public void Reset() { said.Clear(); job = null; count = 0; lastAt = -1000f; }
+        public void Reset() { said.Clear(); job = lastTopic = null; count = 0; lastAt = beforeAt = -1000f; }
 
         /// <summary>The autopilot that flies now. A new one starts a new count, no autopilot keeps the old one.</summary>
         public void Job(string key) { if (key != null && key != job) { job = key; count = 0; } }
@@ -322,7 +334,16 @@ namespace Lonapse
             return count < MaxPerJob && now - lastAt >= MinGap && !(said.TryGetValue(topic, out t) && now - t < SameGap);
         }
 
-        public void Said(string topic, float now) { said[topic] = now; lastAt = now; count++; }
+        public void Said(string topic, float now) { said[topic] = now; beforeAt = lastAt; lastAt = now; lastTopic = topic; count++; }
+
+        /// <summary>The last comment never came on the air, so it does not count.</summary>
+        public void Unsaid()
+        {
+            if (lastTopic == null) return;
+            said.Remove(lastTopic);
+            lastTopic = null; lastAt = beforeAt;
+            if (count > 0) count--;
+        }
     }
 
     /// <summary>A probe checks what MechJeb just did with one beep, and sometimes MechJeb beeps back. The radio amount has no say in this.</summary>

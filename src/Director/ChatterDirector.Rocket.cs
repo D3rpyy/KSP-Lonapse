@@ -74,7 +74,7 @@ namespace Lonapse
                 return;
             }
             holdoff = Math.Max(holdoff, 0.5f);
-            if (!TakeoffAirFree) return;
+            if (!TakeoffAirFree || CommentWaits || runtimeChatPending) return;
             string ev = LaunchCalls.Event(waitingLaunch);
             waitingLaunch = LaunchCall.None;
             // forced: a launch is tense, and that would end a normal chat

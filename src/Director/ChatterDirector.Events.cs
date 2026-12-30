@@ -33,7 +33,21 @@ namespace Lonapse
         {
             if (sc == null) return false;
             if (k == null) return true;
-            return k.persona.TraitMatches(sc.Trait) && PersonaOk(sc, k) && TouristOk(sc, k);
+            return k.persona.TraitMatches(sc.Trait) && PersonaOk(sc, k) && TouristOk(sc, k) && !TooScared(sc, k);
+        }
+
+        /// <summary>A badass does not say this: talk about danger that is not written for somebody brave, or a scared line at an event.</summary>
+        private static bool TooScared(PhraseScene sc, KerbalVoice k)
+        {
+            if (!k.BadassEffective || sc.Persona == "badass") return false;
+            if (sc.Event == "chatter") return (sc.Band == "tense" || sc.Band == "panic") && sc.Persona != "brave" && sc.Persona != "veteran";
+            return sc.Lines.Exists(l => l.Role == "crew" && Afraid(l) && (!sc.IsIntercom || l.DialogueRole != "partner"));
+        }
+
+        private static bool Afraid(PhraseEntry l)
+        {
+            Emotion e = Emotions.Of(l);
+            return e == Emotion.Worried || e == Emotion.Scared;
         }
 
         /// <summary>The tourist rules (Persona.RadioFits): a radio scene or callout only when it suits a tourist, and
@@ -58,6 +72,10 @@ namespace Lonapse
         private KerbalVoice PickFitting(PhraseScene sc)
         {
             Predicate<KerbalVoice> ok = k => PersonaOk(sc, k) && TouristOk(sc, k);
+            // somebody else says the scared lines, and only a crew of badasses has nobody for that
+            Predicate<KerbalVoice> fits = ok;
+            if (host.roster.AnyWithTrait(sc.Trait, k => fits(k) && !TooScared(sc, k))) ok = k => fits(k) && !TooScared(sc, k);
+            else if (sc.Event == "chatter") return null;
             string job = IsAnyKey(sc.Trait) ? Persona.JobFor(sc.Event) : null;
             if (job != null && rng.NextDouble() < Persona.JobShare && host.roster.AnyWithTrait(job, ok))
                 return host.roster.PickWithTrait(job, rng, ok);
@@ -680,6 +698,13 @@ namespace Lonapse
             bool badassTense = r.band == "tense" && Effects && host.roster.AnyWithTrait(null, k => k.persona.badass);
             bool personaRoll = Effects && rng.NextDouble() < (badassTense ? Math.Min(1.0, 2.0 * Tu.personaPreference) : Tu.personaPreference);
             bool traitRoll = rng.NextDouble() < Tu.traitPreference;
+            // with only badasses aboard nobody can say a scared line
+            if ((r.band == "tense" || r.band == "panic") && Effects && host.roster.voices.Count > 0 && host.roster.voices.TrueForAll(k => k.BadassEffective))
+                foreach (string t in topics)
+                {
+                    PhraseScene own = PickEventCore(r.ev, null, t, x => x.Persona == "badass" && f(x));
+                    if (own != null) return own;
+                }
             foreach (string t in topics)
                 foreach (string b in bands)
                 {

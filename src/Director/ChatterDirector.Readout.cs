@@ -328,6 +328,13 @@ namespace Lonapse
         /// <summary>Plays a scene of the event in the voice of whoever reads now. False when there is none.</summary>
         bool SayEvent(string ev, ReadWay way, Predicate<PhraseScene> only = null)
         {
+            opens = way == ReadWay.Probe ? null : readPilot;
+            try { return PlayEvent(ev, way, only); }
+            finally { opens = null; }
+        }
+
+        bool PlayEvent(string ev, ReadWay way, Predicate<PhraseScene> only)
+        {
             bool ok = false;
             PhraseScene sc = null;
             CloseReadMc();
@@ -382,7 +389,8 @@ namespace Lonapse
                     // Keep the flight crew for the next call. For this exchange only, let a
                     // specialist open the conversation and keep the two voices distinct.
                     string job = Persona.JobFor(ev);
-                    if (way == ReadWay.Pair && l.Count > 0 && (job == "engineer" || job == "scientist")
+                    bool own = sc.Persona == "badass";   // written for the badass who flies
+                    if (way == ReadWay.Pair && l.Count > 0 && !own && (job == "engineer" || job == "scientist")
                         && rng.NextDouble() < Persona.JobShare)
                     {
                         KerbalVoice specialist = KerbalVoice.PickWithTrait(host.roster.voices, job, null, rng, CanChat);
@@ -394,11 +402,19 @@ namespace Lonapse
                             partner = starts ? other : specialist;
                         }
                     }
+                    if (way == ReadWay.Pair && l.Count > 1 && !own && lead != null && partner != null && lead.BadassEffective != partner.BadassEffective)
+                    {
+                        bool leadAfraid = l.Exists(x => x.DialogueRole != "partner" && Afraid(x)), partnerAfraid = l.Exists(x => x.DialogueRole == "partner" && Afraid(x));
+                        if (leadAfraid != partnerAfraid && (leadAfraid ? lead : partner).BadassEffective) { KerbalVoice first = partner; partner = lead; lead = first; }
+                    }
                     if (l.Count == 1)
                     {
                         // the one who flies says what the hands did, the other one reads
                         bool pilot = way == ReadWay.Alone || l[0].DialogueRole != "partner";
                         KerbalVoice k = pilot ? lead : partner;
+                        // the other one is scared instead
+                        KerbalVoice other = pilot ? partner : lead;
+                        if (way == ReadWay.Pair && k != null && k.BadassEffective && !own && Afraid(l[0]) && other != null && !other.BadassEffective) k = other;
                         if (k != null && way == ReadWay.Pair && CrewOnAir) ok = QueueOpenMic(k, null, l);
                         else if (k != null) { QueueIntercomLine(k, l[0], 0f); ok = true; }
                     }

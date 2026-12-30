@@ -21,6 +21,7 @@ public static partial class Tests
             TableTests();
             WatcherTests();
             FaceTests();
+            BadassTests();
             SubtitleTests();
             SettingsTests();
         }
@@ -553,6 +554,11 @@ public static partial class Tests
                 talkOf.Job(null); bool still = !talkOf.Wants("stage", 510); talkOf.Job("node");
                 Check(full && still && talkOf.Wants("stage", 510) && !talkOf.Wants("burn_end", 510) && !new AutopilotComments().Wants("panels", 0),
                       "MechJeb: the talk about its work has a maximum per job, and some beeps get none", spoken.ToString());
+                var lost = new AutopilotComments(); lost.Said("plan", 100); lost.Said("burn_climb", 200); lost.Unsaid();
+                bool back = lost.Wants("burn_climb", 201) && !lost.Wants("plan", 180);
+                lost.Unsaid();
+                Check(back && !lost.Wants("plan", 180) && AutopilotComments.LateFor("stage") < AutopilotComments.LateFor("burn_climb"),
+                      "MechJeb: a comment that never came on the air does not count, and only the last one is taken back", null);
                 Check(MechJebRules.NameOf("Otto") == "Otto" && MechJebRules.NameOf(null) == "MechJeb" && MechJebRules.NameOf("") == "MechJeb" && MechJebRules.NameOf("#autoLOC_501232") == "MechJeb"
                       && MechJebRules.IsPart("mumech.MJ2.AR202") && !MechJebRules.IsPart("probeCoreHex.v2") && !MechJebRules.IsPart(null),
                       "MechJeb: it goes by the name of its part, and only the MechJeb case is that part", MechJebRules.NameOf("Otto"));
@@ -583,6 +589,19 @@ public static partial class Tests
                         bool re = mjTable.Lines.Exists(l => l.Get("trigger") == "reply" && l.Get("to") == line && l.Alternatives.Count >= 3);
                         if (!meta || !mc || !re) missing.Add(ev);
                     }
+                // the lines as the game has them: a scene with the condition in its table has to be recognised there too
+                foreach (string f in new[] { "Crew/launch.tsv", "Crew/readout.tsv", "Crew/landing.tsv", "Probe/readout.tsv" })
+                {
+                    int asking = 0, others = 0;
+                    foreach (DialogueLine l in DialogueTable.Parse(System.IO.File.ReadAllLines(System.IO.Path.Combine(gd, "Phrases/" + f)), f, mjErrors).Lines)
+                        if (l.Get("seq") == "1")
+                        {
+                            bool asks = MechJebRules.AboutMechJeb(new PhraseEntry { Dialogue = l });
+                            if (asks) asking++;
+                            else if (l.Get("scene").StartsWith("mechjeb_", StringComparison.Ordinal)) others++;
+                        }
+                    Check(asking >= 3 && others == 0, "MechJeb: its scenes in " + f + " are recognised and go first", asking + " " + others);
+                }
                 var notAsking = new List<string>(); int scenes = 0;
                 foreach (string f in new[] { "launch.tsv", "readout.tsv", "landing.tsv" })
                     foreach (DialogueLine l in DialogueTable.Parse(System.IO.File.ReadAllLines(System.IO.Path.Combine(gd, "Phrases/Crew/" + f)), f, mjErrors).Lines)
@@ -625,10 +644,37 @@ public static partial class Tests
                   && EventPriority.Signal > EventPriority.Science && EventPriority.Science > EventPriority.Soi, "events: priority order of the plan", null);
         }
 
+        static void BadassTests()
+        {
+            KerbalVoice b = KerbalVoice.Create("Tough Kerman", 0.5f, 0.5f, true), n = KerbalVoice.Create("Soft Kerman", 0.5f, 0.5f, false);
+            b.ApplyPersona(new Persona(0.5f, 0.5f, true, false, null), true); n.ApplyPersona(new Persona(0.5f, 0.5f, false, false, null), true);
+            for (int i = 0; i < 5; i++) { b.UpdateStress(1f); n.UpdateStress(1f); }
+            Check(b.band == Band.Tense && n.band == Band.Panic && b.sk > 0.9f && b.VoiceStress < b.tenseAt && n.VoiceStress == n.sk, "badass: the stress is there, but no panic and nothing to hear", b.band + " " + b.VoiceStress);
+            b.ApplyPersona(new Persona(0.5f, 0.5f, true, false, null), false); b.UpdateStress(1f);
+            Check(b.band == Band.Panic && b.VoiceStress == b.sk, "badass: with the personality off a badass panics like everybody", b.band.ToString());
+            Check(PacingRules.VoiceBand("tense", true, true) == "calm" && PacingRules.VoiceBand("panic", false, true) == "calm" && PacingRules.VoiceBand("calm", false, true) == "calm"
+                  && PacingRules.VoiceBand("tense", true, false) == "panic", "badass: always the calm voice", null);
+            var errors = new List<string>();
+            string path = System.IO.Path.GetFullPath(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../GameData/Lonapse/Phrases/Crew/badass.tsv"));
+            var causes = new Dictionary<string, int>(); var events = new HashSet<string>(); string bad = "";
+            foreach (DialogueLine l in DialogueTable.Parse(System.IO.File.ReadAllLines(path), "badass.tsv", errors).Lines)
+            {
+                if (l.Get("persona") != "badass") bad += " trait " + l.Id;
+                events.Add(l.Get("trigger"));
+                if (l.Get("trigger") == "flight.chatter" && l.Get("seq") == "1") { int c; causes.TryGetValue(l.Get("cause"), out c); causes[l.Get("cause")] = c + 1; }
+                if (l.Get("speaker") != "kerbal_a") continue;
+                foreach (DialogueAlternative a in l.Alternatives)
+                    if (a.Emotion == null || a.Emotion.Length == 0 || a.Emotion == "worried" || a.Emotion == "scared") bad += " afraid " + a.Id;
+            }
+            foreach (string c in PhraseTable.Causes) { int k; if (!causes.TryGetValue(c, out k) || k < 4) bad += " few " + c; }
+            foreach (string ev in new[] { "fuel_out", "fuel_out_fall", "fuel_out_last" }) if (!events.Contains("flight." + ev) || !events.Contains("flight." + ev + "_alone")) bad += " no " + ev;
+            Check(errors.Count == 0 && bad == "", "badass: own lines for every danger, and never a scared one", bad + string.Join(" ", errors.ToArray()));
+        }
+
         static void FaceTests()
         {
-            Check(FaceMath.Mood("panic", "chatter", "ascent", false, false) == -1f && FaceMath.Mood("panic", null, null, false, true) == FaceMath.MoodTense,
-                  "face: panic is full fear, badass panic only tense", null);
+            Check(FaceMath.Mood("panic", "chatter", "ascent", false, false) == -1f && FaceMath.Mood("panic", null, null, false, true) == FaceMath.MoodBadass,
+                  "face: panic is full fear, a badass grins", null);
             Check(FaceMath.Mood("tense", "chatter", "ascent", false, false) == -0.5f && FaceMath.Mood("tense", null, null, false, true) == 0.4f,
                   "face: tense -0.5, badass tense +0.4", null);
             Check(FaceMath.Mood("calm", "chatter", "ascent", false, false) == 0.8f && FaceMath.Mood("calm", "staging", "orbit", false, false) == 0.8f

@@ -246,7 +246,7 @@ namespace Lonapse
             for (int i = 0; i < entries.Count; i++)
             {
                 int idx = i;
-                Voice.Request(!crewLine[i] ? RuntimeDelivery.PrepareControlVoice(entries[i]) : RuntimeDelivery.KindFor(KindFor(k), entries[i].Band, entries[i].Severity, entries[i].Event), spanish[i], entries[i].English, r =>
+                Voice.Request(!crewLine[i] ? RuntimeDelivery.PrepareControlVoice(entries[i]) : KindFor(k, entries[i]), spanish[i], entries[i].English, r =>
                 {
                     if (r.clip == null) failed = true;
                     clips[idx] = r.clip;

@@ -77,6 +77,7 @@ namespace Lonapse
             public float calmStress;           // low vessel or personal stress also rules out stock fear
             public float tenseAt, panicAt;     // the kerbal's own thresholds, so the face turns scared with the voice
             public bool badass;
+            public bool thrill;                // a badass in real trouble has the time of their life
             public float moodW;
             public float lastExpr;
             public float noGrin;               // 0..1, how much of the stock grin is taken away under a feeling that is not glad
@@ -420,6 +421,7 @@ namespace Lonapse
                 if (!f.directed && Emotions.Good(f.emotion)) { f.emotion = Emotion.None; f.hearsLine = false; f.feelLine = null; }
                 if (!f.directed && Emotions.Good(f.held)) f.heldLeft = 0f;
             }
+            if (f.badass && !test) f.emotion = Emotions.Fearless(f.emotion);
             bool holds = !test && f.heldLeft > 0f && !f.speaking && f.scream == Scream.None && !f.outCold;
             // the own line goes before what they think of the answer
             if (holds && !f.heldHears && f.hearsLine) { f.emotion = Emotion.None; f.hearsLine = false; f.feelLine = null; }
@@ -456,6 +458,11 @@ namespace Lonapse
             if (somber && activeTuning.moodStrength > 0f && f.emotion == Emotion.None && !Emotions.Bad(f.mood)) f.mood = Emotion.Sad;
             f.strained = !test && FaceMath.Strained(f.strained, f.faceStress, f.tenseAt, f.panicAt);
             if (f.strained && f.mood != Emotion.None && !Emotions.Bad(f.mood)) f.mood = Emotion.Worried;
+            if (f.badass && !test)
+            {
+                f.mood = Emotions.Fearless(f.mood);
+                if (f.thrill && !somber && f.emotion == Emotion.None && activeTuning.moodStrength > 0f && !Emotions.Bad(f.mood)) f.mood = Emotion.Excited;
+            }
             Emotion now = f.emotion != Emotion.None ? f.emotion : f.mood;
             f.showT = now == f.showing ? f.showT + dt : 0f;
             PickMouth(f, now);
@@ -778,13 +785,21 @@ namespace Lonapse
                 float shown = f.stress;
                 // the voice is tense at most without a real danger, so the face is not scared either
                 if (kv != null && host.stress != null && !host.stress.realDanger) shown = Math.Min(shown, (kv.tenseAt + kv.panicAt) / 2f);
+                f.badass = kv != null && kv.BadassEffective && !f.directed;
+                if (f.badass)
+                {
+                    // the stress is there, but a badass does not show it. KSP's own scared face is held back too
+                    f.calmStress = 0f;
+                    shown = Math.Min(shown, 0.5f * kv.tenseAt);
+                    f.thrill = f.thrill ? kv.sk > kv.tenseAt : kv.sk > kv.panicAt;
+                }
+                else f.thrill = false;
                 if (f.directed)
                 {
                     // the emotion of a scene goes first: no smile that fades in a rough flight, and real fear on a quiet pad
                     shown = f.calmStress = (f.speaking ? f.emotion : f.held) == Emotion.Scared ? 1f : 0f;
                 }
                 f.faceStress = FaceMath.Follow(f.faceStress, shown, dt, f.directed ? 8f : 1.5f);
-                f.badass = kv != null && kv.BadassEffective && !f.directed;
                 f.man = kv != null && !kv.isFemale;
                 TickMood(f, kv, test || show != Emotion.None, dt);
                 f.outCold = kv != null && kv.outDueToG && !f.directed;

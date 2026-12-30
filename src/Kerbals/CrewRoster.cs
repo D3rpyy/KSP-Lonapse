@@ -64,6 +64,10 @@ namespace Lonapse
         /// <summary>The badass persona counts (faces, scene choice): the persona flag with personalityEffects on.</summary>
         public bool BadassEffective { get { return personaEffects && persona != null && persona.badass; } }
 
+        /// <summary>The stress that the voice shows. A badass has the same stress as everybody, but the pitch, the grit and the
+        /// tremble of it never show.</summary>
+        public float VoiceStress { get { return BadassEffective ? Math.Min(sk, 0.5f * tenseAt) : sk; } }
+
         /// <summary>Intercom speaker A weight: 1 + 0.4 x stupidity with effects on, else 1.</summary>
         public float IntercomWeight(bool effects)
         {
@@ -201,7 +205,7 @@ namespace Lonapse
         {
             sk = PersonalStress(vesselStress, exponent);
             panicNow = Math.Min(1.05f, panicAt + Math.Max(0f, panicOffset));
-            band = NextBand(band, sk, tenseAt, panicNow, maxBand);
+            band = NextBand(band, sk, tenseAt, panicNow, BadassEffective && maxBand > Band.Tense ? Band.Tense : maxBand);   // a badass never panics
         }
 
         /// <summary>The panic threshold in effect for the voice (panicAt plus the escalation offset), set by
