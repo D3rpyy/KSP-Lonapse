@@ -277,7 +277,7 @@ namespace Lonapse
             names["probe"] = ProbeNames();
             double ec = nums.ContainsKey("ec") ? nums["ec"] : 100;
             string topic = ProbeContext.Topic(ec, Known("low-power") && !Known("power-recovered"), host.settings.probePlanTalk && nums.ContainsKey("node_min"),
-                host.settings.probeStressTalk && v.angularVelocity.magnitude > 0.5, v.LandedOrSplashed, names.ContainsKey("biome"));
+                host.settings.probeStressTalk && host.sample.omega > 0.5, v.LandedOrSplashed, names.ContainsKey("biome"));
             string es, en, fs = null, fn = null;
             if (topic != "power" && topic != "recovery" && Known("out-of-contact") && !Known("contact-returned")) topic = "contact";
             else if (!ProbeTense && topic != "power" && topic != "recovery" && Known("stressed") && !Known("relieved")) topic = "relief";
@@ -312,7 +312,7 @@ namespace Lonapse
             }
             string chosen = topic;
             return ContextExchange(topic, es, en, ProbeContext.Mood(topic), nums, names, hail, fs, fn, crew,
-                () => { double current = ResourcePercent(ActiveVessel, "ElectricCharge"); return (!nums.ContainsKey("ec") || Math.Abs(current - ec) < 3) && (chosen != "spin" || ActiveVessel.angularVelocity.magnitude > 0.5) && (chosen != "node" || ActiveVessel.patchedConicSolver != null && ActiveVessel.patchedConicSolver.maneuverNodes.Count > 0); },
+                () => { double current = ResourcePercent(ActiveVessel, "ElectricCharge"); return (!nums.ContainsKey("ec") || Math.Abs(current - ec) < 3) && (chosen != "spin" || host.sample.omega > 0.5) && (chosen != "node" || ActiveVessel.patchedConicSolver != null && ActiveVessel.patchedConicSolver.maneuverNodes.Count > 0); },
                 () => { if (chosen == "node") { Remember("node-planned"); Forget("node-finished"); } if (chosen == "anniversary") Remember("anniversary:" + (int)nums["day"]); if (chosen == "recovery") Remember("power-recovered"); if (chosen == "contact") Remember("contact-returned"); if (chosen == "relief") Remember("relieved"); if (chosen == "node-finished") Remember(chosen); });
         }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.1
+
+### Fixed
+
+- A rocket with the vessel type Rover scared its crew for the whole flight, because Lonapse thought it was one long jump. Nervous kerbals panicked right after liftoff and badasses kept joking about a danger that wasn't there.
+- Helicopters with Breaking Ground rotors scared their crew all the time, also in a soft landing. Lonapse didn't see the rotor as something that can stop a fall, took the turning blades for a spin of the whole ship and counted every little bounce as a hit.
+
 ## 1.5.0
 
 ### New

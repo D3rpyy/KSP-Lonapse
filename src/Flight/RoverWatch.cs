@@ -64,6 +64,30 @@ namespace Lonapse
 
     public enum RoverMoment { None, Go, Bump, Jump, Slope, Fast, Slide, Wheel, Fixed, Rolled, Upright, Mark, Idle }
 
+    /// <summary>Tells a jump of a rover from a flight. A jump starts on the ground, without an engine, and does not last long.
+    /// Anything else in the air flies: a rocket with the type Rover, a rover that is flown somewhere or one in orbit.</summary>
+    public sealed class RoverAir
+    {
+        public const float LongestJump = 60f;       // s, more than a jump on a small moon takes
+
+        /// <summary>s since the wheels last touched the ground.</summary>
+        public float Time { get; private set; }
+        /// <summary>It flies, and stays that way until it is on the ground again.</summary>
+        public bool Flies { get; private set; }
+
+        public RoverAir() { Reset(); }
+
+        /// <summary>Another ship. Until it touches the ground nobody saw it jump.</summary>
+        public void Reset() { Time = 0f; Flies = true; }
+
+        public void Update(bool landed, bool thrust, float dt)
+        {
+            if (landed) { Time = 0f; Flies = false; return; }
+            Time += dt;
+            if (thrust || Time > LongestJump) Flies = true;
+        }
+    }
+
     public sealed class RoverWatch
     {
         public const double Learn = 100;            // m on motor wheels before a ship counts as a rover

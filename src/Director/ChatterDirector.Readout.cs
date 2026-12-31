@@ -149,6 +149,12 @@ namespace Lonapse
             if (!scan || !s.valid) lateBurn.Reset();
             host.stress.stopAccel = scan ? stopAccel : double.NaN;
             host.stress.stopSpeed = scan ? stopHover * s.gravity : double.NaN;
+            if (scan && s.rotorLift)
+            {
+                // the lift of the rotor does not run out like a tank does
+                host.stress.stopAccel = Math.Max(stopAccel, RotorWatch.Lift * s.gravity);
+                host.stress.stopSpeed = double.NaN;
+            }
             ReadWay way = v == null || !s.valid || host.railsWarp || s.packed || TimeWarp.CurrentRate > 1.01f ? ReadWay.None : WayNow();
             readLive = way != ReadWay.None;
             // A crash can silence readouts before DockedTick gets another turn.

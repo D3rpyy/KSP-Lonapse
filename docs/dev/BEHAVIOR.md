@@ -130,6 +130,12 @@ Planes count differently. On a plane in an atmosphere a roll around the nose cou
 only the strongest of spin, G, pressure, heat and plasma counts, like in a reentry. In steady flight the crew gets used
 to pressure and plasma: their weight drops to 20% (`planeSteadyFactor`) over about 12 s (`planeSteadyTau`).
 
+A helicopter has no engine that KSP counts as one. [RotorWatch.cs](../../src/Flight/RotorWatch.cs) sees that a rotor carries the ship when it hangs
+in the air for half a second without an engine or a parachute. From then on the crew trusts the rotor to stop a fall until it stops
+turning, and nobody says that there is no engine. How much it can lift is not known, so twice the gravity is a guess (`Lift`).
+KSP's own spin is the average of all parts, blades too, so with a rotor aboard the spin of the part the ship is flown from
+counts. Leaving the ground on a rotor gives no liftoff kick, because a soft landing often bounces.
+
 The parts combine as `1 - product(1 - weight * component)`. So one strong part is enough, and several medium ones add
 up. The result is smoothed: it rises over about 3 s (`attackTau`, 0.35 s for sudden events), holds 1.5 s and then
 slowly drops off (9 s). These are real seconds, also during physics warp.
@@ -235,6 +241,9 @@ spin, G and small bumps are ignored, for at most 5 s per approach (`dockGuardMax
 happened. [RoverReader.cs](../../src/Flight/RoverReader.cs) reads the ship for it, and `ChatterDirector.Rover.cs` picks the lines.
 
 A ship of the type Rover always counts. A Ship, Lander or Probe counts after 100 m on motor wheels without an engine, until it takes off.
+Its air time, tilt and shaking only count as stress on the ground and in a jump. `RoverAir` calls it a flight when an engine pushes in the
+air, after a minute, or when it was never on the ground, and that lasts until it lands. So a rocket with the type Rover is as calm as any
+other rocket, and it has the launch cap too.
 Landing legs are not wheels here, and planes keep their own rules. A drive starts after 50 m and ends after a minute without moving.
 
 - Setting off, a broken wheel, a repair, a rollover, the distance (1, 5, 10, 25, 50 and 100 km) and arriving go to Mission Control when

@@ -1047,6 +1047,13 @@ namespace Lonapse
         private float rolledOutAt = -1e9f;
         private const float RocketRollout = 1f;
 
+        /// <summary>An engine gives thrust right now. The one in the sample can be a second old, too late for a liftoff.</summary>
+        private static bool EnginePushes(Vessel v)
+        {
+            foreach (ModuleEngines e in v.FindPartModulesImplementing<ModuleEngines>()) if (e != null && e.finalThrust > 0f) return true;
+            return false;
+        }
+
         /// <summary>An EVA kerbal that ragdolls on the ground (a trip, a fall, a hard landing) gets eva_fall lines
         /// instead of the touchdown lines. A series of falls (tumbling, getting up and falling again) counts as one:
         /// the lines start when the kerbal has been calm for evaFallSettle s, or evaFallMaxWait s after the first fall.
@@ -1091,10 +1098,11 @@ namespace Lonapse
                     && to == Vessel.Situations.FLYING && !a.host.isEVA) // an EVA hop is no liftoff
                 {
                     bool planeOff = sample.valid && sample.plane && PlaneWatch.RunwayTakeoff(a.host.srfSpeed, a.host.verticalSpeed);
-                    bool rocketOff = rolledOut && !planeOff && a.host.vesselType != VesselType.Rover
+                    bool rocketOff = rolledOut && !planeOff && (a.host.vesselType != VesselType.Rover || EnginePushes(a.host))
                                      && Time.unscaledTime - rolledOutAt < RocketRollout;
-                    // a plane leaves the runway gently, and a bouncing landing would add one kick per bounce
-                    if (!planeOff) stress.AddImpulse(settings.tuning.impulseLiftoff);
+                    bool rotorOff = sample.valid && sample.rotorTurns && !EnginePushes(a.host);
+                    // a plane or a helicopter leaves the ground gently, and a bouncing landing would add one kick per bounce
+                    if (!planeOff && !rotorOff) stress.AddImpulse(settings.tuning.impulseLiftoff);
                     // every takeoff of a plane gets the launch cap, also after a landing
                     if (planeOff || rocketOff) launchPhase = true;
                     // the liftoff exchange is for a launch from the pad or the runway, not a hop on another body

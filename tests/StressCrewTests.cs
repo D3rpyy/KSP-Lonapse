@@ -30,6 +30,53 @@ public static partial class Tests
             FlightSample rv = Calm(); rv.rover = true; rv.srfSpeed = 25; rv.roverRough = 3f;
             StressModel rm = Fresh(); Tests.Run(rm, rv, 1f, 0.1f);
             Near(rm.comp[StressModel.Rover], 1, 1e-6, "rover: Tick sets the Rover component for a crewed rover");
+            rv.roverAirTime = 30f; rv.roverTilt = 60f; rv.roverFlies = true;
+            StressModel rf = Fresh(); Tests.Run(rf, rv, 10f, 0.1f);
+            Check(rf.comp[StressModel.Rover] == 0f && !rf.realDanger && rf.stress < 0.1f, "rover: a rocket with the type Rover is not scared of its own flight", "stress " + rf.stress.ToString("0.000"));
+            rv.roverFlies = false;
+            StressModel rj = Fresh(); Tests.Run(rj, rv, 10f, 0.1f);
+            Check(rj.realDanger, "rover: a wild jump is still a danger", null);
+            RoverAir air = new RoverAir();
+            Check(air.Flies, "rover air: in the air from the start is no jump", null);
+            air.Update(true, false, 0.1f);
+            for (int i = 0; i < 20; i++) air.Update(false, false, 0.1f);
+            Check(!air.Flies && air.Time > 1.9f, "rover air: two seconds without an engine is a jump", null);
+            air.Update(true, true, 0.1f); air.Update(false, true, 0.1f);
+            Check(air.Flies, "rover air: under thrust it flies", null);
+            air.Update(false, false, 0.1f);
+            Check(air.Flies, "rover air: it still flies after the engine cutoff", null);
+            air.Update(true, false, 0.1f);
+            Check(!air.Flies && air.Time == 0f, "rover air: on the ground it drives again", null);
+            for (int i = 0; i < 620; i++) air.Update(false, false, 0.1f);
+            Check(air.Flies, "rover air: a minute in the air is no jump", null);
+            var rotor = new RotorWatch();
+            var ri = new RotorInput { turns = true, down = true, air = true, felt = 9.81, gravity = 9.81 };
+            Action<double> turn = sec => { for (double at = 0; at < sec; at += 0.02) rotor.Update(ri, 0.02); };
+            turn(10); Check(!rotor.Lifts, "rotor: on the ground it has shown nothing yet", null);
+            ri.down = false; ri.vs = 2; turn(1); Check(rotor.Lifts, "rotor: it holds the ship in the air", null);
+            ri.vs = -20; ri.felt = 6; turn(5); Check(rotor.Lifts, "rotor: a fast descent does not take that away", null);
+            ri.down = true; turn(5); ri.down = false; turn(0.1); Check(rotor.Lifts, "rotor: still known after a landing with the rotor on", null);
+            ri.turns = false; turn(0.5); Check(rotor.Lifts, "rotor: one slow reading is no stop", null);
+            turn(1); Check(!rotor.Lifts, "rotor: a stopped rotor carries nothing", null);
+            ri.turns = true; ri.vs = -15; turn(5); Check(!rotor.Lifts, "rotor: a falling ship with a turning rotor has shown nothing", null);
+            ri.vs = 5; ri.felt = 0.5; turn(5); Check(!rotor.Lifts, "rotor: a free fall upwards is no lift", null);
+            ri.felt = 9.81; ri.thrust = true; turn(5); Check(!rotor.Lifts, "rotor: an engine that burns gets the credit", null);
+            // height and sink of descents that a player flew and survived, where the crew screamed
+            double[][] flown = { new[] { 280, -35.1 }, new[] { 185, -39.2 }, new[] { 52, -21.5 }, new[] { 123, -35.0 }, new[] { 43, -20.1 }, new[] { 305, -38.2 }, new[] { 200, -43.4 }, new[] { 97, -38.6 } };
+            bool wasDoomed = true, doomed = false;
+            foreach (double[] d in flown)
+            {
+                var sinks = new ScreamInput { ready = true, air = true, height = d[0], vs = d[1], gravity = 9.81, stopAccel = 0, stopSpeed = double.NaN };
+                wasDoomed &= ScreamRules.Doomed(sinks);
+                sinks.stopAccel = RotorWatch.Lift * 9.81;
+                doomed |= ScreamRules.Doomed(sinks);
+            }
+            Check(wasDoomed && !doomed, "rotor: a fast descent of a helicopter is no certain crash", null);
+            FlightSample heli = Calm(); heli.vs = -5; heli.h = 20; heli.gravity = 9.81; heli.atmDensity = 1.2;
+            StressModel hs = Fresh(); hs.stopAccel = RotorWatch.Lift * 9.81; Tests.Run(hs, heli, 10f, 0.1f);
+            Check(!hs.realDanger && hs.stress < 0.1f, "rotor: a soft landing is calm", "stress " + hs.stress.ToString("0.000"));
+            heli.vs = -40; heli.h = 40; Tests.Run(hs, heli, 2f, 0.1f);
+            Check(hs.realDanger, "rotor: too fast and too low is still a danger", null);
             StressModel rm2 = Fresh(); Tests.Run(rm2, Calm(), 1f, 0.1f);
             Check(rm2.comp[StressModel.Rover] == 0f && rm2.comp[StressModel.Eva] == 0f, "rover and eva: zero for a plain ship", null);
 

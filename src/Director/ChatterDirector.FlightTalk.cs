@@ -89,13 +89,13 @@ namespace Lonapse
             bool quiet = free && clock - Math.Max(lastRadioClock, lastChatClock) > FlightTalkAir;
 
             TipTick(v, s, down, flies, game, hold, free);
-            bool safe = down || holds || (s.plane && air) || s.rover || (air && (s.chuteStowed || s.chuteOpen));
+            bool safe = down || holds || (s.plane && air) || s.rover || s.rotorLift || (air && (s.chuteStowed || s.chuteOpen));
             FuelOutTick(v, s, safe, inAir, game, hold, quiet);
             FuelShortTick(v, s, safe, inAir, game, hold, quiet);
 
             var lit = new EngineInput
             {
-                ready = !down && !holds && !flies && !s.rover, stage = v.currentStage, parts = v.parts.Count,
+                ready = !down && !holds && !flies && !s.rover && !s.rotorLift, stage = v.currentStage, parts = v.parts.Count,
                 running = engineBurns, canLight = engineOff, wanted = s.throttle > 0.05 || s.vs < -5,
             };
             bool waits = engineWait.Update(lit, game);
