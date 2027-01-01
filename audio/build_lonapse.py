@@ -182,10 +182,10 @@ NUMBER_SLOTS = ["alt_km", "climb_ms", "pe_km", "ap_km", "speed", "fuel", "day", 
                 "inc_deg", "period_min", "t_ap_min", "t_pe_min", "ec", "mono", "parts", "crew", "node_dv", "node_min",
                 "funds_total", "sci_total", "rep", "contracts", "dist_m", "close_ms", "height_m", "vspeed_ms",
                 "at_home", "flight_no", "missions", "stars", "visits", "landings", "in_warp", "node_h", "soi_h",
-                "sci_left", "sci_first", "con_sci", "con_rep", "sunrises", "eva_mins", "ship_m", "near_hull", "jet", "on_eva", "pair_m",
+                "sci_left", "sci_first", "con_sci", "con_rep", "sunrises", "eva_mins", "ship_m", "near_hull", "inspect", "suit_talk", "jet", "on_eva", "pair_m",
                 "is_station", "is_base", "pair_parked", "pair_target", "pair_station", "pair_base",
                 "link", "apart", "a_eva", "b_eva", "has_solar", "has_rcs", "has_legs", "is_tourist",
-                "temp_c", "press_kpa", "grav_g", "sci_flight", "exp_runs", "exp_count", "data_sent", "resource_pct", "splashed", "wreck", "home_tower", "from_pad", "after_burn", "slope", "touch_ms", "bounces", "engine_out", "no_engine", "list_again", "haven", "haven_base", "haven_km", "wreck_rover", "rescue_crew", "rescue_room", "rescue_fits", "crash_ride", "stranded", "tower_air", "near_field", "off_runway", "fuel_call", "fast_call", "sunlit", "heat_shield", "air_hot", "eva_thrusting", "eva_grounded", "eva_first", "eva_program_first", "eva_wonder", "has_air", "in_air", "has_chute", "main_chute", "chute_out", "engine_on", "plane", "tips", "late_call", "screamed", "after_spin", "after_fall", "sci_new", "sci_sit", "arrival_base", "trip_g", "trip_min", "trip_days", "trip_ratio", "rover", "drive_km", "jump_s", "wheels_broken", "rover_said", "uphill", "arrive_kind", "fell", "falls", "trip_km", "mechjeb", "mechjeb_ascent", "mechjeb_burn", "mechjeb_land", "danger", "has_node", "prograde", "turn_deg", "rolling", "spinning", "supersonic", "max_q", "blackout_soon", "blackout_over", "part_lost", "flag_near", "flight_min", "low_g", "rookies", "land_ms", "land_bounces", "land_tries"]
+                "temp_c", "press_kpa", "grav_g", "sci_flight", "exp_runs", "exp_count", "data_sent", "eva_kit", "resource_pct", "splashed", "wreck", "home_tower", "from_pad", "after_burn", "slope", "touch_ms", "bounces", "engine_out", "no_engine", "list_again", "haven", "haven_base", "haven_km", "wreck_rover", "rescue_crew", "rescue_room", "rescue_fits", "crash_ride", "stranded", "tower_air", "near_field", "off_runway", "fuel_call", "fast_call", "sunlit", "heat_shield", "air_hot", "eva_thrusting", "eva_grounded", "eva_first", "eva_program_first", "eva_wonder", "has_air", "in_air", "has_chute", "main_chute", "chute_out", "engine_on", "plane", "tips", "late_call", "screamed", "after_spin", "after_fall", "sci_new", "sci_sit", "arrival_base", "trip_g", "trip_min", "trip_days", "trip_ratio", "rover", "drive_km", "jump_s", "wheels_broken", "rover_said", "uphill", "arrive_kind", "fell", "falls", "trip_km", "mechjeb", "mechjeb_ascent", "mechjeb_burn", "mechjeb_land", "danger", "has_node", "prograde", "turn_deg", "rolling", "spinning", "supersonic", "max_q", "blackout_soon", "blackout_over", "part_lost", "flag_near", "flight_min", "low_g", "rookies", "land_ms", "land_bounces", "land_tries", "spin_g", "spin_kind", "hot_cabin", "heli", "hover", "blades_lost", "blades_half"]
 NAME_SLOTS = ["here", "vessel", "body", "exp", "target", "next", "biome", "flag", "my_ship", "their_ship", "device", "contract", "exp_list", "probe", "computer", "resource", "home", "base", "resident"]
 RUNTIME_PERSONS = ["other", "self", "kerbal"]
 # On every flight, also without the runtime voice (Slots.Flight)
@@ -217,7 +217,7 @@ PERSONAS = ["any", "badass", "brave", "nervous", "dim", "veteran"]
 TOPICS_BY_EVENT = {
     "science": ["any", "crewreport", "evareport", "mysterygoo", "surfacesample", "mobilematerialslab",
                 "temperaturescan", "barometerscan", "seismicscan", "gravityscan", "atmosphereanalysis",
-                "asteroidsample", "cometsample", "infraredtelescope", "magnetometer", "roc"],
+                "asteroidsample", "cometsample", "infraredtelescope", "magnetometer", "evascience", "roc"],
     "soi_enter": ["any", "home"],
     # Probe staging, milestones and rover moments. Same as StagingTopics, MilestoneTopics, RoverTopics in C#.
     "staging": ["any", "separation", "ignition"],
@@ -257,7 +257,7 @@ EVENTS = ["chatter", "staging", "chute_semi", "chute_drogue", "chute_full", "bla
           "control_handoff", "tower_checkin", "tower_departure", "tower_transfer",
           "plane_checkin", "plane_takeoff", "plane_approach", "plane_go_around", "plane_touch_go", "plane_landed",
           "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
-          "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rescue_empty", "rescue_crash", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
+          "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rescue_empty", "rescue_crash", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk", "spin_up", "spin_steady", "spin_talk", "spin_down", "spin_hub_up", "spin_hub_steady", "spin_hub_talk", "spin_hub_down", "blade_lost",
           "rocket_ready", "rocket_ready_alone", "rocket_poll", "rocket_clear", "rocket_mach", "rocket_maxq", "rocket_space",
           "tour_liftoff", "tour_space", "tour_orbit", "tour_arrive", "tour_docked", "tour_part_lost", "tour_landed", "tour_splashed",
           # the crew reads the numbers, the probe events are the same calls without a crew
@@ -283,7 +283,7 @@ EVENTS = ["chatter", "staging", "chute_semi", "chute_drogue", "chute_full", "bla
           # probe mode
           "probe_chat", "probe_sleepy",
           # probe mode: the probe calls Mission Control first
-          "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_data",
+          "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_spin_up", "probe_spin_steady", "probe_spin_talk", "probe_spin_down", "probe_blade_lost", "probe_data",
           # probe mode: the probe beeps to itself in a reentry blackout
           "probe_blackout",
           # probe mode: after a crash
@@ -312,19 +312,19 @@ NEW_EVENTS = READOUT_PROBE_EVENTS + ["land_open", "land_open_alone", "land_done"
               "control_handoff", "tower_checkin", "tower_departure", "tower_transfer",
               "plane_checkin", "plane_takeoff", "plane_approach", "plane_go_around", "plane_touch_go", "plane_landed",
               "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
-          "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rescue_empty", "rescue_crash", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
+          "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rescue_empty", "rescue_crash", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk", "spin_up", "spin_steady", "spin_talk", "spin_down", "spin_hub_up", "spin_hub_steady", "spin_hub_talk", "spin_hub_down", "blade_lost",
           "rocket_ready", "rocket_ready_alone", "rocket_poll", "rocket_clear", "rocket_mach", "rocket_maxq", "rocket_space",
           "tour_liftoff", "tour_space", "tour_orbit", "tour_arrive", "tour_docked", "tour_part_lost", "tour_landed", "tour_splashed",
               "launch_pad", "liftoff", "orbit_reached", "fuel_low", "reentry_heat", "welcome_home", "vessel_lost", "soi_enter", "science", "part_lost", "power_low", "power_ok", "signal_lost", "signal_back", "crew_lost",
               "probe_chat", "probe_sleepy", "probe_hail", "probe_stress", "probe_say_again", "probe_milestone",
-              "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_data", "probe_blackout", "probe_crew", "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing", "probe_autopilot"]
+              "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_spin_up", "probe_spin_steady", "probe_spin_talk", "probe_spin_down", "probe_blade_lost", "probe_data", "probe_blackout", "probe_crew", "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing", "probe_autopilot"]
 # Optional events: no minimum at all, not even a warning.
 OPTIONAL_EVENTS = []
 # Same as PhraseTable.ProbeEvents and PhraseTable.ProbeVariantEvents in C#. Probe events only play in probe
 # mode and have no crew rows. The variant events are existing events whose probe scenes carry a core or a probe-mode
 # role (is_probe_scene).
 PROBE_EVENTS = READOUT_PROBE_EVENTS + ["probe_chat", "probe_sleepy", "probe_hail", "probe_stress", "probe_say_again", "probe_milestone",
-                "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_data", "probe_blackout", "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing", "probe_autopilot"]
+                "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_spin_up", "probe_spin_steady", "probe_spin_talk", "probe_spin_down", "probe_blade_lost", "probe_data", "probe_blackout", "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing", "probe_autopilot"]
 # A crewed vessel with a probe core. Probe and crew rows, no mc rows, never in a serious phase. Same as
 # PhraseTable.ProbeCrewEvent in C#.
 PROBE_CREW_EVENT = "probe_crew"

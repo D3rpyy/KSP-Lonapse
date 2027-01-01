@@ -547,6 +547,7 @@ namespace Lonapse
                 double es = EvaSeconds();
                 if (!double.IsInfinity(es)) nums["eva_mins"] = Math.Floor(es / 60.0);
                 nums["on_eva"] = 1;
+                nums["suit_talk"] = suitTalk.Ready ? 1 : 0;
                 Spacewalk walk = OpeningWalk(v, es);
                 nums["eva_wonder"] = v.mainBody != null && (!v.mainBody.isHomeWorld || walk != Spacewalk.Routine) ? 1 : 0;
                 nums["eva_first"] = walk == Spacewalk.Routine ? 0 : 1;
@@ -913,9 +914,10 @@ namespace Lonapse
 
         /// <summary>Seconds the active EVA kerbal has been outside. Infinity when not on EVA or not seen going out
         /// (a loaded save): then it counts as a long time.</summary>
-        double EvaSeconds()
+        double EvaSeconds() { return EvaSeconds(ActiveVessel); }
+
+        double EvaSeconds(Vessel v)
         {
-            Vessel v = ActiveVessel;
             if (v == null || !v.isEVA) return double.PositiveInfinity;
             try
             {
@@ -935,19 +937,44 @@ namespace Lonapse
         // Keep spoken distances relative to the vessel centre. Inspect only solid parts within reach.
         void EvaShipValues(Vessel eva, Dictionary<string, double> nums)
         {
-            nums["near_hull"] = 0;
+            nums["near_hull"] = nums["inspect"] = 0;
             double distance;
             Vessel ship = ShipNear(eva, out distance);
             if (ship == null) { nums.Remove("ship_m"); return; }
             nums["ship_m"] = Math.Round(distance);
+            if (!NearHull(eva, ship)) return;
+            nums["near_hull"] = 1;
+            if (hullWatch.Ready(ReferenceEquals(eva, hullVessel), EvaSeconds(eva), clock)) nums["inspect"] = 1;
+        }
+
+        bool NearHull(Vessel eva, Vessel ship)
+        {
+            bool near = false;
             int count = UnityEngine.Physics.OverlapSphereNonAlloc(eva.transform.position, InspectionRange,
                 hullHits, ~0, UnityEngine.QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
                 Part part = hullHits[i].GetComponentInParent<Part>();
-                if (part != null && part.vessel == ship) { nums["near_hull"] = 1; break; }
+                if (part != null && part.vessel == ship) { near = true; break; }
             }
             Array.Clear(hullHits, 0, count);
+            return near;
+        }
+
+        readonly HullWatch hullWatch = new HullWatch();
+        Vessel hullVessel;
+        float hullCheck;
+
+        /// <summary>Twice a second: how long the kerbal outside has been next to the ship.</summary>
+        void HullTick(float dt)
+        {
+            Vessel v = ActiveVessel;
+            if (!ReferenceEquals(v, hullVessel)) { hullVessel = v; hullCheck = 0f; hullWatch.Reset(); }
+            if (v == null || !v.isEVA || (hullCheck += dt) < 0.5f) return;
+            double distance;
+            Vessel ship = ShipNear(v, out distance);
+            hullWatch.Update(ship != null && NearHull(v, ship), hullCheck);
+            hullCheck = 0f;
         }
 
         /// <summary>The ship of an EVA kerbal: the nearest loaded vessel within ShipRange that is not a kerbal, a flag,
@@ -985,6 +1012,12 @@ namespace Lonapse
                 if (ShipNear(ActiveVessel, out d) == null || d > NearShipRange) return false;
             }
             return true;
+        }
+
+        /// <summary>Small talk that is written for somebody outside. The other chatter is about a cabin.</summary>
+        bool EvaChatterOk(PhraseScene sc)
+        {
+            return sc != null && sc.Lines.Count > 0 && sc.Lines[0].Asks("on_eva=1");
         }
 
         /// <summary>A runtime EVA line (kind eva) instead of a table scene, for variety. False when none fits.</summary>
@@ -1040,7 +1073,7 @@ namespace Lonapse
         string runtimeTopic;
         /// <summary>Experiments done by a kerbal outside: sometimes an event chat about them (EvaChatShare) instead of a
         /// science talk, a remark of the kerbal alone or with a kerbal nearby, and then the science line.</summary>
-        static readonly string[] EvaScience = { "evareport", "surfacesample", "roc" };
+        static readonly string[] EvaScience = { "evareport", "surfacesample", "roc", "evascience" };
         const double EvaChatShare = 0.3, EventSoloChance = 0.5;
         float lastDeployClock = -999f;
 
@@ -1094,6 +1127,12 @@ namespace Lonapse
             bool eva = Array.IndexOf(EvaScience, topic) >= 0;
             KerbalVoice k = ScienceKerbal();
             if (k == null) return false;
+            bool outside = RanFromOutside(ActiveVessel, subjectId, topic) && rng.NextDouble() < OutsideShare;
+            if (outside && reach && ScienceTalk("evarun", subjectId, dataAmount, bodyName, k))
+            {
+                Log.Info("Runtime voice: science " + topic + " run from outside, talk queued");
+                return true;
+            }
             if (reach && !(eva && rng.NextDouble() < EvaChatShare))
             {
                 bool talked = ScienceTalk(topic, subjectId, dataAmount, bodyName, k);
@@ -1109,6 +1148,8 @@ namespace Lonapse
             var extraNums = new Dictionary<string, double>();
             if (!reach) extraNums["data_sent"] = 0;
             else if (!double.IsNaN(sciSentNow)) extraNums["data_sent"] = sciSentNow;
+            int kit = topic == "evascience" ? EvaKit(ActiveVessel) : 0;
+            if (kit > 0) extraNums["eva_kit"] = kit;
             // kept aboard: Mission Control has not received the data, so no points line
             bool points = reach && !SciKept;
             // the science hold covers the chat too: Rendering until it is queued, then Playing
@@ -1118,7 +1159,9 @@ namespace Lonapse
                 if (points) RuntimeScience(subjectId, dataAmount, bodyName, true);
             };
             ScienceChatStarting();
-            bool ok = EventChat(topic, k, partner, extra, after, extraNums)
+            bool ok = (outside && !reach && (EventChat("evarun", k, partner, extra, after, extraNums)
+                                            || (partner != null && EventChat("evarun", k, null, extra, after, extraNums))))
+                      || EventChat(topic, k, partner, extra, after, extraNums)
                       || (partner != null && EventChat(topic, k, null, extra, after, extraNums));
             if (!ok) ScienceChatFailed();
             Log.Info("Runtime voice: science " + topic + (ok ? " chat queued" + (reach ? ", Mission Control after it" : ", no link") : ": no chat fits"));
@@ -1525,7 +1568,7 @@ namespace Lonapse
             {
                 // no runtime voice: the subtitles with the radio keying, nothing is spoken
                 bool queued = QueueSubtitleChat(a, b, entries, radio);
-                if (queued) Mem.Stamp(chat[0].Id);
+                if (queued) NoteChat(chat[0]);
                 Log.Info("Runtime voice off: chat " + chat[0].Id + (queued ? " shown as subtitles" : " dropped, the queue is full"));
                 if (after != null) after();
                 return queued;
@@ -1549,7 +1592,7 @@ namespace Lonapse
                     {
                         for (int k = 0; k < entries.Count; k++) PhraseClips.SetRuntimeClip(entries[k], clips[k]);
                         ok = radio ? QueueRadioChat(a, b, entries) : QueueChatTurns(a, b, entries, entries.Count, null, AboutMechJeb(ev));   // a launch is tense, and that would end a normal chat
-                        if (ok) Mem.Stamp(chat[0].Id);
+                        if (ok) NoteChat(chat[0]);
                     }
                     if (!ok)
                     {
@@ -1602,6 +1645,21 @@ namespace Lonapse
             return null;
         }
 
+        void NoteChat(RuntimeTemplate first)
+        {
+            Mem.Stamp(first.Id);
+            if (first.Checks.Exists(c => c.Key == "on_eva")) NoteEvaTalk(first);
+        }
+
+        readonly SuitTalk suitTalk = new SuitTalk();
+
+        /// <summary>Work on the ship and the suit both wait a while before they come back.</summary>
+        void NoteEvaTalk(RuntimeTemplate t)
+        {
+            if (t.Checks.Exists(c => c.Key == "inspect")) hullWatch.Said(clock);
+            suitTalk.Note(t.Checks.Exists(c => c.Key == "suit_talk"));
+        }
+
         /// <summary>The values of kerbal k for a chat with other: on EVA its own jetpack and ship distance, a_eva and
         /// b_eva (1 on EVA, else 0), pair_m between the two vessels, and my_ship and their_ship (the ship each one is
         /// in, not set for a kerbal on EVA).</summary>
@@ -1613,6 +1671,7 @@ namespace Lonapse
             nums.Remove("jet");
             nums.Remove("ship_m");
             nums.Remove("near_hull");
+            nums.Remove("inspect");
             names.Remove("my_ship");
             names.Remove("their_ship");
             if (kv != null && k.onEva)
@@ -1776,6 +1835,7 @@ namespace Lonapse
             List<int> vs = RuntimeLines.FillableVersions(t, nums, names);
             int vi = PickRuntimeVersion(t, vs, NamesRecent);
             if (vi < 0 || !RuntimeLines.Fill(t, vi, nums, names, out spanish, out english)) return;
+            if (t.Kind == "eva") NoteEvaTalk(t);
             Vessel reportVessel = t.Kind == "eva" || t.Kind == "report" || t.Kind == "land" ? ActiveVessel : null;
             Func<bool> contextValid = reportVessel == null ? (Func<bool>)null : () =>
             {
@@ -1785,6 +1845,10 @@ namespace Lonapse
                 var liveNums = new Dictionary<string, double>();
                 var liveNames = new Dictionary<string, string[]>();
                 CollectValues(live, sit, liveNums, liveNames, false);
+                // this line started the wait for the next one itself
+                double work;
+                if (nums.TryGetValue("inspect", out work) && work == 1 && liveNums.TryGetValue("near_hull", out work) && work == 1) liveNums["inspect"] = 1;
+                if (nums.TryGetValue("suit_talk", out work) && work == 1) liveNums["suit_talk"] = 1;
                 if (t.Kind == "land")
                 {
                     liveNums["height_m"] = Math.Max(0, FlightSampler.Height(live));

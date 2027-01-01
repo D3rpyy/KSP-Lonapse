@@ -78,6 +78,25 @@ static class ScreamTests
                     if (!(bend < 120)) bad += k + " elbow " + bend.ToString("0") + " ";
                 }
         check(bad == "", "pose: the arms stay out of the helmet and the elbows bend normally", bad);
+        // a bone that points ClearAngle away from the middle just touches the helmet, and a smaller angle goes into it
+        string hit = "";
+        for (double d = 0.05; d < 0.8; d += 0.01)
+            for (double len = 0.08; len < 0.4; len += 0.02)
+            {
+                const double R = 0.32;
+                double a = ScreamPose.ClearAngle(d, len, R) * Math.PI / 180, near = 9, end = 0;
+                for (int n = 0; n <= 400; n++)
+                {
+                    double l = len * n / 400, x = l * Math.Cos(a) - d, y = l * Math.Sin(a);
+                    end = Math.Sqrt(x * x + y * y);
+                    near = Math.Min(near, end);
+                }
+                bool stuck = d + len < R;     // even straight away from it the end stays inside
+                if (!stuck && d >= R && near < R - 0.001) hit += "through " + d.ToString("0.00") + "/" + len.ToString("0.00") + " ";
+                if (!stuck && d < R && end < R - 0.001) hit += "end inside " + d.ToString("0.00") + "/" + len.ToString("0.00") + " ";
+                if (a > 0 && !stuck && d >= R && near > R + 0.001) hit += "too wide " + d.ToString("0.00") + "/" + len.ToString("0.00") + " ";
+            }
+        check(hit == "" && ScreamPose.ClearAngle(1, 0.3, 0.32) == 0 && ScreamPose.ClearAngle(0.4, 0.3, double.NaN) == 0, "pose: an arm goes around the helmet and not through it", hit);
         check(ScreamPose.ArmAmount(Scream.Gasp, 0.1f, false) == 0 && ScreamPose.ArmAmount(Scream.Whimper, 0.1f, false) == 0
               && ScreamPose.ArmAmount(Scream.Fall, 1f, false) == 1 && ScreamPose.ArmAmount(Scream.Impact, 1f, true) < 1
               && ScreamPose.ArmAmount(Scream.Yelp, 2f, false) < 0.1f, "pose: only a scream moves the arms", null);

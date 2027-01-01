@@ -34,6 +34,8 @@ namespace Lonapse
         int parts = -1, motors, broken;
         float wheelLeft, slopeLeft, placeLeft;
         double reported;
+        /// <summary>Wheels with a motor, on a rover or on what the ship carries.</summary>
+        public int Motors { get { return motors; } }
         bool wasDriving, driveNoted;
 
         public RoverReader() { GameEvents.onWheelRepaired.Add(OnRepaired); }
@@ -91,6 +93,7 @@ namespace Lonapse
             if (v == null || !s.valid || s.eva) { if (ship != null) Switch(null); return false; }
             if (!ReferenceEquals(v, ship)) Switch(v);
             bool marked = v.vesselType == VesselType.Rover;
+            if (!v.packed && v.parts.Count != parts) FindWheels(v);
             // on the pad or the runway nothing happened yet, and a packed ship stands still
             if (v.packed || v.situation == Vessel.Situations.PRELAUNCH) return marked;
 
@@ -99,7 +102,6 @@ namespace Lonapse
                 wheelLeft = WheelTime;
                 RoverRecord saved = Book != null ? Book.FindRover(record.id) : null;
                 if (saved != null && !ReferenceEquals(saved, record)) Take(saved);
-                if (v.parts.Count != parts) FindWheels(v);
                 broken = 0;
                 foreach (Wheel w in wheels) if (w.damage != null && w.damage.isDamaged) broken++;
             }
@@ -126,7 +128,7 @@ namespace Lonapse
             {
                 marked = marked, plane = s.plane || s.planeCraft,
                 mayBe = v.vesselType == VesselType.Ship || v.vesselType == VesselType.Lander || v.vesselType == VesselType.Probe,
-                wheels = wheels.Count, motors = motors, touching = touching, broken = broken, down = down, thrust = s.thrust,
+                wheels = wheels.Count, motors = motors, touching = touching, broken = broken, down = down, thrust = s.thrust || (s.rotorLift && !s.landed),
                 speed = s.srfSpeed, vs = s.vs, gravity = s.gravity, height = s.h, rough = s.roverRough, slope = Slope,
                 ux = up.x, uy = up.y, uz = up.z, vx = way.x, vy = way.y, vz = way.z, ut = Planetarium.GetUniversalTime(),
             }, dt);

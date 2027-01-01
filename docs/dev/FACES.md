@@ -6,7 +6,8 @@ How the eyes work and how a mood shows on a face. Back to the [developer notes](
 
 The lids are modelled after the kerbals of KSP2: a soft rim around the eye that flows into the face, an upper and a lower lid
 that come out from under it, edges that can slant, and lashes. Women have a dark line with long lashes at the outer corner. Men
-have a thin smooth line with very short lashes.
+have a thin smooth line with very short lashes. The lid is thick because the pupil has to fit under it, so the line of the women also goes around
+its edge to the eyeball. Otherwise a strip of skin shows under the lashes.
 
 - [LidMesh.cs](../../src/Kerbals/LidMesh.cs) works out the shape for a pose. No KSP code. The numbers of the two stock heads are in it.
   The rim lies on the real skin of the head, with its light, texture and bones, so there is no visible line and it moves with the cheeks.
@@ -28,7 +29,7 @@ have a thin smooth line with very short lashes.
 | Emotion of a line | see below, for the speaker. Who hears it has an own reaction or none (`Emotions.Reaction`) |
 | Mood of the face (lines, stress, stock grin) | a smile changes little, fear pulls the outer corners down |
 | Mourning | sad, slow blinks |
-| Sun in the face on EVA, an orbital sunrise | squint with both lids. On EVA not behind a lowered visor, and not when a planet, a hill, a building or a part blocks the sun |
+| Sun in the face on EVA, an orbital sunrise | squint with both lids, with the slant of the mood so a sad kerbal stays sad. On EVA not behind a lowered visor, and not when a planet, a hill, a building or a part blocks the sun |
 | Badass | never scared. Worried and scared become focused, and real danger gives a grin |
 | Three to seven minutes without talk or stress | drowsy, any news or jolt wakes them up |
 
@@ -70,6 +71,10 @@ The lower lid stays low in every emotion, because a high one looks like bags und
 the stock one (`Eyelids.Pupil`), so they can change size while the Animator turns them. A line without
 sound, only as a subtitle, does not move the face. `emotionStrength` is in the Kerbals tab and the test buttons are in the Debug tab.
 
+In a scream the arms go up (`ScreamPose.Arm`). On EVA the helmet is much bigger than in the cabin, so `FaceDriver.KeepOffHelmet` turns first the
+upper arm and then the forearm out of the sphere that KSP has around it. The thickness of the sleeve and the length of the hand are guesses,
+and it is not tested in the game.
+
 ## Moods
 
 A happy or excited line does not break through a bad mood (`Emotions.Under`). A worried kerbal looks focused while they say or hear it, and every such line takes some of the worry away.
@@ -92,7 +97,7 @@ somebody who talks gets a `Talk` mouth. A longer mood has the `Quiet` ones. Ever
 idle animations of KSP come by, but only with a good feeling. A mood shows for a part and the stock face fills the rest. That is only for how strong the
 mouth is (`MouthState.Weight`). Which mouth it is stays ours (`MouthState.Shape`), because a mix with the random stock mouth turned a closed
 smile into a creepy row of teeth. Under a
-feeling that is not good `FaceMath.NoGrin` takes the stock grin away. While the crew mourns every mouth is sad, whatever the mood was. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
+feeling that is not good `FaceMath.NoGrin` takes the stock grin away. While the crew mourns every mouth is sad, whatever the mood was. After a death that takes half of `somberTime`, 90 s. Then `crew_lost` in `moods.tsv` still keeps them sad, for about two to three minutes in total before it fades. A probe has a mood too. It has no face, but it picks beeps that fit. Inside a ship KSP picks
 the head pose with the same numbers as the mouth. The poses of the men repeat without end and those of the women play once, so men with a
 feeling kept bobbing their heads. `FaceDriver.Steady` lets the head only drift along, too slow for a bob. That also
 left the head in one pose until the mood was over, so `HeadLooks` turns it a few degrees every 2.5 to 7 seconds. A scared man keeps

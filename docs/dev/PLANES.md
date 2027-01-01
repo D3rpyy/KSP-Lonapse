@@ -23,6 +23,32 @@ only wings and jets count. That is also so when you set the type yourself, becau
 
 The debug overlay shows `mode: plane`. The rules are in [PlaneWatch.cs](../../src/Flight/PlaneWatch.cs).
 
+## Helicopters
+
+A helicopter has the radio and the tower of a plane, but it can't glide and needs no runway. [HeliWatch.cs](../../src/Flight/HeliWatch.cs) decides
+which one it is and doesn't look at the vessel type, because KSP picks that by the cockpit and players change it. Only a Station or a Base never is one.
+
+- On the ground it is a helicopter when a rotor with blades points up, also before the motor is on. In the air it also becomes one after its rotor
+  carried it for 2 s. A tiltrotor is a plane again 2 s after its rotors point forward.
+- Breaking Ground rotors and the ones of Firespitter and Airplane Plus are read by what they are. A rotor that uses the normal engine of KSP is only known by
+  the words rotor, heli or copter in its name, title or tags. Without one of those it stays a plane, like a jump jet.
+- With other engines that can push more than 30% of the weight it has to fly on its rotor first. So a rocket with a small helicopter aboard stays a rocket.
+- A Rover, Lander or Relay that has wheels with a motor has to fly on its rotor first too, because a rover can carry a small helicopter. After a
+  landing it is a rover again when the rotor stands still.
+- Anywhere within 3 km of the middle of an airfield counts as the airfield, so the launch pad and the roof of the VAB too.
+- No V1, no rotate, no stall warning and no lines about wings or runways. Those have `heli=0`.
+- When its rotor stops in the air the crew reacts as in a ship without an engine, with lines of its own (`no_engine=3`). A tail rotor that still turns
+  doesn't count. A rotor without blades doesn't either.
+- A probe helicopter has the same with beeps and Mission Control.
+
+KSP.log says "Helicopter mode on", and the debug overlay shows `mode: helicopter`. None of this is tested in game, and all the limits are guesses.
+
+[BladeWatch.cs](../../src/Flight/BladeWatch.cs) follows the blades of the rotors that point up. Only a blade that KSP reports as broken or destroyed
+counts as lost, so folding and undocking do not. A lost blade is no mayday. The crew says it (`blade_lost`), and Mission Control or the tower tells
+them to land. That happens at most twice per ship. With at least half of the blades gone the rotor only counts as dead while the ship falls faster than
+8 m/s for a second, because some helicopters still fly then (`no_engine=4`). This only works for Breaking Ground, where every blade is a part.
+A Firespitter rotor is one part with its blades.
+
 ## Cockpit warnings
 
 [PlaneWarnings.cs](../../src/Flight/PlaneWarnings.cs) decides what a plane says and has no KSP code, so the tests fly simulated

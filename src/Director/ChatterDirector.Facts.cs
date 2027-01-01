@@ -38,7 +38,7 @@ namespace Lonapse
         {
             FlightSample s = host.sample;
             nums["rolling"] = facts.Rolling;
-            nums["spinning"] = s.valid && s.omega >= SpinRate ? 1 : 0;
+            nums["spinning"] = s.valid && !s.spinCalm && s.omega >= SpinRate ? 1 : 0;
             nums["supersonic"] = s.valid && s.mach >= 1 ? 1 : 0;
             nums["max_q"] = launchCalls.MaxQ;
             nums["blackout_soon"] = facts.BlackoutSoon ? 1 : 0;

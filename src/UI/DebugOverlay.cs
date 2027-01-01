@@ -51,7 +51,7 @@ namespace Lonapse
             sb.Append("omega ").Append(s.omega.ToString("0.00", Inv)).Append(" rad/s  g ").Append(s.g.ToString("0.0", Inv))
               .Append("  q ").Append(s.qKPa.ToString("0.0", Inv)).Append(" kPa  vs ").Append(s.vs.ToString("0.0", Inv))
               .Append("  h ").Append(s.h.ToString("0", Inv)).Append('\n');
-            sb.Append("heat ").Append(s.heatRatio.ToString("0.00", Inv)).Append("  fuel ").Append(s.fuelFrac.ToString("0.00", Inv))
+            sb.Append("heat ").Append(s.heatRatio.ToString("0.00", Inv)).Append(s.heatCabin ? " (cabin)" : "").Append("  fuel ").Append(s.fuelFrac.ToString("0.00", Inv))
               .Append("  throttle ").Append(s.throttle.ToString("0.00", Inv)).Append('\n');
             sb.Append("plasma p ").Append(st.plasma.ToString("0.00", Inv)).Append(" (raw ").Append(st.plasmaRaw.ToString("0.00", Inv))
               .Append(")  qv ").Append(st.qv.ToString("0", Inv)).Append('\n');
@@ -62,7 +62,7 @@ namespace Lonapse
               .Append("  beeps ").Append(cfg.beepsEnabled).Append("  chutes ").Append(host.chutes.Count).Append('\n');
             if (host.stationMode)
                 sb.Append("station MC check-in in ").Append(host.director.stationMcLeft.ToString("0", Inv)).Append(" s\n");
-            sb.Append("mode: ").Append(host.stationMode ? "station/base" : host.sample.plane ? "plane" : "normal")
+            sb.Append("mode: ").Append(host.stationMode ? "station/base" : host.sample.heli ? "helicopter" : host.sample.plane ? "plane" : "normal")
               .Append("  rails warp ").Append(host.railsWarp).Append(host.warpChatter ? " (chatter)" : "").Append('\n');
             if (s.plane && host.warnings != null)
             {

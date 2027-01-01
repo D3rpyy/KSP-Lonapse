@@ -47,12 +47,24 @@ cause a burst of calls.
   Every panic line also makes the next one a little harder (`panicEscStep`). A token bucket (`talkBurst`,
   `talkPerMinute`) stops the radio from flooding.
 - **No broken record.** Once the crew has talked about a cause (like vibration, spin or heat), they don't bring up the
-  same cause again for 45 s (`causeRepeatGap`). This holds at any radio amount, so a high setting at max Q doesn't
+  same cause again for 10 s (`causeRepeatGap`), or 45 s for pressure, heat, G force and plasma. The same line also waits 45 s. This holds at any radio amount, so a high setting at max Q doesn't
   turn into "this is shaking a lot" over and over.
 - **No jokes in danger.** `DangerWatch` tells real danger from a rough ride. In danger, scenes with `danger=0` in `when` and
   intercom chats don't play, and news about the battery, the signal or science waits. The crew, Mission Control and the probe
   talk about the worst problem first: the ground, a spin, heat, a dead engine, then fuel. The talk about falling without fuel
   (`fuel_out_fall`) still has jokes.
+- **The first words about a spin come at once**, 2 s after `DangerWatch` sees it. After that the normal talk goes on about it. Talk about the low flight,
+  cabin talk and calls to the tower wait until the danger of the spin is over. A helicopter counts as spinning from about 90 degrees per second
+  (`StressModel.HeliSpin`), other ships from 130. A probe has the same with Mission Control. Not tested in game, and the limits are guesses.
+- **Maintenance takes a while.** On EVA `HullWatch` allows lines about work on the ship (`inspect=1`) after 15 s beside the ship,
+  and then once per 3 minutes. Going in and out again does not skip that wait.
+- **The suit is one subject of many.** On EVA at most one in four talks is about the suit (`suit_talk=1`, `SuitTalk`). It counts talks, so the radio
+  amount doesn't change the share.
+- **Science by hand.** On EVA the ships within 500 m are searched for data too, so an experiment that a kerbal runs from outside no longer
+  counts as reset. An experiment within 8 m that goes from used up to usable was restored (`on=restore`). Resets and restores share one
+  talk per 30 s. Not tested in game.
+- **Small talk outside.** Calm talk on EVA is suit chats, Mission Control remarks (`trigger=eva`), check-ins (`flight.eva_check`) and
+  `flight.chatter` with `on_eva=1`. A kerbal alone gets about 55 % remarks, 27 % chatter and 18 % check-ins. Not tested in game.
 - **A new name in flight** (`RenameWatch`) gives one reaction through the mod event queue, `lonapse.renamed` for a crew and `probe.renamed` for a
   probe, with `{x_old}` and `{x_new}`. KSP renames a vessel by itself when it docks or splits, so a name that changes around that is ignored.
 - **Only real danger is scary.** `StressModel.realDanger` is on for a spin, heat, a fall, crushing G, a dead engine on the way
@@ -114,10 +126,18 @@ works out these parts, each between 0 and 1:
 | gforce | G load, 2.5 to 8 g | 0.85 |
 | q | dynamic pressure, 15 to 45 kPa | 0.60 |
 | ground | descending fast close to the ground (time to impact under 25 s) | 0.90 |
-| heat | hottest part relative to its max temperature, 55 to 92% | 0.80 |
+| heat | the part that worries the crew most, see below | 0.80 |
 | plasma | reentry plasma, same model as the CommNet blackout | 0.35 |
 | fuel | under 10% fuel while the throttle is up (see below) | 0.40 |
 | impulse | short kicks from staging, liftoff and parts exploding | 1.00 |
+
+Heat starts where KSP shows its heat bar, at 62.5% of the limit of a part, or higher when the part has its own number. A part that is hot
+but stays that way is at most 0.3, because engines and reactors are made for it. A part with crew in it goes to 0.5. Only a part
+that glows and reaches its limit within 30 s is a danger, and from 92% it always is. The skin of a heat shield doesn't count while it has
+ablator left. Lines that say the cabin or the hull is hot only come when the hot part has crew in it, or when the air heats the ship.
+KSP.log names the part, how hot it is and how long it has left. A probe uses the same numbers. None of this is tested in game yet.
+
+Spin doesn't count when the ship turns to make gravity, see [Centrifuges](#centrifuges).
 
 Spin, G force and impulse are ignored while the vessel is on rails and for 3 s after loading or switching vessels,
 because the physics jump around a bit then.
@@ -133,8 +153,14 @@ to pressure and plasma: their weight drops to 20% (`planeSteadyFactor`) over abo
 A helicopter has no engine that KSP counts as one. [RotorWatch.cs](../../src/Flight/RotorWatch.cs) sees that a rotor carries the ship when it hangs
 in the air for half a second without an engine or a parachute. From then on the crew trusts the rotor to stop a fall until it stops
 turning, and nobody says that there is no engine. How much it can lift is not known, so twice the gravity is a guess (`Lift`).
-KSP's own spin is the average of all parts, blades too, so with a rotor aboard the spin of the part the ship is flown from
-counts. Leaving the ground on a rotor gives no liftoff kick, because a soft landing often bounces.
+KSP's own spin is the average of all parts, also blades and gravity rings, so for every ship the spin of the part it is flown from
+counts. A ship that is flown from a part on the ring itself still spins. Leaving the ground on a rotor gives no liftoff kick, because a soft landing often bounces.
+A helicopter gets no stall warning or stick rattle. It counts as one when the rotor carries it and turns around the up axis of the ship,
+so a plane with propellers keeps both. `RotorReader` finds the rotors. It knows the Breaking Ground ones and the engine of Firespitter, which
+Airplane Plus uses too. The other mods with rotors use the normal engine of KSP. There it is a helicopter when most of the thrust lifts
+the ship by its back, which also counts for a jump jet in a hover.
+A plane needs no list of engines. A glider always loses height or speed, so a plane that keeps both has something that pushes it
+(`PushWatch`).
 
 The parts combine as `1 - product(1 - weight * component)`. So one strong part is enough, and several medium ones add
 up. The result is smoothed: it rises over about 3 s (`attackTau`, 0.35 s for sudden events), holds 1.5 s and then
@@ -218,6 +244,8 @@ spin, G and small bumps are ignored, for at most 5 s per approach (`dockGuardMax
 
 - A wreck is at least 4 parts lost on or near the ground, or at least half of the craft in the air. It plays `crash` in place of
   `part_lost`, then `after_wreck` for 4 minutes, or 75 s when the craft still flies.
+- Mission Control or the tower asks at most once if anybody is still there (`RadioCheck` in [Aftermath.cs](../../src/Director/Aftermath.cs)). When
+  the crew or the probe already talked in the `crash` exchange nobody asks at all. A new line that asks for an answer has to be in the list there.
 - A kerbal in another piece of the wreck talks over the radio with the one in the active piece (`after_split`).
 - A dead kerbal plays `crew_lost`, then `after_loss` for up to `somberTime`. This outweighs the wreck.
 - It works the same for rockets and planes. The `when` column picks lines for the ground and the pad, the air or space.
@@ -241,9 +269,11 @@ spin, G and small bumps are ignored, for at most 5 s per approach (`dockGuardMax
 happened. [RoverReader.cs](../../src/Flight/RoverReader.cs) reads the ship for it, and `ChatterDirector.Rover.cs` picks the lines.
 
 A ship of the type Rover always counts. A Ship, Lander or Probe counts after 100 m on motor wheels without an engine, until it takes off.
-Its air time, tilt and shaking only count as stress on the ground and in a jump. `RoverAir` calls it a flight when an engine pushes in the
+Its air time, tilt and shaking only count as stress on the ground and in a jump. `RoverAir` calls it a flight when an engine or a rotor lifts it in the
 air, after a minute, or when it was never on the ground, and that lasts until it lands. So a rocket with the type Rover is as calm as any
 other rocket, and it has the launch cap too.
+A ship of the type Rover that flew for more than 2 s is no rover until it has driven 20 m or a part came off on the ground (`RoverAir.Ship`). So a
+lander stage with a rover on it gets the landing callouts, the fuel warnings and the landing talk of a lander. Not tested in game.
 Landing legs are not wheels here, and planes keep their own rules. A drive starts after 50 m and ends after a minute without moving.
 
 - Setting off, a broken wheel, a repair, a rollover, the distance (1, 5, 10, 25, 50 and 100 km) and arriving go to Mission Control when
@@ -290,6 +320,28 @@ broken wheel and a rollover. "Back" is only said when the log knows where the dr
 The Debug tab shows what the watch sees under the flight log, and every moment is in KSP.log with the speed, the slope and how rough it
 was. The limits for a bump, a slide and too fast are guesses until I have driven enough. Wheels of other mods, robotic parts and a
 rover that is carried by another ship are not tested.
+
+## Centrifuges
+
+Lonapse doesn't know which ships have a centrifuge. It looks at every cabin with crew in it and measures how much gravity the turning gives.
+That works for a ring on a rotor of any mod and for a ship that turns as a whole. The centrifuges of Station Parts Expansion Redux only turn
+their model, so those are read by name. Centrifuges of other mods that do the same are not seen.
+
+It is a centrifuge after 20 s of steady turning around one axis, with 0.1 to 2 g for the crew, in space. A spin that begins
+within 30 s after a crash or a lost part never is, until the ship stood still. A ship that suddenly spins faster or starts to wobble is scary
+again. So is every spin in an atmosphere. A little roll around the long side of a ship that spins end over end doesn't matter. A long ship that tumbles very steadily without a crash still looks like a centrifuge.
+
+- The crew talks when a ring begins to turn, when the spin is steady and when it stops. A ship that turns as a whole only has the last two.
+- Each of those comes at most once per minute. While it turns there are at most 4 small talks per spin. The radio amount doesn't
+  change that.
+- The first small talk comes 30 s after the spin counts, the next ones 3 to 4 minutes apart. Time warp hides the spin, but when it is
+  back within 5 minutes the wait and the maximum go on. News waits up to 45 s for free air (`SpinWait`).
+- When the crew sits in the hub, the empty cabins of the ring are measured. The spin doesn't scare anybody then, and the crew talks about
+  what they see and not about gravity (`spin_hub_*`). A steady tumble with the crew in the middle and an empty cabin far out looks the same.
+- A probe has the same moments with beeps and Mission Control. There its own core or an empty cabin is measured.
+
+KSP.log says when Lonapse sees a centrifuge, of which kind and with how much gravity. It also says once why a spin with enough
+gravity doesn't count, after 40 s. The limits are guesses until they are flown.
 
 ## Stations and bases
 

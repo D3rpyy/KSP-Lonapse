@@ -8,6 +8,7 @@ namespace Lonapse
     public partial class ChatterDirector
     {
         readonly Aftermath aftermath = new Aftermath();
+        readonly RadioCheck radioCheck = new RadioCheck();
         readonly HashSet<string> aftermathSaid = new HashSet<string>();
         readonly HashSet<string> aftermathCrew = new HashSet<string>();   // everyone of this flight, in any piece
         uint aftermathCraft;   // the craft that broke, every piece of it has the same number
@@ -120,7 +121,7 @@ namespace Lonapse
         /// with other kerbals has nothing to do with it.</summary>
         void AftermathVesselChanged()
         {
-            if (!aftermath.Active(clock)) return;
+            if (!aftermath.Active(clock)) { radioCheck.Reset(); return; }
             try
             {
                 Vessel v = FlightGlobals.ActiveVessel;
@@ -132,6 +133,7 @@ namespace Lonapse
             catch (Exception e) { Log.Exception("AftermathVesselChanged", e); }
             if (aftermath.Kind != AftermathKind.Loss) somberUntil = -1f;
             aftermath.Stop();
+            radioCheck.Reset();
             Log.Info("Aftermath: ended, another vessel");
         }
 
@@ -198,7 +200,7 @@ namespace Lonapse
                 host.signal.connected && !mcBlackout && !host.evaMode)
             {
                 string prefix = contactHeard ? "checkback_" : "contact_";
-                bool attempted = false;
+                bool attempted = !contactHeard && radioCheck.Done(clock);
                 foreach (string id in aftermathSaid) if (id.StartsWith(prefix, StringComparison.Ordinal)) attempted = true;
                 if (!attempted)
                 {

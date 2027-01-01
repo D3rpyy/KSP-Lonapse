@@ -9,6 +9,7 @@ namespace Lonapse
         public static readonly string[] Names = { "spin", "gforce", "q", "ground", "heat", "plasma", "fuel", "impulse", "rover", "eva" };
 
         // loss of control: spin component at or above this for LossOfControlTime seconds is a real failure
+        public const double HeliSpin = 1.5;   // 90 degrees per second feels like 130 in a plane, a guess
         public const float LossOfControlSpin = 0.9f, LossOfControlTime = 2f;
 
         public readonly float[] comp = new float[Count];     // raw component values 0..1
@@ -215,9 +216,9 @@ namespace Lonapse
         /// True when the flight has a real failure: overheating, loss of control, or an engine flameout.
         /// Only a real failure lifts the launch cap.
         /// </summary>
-        public static bool RealFailure(double heatRatio, float heatHi, bool engineOut, float lossOfControlTime)
+        public static bool RealFailure(bool tooHot, bool engineOut, float lossOfControlTime)
         {
-            return heatRatio >= heatHi || engineOut || lossOfControlTime >= LossOfControlTime;
+            return tooHot || engineOut || lossOfControlTime >= LossOfControlTime;
         }
 
         public void Tick(ref FlightSample s, float dt)
@@ -249,12 +250,13 @@ namespace Lonapse
             gF = DcMath.Finite(gF);
 
             bool planeAir = s.plane && !s.eva && !s.landed && s.atmDensity > 0;
-            double omega = planeAir ? PlaneSpin(s.omega, s.rollRate, tu.planeRollFactor) : s.omega;
-            comp[Spin] = suppressG ? 0f : DcMath.Smooth(omega, tu.spinLo, tu.spinHi);
+            // a helicopter does not roll for fun, and it is out of control at a lower speed
+            double omega = planeAir && s.heli ? s.omega * HeliSpin : planeAir ? PlaneSpin(s.omega, s.rollRate, tu.planeRollFactor) : s.omega;
+            comp[Spin] = suppressG || s.spinCalm ? 0f : DcMath.Smooth(omega, tu.spinLo, tu.spinHi);
             comp[GForce] = suppressG ? 0f : planeAir ? DcMath.Ramp(gF, tu.planeGLo, tu.planeGHi) : DcMath.Ramp(gF, tu.gLo, tu.gHi);
             comp[Q] = DcMath.Ramp(s.qKPa, tu.qLo, tu.qHi);
             comp[Ground] = planeAir ? PlaneGround(s.vs, s.h, s.gravity) : GroundComponent(s.landed, s.vs, s.h, tu) * (s.eva ? 1f : StopDanger(s.vs, s.h, stopAccel, s.gravity, stopSpeed));
-            comp[Heat] = DcMath.Ramp(s.heatRatio, tu.heatLo, tu.heatHi);
+            comp[Heat] = s.heatRead ? s.heatFear : DcMath.Ramp(s.heatRatio, tu.heatLo, tu.heatHi);
             // On EVA the jetpack propellant is handled by the Eva component, so Fuel stays 0 there (no double count).
             comp[Fuel] = (!s.eva && s.throttle > tu.fuelThrottle && !s.landed) ? DcMath.Ramp(tu.fuelLow - s.fuelFrac, 0, tu.fuelLow) : 0f;
             if (fuelFear > 0f && !s.eva && !s.landed) { comp[Fuel] = 1f; weight[Fuel] = Math.Max(weight[Fuel], DcMath.Clamp01(fuelFear)); }

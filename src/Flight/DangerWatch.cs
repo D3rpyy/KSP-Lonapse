@@ -25,9 +25,15 @@ namespace Lonapse
         /// <summary>The worst problem, null when there is none or when somebody only panics.</summary>
         public string Cause { get; private set; }
 
-        float since, calm;
+        /// <summary>s that the worst problem has been the same one.</summary>
+        public float CauseTime { get; private set; }
+        /// <summary>The ship spins out of control, or did a few seconds ago.</summary>
+        public bool Spins { get { return On && last == "spin"; } }
 
-        public void Reset() { On = false; Cause = null; since = calm = 0f; }
+        float since, calm;
+        string last;
+
+        public void Reset() { On = false; Cause = last = null; since = calm = CauseTime = 0f; }
 
         /// <summary>The problem that kills first goes first: the ground, then a spin (it has to stop before anything else
         /// can be fixed), then heat, a dead engine and the fuel.</summary>
@@ -47,7 +53,10 @@ namespace Lonapse
         {
             // on the ground it is over at once, so the relief can be heard
             if (!i.valid || i.landed) { Reset(); return false; }
+            string was = Cause;
             Cause = Worst(i, On);
+            CauseTime = Cause == was ? CauseTime + dt : 0f;
+            if (Cause != null) last = Cause;
             if (Cause != null || i.panic)
             {
                 calm = 0f;

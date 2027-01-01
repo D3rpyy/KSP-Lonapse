@@ -1145,6 +1145,8 @@ public static partial class Tests
             TouristTests.Run((ok, name, detail) => Check(ok, name, detail));
             SceneTimingTests.Run((ok, name, detail) => Check(ok, name, detail));
             RoverTests.Run((ok, name, detail) => Check(ok, name, detail));
+            SpinTests.Run((ok, name, detail) => Check(ok, name, detail));
+            HeliTests.Run((ok, name, detail) => Check(ok, name, detail));
 
             // generated file: lonapse_text column is read as written
             List<string> gen = new List<string> {

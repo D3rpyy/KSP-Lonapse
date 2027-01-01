@@ -89,7 +89,7 @@ namespace Lonapse
             bool quiet = free && clock - Math.Max(lastRadioClock, lastChatClock) > FlightTalkAir;
 
             TipTick(v, s, down, flies, game, hold, free);
-            bool safe = down || holds || (s.plane && air) || s.rover || s.rotorLift || (air && (s.chuteStowed || s.chuteOpen));
+            bool safe = down || holds || (s.heli ? s.rotorCarries : s.plane && air) || s.rover || (s.rotorLift && !s.heli) || (air && (s.chuteStowed || s.chuteOpen));
             FuelOutTick(v, s, safe, inAir, game, hold, quiet);
             FuelShortTick(v, s, safe, inAir, game, hold, quiet);
 
@@ -274,7 +274,7 @@ namespace Lonapse
                 fuelAlarm = true;
                 fuelAt = -1f;   // "low on fuel" is old news
                 rtNumbersAt = -100f;
-                Log.Info((enginesAboard ? "Out of fuel: no engine can help anymore, " : "No way to stop: no engine aboard, ") + s.h.ToString("0") + " m up, about " + left.ToString("0") + " s left");
+                Log.Info((enginesAboard ? "Out of fuel: no engine can help anymore, " : s.heli ? (s.bladesFail ? "No way to stop: too many blades are gone, " : "No way to stop: the rotor stands still, ") : "No way to stop: no engine aboard, ") + s.h.ToString("0") + " m up, about " + left.ToString("0") + " s left");
                 if (v.id == fuelOutShip) fuelOut.Known();
                 else if (fuelOut.First) host.PlayReadSfx("sfx/fuel_light");
                 return;
@@ -439,8 +439,8 @@ namespace Lonapse
                 // a cabin that never had an engine and stands next to another one is part of a base, nobody is stuck there
                 i.helpNear = host.probeMode ? ship != null
                     : place == Haven.Ride || (!wreck && (havenTug || (place != Haven.None && (!down || !strand.HadEngines))));
-                bool stays = v.vesselType == VesselType.Station || v.vesselType == VesselType.Base || v.vesselType == VesselType.Relay || host.stationMode;
-                i.counts = strand.Counts(stays, s.rover, wreck, host.probeMode, down);
+                bool stays = v.vesselType == VesselType.Station || v.vesselType == VesselType.Base || (v.vesselType == VesselType.Relay && !s.heli) || host.stationMode;
+                i.counts = strand.Counts(stays, s.roverCraft, wreck, host.probeMode, down);
             }
             string key = wreck ? WreckKey : v.id.ToString();
             bool was = strand.Stranded;
@@ -539,7 +539,7 @@ namespace Lonapse
             return !fuelOut.Active && !fuelShort.Active && !engineWait.Waiting && !lateBurn.Open && !ReadoutHold && !CriticalNow && !launchCalls.Leaving
                    && waitingLaunch == LaunchCall.None && !(liftoffAt >= 0f && !liftoffDone) && planeEvent == null && momentEvent == null && clock >= quietUntil
                    && !planeRadio.Approaching && (climbTalkAt < 0f || climbTalkAt - clock > 10f)
-                   && (host.countdown == null || !host.countdown.Running) && host.stress.stress < LowTalkStress && !CommentWaits && !runtimeChatPending;
+                   && (host.countdown == null || !host.countdown.Running) && host.stress.stress < LowTalkStress && !CommentWaits && !runtimeChatPending && !danger.Spins;
         }
 
         void SayLow(LowCall call)

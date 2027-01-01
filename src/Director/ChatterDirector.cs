@@ -1662,7 +1662,7 @@ namespace Lonapse
 
         /// <summary>
         /// Tense and panic radio picks (MC said "Keep an eye on the data" over and over while the
-        /// craft was spinning). Scenes picked within causeRepeatGap s are left out. When every candidate was picked
+        /// craft was spinning). Scenes picked within SceneGap s are left out. When every candidate was picked
         /// that recently, a cause scene may repeat, a generic cause-any scene never: then nothing is picked.
         /// A cause-any scene is left out for the longer
         /// calmRepeatGap. Those scenes play whenever the cause was just talked about, so they came back every minute.
@@ -1670,7 +1670,7 @@ namespace Lonapse
         private System.Collections.Generic.List<PhraseScene> StressRepeatFilter(System.Collections.Generic.List<PhraseScene> list)
         {
             if (list == null || list.Count == 0) return list;
-            float gap = Tu.causeRepeatGap;
+            float gap = Math.Max(Tu.causeRepeatGap, ProbeRepeatCooldown.SceneGap);   // another line about it may come sooner
             float anyGap = Math.Max(gap, Tu.calmRepeatGap);
             var fresh = new System.Collections.Generic.List<PhraseScene>(list.Count);
             for (int i = 0; i < list.Count; i++)
@@ -1704,6 +1704,11 @@ namespace Lonapse
         /// </summary>
         private PhraseScene PickScene(string ev, string band, Predicate<PhraseScene> filter)
         {
+            if (radioCheck.Done(clock))
+            {
+                Predicate<PhraseScene> also = filter;
+                filter = x => !RadioCheck.Is(x.Id) && (also == null || also(x));
+            }
             string cause = SceneCause();
             if ((band == "tense" || band == "panic") && cause != NoCause)
             {
@@ -1727,7 +1732,7 @@ namespace Lonapse
         private bool CauseFresh(string cause)
         {
             float t;
-            return !causeSaid.TryGetValue(cause, out t) || clock - t >= Tu.causeRepeatGap;
+            return !causeSaid.TryGetValue(cause, out t) || clock - t >= ProbeRepeatCooldown.CauseGap(cause, Tu.causeRepeatGap);
         }
 
         private void NoteCause(PhraseScene sc)
@@ -1772,6 +1777,9 @@ namespace Lonapse
                 if (e.Role == "mc") EnqueueMc(e.Folder, d, e, sc.CrewLines > 0 ? sp : null);
                 else EnqueueCrew(e.Folder, d, 0f, sp, e);
             }
+            radioCheck.Queued(sc.Event, sc.Id, sc.CrewLines > 0, clock);
+            if (sc.Lines[0].Asks("inspect=1")) hullWatch.Said(clock);
+            if (sc.Event == "eva_check" || (host.evaMode && sc.Event == "chatter")) suitTalk.Note(sc.Lines[0].Asks("suit_talk=1"));
             RecordedReply(sc, lines[lines.Count - 1], sc.CrewLines > 0 ? sp : null);
             Log.Debug("Scene " + sc.Id + " (" + sc.Event + ", " + sc.Band + ") queued" + (sp != null ? " for " + sp.displayName : ""));
             return true;
@@ -1853,7 +1861,8 @@ namespace Lonapse
                     }
                     PingBeforeTalk(0.15);
                     if (r < 0.35 && TryEvaChat()) { }   // two kerbals of an EVA group on the suit radio
-                    else if (r < 0.65 && QueueEvaLine()) { }
+                    else if (r < 0.55 && QueueEvaLine()) { }
+                    else if (rng.NextDouble() < 0.6 && EnqueueRadioScene(PickScene("chatter", "calm", EvaChatterOk), null, U(0f, 0.3f))) { }
                     else if (!EnqueueRadioScene(PickScene("eva_check", null, EvaSceneOk), null, U(0f, 0.3f)) && !PhraseClips.Loaded)
                         EnqueueMcFor("eva_check", U(0f, 0.3f));
                     return true;
@@ -1906,6 +1915,7 @@ namespace Lonapse
             if (PhraseClips.Loaded)
             {
                 string band = BandOf(sp, s);
+                if (danger.Spins && band == KerbalVoice.BandNames[0]) band = "tense";   // no small talk in a spin, also when the stress still has to come up
                 if (only && band == KerbalVoice.BandNames[0]) return true;   // a calm kerbal would still make small talk
                 double mcP = McP(1.0);
                 // Persona and trait scenes for this speaker are preferred (PickSceneFor), never a misfit
@@ -2512,6 +2522,7 @@ namespace Lonapse
             bool modHold = host.ModHoldsAir || DockHoldNow || ScienceHoldNow || CrashCertain;
             ReadoutTick(dt, host.ModHoldsAir || CrashCertain || sciPhase != SciPhase.None);
             GroundTick(dt, modHold || MaydayWaits);
+            SpinNewsTick(modHold || MaydayWaits);
             FlightTalkTick(dt, modHold || MaydayWaits);
             FuelTick(modHold || MaydayWaits);
             if (modHold || CommentWaits) holdoff = Math.Max(holdoff, 0.5f);
@@ -2520,9 +2531,12 @@ namespace Lonapse
             FactTick(dt);
             MomentTick(modHold);
             RoverTick(modHold || MaydayWaits);
+            SpinTick(modHold || MaydayWaits);
+            BladeTick(modHold || MaydayWaits);
             TouristTick(dt, modHold || MaydayWaits);
             ScreamTick(dt);
-            PlaneTick(dt, modHold || MaydayWaits);
+            HullTick(dt);
+            PlaneTick(dt, modHold || MaydayWaits || danger.Spins);
             AftermathTick(modHold);
             CriticalTick();
             if (!modHold) LaunchTick(dt);

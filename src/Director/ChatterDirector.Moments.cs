@@ -28,6 +28,8 @@ namespace Lonapse
         /// <summary>A mayday goes before every other call of the plane.</summary>
         bool MaydayWaits { get { return momentEvent != null && !momentCalm; } }
 
+        const double HoverSpeed = 3;    // m/s
+
         /// <summary>The numbers the rows can use in when.</summary>
         void MomentValues(System.Collections.Generic.Dictionary<string, double> nums)
         {
@@ -43,6 +45,7 @@ namespace Lonapse
             nums["from_pad"] = fromPad ? 1 : 0;
             nums["danger"] = danger.On ? 1 : 0;
             RoverValues(nums);
+            SpinValues(nums);
             HavenValues(nums);
             FlightSample s = host.sample;
             nums["has_air"] = s.valid && s.atmDepth > 0 ? 1 : 0;
@@ -51,11 +54,16 @@ namespace Lonapse
             nums["chute_out"] = s.valid && s.chuteOpen ? 1 : 0;
             nums["main_chute"] = s.valid && s.mainStowed ? 1 : 0;
             nums["engine_on"] = s.valid && (s.thrust || engineBurns) ? 1 : 0;
+            // 4: a rotor that lost too many blades. 3: a helicopter with a rotor that stopped, which has no engine for KSP
             // 2: the engine works and has fuel, so neither the lines about empty tanks nor those about no engine fit
-            nums["no_engine"] = fuelShort.Active ? 2 : fuelOut.Active && !enginesAboard ? 1 : 0;
+            nums["no_engine"] = fuelShort.Active ? 2 : fuelOut.Active && !enginesAboard && host.sample.heli ? (host.sample.bladesFail ? 4 : 3) : fuelOut.Active && !enginesAboard ? 1 : 0;
             nums["list_again"] = listAgain ? 1 : 0;
             nums["stranded"] = strand.Stranded ? 1 : 0;
             nums["plane"] = s.valid && s.plane ? 1 : 0;
+            nums["heli"] = s.valid && s.heli ? 1 : 0;
+            nums["blades_lost"] = s.valid && s.heli ? s.bladesLost : 0;
+            nums["blades_half"] = s.valid && s.heli && s.bladesHalf ? 1 : 0;
+            nums["hover"] = s.valid && s.heli && !s.landed && s.srfSpeed < HoverSpeed ? 1 : 0;
             nums["tips"] = tip.Tipped ? Math.Min(TipWatch.Lines, tip.Said + 1) : 0;
             nums["late_call"] = lateCalled ? 1 : 0;
             nums["screamed"] = CrewScreamed ? 1 : 0;

@@ -420,7 +420,7 @@ namespace Lonapse
             // somebody behind the window of another ship is not on the radio, but what they felt has to fade too
             if (k == null && !host.paused) moods.Update(f.name, dt, false, null, host.railsWarp);
             if (f.speaking || test) f.heardLine = null;
-            bool somber = !test && host.director != null && host.director.Somber;
+            bool somber = !test && host.director != null && host.director.Mourns;
             if (!somber) f.mourns = false;
             else
             {
@@ -1157,7 +1157,7 @@ namespace Lonapse
             bool newTest = test >= 0 && test != lidTestStep;
             lidTestStep = test;
             if (test >= 0) lidTestName = LidTests[test];
-            bool somber = host.director != null && host.director.Somber;
+            bool somber = host.director != null && host.director.Mourns;
             foreach (Face f in faces.Values)
             {
                 if (f.root == null) continue;
@@ -1366,9 +1366,36 @@ namespace Lonapse
                 ScreamPose.Arm(f.scream, i == 0, f.screamT, f.screamSeed, out ux, out uy, out uz, out fx, out fy, out fz);
                 a.upper.Aim(a.fore.t, side * ux + up * uy + fwd * uz, w);
                 a.fore.Aim(a.wrist, side * fx + up * fy + fwd * fz, w);
+                if (f.evaBody != null) KeepOffHelmet(a, f.evaBody.helmetCollider, side, Mathf.Clamp01(w * 4f));
             }
             f.armsWritten = true;
             return true;
+        }
+
+        private const float ArmThick = 0.05f;     // m, half a sleeve or glove. A guess
+        private const float HandLength = 0.09f;   // m, from the wrist to the fingertips. A guess
+
+        /// <summary>The EVA helmet is a lot bigger than the one in the cabin. KSP has a sphere around it, which shrinks when the helmet comes
+        /// off. First the elbow goes out of it and then the forearm with the hand.</summary>
+        private static void KeepOffHelmet(Arm a, SphereCollider helmet, Vector3 side, float w)
+        {
+            if (helmet == null) return;
+            Vector3 middle = helmet.transform.TransformPoint(helmet.center), size = helmet.transform.lossyScale;
+            float radius = helmet.radius * Mathf.Max(Mathf.Abs(size.x), Mathf.Abs(size.y), Mathf.Abs(size.z)) + ArmThick;
+            TurnAway(a.upper, a.fore.t, middle, radius, 0f, side, w);
+            TurnAway(a.fore, a.wrist, middle, radius, HandLength, side, w);
+        }
+
+        private static void TurnAway(Bone b, Transform end, Vector3 middle, float radius, float extra, Vector3 side, float w)
+        {
+            Vector3 dir = end.position - b.t.position, to = middle - b.t.position;
+            float least = (float)ScreamPose.ClearAngle(to.magnitude, dir.magnitude + extra, radius);
+            float angle = Vector3.Angle(to, dir);
+            if (angle >= least) return;
+            // the shortest way out. One that points at the middle has no shortest way, so it goes to its own side
+            Vector3 axis = Vector3.Cross(to, angle > 1f ? dir : side);
+            if (axis.sqrMagnitude < 1e-10f) return;
+            b.Aim(end, Quaternion.AngleAxis(least, axis.normalized) * to, w);
         }
 
         private static void ResetArms(Face f)

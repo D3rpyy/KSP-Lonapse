@@ -53,6 +53,9 @@ namespace Lonapse
         int[] near;                             // the triangles of it around this eye
         readonly float xx, xy, xz, yx, yy, yz;  // the X and Y axis of the face
         readonly float rim;                     // radians, from the face axis to the inner edge of the rim
+        /// <summary>The points of the line and the lashes. Women have two rows after them, for the underside of the lid.</summary>
+        public const int LashPoints = (LashCols + 1) * LashRows;
+        const float Under = 1.5f;               // degrees the line lies in front of that underside
         public const int LidStart = (RimCols + 1) * RimRows, LidSize = (LidCols + 1) * LidRows;
 
         public LidMesh(EyeShape e, HeadSkin on)
@@ -67,7 +70,7 @@ namespace Lonapse
             int n = LidStart + 2 * LidSize;
             skin = new float[n * 3]; skinN = new float[n * 3]; skinUv = new float[n * 2];
             bonePos = new float[n * 3]; boneNormal = new float[n * 3]; boneWeight = new float[n * 4]; boneIndex = new int[n * 4];
-            lash = new float[(LashCols + 1) * LashRows * 3]; lashN = new float[lash.Length];
+            lash = new float[(LashCols + 1) * (LashRows + (e.female ? 2 : 0)) * 3]; lashN = new float[lash.Length];
             var tri = new System.Collections.Generic.List<int>();
             Rim();
             Grid(tri, 0, RimCols, RimRows, false, false);
@@ -76,6 +79,7 @@ namespace Lonapse
             skinTri = tri.ToArray();
             tri.Clear();
             Grid(tri, 0, LashCols, LashRows, false, true);
+            if (e.female) Grid(tri, LashPoints, LashCols, 2, false, true);
             lashTri = tri.ToArray();
             float u, v;
             FaceUv(0f, 1.5f, out u, out v);
@@ -368,6 +372,16 @@ namespace Lonapse
                     }
                     int i = r * (LashCols + 1) + c;
                     Put(lash, i, px, py, pz);
+                    Put(lashN, i, x, y, z);
+                }
+                if (!eye.female) continue;
+                // the lid is thick, because the pupil has to fit under it. Without this its edge shows as a strip of skin under the line
+                for (int r = 0; r < 2; r++)
+                {
+                    float b = r == 0 ? a : a + Under * Deg, y = -(float)Math.Sin(b) * cx, z = (float)Math.Cos(b) * cx;
+                    float R = r == 0 ? Radius(x, y, z, closed) + 0.018f : 1f;
+                    int i = LashPoints + r * (LashCols + 1) + c;
+                    Put(lash, i, x * R, y * R, z * R);
                     Put(lashN, i, x, y, z);
                 }
             }

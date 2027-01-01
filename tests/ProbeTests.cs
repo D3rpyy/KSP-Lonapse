@@ -23,6 +23,11 @@ public static partial class Tests
         DangerInput tumble = fly; tumble.spin = 0.4f;
         Check(!Danger(d, tumble, 0.3f) && Danger(d, tumble, 1f) && d.Cause == "spin", "danger: a tumble counts, a short peak does not", null);
         Check(Danger(d, fly, 4f) && !Danger(d, fly, 3f), "danger: it holds a few seconds after the problem is gone", null);
+        Danger(d, tumble, 2f);
+        bool spun = d.Spins && d.CauseTime > 1.5f;
+        Danger(d, fly, 3f); bool after = d.Spins && d.Cause == null;
+        Danger(d, fly, 5f);
+        Check(spun && after && !d.Spins, "danger: other talk waits for a spin and a few seconds after it", null);
         DangerInput all = tumble; all.ground = 0.9f; all.heat = 1f; all.engineOut = true; all.fuelFear = 0.5f;
         Danger(d, all, 1f);
         Check(d.Cause == "ground", "danger: the ground goes before everything", d.Cause);
@@ -65,6 +70,11 @@ public static partial class Tests
         Check(repeat.Allowed("heat", "probe_stress", "heat", 8, 45, 600), "a new stress cause can still warn immediately", null);
         Check(repeat.Allowed("pressure", "probe_stress", "q", 45, 45, 600), "pressure can be mentioned after its cooldown", null);
         Check(repeat.Allowed("pressure", "part_lost", "q", 4, 45, 600), "critical event reactions bypass scheduled chatter cooldowns", null);
+        repeat.Stamp("turning", "probe_stress", "spin", 0);
+        Check(!repeat.Allowed("turning", "probe_stress", "spin", 12, 10, 600) && repeat.Allowed("other-turning", "probe_stress", "spin", 12, 10, 600), "a spin can come back after 10 s, but with other words", null);
+        Check(!repeat.Allowed("other-pressure", "probe_stress", "q", 44, 10, 600) && repeat.Allowed("other-pressure", "probe_stress", "q", 45, 10, 600), "pressure still waits 45 s", null);
+        foreach (string slow in new[] { "q", "heat", "gforce", "plasma" })
+            Check(ProbeRepeatCooldown.CauseGap(slow, 10) == 45 && ProbeRepeatCooldown.CauseGap(slow, 90) == 90 && Array.IndexOf(StressModel.Names, slow) >= 0, "the long gap counts for " + slow, null);
         repeat.Stamp("generic", "probe_stress", "any", 0);
         Check(!repeat.Allowed("generic", "probe_stress", "any", 45, 45, 600) && repeat.Allowed("generic", "probe_stress", "any", 600, 45, 600), "generic stress reassurance uses the longer conversation cooldown", null);
         repeat.Clear();
@@ -760,7 +770,10 @@ public static partial class Tests
             Check(RadioNoise.Gain(2f) == 2f * RadioNoise.Gain(1f), "volume: radio static has the same doubled headroom", null);
         }
         Settings old = new Settings(); old.tuningVersion = Tuning.CurrentVersion;
-        Check(old.MigrateValues(Tuning.CurrentVersion).Count == 0 && Tuning.CurrentVersion == 22, "settings: no migration needed at the current version", null);
+        Check(old.MigrateValues(Tuning.CurrentVersion).Count == 0 && Tuning.CurrentVersion == 23, "settings: no migration needed at the current version", null);
+        Settings gap = new Settings(), ownGap = new Settings(); gap.tuning.causeRepeatGap = 45f; ownGap.tuning.causeRepeatGap = 90f;
+        gap.MigrateValues(22); ownGap.MigrateValues(22);
+        Check(gap.tuning.causeRepeatGap == 10f && ownGap.tuning.causeRepeatGap == 90f, "settings: a danger is mentioned again after 10 s, an own value stays", null);
         {
             Settings v20 = new Settings(); v20.tuning.genderPitchMale = 1.08f;
             v20.MigrateValues(20);

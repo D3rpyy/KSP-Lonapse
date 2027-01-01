@@ -183,6 +183,7 @@ namespace Lonapse
             Switch(ref s.groundTalk, "Landing on and leaving a planet or moon");
             Switch(ref s.fuelTalk, "Refueling and moving fuel");
             Switch(ref s.roverTalk, "Driving a rover", "Bumps, jumps, broken wheels and small talk on the way. A probe rover has its own switch in the Probes tab.");
+            Switch(ref s.spinTalk, "Centrifuges", "A ring or a whole ship that spins to make gravity. Also for probes.");
             EndCard();
 
             Card("Callouts");

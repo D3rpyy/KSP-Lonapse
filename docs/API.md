@@ -65,7 +65,7 @@ All dialogue uses the same TSV format. Put your files in the folder that fits th
 
 The filename helps you find the lines. The fields inside decide when and how they play. The shipped files use
 `intercom_chatter.tsv` and `radio_chatter.tsv` for routine conversations, `events.tsv` for event conversations,
-and `docking.tsv` and `landing.tsv` for those parts of the flight. Replies sit beside the reports they answer.
+`eva_flag.tsv` for everything outside on EVA, and `docking.tsv` and `landing.tsv` for those parts of the flight. Replies sit beside the reports they answer.
 Shared replies are in `reports.tsv` and still use `trigger=reply`.
 
 ## Emotions
@@ -317,6 +317,9 @@ vessels to be landed or splashed and each moving below 0.5 m/s relative to the s
 Use `{other}` for the other speaker, `{my_ship}` and `{their_ship}` for vessel names when aboard,
 and `{pair_m}` for the distance in meters.
 - `flight.eva_check` is an EVA radio check-in.
+- `flight.chatter` with `band=calm` is also the small talk on EVA. Start `when` with `on_eva=1`, and use `phase` for the
+  place, like in every other table. `orbit`, `coast` and `landed` work, and `idle` fits all of them. Chatter without `on_eva=1`
+  doesn't play outside.
 - `flight.eva_fall` is a response when an EVA kerbal falls over.
 
 Flight actions:
@@ -409,7 +412,7 @@ Flight actions:
 - `flight.land_tipped`, `fuel_out`, `fuel_out_fall`, `engine_wait`, `low_climb`, `low_fall`, `land_late_open`, `land_late_now` and `land_late_done` are
   talk about the flight itself, with the same `_alone` and `probe_` names. One kerbal aboard says the `_alone` lines on an open radio
   microphone, the channel stays `intercom` in the table. These all work in `when`, as 1 or 0: `has_air` (the body has an atmosphere), `in_air` (the ship is
-  inside it), `has_chute` (a packed parachute), `main_chute` (the same, but not a drogue), `no_engine` (it falls and has no engine aboard, 2 when it has one but not enough fuel to stop), `chute_out` (an open one), `engine_on` (an engine pushes now), `plane`, and `late_call` (they
+  inside it), `has_chute` (a packed parachute), `main_chute` (the same, but not a drogue), `no_engine` (it falls and has no engine aboard, 2 when it has one but not enough fuel to stop, 3 for a helicopter whose rotor stopped, 4 when it lost too many blades), `chute_out` (an open one), `engine_on` (an engine pushes now), `plane`, and `late_call` (they
   said that the engine has to be lit now). `tips` is 1, 2 or 3 for the first, second and third line about a ship that fell over.
   `{height_m}` is the height above the ground in whole meters and `{vspeed_ms}` the speed down, only while the ship comes down.
   `fuel` is 0 as soon as the stage that burned is empty, also with fuel in a later stage, until that one is lit or the empty one is gone.
@@ -471,6 +474,9 @@ Use `trigger=flight.science` and put the experiment name below in `topic`. For a
 An experiment that is reset uses `on=reset`, with `trigger=science_talk` when there is a link and `trigger=chat` with `link=0`
 when there is none. Add `exp_count>=2` for a scene about several resets at once.
 
+Two more values of `on` work the same way for a kerbal outside. `on=restore` is for an experiment that was used up and works again
+after a scientist cleaned it. `on=evarun` is for an experiment of a ship that a kerbal ran from outside.
+
 - `crewreport` is a crew report.
 - `evareport` is an EVA report.
 - `mysterygoo` is a Mystery Goo observation.
@@ -485,6 +491,7 @@ when there is none. Add `exp_count>=2` for a scene about several resets at once.
 - `cometsample` is a comet sample.
 - `infraredtelescope` is an infrared telescope observation.
 - `magnetometer` is a magnetic-field reading.
+- `evascience` is the EVA science kit. `eva_kit=1` is golf, `eva_kit=2` a frozen banana and `eva_kit=3` a part that spins in space.
 - `roc` is a Breaking Ground surface-feature experiment.
 
 These are the experiment-specific values in `PhraseTable.ScienceTopics`. Use `topic=any` for a general flight
@@ -522,6 +529,15 @@ Probe dialogue:
 - These work in `when` and as a variable in the rover events: `drive_km` (the distance that was reached, for `rover_mark`), `jump_s` (whole seconds of the
   last jump) and `wheels_broken`. `rover_said` is 1, 2 or 3 for the first, second and third time about the same trouble, `uphill` is 1 or
   0, and `arrive_kind` is 1 for a ship, 2 for a base and 3 for a flag. `trip_km` is the distance of a drive in a debrief.
+- `flight.spin_up`, `spin_steady`, `spin_talk` and `spin_down` are a centrifuge or a ship that spins to make gravity. `spin_talk` is always on
+  the `intercom`. A probe has the same ones with `probe_` in front. `spin_kind` is 1 for a ring, 2 for the whole ship and 3 for a ready-made part.
+  `spin_g` is the gravity for the crew and only has a value while the spin is steady.
+- `flight.spin_hub_up`, `spin_hub_steady`, `spin_hub_talk` and `spin_hub_down` are the same for a crew in the hub, where they see the spin but don't
+  feel it. `spin_g` has no value there. Probes don't have these.
+- `heli` is 1 for a helicopter, then `plane` is 1 too. `hover` is 1 while it stands still in the air.
+  `blades_lost` is how many rotor blades broke off and `blades_half` is 1 when at least half are gone.
+- `flight.blade_lost` is a helicopter that lost a blade in the air, and `probe_blade_lost` the same for a probe.
+- `hot_cabin` works in every `when`. It is 1 when the crew can feel the heat, and 0 when only something like an engine is hot.
 - `flight.probe_data` is a science data transmission response.
 - `flight.probe_blackout` is a lone probe beep in a reentry blackout. Nothing gets through the plasma, so it has
   only `probe` rows, one per scene. The probe beeps every 8 to 15 seconds while the blackout lasts.
@@ -657,6 +673,9 @@ includes splashdown. For EVA, `eva_grounded=1` requires the kerbal to be landed,
 For the first 90 seconds of a Kerbal's first orbital EVA, `eva_first=1`. The program's first orbital EVA also has
 `eva_program_first=1`. Lonapse tracks these per save starting with the first outing it observes. Surface walks do not count.
 Use `near_hull=1` for EVA inspections within 2 metres of a solid part of the nearby ship. `ship_m` still reports distance to its centre.
+Add `inspect=1` when the line is about maintenance. It needs `near_hull=1`, 15 seconds beside the ship and 3 minutes since the last
+line with `inspect=1`.
+Add `suit_talk=1` when an EVA line is about the suit. It needs three EVA talks about something else since the last one.
 Use `eva_wonder=1` for reactions to unfamiliar surroundings. It applies away from home or during that first orbital EVA opening.
 Use `orbit eva_thrusting=1` for jetpack lines around any body.
 

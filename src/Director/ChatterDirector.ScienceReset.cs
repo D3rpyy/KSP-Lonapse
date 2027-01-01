@@ -1,5 +1,6 @@
 // An experiment that is reset. The data is thrown away, so nobody talks about the result. The crew says that it was reset
-// (trigger science_talk or chat with on=reset), a probe gets probe.science_reset.
+// (trigger science_talk or chat with on=reset), a probe gets probe.science_reset. A restored experiment goes the same way with
+// on=restore, see ChatterDirector.EvaScience.cs.
 //
 // KSP has no event for a reset. The experiments of the active vessel are looked at a few times per second: an experiment that
 // lost its data was reset, unless the data was sent, went to a lab or was put somewhere else in the ship.
@@ -51,7 +52,7 @@ namespace Lonapse
                 LookForResets();
                 TellResets();
             }
-            catch (Exception e) { resets.Clear(); Log.Exception("Science reset", e); }
+            catch (Exception e) { resets.Clear(); restored.Clear(); Log.Exception("Science reset", e); }
         }
 
         void LookForResets()
@@ -60,24 +61,27 @@ namespace Lonapse
             resetLookAt = clock + ResetLook;
             Vessel v = ActiveVessel;
             // another ship: what happened to the data of the old one is not known
-            if (!ReferenceEquals(v, dataVessel)) { dataVessel = v; dataIn.Clear(); dataSent.Clear(); resets.Clear(); }
+            if (!ReferenceEquals(v, dataVessel)) { dataVessel = v; dataIn.Clear(); dataSent.Clear(); resets.Clear(); usedUp.Clear(); restored.Clear(); }
             if (v == null) return;
+            List<Vessel> ships = DataVessels(v);
             dataGone.Clear();
             foreach (var kv in dataIn)
-                if (kv.Key == null || !ReferenceEquals(kv.Key.vessel, v) || !HasData(kv.Key)) dataGone.Add(kv.Key);
+                if (kv.Key == null || !ships.Contains(kv.Key.vessel) || !HasData(kv.Key)) dataGone.Add(kv.Key);
             foreach (ModuleScienceExperiment m in dataGone)
             {
                 string id = dataIn[m];
                 dataIn.Remove(m);
                 // a part that broke off or was destroyed is no reset. An experiment that can run once is used up after sending.
-                if (m == null || !ReferenceEquals(m.vessel, v) || m.Inoperable) continue;
-                if (dataSent.Contains(id) || StillThere(v, id)) continue;
+                if (m == null || !ships.Contains(m.vessel) || m.Inoperable || usedUp.Contains(m) || !ByHand(m, v)) continue;
+                if (dataSent.Contains(id) || ships.Exists(s => StillThere(s, id))) continue;
                 Log.Info("Science: " + id + " was reset");
                 if (!resets.Contains(id)) resets.Add(id);
                 resetAt = clock;
             }
-            foreach (ModuleScienceExperiment m in v.FindPartModulesImplementing<ModuleScienceExperiment>())
+            foreach (Vessel ship in ships) foreach (ModuleScienceExperiment m in ship.FindPartModulesImplementing<ModuleScienceExperiment>())
             {
+                NoteUsedUp(m, v);
+                if (Resetting(m)) continue;
                 ScienceData[] d = m.GetData();
                 if (d != null && d.Length > 0 && d[0] != null) dataIn[m] = d[0].subjectID;
             }
@@ -107,22 +111,25 @@ namespace Lonapse
 
         void TellResets()
         {
-            if (resets.Count == 0 || clock < resetTryAt) return;
+            if ((resets.Count == 0 && restored.Count == 0) || clock < resetTryAt) return;
             resetTryAt = clock + 0.5f;
-            if (clock - resetAt > ResetMaxWait || clock - resetSaidAt < ResetGap || !RuntimeOn || !host.settings.runtimeScience || !host.settings.eventScience
-                || radioSilent || !host.settings.radioEnabled || Somber || (AftermathOn && !OnlyDamaged)) { resets.Clear(); return; }
-            if (clock - resetAt < ResetQuiet || ResultsDialogOpen || sciBatch != null || sciPhase != SciPhase.None || runtimeChatPending) return;
+            bool again = restored.Count > 0;    // the better news goes first
+            List<string> what = again ? restored : resets;
+            float since = clock - (again ? restoredAt : resetAt);
+            if (since > ResetMaxWait || clock - resetSaidAt < ResetGap || !RuntimeOn || !host.settings.runtimeScience || !host.settings.eventScience
+                || radioSilent || !host.settings.radioEnabled || Somber || (AftermathOn && !OnlyDamaged)) { what.Clear(); return; }
+            if (since < ResetQuiet || ResultsDialogOpen || sciBatch != null || sciPhase != SciPhase.None || runtimeChatPending) return;
             var b = new SciBatch { first = clock, last = clock, body = BodyName, dataSent = 0 };
-            foreach (string id in resets) { b.subjects.Add(id); b.amounts.Add(0f); }
-            if (host.probeMode ? ProbeReset(b) : CrewReset(b))
+            foreach (string id in what) { b.subjects.Add(id); b.amounts.Add(0f); }
+            if (host.probeMode ? ProbeReset(b) : CrewReset(b, again ? "restore" : "reset"))
             {
-                Log.Info("Science: talk about " + b.subjects.Count + " reset experiment(s)");
+                Log.Info("Science: talk about " + b.subjects.Count + (again ? " restored" : " reset") + " experiment(s)");
                 resetSaidAt = clock;
-                resets.Clear();
+                what.Clear();
             }
         }
 
-        bool CrewReset(SciBatch b)
+        bool CrewReset(SciBatch b, string topic)
         {
             KerbalVoice k = ScienceKerbal();
             if (k == null) return false;
@@ -130,7 +137,7 @@ namespace Lonapse
             if (!McUnreachable && host.signal.connected)
             {
                 sciSentNow = 0;   // Mission Control has no data, so it says nothing about points
-                try { return ScienceTalk("reset", b.subjects[0], 0f, b.body, k, many); }
+                try { return ScienceTalk(topic, b.subjects[0], 0f, b.body, k, many); }
                 finally { sciSentNow = double.NaN; }
             }
             var nums = new Dictionary<string, double>();
@@ -138,8 +145,8 @@ namespace Lonapse
             if (many != null) BatchValues(b, nums, names);
             KerbalVoice partner = PartnerOf(k);
             ScienceChatStarting();
-            bool ok = EventChat("reset", k, partner, names, ScienceChatQueued, nums)
-                      || (partner != null && EventChat("reset", k, null, names, ScienceChatQueued, nums));
+            bool ok = EventChat(topic, k, partner, names, ScienceChatQueued, nums)
+                      || (partner != null && EventChat(topic, k, null, names, ScienceChatQueued, nums));
             if (!ok) ScienceChatFailed();
             return ok;
         }

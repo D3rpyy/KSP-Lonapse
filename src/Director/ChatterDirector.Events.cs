@@ -190,6 +190,15 @@ namespace Lonapse
 
         public bool Somber { get { return clock < somberUntil; } }
 
+        float lossAt = -1e6f;
+
+        /// <summary>The whole face mourns. After a death that is only the first half of the somber time. The jokes stay away for
+        /// the rest of it, and the mood of each kerbal decides how long that one still looks sad.</summary>
+        public bool Mourns
+        {
+            get { float since = clock - lossAt; return Somber && (since > Tu.somberTime || since < Tu.somberTime * 0.5f); }
+        }
+
         /// <summary>Seconds of somber mood left, 0 or less when off (DebugOverlay).</summary>
         public float SomberLeft { get { return somberUntil - clock; } }
 
@@ -198,6 +207,7 @@ namespace Lonapse
             float t = Tu.somberTime;
             if (t <= 0f) return;
             somberUntil = Math.Max(somberUntil, clock + t);
+            lossAt = clock;
             if (HasChatItems()) DropChat("somber");
             Log.Info("Somber for " + t.ToString("0") + " s (" + why + ")");
         }

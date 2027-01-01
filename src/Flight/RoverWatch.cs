@@ -69,22 +69,43 @@ namespace Lonapse
     public sealed class RoverAir
     {
         public const float LongestJump = 60f;       // s, more than a jump on a small moon takes
+        public const float ShortHop = 2f;           // s under thrust, a rover with thrusters that bounces is still a rover
+        public const float FirstDrive = 20f;        // m on the ground before it is a rover again
+
+        bool flew, touched;
+        float driven;
 
         /// <summary>s since the wheels last touched the ground.</summary>
         public float Time { get; private set; }
         /// <summary>It flies, and stays that way until it is on the ground again.</summary>
         public bool Flies { get; private set; }
 
+        /// <summary>It is a ship for now and no rover: it flies, or it landed and did not drive yet. So a lander stage with a rover
+        /// on it has the landing of a lander. Until it touches the ground nobody knows better.</summary>
+        public bool Ship { get { return flew || !touched; } }
+
         public RoverAir() { Reset(); }
 
-        /// <summary>Another ship. Until it touches the ground nobody saw it jump.</summary>
-        public void Reset() { Time = 0f; Flies = true; }
+        /// <summary>A part came off on the ground. That can be the stage that carried the rover.</summary>
+        public void Split() { if (touched && Time == 0f) flew = false; }
 
-        public void Update(bool landed, bool thrust, float dt)
+        /// <summary>Another ship. Until it touches the ground nobody saw it jump.</summary>
+        public void Reset() { Time = driven = 0f; Flies = true; flew = touched = false; }
+
+        /// <summary>lifted: an engine or a rotor holds it up.</summary>
+        public void Update(bool landed, bool lifted, float speed, float dt)
         {
-            if (landed) { Time = 0f; Flies = false; return; }
+            if (landed)
+            {
+                Time = 0f;
+                Flies = false;
+                touched = true;
+                if (flew && speed > RoverWatch.Moves && (driven += speed * dt) >= FirstDrive) flew = false;
+                return;
+            }
             Time += dt;
-            if (thrust || Time > LongestJump) Flies = true;
+            if (lifted || Time > LongestJump) Flies = true;
+            if (Flies && Time > ShortHop) { flew = true; driven = 0f; }
         }
     }
 
@@ -158,7 +179,7 @@ namespace Lonapse
             // it flies away: a ship that landed again has to show once more that it drives
             thrustUp = !i.down && i.thrust && i.height > TakeoffHeight ? thrustUp + dt : 0;
             bool gone = i.plane || thrustUp > TakeoffTime;
-            if (gone) { if (!i.marked) Record.drives = false; learned = 0; Record.lastDrove = -1; Record.from = ""; Record.away = false; Stop(); }
+            if (gone) { if (!i.marked) Record.drives = false; learned = 0; Record.lastDrove = -1; Record.from = ""; Record.away = false; hasUp = hasAhead = false; Stop(); }
 
             bool rolls = i.motors > 0 && !i.thrust && !i.plane;
             if (i.down && rolls && i.speed > Moves && i.speed < 200 && !Record.drives && i.mayBe && i.touching > 0 && (learned += i.speed * dt) >= Learn) Record.drives = true;

@@ -2,10 +2,54 @@
 
 ## 1.5.1
 
+### Added
+
+- **Centrifuges.** Crews and probes react when part of a ship, or the whole ship, spins to create gravity.
+
+  - Supports player-built rings, ships that spin as a whole, and Station Parts Expansion Redux centrifuges.
+  - Dialogue for spin-up, steady rotation, and spin-down, with occasional small talk in between.
+
+- **Helicopters.** Crews recognize helicopters as their own kind of craft, with every vessel type except Station and Base.
+
+  - Tower communication, including departures from launch pads and rooftops near an airfield.
+  - Dedicated dialogue for checklists, takeoff, hovering, and landing, without mentions of wings, runways, or V1.
+  - Crews react to rotor failure and uncontrolled spins in flight, and are told to land after losing rotor blades (Breaking Ground blades only).
+  - Probe helicopters get matching dialogue with Mission Control.
+
+- **Science on EVA.** Kerbals talk about experiments they run or restore by hand.
+
+  - Dialogue for running a ship's experiments from outside, and for scientists restoring used Mystery Goo or Materials Bay experiments.
+  - Dialogue for the EVA Experiments Kit, including golf, frozen bananas, and spinning parts.
+
+### Changed
+
+- Debriefs at the Space Center start 3 seconds later, so the scene can finish loading.
+
+- Crews only panic about overheating when a part is close to failure, not over stable engines and reactors or functioning heat shields.
+
+- Crews and probes respond quickly to an uncontrolled spin, while routine tower calls and cabin talk wait.
+
+- Crews and probes can mention an ongoing danger, such as a spin, again after 10 seconds instead of 45. Max Q, heat, G-force, and plasma keep the longer wait.
+
+- Kerbals look sad for about three minutes after losing a crew member, instead of seven or more.
+
+- Less talk about the suit on EVA, with new small talk about the surroundings, home, and life at Mission Control, including lines for orbit, water, low gravity, and other worlds.
+
+- Maintenance dialogue on EVA starts after some time beside the ship, with a few minutes between lines.
+
 ### Fixed
 
-- A rocket with the vessel type Rover scared its crew for the whole flight, because Lonapse thought it was one long jump. Nervous kerbals panicked right after liftoff and badasses kept joking about a danger that wasn't there.
-- Helicopters with Breaking Ground rotors scared their crew all the time, also in a soft landing. Lonapse didn't see the rotor as something that can stop a fall, took the turning blades for a spin of the whole ship and counted every little bounce as a hit.
+- Arms clipping through helmets during EVA scream animations.
+- Repeated radio checks after a crash. Mission Control, Tower, and probe dialogue now include at most one.
+- Sad Kerbals looking angry when facing the sun.
+- Gap between eyelids and eyelashes on female Kerbals with half-closed eyes.
+- Constant fear reactions on rockets with vessel type Rover.
+- Missing landing callouts, fuel warnings, and landing dialogue on landers and rockets with vessel type Rover.
+- Constant fear and false hard landing reactions in helicopters using Breaking Ground, Firespitter, or Airplane Plus rotors.
+- False stall warnings and stick shaker in helicopters, including craft with modded rotors.
+- Planes using Breaking Ground propellers or Firespitter engines were treated as having no thrust.
+- Rotating parts, such as heavy gravity rings, no longer trigger spin reactions for the whole ship.
+- Steady centrifuge rotation no longer scares crews.
 
 ## 1.5.0
 

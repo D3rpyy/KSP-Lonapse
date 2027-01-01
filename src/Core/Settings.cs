@@ -140,8 +140,9 @@ namespace Lonapse
         public float lightDelayMax = 10.0f;
         // master alarm: very quiet, slow in and out, so it stays in the background. Only at very high vessel stress.
         public float alarmVolume = 0.12f, alarmFadeIn = 2.5f, alarmFadeOut = 3f, alarmHold = 4f, alarmStress = 0.9f;
-        // a stress cause (q, spin, heat, ...) gets its own lines at most once per this many seconds, at any radio amount
-        public float causeRepeatGap = 45f;
+        // a stress cause (q, spin, heat, ...) gets its own lines at most once per this many seconds, at any radio amount.
+        // q, heat, gforce and plasma wait at least 45 s (ProbeRepeatCooldown.CauseGap)
+        public float causeRepeatGap = 10f;
         // A calm chatter exchange or chat (2+ lines) does not come back within this many seconds. New key only.
         public float calmRepeatGap = 600f;
 
@@ -234,7 +235,7 @@ namespace Lonapse
         public static readonly string[] SignedFields = { "faceExpressionSign" };
 
         /// <summary>Schema version of the saved TUNING node. Bump when defaults of existing fields change.</summary>
-        public const int CurrentVersion = 22;
+        public const int CurrentVersion = 23;
 
         /// <summary>
         /// Fields whose defaults changed in version 3. A file written by an older version gets these reset to
@@ -466,6 +467,7 @@ namespace Lonapse
         public float voiceBoostDb = 6f;             // 0..12
         public bool voiceCompressor = true;         // voice clarity: presence EQ and compressor
         public bool throttleCallouts = true;        // callouts at full throttle and cut-off
+        public bool spinTalk = true;                // talk about a spin that makes gravity, also for a probe
         public bool roverTalk = true;               // the crew of a rover talks about the drive
         public bool roverStress = true;             // rough rover driving adds stress
         public string stationStyle = "auto";        // auto | check | exchange
@@ -755,6 +757,11 @@ namespace Lonapse
                 ResetIfOld(reset, "genderPitchMale", 1.08f, 1.08f);
             }
             if (fromVersion < 22) ResetIfOld(reset, "screamCooldown", 60f, 60f);   // 30 s, a long spin got too quiet
+            if (fromVersion < 23)
+            {
+                // A danger that goes on is talked about again after 10 s. Only the old default moves.
+                ResetIfOld(reset, "causeRepeatGap", 45f, 45f);
+            }
             tuningVersion = Tuning.CurrentVersion;
             return reset;
         }
@@ -1006,6 +1013,7 @@ namespace Lonapse
                 n.TryGetValue("voiceCompressor", ref s.voiceCompressor);
                 n.TryGetValue("throttleCallouts", ref s.throttleCallouts);
                 n.TryGetValue("roverTalk", ref s.roverTalk);
+                n.TryGetValue("spinTalk", ref s.spinTalk);
                 n.TryGetValue("roverStress", ref s.roverStress);
                 n.TryGetValue("stationStyle", ref s.stationStyle);
                 n.TryGetValue("radioProfile", ref s.radioProfile);
@@ -1222,6 +1230,7 @@ namespace Lonapse
                 n.AddValue("voiceCompressor", voiceCompressor);
                 n.AddValue("throttleCallouts", throttleCallouts);
                 n.AddValue("roverTalk", roverTalk);
+                n.AddValue("spinTalk", spinTalk);
                 n.AddValue("roverStress", roverStress);
                 n.AddValue("stationStyle", stationStyle);
                 n.AddValue("radioProfile", radioProfile);

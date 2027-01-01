@@ -373,3 +373,228 @@ arrival_probe_name	arrival_probe_name	arrival_probe_name	1	mission_control	arriv
 re_arrival_probe_name	re_arrival_probe_name	re_arrival_probe_name	1	kerbal_a	reply	radio		arrival_probe_name		0	¿Puede enseñar al equipo de lanzamiento?	Can it teach the launch crew?	calm	chatter	both	any	any	any	any	any	any							
 arrival_probe_company	arrival_probe_company	arrival_probe_company	1	mission_control	arrival_probe	radio				0	{base} acaba de cambiar su cuenta local de uno a dos.	{base} just changed its local count from one to two.	calm	chatter	both	any	any	any	any	any	any							
 re_arrival_probe_company	re_arrival_probe_company	re_arrival_probe_company	1	kerbal_a	reply	radio		arrival_probe_company		0	Me alegro de estar aquí, colega.	Good to be here, little buddy.	calm	chatter	both	any	any	any	any	any	any							happy
+																												
+# A spin that makes gravity: a ring, a ready-made centrifuge or a ship that turns as a whole. Intercom rows are for two aboard or one alone.																												
+# spin_kind is 1 for a ring, 2 for the whole ship and 3 for a ready-made part. spin_g is the gravity for the crew.																												
+																												
+# spin_up, with Mission Control																												
+cen_up_c01_1	cen_up_c01_1	cen_up_c01	1	kerbal_a	flight.spin_up	radio				0	Control, la centrífuga ya gira.	Control, the centrifuge is turning.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_c01_2	cen_up_c01_2	cen_up_c01	2	mission_control	flight.spin_up	radio				0	Recibido. Poco a poco.	Copy. Nice and slow.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_c02_1	cen_up_c02_1	cen_up_c02	1	kerbal_a	flight.spin_up	radio				0	Control, esto empieza a girar.	Control, this is starting to turn.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_c02_2	cen_up_c02_2	cen_up_c02	2	mission_control	flight.spin_up	radio				0	Lo vemos. A propósito, espero.	We see it. On purpose, I hope.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_c03_1	cen_up_c03_1	cen_up_c03	1	kerbal_a	flight.spin_up	radio				0	Control, arrancamos la centrífuga.	Control, starting the centrifuge.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_c03_2	cen_up_c03_2	cen_up_c03	2	mission_control	flight.spin_up	radio				0	Entendido. Agarra la taza.	Understood. Hold on to your mug.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_c04_1	cen_up_c04_1	cen_up_c04	1	kerbal_a	flight.spin_up	radio				0	Control, noto un poco de peso.	Control, I feel a little weight.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_c04_2	cen_up_c04_2	cen_up_c04	2	mission_control	flight.spin_up	radio				0	Eso es la centrífuga. Buena señal.	That's the centrifuge. Good sign.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_up, for two																												
+cen_up_p01_1	cen_up_p01_1	cen_up_p01	1	kerbal_a	flight.spin_up	intercom				0	Ya gira.	It's turning.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_p01_2	cen_up_p01_2	cen_up_p01	2	kerbal_b	flight.spin_up	intercom				0	Mis pies buscan el suelo.	My feet are looking for the floor.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_p02_1	cen_up_p02_1	cen_up_p02	1	kerbal_b	flight.spin_up	intercom				0	¿Dónde está abajo?	Which way is down?	calm	chatter	both	any	any	any	any	any	any							
+cen_up_p02_2	cen_up_p02_2	cen_up_p02	2	kerbal_a	flight.spin_up	intercom				0	Espera un momento. Ya lo verás.	Give it a moment. You'll find out.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_p03_1	cen_up_p03_1	cen_up_p03	1	kerbal_a	flight.spin_up	intercom				0	Guarda todo lo que flota.	Put away everything that floats.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_p03_2	cen_up_p03_2	cen_up_p03	2	kerbal_b	flight.spin_up	intercom				0	Yo también floto.	I float too.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_p04_1	cen_up_p04_1	cen_up_p04	1	kerbal_b	flight.spin_up	intercom				0	¿Es normal que gire?	Is it supposed to turn?	calm	chatter	both	any	any	any	any	any	any							
+cen_up_p04_2	cen_up_p04_2	cen_up_p04	2	kerbal_a	flight.spin_up	intercom				0	Para eso la construyeron.	That's what they built it for.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_p05_1	cen_up_p05_1	cen_up_p05	1	kerbal_a	flight.spin_up	intercom				0	Empieza a pesar un poco.	Things are getting a little heavier.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_p05_2	cen_up_p05_2	cen_up_p05	2	kerbal_b	flight.spin_up	intercom				0	Mi almuerzo también.	So is my lunch.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_up, alone																												
+cen_up_s01_1	cen_up_s01_1	cen_up_s01	1	kerbal_a	flight.spin_up	intercom				0	Ya gira. Despacio, por favor.	It's turning. Slowly, please.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_s02_1	cen_up_s02_1	cen_up_s02	1	kerbal_a	flight.spin_up	intercom				0	Mi lápiz ha decidido caer.	My pencil has decided to fall.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_s03_1	cen_up_s03_1	cen_up_s03	1	kerbal_a	flight.spin_up	intercom				0	Gira. Nada hace ruidos raros. Bien.	Turning. No strange noises. Good.	calm	chatter	both	any	any	any	any	any	any							
+cen_up_s04_1	cen_up_s04_1	cen_up_s04	1	kerbal_a	flight.spin_up	intercom				0	Abajo está volviendo.	Down is coming back.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_steady, with Mission Control																												
+cen_steady_c01_1	cen_steady_c01_1	cen_steady_c01	1	kerbal_a	flight.spin_steady	radio				0	Control, la gravedad es de {spin_g} ge.	Control, gravity is {spin_g} g.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c01_2	cen_steady_c01_2	cen_steady_c01	2	mission_control	flight.spin_steady	radio				0	Recibido. Disfruta del suelo.	Copy. Enjoy the floor.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c02_1	cen_steady_c02_1	cen_steady_c02	1	kerbal_a	flight.spin_steady	radio				0	Control, el giro es estable.	Control, the spin is steady.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c02_2	cen_steady_c02_2	cen_steady_c02	2	mission_control	flight.spin_steady	radio				0	Lo confirmamos. Un giro muy bonito.	Confirmed. Very pretty spin.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c03_1	cen_steady_c03_1	cen_steady_c03	1	kerbal_a	flight.spin_steady	radio				0	Control, puedo ponerme de pie.	Control, I can stand up.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c03_2	cen_steady_c03_2	cen_steady_c03	2	mission_control	flight.spin_steady	radio				0	Enhorabuena. Cuidado con la cabeza.	Congratulations. Mind your head.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c04_1	cen_steady_c04_1	cen_steady_c04	1	kerbal_a	flight.spin_steady	radio			spin_kind=2	0	Control, toda la nave gira. Hay gravedad.	Control, the whole ship is turning. There is gravity.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c04_2	cen_steady_c04_2	cen_steady_c04	2	mission_control	flight.spin_steady	radio			spin_kind=2	0	Lo vemos. Nos mareamos solo de mirar.	We see it. We're getting dizzy just watching.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c05_1	cen_steady_c05_1	cen_steady_c05	1	kerbal_a	flight.spin_steady	radio			spin_kind=2	0	Control, giramos a propósito.	Control, the spin is on purpose.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c05_2	cen_steady_c05_2	cen_steady_c05	2	mission_control	flight.spin_steady	radio			spin_kind=2	0	Menos mal. Ya buscábamos el manual.	Thank goodness. We were looking for the manual.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c06_1	cen_steady_c06_1	cen_steady_c06	1	kerbal_a	flight.spin_steady	radio			spin_kind=1	0	Control, la centrífuga va sola.	Control, the centrifuge is running nicely.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_c06_2	cen_steady_c06_2	cen_steady_c06	2	mission_control	flight.spin_steady	radio			spin_kind=1	0	Recibido. No metas los dedos.	Copy. Keep your fingers out of it.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_steady, for two																												
+cen_steady_p01_1	cen_steady_p01_1	cen_steady_p01	1	kerbal_a	flight.spin_steady	intercom				0	Tenemos {spin_g} ge.	We have {spin_g} g.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p01_2	cen_steady_p01_2	cen_steady_p01	2	kerbal_b	flight.spin_steady	intercom				0	Mi café se queda en la taza.	My coffee stays in the cup.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p02_1	cen_steady_p02_1	cen_steady_p02	1	kerbal_a	flight.spin_steady	intercom			spin_g<0.5	0	{spin_g} ge. Un paso pequeño y llegas lejos.	{spin_g} g. One small step and you go far.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p02_2	cen_steady_p02_2	cen_steady_p02	2	kerbal_b	flight.spin_steady	intercom			spin_g<0.5	0	He llegado al techo.	I made it to the ceiling.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p03_1	cen_steady_p03_1	cen_steady_p03	1	kerbal_b	flight.spin_steady	intercom			spin_g>=0.5	0	{spin_g} ge. Mis piernas se quejan.	{spin_g} g. My legs are complaining.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p03_2	cen_steady_p03_2	cen_steady_p03	2	kerbal_a	flight.spin_steady	intercom			spin_g>=0.5	0	Diles que es ejercicio.	Tell them it's exercise.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p04_1	cen_steady_p04_1	cen_steady_p04	1	kerbal_b	flight.spin_steady	intercom				0	¡Hay un suelo!	There's a floor!	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p04_2	cen_steady_p04_2	cen_steady_p04	2	kerbal_a	flight.spin_steady	intercom				0	Siempre estuvo ahí. Ahora sirve.	It was always there. Now it's useful.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p05_1	cen_steady_p05_1	cen_steady_p05	1	kerbal_a	flight.spin_steady	intercom				0	Gira estable.	The spin is steady.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p05_2	cen_steady_p05_2	cen_steady_p05	2	kerbal_b	flight.spin_steady	intercom				0	Mi estómago casi también.	So is my stomach. Almost.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p06_1	cen_steady_p06_1	cen_steady_p06	1	kerbal_b	flight.spin_steady	intercom			spin_kind=2	0	¿La nave entera gira?	The whole ship is turning?	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p06_2	cen_steady_p06_2	cen_steady_p06	2	kerbal_a	flight.spin_steady	intercom			spin_kind=2	0	Sí. No mires por la ventana.	Yes. Don't look out the window.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p07_1	cen_steady_p07_1	cen_steady_p07	1	kerbal_a	flight.spin_steady	intercom			spin_kind=2	0	Ya está. La nave es la centrífuga.	There. The ship is the centrifuge.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_p07_2	cen_steady_p07_2	cen_steady_p07	2	kerbal_b	flight.spin_steady	intercom			spin_kind=2	0	Y yo soy la ropa.	And I'm the laundry.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_steady, alone																												
+cen_steady_s01_1	cen_steady_s01_1	cen_steady_s01	1	kerbal_a	flight.spin_steady	intercom				0	{spin_g} ge. El café se queda en la taza.	{spin_g} g. The coffee stays in the cup.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_s02_1	cen_steady_s02_1	cen_steady_s02	1	kerbal_a	flight.spin_steady	intercom				0	Por fin puedo sentarme de verdad.	Finally, I can really sit down.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_s03_1	cen_steady_s03_1	cen_steady_s03	1	kerbal_a	flight.spin_steady	intercom				0	Gira bien. Mi calcetín cayó al suelo. Precioso.	Good spin. My sock fell on the floor. Beautiful.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_s04_1	cen_steady_s04_1	cen_steady_s04	1	kerbal_a	flight.spin_steady	intercom			spin_kind=2	0	La nave gira y yo estoy de pie. Todo bien.	The ship is spinning and I'm standing. All good.	calm	chatter	both	any	any	any	any	any	any							
+cen_steady_s05_1	cen_steady_s05_1	cen_steady_s05	1	kerbal_a	flight.spin_steady	intercom				0	Hay un arriba y un abajo. Los echaba de menos.	There's an up and a down. I missed them.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_talk, for two																												
+cen_talk_p01_1	cen_talk_p01_1	cen_talk_p01	1	kerbal_b	flight.spin_talk	intercom				0	Se me ha caído la cuchara.	I dropped my spoon.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p01_2	cen_talk_p01_2	cen_talk_p01	2	kerbal_a	flight.spin_talk	intercom				0	¿Y por qué sonríes?	Then why are you smiling?	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p01_3	cen_talk_p01_3	cen_talk_p01	3	kerbal_b	flight.spin_talk	intercom				0	¡Porque se ha caído!	Because it dropped!	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p02_1	cen_talk_p02_1	cen_talk_p02	1	kerbal_a	flight.spin_talk	intercom				0	¿Corremos una vuelta?	Want to run a lap?	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p02_2	cen_talk_p02_2	cen_talk_p02	2	kerbal_b	flight.spin_talk	intercom				0	Aquí siempre es cuesta arriba.	It's always uphill in here.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p03_1	cen_talk_p03_1	cen_talk_p03	1	kerbal_b	flight.spin_talk	intercom				0	¿Hacia dónde giramos?	Which way are we spinning?	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p03_2	cen_talk_p03_2	cen_talk_p03	2	kerbal_a	flight.spin_talk	intercom				0	Hacia el mismo lado que ayer.	The same way as yesterday.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p04_1	cen_talk_p04_1	cen_talk_p04	1	kerbal_a	flight.spin_talk	intercom				0	No mires fuera mientras comes.	Don't look outside while you eat.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p04_2	cen_talk_p04_2	cen_talk_p04	2	kerbal_b	flight.spin_talk	intercom				0	Demasiado tarde.	Too late.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p05_1	cen_talk_p05_1	cen_talk_p05	1	kerbal_b	flight.spin_talk	intercom				0	Lancé una pelota y volvió por otro lado.	I threw a ball and it came back another way.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p05_2	cen_talk_p05_2	cen_talk_p05	2	kerbal_a	flight.spin_talk	intercom				0	Es la física. No le lleves la contraria.	That's physics. Don't argue with it.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p06_1	cen_talk_p06_1	cen_talk_p06	1	kerbal_a	flight.spin_talk	intercom				0	Hoy dormí en una cama. Sin correas.	I slept in a bed today. No straps.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p06_2	cen_talk_p06_2	cen_talk_p06	2	kerbal_b	flight.spin_talk	intercom				0	Te oí roncar hacia abajo.	I heard you snoring downwards.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p07_1	cen_talk_p07_1	cen_talk_p07	1	kerbal_b	flight.spin_talk	intercom				0	¿Y si gira más rápido?	What if it spins faster?	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p07_2	cen_talk_p07_2	cen_talk_p07	2	kerbal_a	flight.spin_talk	intercom				0	Entonces pesas más.	Then you weigh more.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p07_3	cen_talk_p07_3	cen_talk_p07	3	kerbal_b	flight.spin_talk	intercom				0	Así está perfecto.	This is perfect.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p08_1	cen_talk_p08_1	cen_talk_p08	1	kerbal_a	flight.spin_talk	intercom				0	¿Oyes ese chirrido?	Do you hear that squeak?	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p08_2	cen_talk_p08_2	cen_talk_p08	2	kerbal_b	flight.spin_talk	intercom				0	Es mi silla.	That's my chair.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p08_3	cen_talk_p08_3	cen_talk_p08	3	kerbal_a	flight.spin_talk	intercom				0	Menos mal.	Thank goodness.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p09_1	cen_talk_p09_1	cen_talk_p09	1	kerbal_b	flight.spin_talk	intercom				0	He barrido el suelo.	I swept the floor.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p09_2	cen_talk_p09_2	cen_talk_p09	2	kerbal_a	flight.spin_talk	intercom				0	¿Ya hay polvo?	There's dust already?	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p09_3	cen_talk_p09_3	cen_talk_p09	3	kerbal_b	flight.spin_talk	intercom				0	Ahora tiene donde caer.	Now it has somewhere to fall.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p10_1	cen_talk_p10_1	cen_talk_p10	1	kerbal_a	flight.spin_talk	intercom				0	Con {spin_g} ge la sopa se porta bien.	At {spin_g} g the soup behaves.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p10_2	cen_talk_p10_2	cen_talk_p10	2	kerbal_b	flight.spin_talk	intercom				0	Mejor que la tripulación.	Better than the crew.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p11_1	cen_talk_p11_1	cen_talk_p11	1	kerbal_b	flight.spin_talk	intercom				0	Hoy puedo verter el té.	I can pour tea today.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p11_2	cen_talk_p11_2	cen_talk_p11	2	kerbal_a	flight.spin_talk	intercom				0	Apunta un poco al lado.	Aim a little to the side.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p12_1	cen_talk_p12_1	cen_talk_p12	1	kerbal_a	flight.spin_talk	intercom				0	¿Quién apaga esto cuando quiera flotar?	Who turns this off when I want to float?	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p12_2	cen_talk_p12_2	cen_talk_p12	2	kerbal_b	flight.spin_talk	intercom				0	Nadie. Mi sopa está en la mesa.	Nobody. My soup is on the table.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p13_1	cen_talk_p13_1	cen_talk_p13	1	kerbal_b	flight.spin_talk	intercom			spin_kind=2	0	Las estrellas dan vueltas.	The stars are going around.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p13_2	cen_talk_p13_2	cen_talk_p13	2	kerbal_a	flight.spin_talk	intercom			spin_kind=2	0	Somos nosotros.	That's us.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p13_3	cen_talk_p13_3	cen_talk_p13	3	kerbal_b	flight.spin_talk	intercom			spin_kind=2	0	Qué alivio para las estrellas.	What a relief for the stars.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p14_1	cen_talk_p14_1	cen_talk_p14	1	kerbal_a	flight.spin_talk	intercom			spin_kind=2	0	Otra vuelta.	Another turn.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p14_2	cen_talk_p14_2	cen_talk_p14	2	kerbal_b	flight.spin_talk	intercom			spin_kind=2	0	¿Las cuentas todas?	Are you counting all of them?	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_p14_3	cen_talk_p14_3	cen_talk_p14	3	kerbal_a	flight.spin_talk	intercom			spin_kind=2	0	Me perdí en la tercera.	I lost count at three.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_talk, alone																												
+cen_talk_s01_1	cen_talk_s01_1	cen_talk_s01	1	kerbal_a	flight.spin_talk	intercom				0	Se me cayó el lápiz. Qué bonito sonido.	I dropped my pencil. What a lovely sound.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_s02_1	cen_talk_s02_1	cen_talk_s02	1	kerbal_a	flight.spin_talk	intercom				0	Puedo caminar. En círculos, pero puedo.	I can walk. In circles, but I can.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_s03_1	cen_talk_s03_1	cen_talk_s03	1	kerbal_a	flight.spin_talk	intercom				0	El agua se queda en el vaso. Casi lloro.	The water stays in the glass. I could cry.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_s04_1	cen_talk_s04_1	cen_talk_s04	1	kerbal_a	flight.spin_talk	intercom				0	Si miro fuera me mareo. Así que no miro.	Looking outside makes me dizzy. So I don't.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_s05_1	cen_talk_s05_1	cen_talk_s05	1	kerbal_a	flight.spin_talk	intercom				0	Salté. El suelo ya no estaba debajo.	I jumped. The floor had moved on.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_s06_1	cen_talk_s06_1	cen_talk_s06	1	kerbal_a	flight.spin_talk	intercom				0	Una silla que sirve de silla. Qué lujo.	A chair that works as a chair. What a luxury.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_s07_1	cen_talk_s07_1	cen_talk_s07	1	kerbal_a	flight.spin_talk	intercom				0	Con {spin_g} ge hasta el queso cae bien.	At {spin_g} g even the cheese lands well.	calm	chatter	both	any	any	any	any	any	any							
+cen_talk_s08_1	cen_talk_s08_1	cen_talk_s08	1	kerbal_a	flight.spin_talk	intercom				0	Espero que alguien engrasara esto.	I hope somebody put grease on this.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_down, with Mission Control																												
+cen_down_c01_1	cen_down_c01_1	cen_down_c01	1	kerbal_a	flight.spin_down	radio				0	Control, el giro ha parado.	Control, the spin has stopped.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_c01_2	cen_down_c01_2	cen_down_c01	2	mission_control	flight.spin_down	radio				0	Recibido. Vuelta a flotar.	Copy. Back to floating.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_c02_1	cen_down_c02_1	cen_down_c02	1	kerbal_a	flight.spin_down	radio				0	Control, adiós a la gravedad.	Control, goodbye gravity.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_c02_2	cen_down_c02_2	cen_down_c02	2	mission_control	flight.spin_down	radio				0	Recibido. Atrapa los cubiertos.	Copy. Catch the cutlery.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_c03_1	cen_down_c03_1	cen_down_c03	1	kerbal_a	flight.spin_down	radio				0	Control, ya no gira. Vuelvo a flotar.	Control, it stopped turning. I'm floating again.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_c03_2	cen_down_c03_2	cen_down_c03	2	mission_control	flight.spin_down	radio				0	Lo vemos. Descansa los pies.	We see it. Give your feet a rest.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_c04_1	cen_down_c04_1	cen_down_c04	1	kerbal_a	flight.spin_down	radio				0	Control, centrífuga parada.	Control, centrifuge stopped.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_c04_2	cen_down_c04_2	cen_down_c04	2	mission_control	flight.spin_down	radio				0	Entendido. Todo en orden.	Understood. Everything looks good.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_down, for two																												
+cen_down_p01_1	cen_down_p01_1	cen_down_p01	1	kerbal_a	flight.spin_down	intercom				0	Ha parado.	It stopped.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_p01_2	cen_down_p01_2	cen_down_p01	2	kerbal_b	flight.spin_down	intercom				0	¡Mi sopa se va!	My soup is leaving!	calm	chatter	both	any	any	any	any	any	any							
+cen_down_p02_1	cen_down_p02_1	cen_down_p02	1	kerbal_b	flight.spin_down	intercom				0	Vuelvo a flotar.	I'm floating again.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_p02_2	cen_down_p02_2	cen_down_p02	2	kerbal_a	flight.spin_down	intercom				0	Y el cajón de los calcetines también.	So is the sock drawer.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_p03_1	cen_down_p03_1	cen_down_p03	1	kerbal_a	flight.spin_down	intercom				0	Se acabó el suelo.	No more floor.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_p03_2	cen_down_p03_2	cen_down_p03	2	kerbal_b	flight.spin_down	intercom				0	Empezaba a gustarme.	I was starting to like it.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_p04_1	cen_down_p04_1	cen_down_p04	1	kerbal_b	flight.spin_down	intercom				0	¿Ya no hay abajo?	No more down?	calm	chatter	both	any	any	any	any	any	any							
+cen_down_p04_2	cen_down_p04_2	cen_down_p04	2	kerbal_a	flight.spin_down	intercom				0	Elige uno.	Pick one.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_down, alone																												
+cen_down_s01_1	cen_down_s01_1	cen_down_s01	1	kerbal_a	flight.spin_down	intercom				0	Parado. Mi taza ya se escapa.	Stopped. My mug is already escaping.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_s02_1	cen_down_s02_1	cen_down_s02	1	kerbal_a	flight.spin_down	intercom				0	Vuelvo a flotar. Los pies lo agradecen.	Floating again. My feet are grateful.	calm	chatter	both	any	any	any	any	any	any							
+cen_down_s03_1	cen_down_s03_1	cen_down_s03	1	kerbal_a	flight.spin_down	intercom				0	Adiós, suelo. Fuiste un buen suelo.	Goodbye, floor. You were a good floor.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# The same spin for a crew in the hub. They float and only see it turn, so nothing here is about weight.																												
+																												
+# spin_hub_up, with Mission Control																												
+cen_hub_up_c01_1	cen_hub_up_c01_1	cen_hub_up_c01	1	kerbal_a	flight.spin_hub_up	radio				0	Control, la centrífuga empieza a girar.	Control, the centrifuge is starting to turn.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_c01_2	cen_hub_up_c01_2	cen_hub_up_c01	2	mission_control	flight.spin_hub_up	radio				0	Recibido. Manos dentro.	Copy. Hands inside.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_c02_1	cen_hub_up_c02_1	cen_hub_up_c02	1	kerbal_a	flight.spin_hub_up	radio				0	Control, la veo girar desde el centro.	Control, I can see it turning from the middle.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_c02_2	cen_hub_up_c02_2	cen_hub_up_c02	2	mission_control	flight.spin_hub_up	radio				0	Bien. ¿Algún ruido raro?	Good. Any strange noises?	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_c02_3	cen_hub_up_c02_3	cen_hub_up_c02	3	kerbal_a	flight.spin_hub_up	radio				0	Solo mi estómago.	Only my stomach.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_c03_1	cen_hub_up_c03_1	cen_hub_up_c03	1	kerbal_a	flight.spin_hub_up	radio				0	Control, la centrífuga ya da vueltas.	Control, the centrifuge is going around.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_c03_2	cen_hub_up_c03_2	cen_hub_up_c03	2	mission_control	flight.spin_hub_up	radio				0	Lo vemos. Va muy bien.	We see it. Looking good.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_up, for two																												
+cen_hub_up_p01_1	cen_hub_up_p01_1	cen_hub_up_p01	1	kerbal_a	flight.spin_hub_up	intercom				0	Mira, se mueve.	Look, it's moving.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_p01_2	cen_hub_up_p01_2	cen_hub_up_p01	2	kerbal_b	flight.spin_hub_up	intercom				0	Ahí va la primera vuelta.	There goes the first turn.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_p02_1	cen_hub_up_p02_1	cen_hub_up_p02	1	kerbal_b	flight.spin_hub_up	intercom				0	¿No deberíamos estar ahí dentro?	Shouldn't we be in there?	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_p02_2	cen_hub_up_p02_2	cen_hub_up_p02	2	kerbal_a	flight.spin_hub_up	intercom				0	Primero miramos.	Let's watch first.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_p03_1	cen_hub_up_p03_1	cen_hub_up_p03	1	kerbal_a	flight.spin_hub_up	intercom				0	La centrífuga ya gira.	The centrifuge is turning.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_p03_2	cen_hub_up_p03_2	cen_hub_up_p03	2	kerbal_b	flight.spin_hub_up	intercom				0	Qué suave. Me gusta.	So smooth. I like it.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_up, alone																												
+cen_hub_up_s01_1	cen_hub_up_s01_1	cen_hub_up_s01	1	kerbal_a	flight.spin_hub_up	intercom				0	Ahí va. Despacio y bonito.	There it goes. Nice and slow.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_up_s02_1	cen_hub_up_s02_1	cen_hub_up_s02	1	kerbal_a	flight.spin_hub_up	intercom				0	Ya gira. Yo miro desde el centro.	It's turning. I'm watching from the middle.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_steady, with Mission Control																												
+cen_hub_steady_c01_1	cen_hub_steady_c01_1	cen_hub_steady_c01	1	kerbal_a	flight.spin_hub_steady	radio				0	Control, giro estable. Lo miro desde el centro.	Control, steady spin. I'm watching from the middle.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_c01_2	cen_hub_steady_c01_2	cen_hub_steady_c01	2	mission_control	flight.spin_hub_steady	radio				0	Recibido. El mejor asiento.	Copy. Best seat in the house.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_c02_1	cen_hub_steady_c02_1	cen_hub_steady_c02	1	kerbal_a	flight.spin_hub_steady	radio				0	Control, todo gira como debe.	Control, everything is turning as it should.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_c02_2	cen_hub_steady_c02_2	cen_hub_steady_c02	2	mission_control	flight.spin_hub_steady	radio				0	Confirmado. Buen trabajo.	Confirmed. Nice work.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_c03_1	cen_hub_steady_c03_1	cen_hub_steady_c03	1	kerbal_a	flight.spin_hub_steady	radio			spin_kind=2	0	Control, las estrellas dan vueltas.	Control, the stars are going around.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_c03_2	cen_hub_steady_c03_2	cen_hub_steady_c03	2	mission_control	flight.spin_hub_steady	radio			spin_kind=2	0	Eres tú. Es normal.	That's you. It's normal.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_steady, for two																												
+cen_hub_steady_p01_1	cen_hub_steady_p01_1	cen_hub_steady_p01	1	kerbal_a	flight.spin_hub_steady	intercom				0	Ya gira sin temblar.	No more shaking. It just spins.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_p01_2	cen_hub_steady_p01_2	cen_hub_steady_p01	2	kerbal_b	flight.spin_hub_steady	intercom				0	Podría mirarlo todo el día.	I could watch this all day.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_p02_1	cen_hub_steady_p02_1	cen_hub_steady_p02	1	kerbal_b	flight.spin_hub_steady	intercom				0	¿Vamos a las cabinas de fuera?	Shall we go to the outer cabins?	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_p02_2	cen_hub_steady_p02_2	cen_hub_steady_p02	2	kerbal_a	flight.spin_hub_steady	intercom				0	Luego. Desde aquí se ve mejor.	Later. The view is better from here.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_p03_1	cen_hub_steady_p03_1	cen_hub_steady_p03	1	kerbal_b	flight.spin_hub_steady	intercom			spin_kind=2	0	Esa estrella ha pasado otra vez.	That star went by again.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_p03_2	cen_hub_steady_p03_2	cen_hub_steady_p03	2	kerbal_a	flight.spin_hub_steady	intercom			spin_kind=2	0	Salúdala. Volverá.	Wave. It'll be back.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_p04_1	cen_hub_steady_p04_1	cen_hub_steady_p04	1	kerbal_a	flight.spin_hub_steady	intercom			spin_kind=1	0	Ahí pasa otra vez.	There it goes again.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_p04_2	cen_hub_steady_p04_2	cen_hub_steady_p04	2	kerbal_b	flight.spin_hub_steady	intercom			spin_kind=1	0	Más puntual que un tren.	More punctual than a train.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_steady, alone																												
+cen_hub_steady_s01_1	cen_hub_steady_s01_1	cen_hub_steady_s01	1	kerbal_a	flight.spin_hub_steady	intercom				0	Gira bien. Sin temblores.	Good spin. No shaking.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_s02_1	cen_hub_steady_s02_1	cen_hub_steady_s02	1	kerbal_a	flight.spin_hub_steady	intercom				0	Estable. Ya puedo dejar de mirar. Bueno, un poco más.	Steady. I can stop watching now. Well, a bit longer.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_steady_s03_1	cen_hub_steady_s03_1	cen_hub_steady_s03	1	kerbal_a	flight.spin_hub_steady	intercom			spin_kind=1	0	Todo da vueltas menos mi silla.	Everything is going around except my chair.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_talk, for two																												
+cen_hub_talk_p01_1	cen_hub_talk_p01_1	cen_hub_talk_p01	1	kerbal_a	flight.spin_hub_talk	intercom				0	Te has quedado mirando otra vez.	You're staring again.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p01_2	cen_hub_talk_p01_2	cen_hub_talk_p01	2	kerbal_b	flight.spin_hub_talk	intercom				0	Es que no para.	It just keeps going.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p02_1	cen_hub_talk_p02_1	cen_hub_talk_p02	1	kerbal_b	flight.spin_hub_talk	intercom				0	¿Cuántas vueltas llevamos?	How many turns so far?	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p02_2	cen_hub_talk_p02_2	cen_hub_talk_p02	2	kerbal_a	flight.spin_hub_talk	intercom				0	Perdí la cuenta en doce.	I lost count at twelve.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p03_1	cen_hub_talk_p03_1	cen_hub_talk_p03	1	kerbal_a	flight.spin_hub_talk	intercom				0	¿Te mareas?	Are you dizzy?	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p03_2	cen_hub_talk_p03_2	cen_hub_talk_p03	2	kerbal_b	flight.spin_hub_talk	intercom				0	Solo si lo sigo con la cabeza.	Only if I follow it with my head.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p03_3	cen_hub_talk_p03_3	cen_hub_talk_p03	3	kerbal_a	flight.spin_hub_talk	intercom				0	Pues no lo sigas.	Then don't.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p04_1	cen_hub_talk_p04_1	cen_hub_talk_p04	1	kerbal_b	flight.spin_hub_talk	intercom				0	Deberíamos probar las cabinas de fuera.	We should try the outer cabins.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p04_2	cen_hub_talk_p04_2	cen_hub_talk_p04	2	kerbal_a	flight.spin_hub_talk	intercom				0	Tú primero.	You first.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p05_1	cen_hub_talk_p05_1	cen_hub_talk_p05	1	kerbal_a	flight.spin_hub_talk	intercom				0	Oigo un zumbido.	I hear a hum.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p05_2	cen_hub_talk_p05_2	cen_hub_talk_p05	2	kerbal_b	flight.spin_hub_talk	intercom				0	Es el giro. O soy yo.	It's the spin. Or it's me.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p06_1	cen_hub_talk_p06_1	cen_hub_talk_p06	1	kerbal_a	flight.spin_hub_talk	intercom			spin_kind=2	0	Quería hacer una foto de las estrellas.	I wanted to take a photo of the stars.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p06_2	cen_hub_talk_p06_2	cen_hub_talk_p06	2	kerbal_b	flight.spin_hub_talk	intercom			spin_kind=2	0	¿Y?	And?	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p06_3	cen_hub_talk_p06_3	cen_hub_talk_p06	3	kerbal_a	flight.spin_hub_talk	intercom			spin_kind=2	0	Salieron rayas.	I got stripes.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p07_1	cen_hub_talk_p07_1	cen_hub_talk_p07	1	kerbal_b	flight.spin_hub_talk	intercom			spin_kind=1	0	Ha vuelto a pasar.	It went by again.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_p07_2	cen_hub_talk_p07_2	cen_hub_talk_p07	2	kerbal_a	flight.spin_hub_talk	intercom			spin_kind=1	0	Es lo que hace.	That's what it does.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_talk, alone																												
+cen_hub_talk_s01_1	cen_hub_talk_s01_1	cen_hub_talk_s01	1	kerbal_a	flight.spin_hub_talk	intercom				0	Da vueltas y vueltas. Y yo aquí, mirando.	Round and round. And here I am, watching.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_s02_1	cen_hub_talk_s02_1	cen_hub_talk_s02	1	kerbal_a	flight.spin_hub_talk	intercom				0	Hay cabinas libres ahí fuera. Luego voy.	There are free cabins out there. I'll go later.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_s03_1	cen_hub_talk_s03_1	cen_hub_talk_s03	1	kerbal_a	flight.spin_hub_talk	intercom				0	Debería trabajar. Pero gira tan bien.	I should be working. But it spins so nicely.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_talk_s04_1	cen_hub_talk_s04_1	cen_hub_talk_s04	1	kerbal_a	flight.spin_hub_talk	intercom				0	Si sigo mirando, necesitaré una bolsa.	If I keep watching, I'll need a bag.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_down, with Mission Control																												
+cen_hub_down_c01_1	cen_hub_down_c01_1	cen_hub_down_c01	1	kerbal_a	flight.spin_hub_down	radio				0	Control, ya no gira nada.	Control, nothing is turning anymore.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_down_c01_2	cen_hub_down_c01_2	cen_hub_down_c01	2	mission_control	flight.spin_hub_down	radio				0	Recibido. Qué calma.	Copy. Nice and calm.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_down_c02_1	cen_hub_down_c02_1	cen_hub_down_c02	1	kerbal_a	flight.spin_hub_down	radio				0	Control, fin del giro.	Control, end of the spin.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_down_c02_2	cen_hub_down_c02_2	cen_hub_down_c02	2	mission_control	flight.spin_hub_down	radio				0	Lo vemos. Buen frenado.	We see it. Nice stop.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_down, for two																												
+cen_hub_down_p01_1	cen_hub_down_p01_1	cen_hub_down_p01	1	kerbal_a	flight.spin_hub_down	intercom				0	Ha parado del todo.	It's come to a full stop.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_down_p01_2	cen_hub_down_p01_2	cen_hub_down_p01	2	kerbal_b	flight.spin_hub_down	intercom				0	Justo cuando me acostumbraba.	Just when I was getting used to it.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_down_p02_1	cen_hub_down_p02_1	cen_hub_down_p02	1	kerbal_b	flight.spin_hub_down	intercom				0	¿Ya está?	Is that it?	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_down_p02_2	cen_hub_down_p02_2	cen_hub_down_p02	2	kerbal_a	flight.spin_hub_down	intercom				0	Sí. Fin del espectáculo.	Yes. Show's over.	calm	chatter	both	any	any	any	any	any	any							
+																												
+# spin_hub_down, alone																												
+cen_hub_down_s01_1	cen_hub_down_s01_1	cen_hub_down_s01	1	kerbal_a	flight.spin_hub_down	intercom				0	Parado. Se acabó la vista.	Stopped. So much for the view.	calm	chatter	both	any	any	any	any	any	any							
+cen_hub_down_s02_1	cen_hub_down_s02_1	cen_hub_down_s02	1	kerbal_a	flight.spin_hub_down	intercom				0	Ya no gira. Qué raro se ve quieto.	It stopped turning. Looks odd standing still.	calm	chatter	both	any	any	any	any	any	any							

@@ -101,7 +101,14 @@ namespace Lonapse
             return Glare;
         }
 
-        public static readonly LidPose Glare = new LidPose(0.5f, 0.65f, 0.2f);
+        public static readonly LidPose Glare = new LidPose(0.5f, 0.65f, 0f);
+
+        /// <summary>The sun only makes the eyes smaller. They keep the slant of the mood, or a sad kerbal looks angry. Sad lids
+        /// hang at the outside, so the lower one comes up less there.</summary>
+        public static LidPose Squint(LidPose mood)
+        {
+            return new LidPose(Glare.up, Glare.low + 0.2f * Math.Min(0f, mood.slant), mood.slant);
+        }
     }
 
     /// <summary>The lids of one kerbal.</summary>
@@ -357,12 +364,14 @@ namespace Lonapse
             }
             if (i.emotion == Emotion.Bored) p.up += (Math.Max(p.up, 0.86f) - p.up) * Clamp01(i.tired) * (1f - fear);
             if (i.somber) p = p.To(new LidPose(Math.Max(p.up, 0.42f), Math.Max(p.low, 0.08f), -0.85f), 0.9f);
-            p = p.To(EyeReactions.Glare, Clamp01(i.glare) * (1f - fear));
+            LidPose squint = EyeReactions.Squint(p);
+            p = p.To(squint, Clamp01(i.glare) * (1f - fear));
 
             if (react != EyeReaction.None && reactT > 0f)
             {
                 float rw;
                 LidPose r = EyeReactions.Pose(react, reactT, out rw);
+                if (react == EyeReaction.Glare) r = squint;
                 p = p.To(r, rw);
             }
             // both lids squeeze, the lower one past its normal end. It comes up early, half a squint looks like a hanging lid

@@ -908,6 +908,19 @@ public static partial class Tests
                 var evaTable = PhraseTable.Parse(DialogueTable.Parse(System.IO.File.ReadAllLines("GameData/Lonapse/Phrases/Crew/eva_flag.tsv"), "eva_flag.tsv", evaErrors).SceneRows(), evaErrors);
                 int checks = evaTable.ScenesFor("eva_check", null, null).Count;
                 Check(checks >= 120 && evaErrors.Count == 0, "EVA: at least 120 check-ins", checks.ToString());
+                // the director only picks chatter with on_eva=1 outside, and a cabin has no such value
+                var outside = evaTable.ScenesFor("chatter", "calm", null);
+                var silent = outside.FindAll(walk => !walk.Lines[0].Asks("on_eva=1"));
+                bool everywhere = true;
+                foreach (string place in new[] { FlightPhase.Orbit, FlightPhase.Coast, FlightPhase.Landed })
+                    everywhere &= outside.Exists(walk => walk.Phase == place);
+                Check(outside.Count >= 70 && silent.Count == 0 && everywhere && !outside.Exists(walk => walk.Phase == "any"),
+                      "EVA: calm chatter for orbit, coast and the ground, all of it written for outside", outside.Count + " / " + silent.Count);
+                var checkIns = evaTable.ScenesFor("eva_check", null, null);
+                Check(checkIns.Exists(walk => walk.Lines[0].Asks("suit_talk=1")) && checkIns.Exists(walk => walk.Lines[0].Asks("inspect=1"))
+                      && checkIns.Exists(walk => !walk.Lines[0].Asks("suit_talk=1")), "EVA: a check-in says itself that it is about work or the suit", null);
+                var groupTalk = outside.FindAll(walk => walk.Id.StartsWith("eva_calm_") && walk.Lines.Exists(said => !LoneWords.Fits(said.Role, said.English)));
+                Check(groupTalk.Count == 0, "EVA: somebody alone outside fits every new small talk", string.Join(" ", groupTalk.ConvertAll(walk => walk.Id).ToArray()));
                 var evaFit = RuntimeLines.Fitting(rtAll, "eva", "landed", en, enm).ConvertAll(t => t.Id);
                 var closeEva = new Dictionary<string, double>(en) { { "eva_wonder", 0 }, { "eva_first", 0 } };
                 closeEva["ship_m"] = 5;
@@ -916,6 +929,11 @@ public static partial class Tests
                 Check(RuntimeLines.FillableVersions(inspection, closeEva, enm).Count == 0,
                       "EVA: five metres from the ship centre alone does not permit inspection", null);
                 closeEva["near_hull"] = 1;
+                closeEva["inspect"] = 0;
+                Check(RuntimeLines.FillableVersions(inspection, closeEva, enm).Count == 0, "EVA: no maintenance right after going out", null);
+                closeEva["inspect"] = 1;
+                Check(inspection.Checks.Exists(c => c.Key == "inspect") && rtAll.Find(t => t.Id == "chat_evasuit68_1").Checks.Exists(c => c.Key == "suit_talk")
+                      && rtAll.Find(t => t.Id == "chat_evasuit68_1").Checks.Exists(c => c.Key == "on_eva"), "EVA: a line says itself that it is about work or the suit", null);
                 Check(RuntimeLines.FillableVersions(inspection, closeEva, enm).Count > 0,
                       "EVA: standing beside a part permits inspection on a long ship", null);
                 closeEva["at_home"] = 1;
@@ -1028,6 +1046,26 @@ public static partial class Tests
                       && rtAll.Exists(t => t.On.Contains("probe.science_reset")),
                       "runtime voice: a reset experiment only gets the lines about a reset, and no other experiment gets those",
                       resetTalks.Count + " talks, " + resetChats.Count + " chats");
+                foreach (string hand in new[] { "restore", "evarun" })
+                {
+                    var handTalks = RuntimeLines.Talks(rtAll).FindAll(c => RuntimeLines.OnFits(c[0], hand));
+                    var handChats = ev.FindAll(c => RuntimeLines.OnFits(c[0], hand));
+                    Check(handTalks.Count >= 10 && handTalks.TrueForAll(c => c[0].On.Contains(hand)) && handChats.Exists(c => c.Count == 1)
+                          && handChats.Exists(c => c.Count > 1) && handChats.TrueForAll(c => c[0].On.Contains(hand) && !RuntimeLines.OnFits(c[0], "mysterygoo")),
+                          "EVA science: " + hand + " only gets its own lines, with and without a signal", handTalks.Count + " talks, " + handChats.Count + " chats");
+                }
+                var kitTalks = RuntimeLines.Talks(rtAll).FindAll(c => c[0].On.Contains("evascience"));
+                var kitWrong = new List<string>();
+                for (int act = 0; act <= 3; act++)
+                {
+                    var kitNums = new Dictionary<string, double> { { "link", 1 }, { "at_home", 0 }, { "low_g", 1 } };
+                    if (act > 0) kitNums["eva_kit"] = act;
+                    var kitNames = new Dictionary<string, string[]> { { "self", new[] { "Yeb", "Jeb" } }, { "kerbal", new[] { "Yeb", "Jeb" } }, { "here", new[] { "Mun", "Mun" } }, { "exp", new[] { "a", "a" } } };
+                    var fits = kitTalks.FindAll(c => RuntimeLines.TalkFits(c, act == 3 ? "orbit" : "landed", kitNums, kitNames, kitNames, "scientist"));
+                    if (fits.Count != (act == 0 ? 4 : 10)) kitWrong.Add(act + ":" + fits.Count);
+                }
+                Check(kitWrong.Count == 0, "EVA science: golf, the banana and the spinning part each get their own lines, an unknown act only the general ones",
+                      string.Join(" ", kitWrong.ToArray()));
                 var sciOn = rtAll.FindAll(t => (t.Kind == "science" || t.Kind == "science_pts") && t.On.Count > 0).ConvertAll(t => t.Id);
                 Check(sciOn.Contains("sci_sample_pts") && sciOn.Contains("sci_deploy") && sciOn.Contains("sci_evarep"),
                       "runtime voice: Mission Control has science lines for the EVA experiments and deployed parts", string.Join(",", sciOn.ToArray()));

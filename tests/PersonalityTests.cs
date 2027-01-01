@@ -206,7 +206,7 @@ public static partial class Tests
                 new object[] { "barometerScan@x", "barometerscan" }, new object[] { "seismicScan@x", "seismicscan" },
                 new object[] { "gravityScan@x", "gravityscan" }, new object[] { "atmosphereAnalysis@x", "atmosphereanalysis" },
                 new object[] { "asteroidSample@x", "asteroidsample" }, new object[] { "infraredTelescope@x", "infraredtelescope" },
-                new object[] { "magnetometer@x", "magnetometer" }, new object[] { "ROCScience_MunStone@MunSrfLanded", "roc" },
+                new object[] { "magnetometer@x", "magnetometer" }, new object[] { "evaScience@MunSrfLanded", "evascience" }, new object[] { "ROCScience_MunStone@MunSrfLanded", "roc" },
                 new object[] { "rocscience_x", "roc" }, new object[] { "cometSample_short@KerbolInSpaceHigh", "cometsample" },
                 new object[] { "cometSample_long@x", "cometsample" }, new object[] { "cometSample@x", "cometsample" },
                 new object[] { "deployedSeismicSensor@x", "other" }, new object[] { "@Kerbin", "other" }, new object[] { "crewReport", "crewreport" },
@@ -298,6 +298,23 @@ public static partial class Tests
             // aftermath: a wreck or a dead kerbal replaces the normal chatter
             Check(Aftermath.IsWreck(22, 5, true) && Aftermath.IsWreck(4, 30, true) && Aftermath.IsWreck(3, 1, true) && !Aftermath.IsWreck(2, 1, true) && Aftermath.IsWreck(10, 8, false) && !Aftermath.IsWreck(6, 40, false),
                   "aftermath: a wreck is many parts in a crash or half the craft in the air", null);
+            var rc = new RadioCheck();
+            Check(RadioCheck.Is("contact_after_wreck_group_01") && RadioCheck.Is("af_crash_16") && !RadioCheck.Is("af_after_wreck_01") && !rc.Done(0), "radio check: known by its scene", null);
+            rc.Queued("crash", "af_crash_04", true, 10);
+            Check(rc.Done(10) && rc.Done(200) && !rc.Done(10 + RadioCheck.Window), "radio check: none after the crew reported the crash itself", null);
+            rc.Reset(); rc.Queued("after_wreck", "af_after_wreck_01", true, 10);
+            bool open = !rc.Done(11); rc.Queued("after_wreck", "contact_after_wreck_solo_01", true, 20);
+            Check(open && rc.Done(21), "radio check: only once after a crash", null);
+            string asked = "";
+            foreach (string f in new[] { "Crew/events.tsv", "Probe/events.tsv" })
+                foreach (string row in System.IO.File.ReadAllLines("GameData/Lonapse/Phrases/" + f))
+                {
+                    string[] c = row.Split('\t');
+                    if (c.Length < 13 || c[4] != "mission_control" || c[3] != "1" || RadioCheck.Is(c[2])) continue;
+                    if (c[5] != "flight.crash" && c[5] != "flight.after_wreck" && c[5] != "flight.after_loss" && c[5] != "flight.probe_crash" && c[5] != "flight.probe_wreck") continue;
+                    if (System.Text.RegularExpressions.Regex.IsMatch(c[12], @"radio check|read me\?|hear me\?|still there|hear your voice|who can talk|can you talk|holding up|answer me|respond!|talk to me|give me a beep|any beep", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) asked += c[0] + " ";
+                }
+            Check(asked == "", "radio check: every line that asks for an answer counts as one", asked);
             var am = new Aftermath();
             foreach (AftermathKind kind in new[] { AftermathKind.Damage, AftermathKind.Wreck, AftermathKind.Loss, AftermathKind.Probe })
             {

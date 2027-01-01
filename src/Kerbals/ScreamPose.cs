@@ -98,6 +98,22 @@ namespace Lonapse
             }
         }
 
+        /// <summary>
+        /// How far an arm bone has to point away from the middle of the helmet, in degrees. toMiddle is the distance from its joint to that
+        /// middle, length that of the bone with the hand, and radius that of the helmet with the thickness of the arm. 0: it can't reach.
+        /// </summary>
+        public static double ClearAngle(double toMiddle, double length, double radius)
+        {
+            if (!(toMiddle > 1e-6) || !(length > 1e-6) || !(radius > 0) || toMiddle >= length + radius) return 0;
+            double cos;
+            // a long bone touches the helmet halfway, a short one with its end. Both give the same angle where they meet
+            if (toMiddle > radius && toMiddle * toMiddle - radius * radius <= length * length)
+                cos = Math.Sqrt(toMiddle * toMiddle - radius * radius) / toMiddle;
+            else
+                cos = (toMiddle * toMiddle + length * length - radius * radius) / (2 * toMiddle * length);
+            return Math.Acos(Math.Max(-1, Math.Min(1, cos))) * 180 / Math.PI;
+        }
+
         static float Wave(float t, float hz, float seed) { return (float)Math.Sin(2 * Math.PI * hz * t + seed); }
         static float Decay(float t, float s) { return (float)Math.Exp(-t / s); }
     }

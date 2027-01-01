@@ -67,4 +67,30 @@ namespace Lonapse
 
         public void Stop() { Kind = AftermathKind.None; }
     }
+
+    /// <summary>After a crash Mission Control or the tower asks at most once if anybody is still there. Once somebody answered there is
+    /// nothing left to ask, so then only the other lines play.</summary>
+    public sealed class RadioCheck
+    {
+        public const double Window = Aftermath.WreckTime;      // s, a second crash in that time is the same accident
+        // the other lines that ask for an answer. Every scene with an id that starts with contact_ does
+        static readonly string[] Asks = { "af_crash_01", "af_crash_09", "af_crash_13", "af_crash_16", "af_crash_26", "af_after_wreck_21", "af_after_loss_10",
+                                          "pa_crash_01", "pa_crash_04", "pa_wreck_33" };
+        double at = double.NegativeInfinity;
+
+        public static bool Is(string scene)
+        {
+            return scene != null && (scene.StartsWith("contact_", StringComparison.Ordinal) || Array.IndexOf(Asks, scene) >= 0);
+        }
+
+        public bool Done(double now) { return now >= at && now - at < Window; }
+
+        /// <summary>A scene is queued. answered: the crew or the probe says something in it.</summary>
+        public void Queued(string ev, string scene, bool answered, double now)
+        {
+            if (Is(scene) || (answered && (ev == "crash" || ev == "probe_crash"))) at = now;
+        }
+
+        public void Reset() { at = double.NegativeInfinity; }
+    }
 }

@@ -17,7 +17,7 @@ namespace Lonapse
             "control_handoff", "tower_checkin", "tower_departure", "tower_transfer",
             "plane_checkin", "plane_takeoff", "plane_approach", "plane_go_around", "plane_touch_go", "plane_landed",
             "crew_ready", "crew_ready_alone", "crew_speed", "crew_v1", "crew_rotate", "crew_climb_out", "crew_plane", "landing_rating", "mayday", "mayday_down",
-            "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rescue_empty", "rescue_crash", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk",
+            "haven_ride", "haven_base", "haven_dark", "haven_in_ride", "haven_in", "haven_in_dark", "rescue", "rescue_empty", "rescue_crash", "rover_go", "rover_bump", "rover_jump", "rover_slope", "rover_fast", "rover_slide", "rover_wheel", "rover_fixed", "rover_rolled", "rover_upright", "rover_mark", "rover_arrive", "rover_back", "rover_fall", "rover_seat", "rover_talk", "spin_up", "spin_steady", "spin_talk", "spin_down", "spin_hub_up", "spin_hub_steady", "spin_hub_talk", "spin_hub_down", "blade_lost",
             "rocket_ready", "rocket_ready_alone", "rocket_poll", "rocket_clear", "rocket_mach", "rocket_maxq", "rocket_space",
             "tour_liftoff", "tour_space", "tour_orbit", "tour_arrive", "tour_docked", "tour_part_lost", "tour_landed", "tour_splashed",
             // the crew reads the numbers
@@ -45,7 +45,7 @@ namespace Lonapse
             "probe_crew",
             // probe events
             "probe_chat", "probe_sleepy",
-            "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_data", "probe_blackout",
+            "probe_hail", "probe_stress", "probe_say_again", "probe_milestone", "probe_rover", "probe_rover_go", "probe_rover_wheel", "probe_rover_fixed", "probe_rover_rolled", "probe_rover_upright", "probe_rover_mark", "probe_rover_arrive", "probe_rover_back", "probe_rover_fall", "probe_rescue", "probe_rover_talk", "probe_spin_up", "probe_spin_steady", "probe_spin_talk", "probe_spin_down", "probe_blade_lost", "probe_data", "probe_blackout",
             "probe_crash", "probe_wreck", "probe_damage", "probe_scare_over", "probe_scream_mc", "probe_goodbye", "probe_landing", "probe_mayday", "probe_mayday_down", "probe_ready", "probe_parked", "probe_again", "probe_clear", "probe_checklist", "probe_takeoff", "probe_approach", "probe_go_around", "probe_touch_go", "probe_passing", "probe_autopilot",
         };
         // "" (any), the science topics and home (soi_enter)

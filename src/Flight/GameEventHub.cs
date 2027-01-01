@@ -289,13 +289,14 @@ namespace Lonapse
             try
             {
                 if (v == null) return true;
-                foreach (IScienceDataContainer c in v.FindPartModulesImplementing<IScienceDataContainer>())
+                List<Vessel> ships = ChatterDirector.DataVessels(v);     // a kerbal outside leaves the data in the ship
+                foreach (Vessel ship in ships) foreach (IScienceDataContainer c in ship.FindPartModulesImplementing<IScienceDataContainer>())
                 {
                     if (ChatterDirector.Resetting(c)) continue;
                     ScienceData[] data = c.GetData();
                     if (data != null) foreach (ScienceData d in data) if (d != null && d.subjectID == subject) return true;
                 }
-                foreach (IScienceDataTransmitter t in v.FindPartModulesImplementing<IScienceDataTransmitter>())
+                foreach (Vessel ship in ships) foreach (IScienceDataTransmitter t in ship.FindPartModulesImplementing<IScienceDataTransmitter>())
                     if (t != null && t.IsBusy()) return true;
                 return false;
             }
@@ -328,8 +329,8 @@ namespace Lonapse
         {
             try
             {
-                // only data the active vessel sends: another vessel's antenna says nothing about this batch
-                if (data != null && !aborted && v != null && ReferenceEquals(v, FlightGlobals.ActiveVessel))
+                // only data the active vessel sends, or the ship beside a kerbal outside: another vessel's antenna says nothing about this batch
+                if (data != null && !aborted && v != null && ChatterDirector.DataVessels(FlightGlobals.ActiveVessel).Contains(v))
                 {
                     if (sentSubjects.Count >= 64) sentSubjects.Clear();   // a long flight, the old ones are long decided
                     sentSubjects.Add(data.subjectID);
@@ -402,6 +403,8 @@ namespace Lonapse
                 if (v == null) return;
                 if (!IsActive(v) && !ReferenceEquals(v, lastVessel)) return;
                 if (v.isEVA) return;   // a kerbal, not a part: crew_lost covers it
+                host.spin.Hit();
+                if (host.BladeBroke(p)) return;      // the crew has its own words for it
                 partLoss.OnPartLost(now, 1);
                 if (host.director != null) host.director.PlanePartBroke(FlightSampler.FliesThePlane(p));
             }
@@ -417,6 +420,8 @@ namespace Lonapse
                 Part p = joint != null ? joint.Child : null;
                 if (!Enabled || p == null || host.director == null) return;
                 if (!IsActive(p.vessel) && !(joint.Host != null && IsActive(joint.Host.vessel))) return;
+                host.spin.Hit();
+                if (host.BladeBroke(p)) return;
                 host.director.PlanePartBroke(FlightSampler.FliesThePlane(p));
             }
             catch (Exception e) { Log.Exception("GameEventHub.OnPartJointBreak", e); }

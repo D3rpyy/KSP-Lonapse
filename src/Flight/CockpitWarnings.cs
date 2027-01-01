@@ -201,6 +201,7 @@ namespace Lonapse
                 i.bank = Math.Abs(pitch) > 0.7f ? 0 : Math.Abs(Math.Atan2(Vector3.Dot(t.right, up), Vector3.Dot(-t.forward, up)) * 180 / Math.PI);
                 i.controlPoint = t.GetInstanceID();
                 i.gear = ReadGear();
+                i.rotorLift = s.heli || s.rotorLift && s.rotorUpright || RotorReader.EnginesLift(v, engines);
                 i.thrustLift = ThrustUp(up) / Math.Max(0.01, (double)v.totalMass * i.gravity);
 
                 lookLeft -= dt;

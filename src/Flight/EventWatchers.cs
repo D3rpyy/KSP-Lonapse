@@ -81,7 +81,7 @@ namespace Lonapse
         {
             "crewreport", "evareport", "mysterygoo", "surfacesample", "mobilematerialslab", "temperaturescan",
             "barometerscan", "seismicscan", "gravityscan", "atmosphereanalysis", "asteroidsample", "cometsample",
-            "infraredtelescope", "magnetometer"
+            "infraredtelescope", "magnetometer", "evascience"
         };
 
         /// <summary>

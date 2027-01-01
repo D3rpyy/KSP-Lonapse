@@ -71,7 +71,7 @@ namespace Lonapse
             if (!PhraseClips.Loaded) return null;
             FreshValues();
             List<PhraseScene> list = PhraseClips.table.ProbeScenesFor(ev, Core, CurrentPhase, false,
-                sc => PhraseClips.Playable(sc) && (filter == null || filter(sc)) && SlotsOk(sc)
+                sc => PhraseClips.Playable(sc) && (filter == null || filter(sc)) && !(RadioCheck.Is(sc.Id) && radioCheck.Done(clock)) && SlotsOk(sc)
                     && probeRepeat.Allowed(sc.Id, sc.Event, sc.Cause, clock, Tu.causeRepeatGap, Tu.calmRepeatGap));
             if (list.Count == 0) return null;
             list = AutopilotFirst(list);
@@ -160,6 +160,7 @@ namespace Lonapse
             }
             if (queued == 0) return false;
             probeRepeat.Stamp(sc.Id, sc.Event, sc.Cause, clock);
+            radioCheck.Queued(sc.Event, sc.Id, !mcOnly && !firstOnly && !ProbeAsleep && shape.probe > 0, clock);
             Log.Debug("Probe scene " + sc.Id + " (" + sc.Event + ", core " + sc.Core + ") queued for " + Core
                       + (mcOnly ? ", MC only" : ""));
             return true;

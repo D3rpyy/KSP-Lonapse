@@ -4,7 +4,7 @@
 </picture>
 
 [![KSP 1.12.x](https://img.shields.io/badge/KSP-1.12.x-blue)](https://www.kerbalspaceprogram.com/)
-[![Version 1.5.0](https://img.shields.io/badge/version-1.5.0-green)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/CHANGELOG.md)
+[![Version 1.5.1](https://img.shields.io/badge/version-1.5.1-green)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/CHANGELOG.md)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/LICENSE)
 [![Audio: CC BY 4.0](https://img.shields.io/badge/audio-CC%20BY%204.0-lightgrey)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/LICENSE-CC-BY-4.0)
 [![Runtime voice: GPL-3.0 and others](https://img.shields.io/badge/runtime%20voice-GPL--3.0%20%2B%20MIT%20%2B%20others-lightgrey)](https://github.com/D3rpyy/KSP-Lonapse/blob/main/runtime/licenses/README.md)
@@ -43,7 +43,7 @@ Check out [Everything Lonapse does](https://github.com/D3rpyy/KSP-Lonapse/blob/m
 
 Install Lonapse with CKAN, or do it by hand:
 
-1. Download `Lonapse-1.5.0.zip` from the [releases page](https://github.com/D3rpyy/KSP-Lonapse/releases) or
+1. Download `Lonapse-1.5.1.zip` from the [releases page](https://github.com/D3rpyy/KSP-Lonapse/releases) or
    [SpaceDock](https://spacedock.info/mod/4786/Lonapse). Don't copy `GameData` out of this repo, because the voices are
    only in the zip.
 2. Copy the `GameData/Lonapse` folder into the `GameData` folder of your KSP install.
@@ -101,7 +101,7 @@ Want to help with code, lines or sounds? See [CONTRIBUTING.md](https://github.co
 
 Inspired by [Chatterer](https://github.com/Athlonic/Chatterer). Lonapse contains none of its code or sounds.
 
-The voices are made with [Piper](https://github.com/rhasspy/piper) by Michael Hansen. I trained the voicemodels myself from a Spanish model base. Everybody else who made them possible
+The voices are made with [Piper](https://github.com/rhasspy/piper) by Michael Hansen. I trained the voicemodels myself from a Spanish model base. The models are available on [Hugging Face](https://huggingface.co/D3rpyy/lonapse-voices) Everybody else who made them possible
 is in [audio/CREDITS.md](https://github.com/D3rpyy/KSP-Lonapse/blob/main/audio/CREDITS.md).
 
 I wrote the mod with help from Claude (an AI assistant) for code and documentation. The design, the testing in game

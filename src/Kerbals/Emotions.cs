@@ -33,8 +33,9 @@ namespace Lonapse
             Add(Emotion.Worried, "after_wreck after_split after_damage rescue_crash stranded stranded_open signal_lost power_low part_lost crash fuel_low fuel_short " +
                                  "fuel_out fuel_out_fall eva_low eva_empty eva_far engine_out tour_part_lost");
             // the road shows what they think of it by itself
-            Add(Emotion.Worried, "rover_wheel rover_rolled");
-            Add(Emotion.Excited, "rover_jump");
+            Add(Emotion.Worried, "rover_wheel rover_rolled blade_lost");
+            Add(Emotion.Excited, "rover_jump spin_up spin_hub_up");
+            Add(Emotion.Happy, "spin_steady spin_hub_steady");
             Add(Emotion.Focused, "rover_slope rover_slide");
             Add(Emotion.Happy, "rover_go rover_mark rover_arrive rover_back");
             Add(Emotion.Relieved, "rover_fixed rover_upright rover_seat haven_ride haven_base haven_in_ride haven_in rescue rescue_empty");

@@ -136,6 +136,8 @@ namespace Lonapse
             if (expRuns.TryGetValue(topic, out runs)) nums["exp_runs"] = runs;
             Vessel v = ActiveVessel;
             if (v == null) return;
+            int kit = topic == "evascience" ? EvaKit(v) : 0;
+            if (kit > 0) nums["eva_kit"] = kit;
             // the air around the vessel in °C (0 K and below: no value), the static pressure (0 in a vacuum) and the
             // gravity at this height in g
             try { if (v.externalTemperature > 1) nums["temp_c"] = v.externalTemperature - 273.15; } catch (Exception) { }
@@ -270,7 +272,7 @@ namespace Lonapse
                     {
                         id = talk[0].Id, k = k, entries = entries, clips = clips, crewLine = crewLine,
                         points = points, subjectId = subjectId, amount = dataAmount, body = bodyName, vessel = v,
-                        aboard = !kept || topic == "reset" ? null : batch != null ? batch.subjects : new List<string> { subjectId },
+                        aboard = !kept || topic == "reset" || topic == "restore" ? null : batch != null ? batch.subjects : new List<string> { subjectId },
                     };
                     sciPhase = SciPhase.Waiting;
                     sciPhaseClock = clock;
@@ -422,7 +424,8 @@ namespace Lonapse
             {
                 Vessel v = ActiveVessel;
                 if (v == null) return true;   // nothing to check against: keep all
-                foreach (IScienceDataContainer c in v.FindPartModulesImplementing<IScienceDataContainer>())
+                List<Vessel> ships = DataVessels(v);
+                foreach (Vessel ship in ships) foreach (IScienceDataContainer c in ship.FindPartModulesImplementing<IScienceDataContainer>())
                 {
                     if (Resetting(c)) continue;
                     ScienceData[] data = c.GetData();
@@ -430,7 +433,7 @@ namespace Lonapse
                 }
                 // an antenna that sends right now: data that is gone may be on its way, not reset. Without any
                 // antenna or other comms device aboard nothing can be sent, so data that is gone was reset.
-                foreach (IScienceDataTransmitter t in v.FindPartModulesImplementing<IScienceDataTransmitter>())
+                foreach (Vessel ship in ships) foreach (IScienceDataTransmitter t in ship.FindPartModulesImplementing<IScienceDataTransmitter>())
                 {
                     if (t == null) continue;
                     comms = true;

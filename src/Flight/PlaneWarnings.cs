@@ -35,6 +35,7 @@ namespace Lonapse
         public double load;         // felt G in units of the local gravity, 1 in level flight
         public double gravity;      // local gravity, m/s2
         public double thrustLift;   // upward engine thrust divided by the weight, 1 hovers
+        public bool rotorLift;      // a helicopter: the rotor carries it, not wings
         public double wallTime;     // s until the flight path meets steep ground or a building, infinity for none
         public int controlPoint;    // id of the part and transform the vessel is controlled from
 
@@ -199,9 +200,10 @@ namespace Lonapse
             sinkFor = Held(sinkFor, warnGround && sink > floor && i.height < SinkingHeight(sink, i.gravity, landing), dt);
 
             // Stall: nose high and the wings no longer carry. A hard turn also has the nose high, but is felt as G.
-            // Supersonic and in a reentry a high nose is how you fly.
+            // Supersonic and in a reentry a high nose is how you fly. A helicopter moves in any direction with its nose level,
+            // so the angle says nothing there. When it falls, the sinking and pull up warnings still come.
             double shake = i.farWings ? 14 : 20, stallAt = i.farWings ? 18 : 27, a = Math.Abs(i.alpha);
-            bool canStall = i.inAir && i.speed > 15 && !vertical && !i.chute && !i.reentry && i.mach < 0.95 && i.thrustLift < 0.8
+            bool canStall = i.inAir && !i.rotorLift && i.speed > 15 && !vertical && !i.chute && !i.reentry && i.mach < 0.95 && i.thrustLift < 0.8
                             && noseKnown && i.load < 1.5;
             rattleFor = Held(rattleFor, canStall && (a > shake || (Rattle && a > shake - 5)), dt);
             Rattle = rattleFor >= 0.25 && !quietStart;

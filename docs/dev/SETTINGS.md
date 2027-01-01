@@ -89,6 +89,7 @@ These keys are not all in the window, but you can edit them in the file:
 | `probeStressTalk` | `True` | Probe mode: under stress MC calms the probe about the main cause (heat, spin, g, fuel, ...) |
 | `probeSayAgain` | `True` | Probe mode: below `sayAgainSignal` (0.35) MC sometimes asks "say again?" and the probe beeps again (`sayAgainChance` 0.35, `sayAgainCooldown` 120 s) |
 | `probeMilestones` | `True` | Probe mode: mission day 1, 10, 100 and 365, first orbit per body and the first landing on a body. Kept in the save. The days and orbits count per probe. A landing is only a first when no crew and no other probe of this save landed there |
+| `spinTalk` | `True` | Talk about a spin that makes gravity, for crews and probes ("Centrifuges" in the window) |
 | `roverTalk` | `True` | The crew talks about driving a rover ("Driving a rover" in the window) |
 | `probeRover` | `True` | Probe mode: the same moments for a probe rover. `roverMomentCooldown` (180 s) is the pause between two moments on the road, also for a crew |
 | `probeTransmit` | `True` | Probe mode: data stream beeps while an antenna sends science (`dataBeepGap` 12 s, at most `dataBeepMax` 4 per send) |

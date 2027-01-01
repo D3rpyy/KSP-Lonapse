@@ -593,8 +593,8 @@ public static partial class Tests
         int away = 0, transfers = planeTable.ScenesFor("tower_transfer", null, null).Count;
         foreach (DialogueLine dl in planeLines.Lines)
             foreach (var alt in dl.Alternatives)
-                if (dl.Event != null && (dl.Event.StartsWith("tower_", StringComparison.Ordinal) || dl.Event == "control_handoff") && System.Text.RegularExpressions.Regex.IsMatch(alt.English, @"\b(home|center|space center)\b")) away++;
-        Check(lineErrors.Count == 0 && nameless == "" && transfers == 8 && away == 10, "airfields: every handoff names the next tower", transfers + " " + away + " " + nameless + string.Join("; ", lineErrors.ToArray()));
+                if (dl.Event != null && (dl.Event.StartsWith("tower_", StringComparison.Ordinal) || dl.Event == "control_handoff") && System.Text.RegularExpressions.Regex.IsMatch(alt.English, @"\b(home|center|space center)\b")) { away++; if (Array.IndexOf((alt.When ?? "").Split(' '), "home_tower=1") < 0) nameless += "not only at home: " + alt.English + " "; }
+        Check(lineErrors.Count == 0 && nameless == "" && transfers == 8 && away >= 10, "airfields: every handoff names the next tower", transfers + " " + away + " " + nameless + string.Join("; ", lineErrors.ToArray()));
 
         string named = PlaneRadio.ForTower("Control, emergency. This is Control. Control to {vessel}. Control is still here.", false) + "/" + PlaneRadio.ForTower("Aquí Control. Control a {vessel}. Gracias, Control.", true);
         Check(named == "Tower, emergency. This is Tower. Tower to {vessel}. Tower is still here./Aquí Torre. Torre a {vessel}. Gracias, Torre.", "plane radio: a crash line calls the tower by its name", named);
@@ -800,6 +800,14 @@ public static partial class Tests
         Check(f.rattles == 0 && f.Said == "", "warnings: controlled from a docking port on the roof, no false stall or bank", f.Said);
         f = new WarningFlight(Kerbin, GearState.Up); f.i.farWings = true; f.i.alpha = 16; f.Fly(2, 0);
         Check(f.rattles > 50, "warnings: FAR wings rattle earlier", null);
+
+        // a helicopter, with the numbers from a real flight
+        f = new WarningFlight(Kerbin, GearState.Up); f.i.speed = 22; f.i.alpha = -54; f.Fly(4, -5);
+        Check(f.rattles > 50 && f.Count("stall") > 0, "warnings: without a rotor that is a stall", f.Said);
+        f = new WarningFlight(Kerbin, GearState.Up); f.i.rotorLift = true; f.i.speed = 22; f.i.alpha = -54; f.Fly(4, -5);
+        Check(f.rattles == 0 && f.Said == "" && !f.rules.Stalled, "warnings: a helicopter that sinks with its nose level is no stall", f.Said);
+        f.i.speed = 33; f.i.alpha = -33; f.DownTo(20, -26);
+        Check(f.Count("stall") == 0 && f.Count("sinking") > 0 && f.Count("pull_up") > 0, "warnings: a helicopter that falls still gets sinking and pull up", f.Said);
 
         // landings without wings
         f = new WarningFlight(Kerbin, GearState.Down); f.i.speed = 10; f.i.thrustLift = 0.95; f.i.alpha = 80; f.DownTo(0, -8);

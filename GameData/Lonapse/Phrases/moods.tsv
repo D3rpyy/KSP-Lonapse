@@ -87,7 +87,7 @@ part_lost	badass	angry	0.8	90
 crash		scared	1	8	
 crash		worried	0.85	180	
 crash	badass	angry	0.9	180	
-crew_lost		sad	1	420	
+crew_lost		sad	1	150	
 power_low		worried	0.6	900	power_ok
 power_low	badass	focused	0.5	120	power_ok
 power_ok		relieved	0.6	45	

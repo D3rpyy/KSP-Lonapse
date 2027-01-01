@@ -9,7 +9,7 @@ namespace Lonapse
     [KSPAddon(KSPAddon.Startup.Flight, false)]
     public class LonapseAddon : MonoBehaviour, ISettingsHost
     {
-        public const string Version = "1.5.0";
+        public const string Version = "1.5.1";
 
         // gate reasons (constant strings, no per-frame allocation)
         public const string GateOpenReason = "open";
@@ -22,6 +22,8 @@ namespace Lonapse
         public readonly CrewRoster roster = new CrewRoster();
         public FlightSample sample;
         private readonly FlightSampler sampler = new FlightSampler();
+        /// <summary>A rotor blade broke off in the air. The ship still flies, so it is no mayday.</summary>
+        public bool BladeBroke(Part p) { return sampler.BladeBroke(p) && sample.valid && sample.heli && !sample.landed; }
 
         public VoiceChannel[] crew = new VoiceChannel[0];
         public VoiceChannel control, controlBed, staticCh, blackoutBedCh, blackoutBurstCh;
@@ -39,6 +41,7 @@ namespace Lonapse
         public MouthDriver mouth;         // talking kerbals (jaw follows the playing voice line)
         public FaceDriver face;           // expression follows the line, head turns to the speaker
         public PortraitRefresh portraits; // portraits rendered again at the end of the frame, after the jaw and head writes
+        public readonly CentrifugeReader spin = new CentrifugeReader();
         public RoverReader rover;          // the wheels, the drive and what happens on it
         public FlightLogWatcher flightLog; // writes the trip of the crew into the save
         public GameEventHub events;       // game events to director.PlayEvent
@@ -964,6 +967,7 @@ namespace Lonapse
                 if (hardDockPending && director != null) director.GaspHardDock();
                 if (imp > 0f)
                 {
+                    spin.Hit();
                     stress.AddImpulse(imp, true); // critical: passes the docking quiet window
                     Log.Info("Dock contact at " + lastDockSpeed.ToString("0.00") + " m/s, impulse " + imp.ToString("0.00") + (hardDockPending ? " (hard dock)" : ""));
                 }
@@ -1097,10 +1101,11 @@ namespace Lonapse
                 if ((from == Vessel.Situations.PRELAUNCH || from == Vessel.Situations.LANDED || from == Vessel.Situations.SPLASHED)
                     && to == Vessel.Situations.FLYING && !a.host.isEVA) // an EVA hop is no liftoff
                 {
-                    bool planeOff = sample.valid && sample.plane && PlaneWatch.RunwayTakeoff(a.host.srfSpeed, a.host.verticalSpeed);
-                    bool rocketOff = rolledOut && !planeOff && (a.host.vesselType != VesselType.Rover || EnginePushes(a.host))
+                    bool planeOff = sample.valid && sample.plane && !sample.heli && PlaneWatch.RunwayTakeoff(a.host.srfSpeed, a.host.verticalSpeed);
+                    bool rocketOff = rolledOut && !planeOff && (a.host.vesselType != VesselType.Rover || EnginePushes(a.host) || (sample.valid && sample.heli))
                                      && Time.unscaledTime - rolledOutAt < RocketRollout;
-                    bool rotorOff = sample.valid && sample.rotorTurns && !EnginePushes(a.host);
+                    bool rotorOff = sample.valid && sample.rotorTurns && !EnginePushes(a.host)
+                                    || sample.valid && sample.heli || RotorReader.EnginesLift(a.host, a.host.FindPartModulesImplementing<ModuleEngines>());
                     // a plane or a helicopter leaves the ground gently, and a bouncing landing would add one kick per bounce
                     if (!planeOff && !rotorOff) stress.AddImpulse(settings.tuning.impulseLiftoff);
                     // every takeoff of a plane gets the launch cap, also after a landing
@@ -1139,6 +1144,7 @@ namespace Lonapse
                     // part deaths always count, also inside the docking quiet window
                     bool inDocking = stress.motionQuietLeft > 0f || docking.InGuard(settings.tuning);
                     stress.AddImpulse(settings.tuning.impulsePartDie, true);
+                    spin.Hit();
                     if (director != null) director.ScreamPartLost();
                     if (inDocking)
                     {
@@ -1191,7 +1197,9 @@ namespace Lonapse
                 float dtReal = dt / Mathf.Max(Time.timeScale, 1e-3f);
                 sampler.Sample(v, dt, settings.tuning, ref sample);
                 sampler.Drives = rover.Tick(v, ref sample, dt, settings.tuning);
+                sampler.MotorWheels = rover.Motors > 0;
                 sample.roverCalm = !settings.roverStress;
+                spin.Tick(v, ref sample, dt);
                 if (sample.valid) stress.Tick(ref sample, dtReal);
             }
             catch (Exception e) { Log.Exception("FixedUpdate", e); }
@@ -1892,7 +1900,7 @@ namespace Lonapse
         {
             Tuning tu = settings.tuning;
             if (launchPhase && sample.valid && sample.h >= tu.launchCapAlt) launchPhase = false;
-            bool fail = stress.fuelFear > 0f || StressModel.RealFailure(sample.heatRatio, tu.heatHi, sample.engineOut, stress.lossOfControlTime);
+            bool fail = stress.fuelFear > 0f || StressModel.RealFailure(stress.comp[StressModel.Heat] >= 1f, sample.engineOut, stress.lossOfControlTime);
             roster.maxBand = launchPhase ? KerbalVoice.LaunchMaxBand(tu.launchCap >= 0.5f, sample.h, tu.launchCapAlt, fail) : Band.Panic;
             if (!stress.realDanger) roster.maxBand = Band.Tense;
         }

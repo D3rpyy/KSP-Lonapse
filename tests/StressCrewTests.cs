@@ -38,17 +38,30 @@ public static partial class Tests
             Check(rj.realDanger, "rover: a wild jump is still a danger", null);
             RoverAir air = new RoverAir();
             Check(air.Flies, "rover air: in the air from the start is no jump", null);
-            air.Update(true, false, 0.1f);
-            for (int i = 0; i < 20; i++) air.Update(false, false, 0.1f);
+            air.Update(true, false, 0f, 0.1f);
+            for (int i = 0; i < 20; i++) air.Update(false, false, 0f, 0.1f);
             Check(!air.Flies && air.Time > 1.9f, "rover air: two seconds without an engine is a jump", null);
-            air.Update(true, true, 0.1f); air.Update(false, true, 0.1f);
+            air.Update(true, true, 0f, 0.1f); air.Update(false, true, 0f, 0.1f);
             Check(air.Flies, "rover air: under thrust it flies", null);
-            air.Update(false, false, 0.1f);
+            air.Update(false, false, 0f, 0.1f);
             Check(air.Flies, "rover air: it still flies after the engine cutoff", null);
-            air.Update(true, false, 0.1f);
+            air.Update(true, false, 0f, 0.1f);
             Check(!air.Flies && air.Time == 0f, "rover air: on the ground it drives again", null);
-            for (int i = 0; i < 620; i++) air.Update(false, false, 0.1f);
+            for (int i = 0; i < 620; i++) air.Update(false, false, 0f, 0.1f);
             Check(air.Flies, "rover air: a minute in the air is no jump", null);
+            // a lander stage with a rover on it, type Rover
+            air = new RoverAir();
+            Action<bool, bool, float, float> go = (landed, lifted, pace, sec) => { for (float gone = 0; gone < sec; gone += 0.1f) air.Update(landed, lifted, pace, 0.1f); };
+            Check(air.Ship, "rover air: a switch to one in flight finds a ship", null);
+            go(true, false, 0f, 1f); Check(!air.Ship, "rover air: one that stands on the ground is a rover", null);
+            go(false, false, 10f, 5f); Check(!air.Ship, "rover air: also in a jump", null);
+            go(true, false, 5f, 1f); go(false, true, 5f, 1f); Check(!air.Ship, "rover air: a bounce with thrusters on is no flight", null);
+            go(true, false, 0f, 1f); go(false, true, 20f, 10f); go(false, false, 20f, 30f); Check(air.Ship, "rover air: a lander stage is a ship, also while it coasts", null);
+            go(true, false, 0f, 60f); Check(air.Ship, "rover air: and after the landing until it drives", null);
+            go(true, false, 5f, 3f); Check(air.Ship, "rover air: sliding a bit is no drive", null);
+            go(true, false, 5f, 2f); Check(!air.Ship, "rover air: then it is a rover", null);
+            go(false, true, 20f, 10f); air.Split(); Check(air.Ship, "rover air: a stage that drops in flight changes nothing", null);
+            go(true, false, 0f, 1f); air.Split(); Check(!air.Ship, "rover air: without its lander stage it is a rover at once", null);
             var rotor = new RotorWatch();
             var ri = new RotorInput { turns = true, down = true, air = true, felt = 9.81, gravity = 9.81 };
             Action<double> turn = sec => { for (double at = 0; at < sec; at += 0.02) rotor.Update(ri, 0.02); };
@@ -61,6 +74,19 @@ public static partial class Tests
             ri.turns = true; ri.vs = -15; turn(5); Check(!rotor.Lifts, "rotor: a falling ship with a turning rotor has shown nothing", null);
             ri.vs = 5; ri.felt = 0.5; turn(5); Check(!rotor.Lifts, "rotor: a free fall upwards is no lift", null);
             ri.felt = 9.81; ri.thrust = true; turn(5); Check(!rotor.Lifts, "rotor: an engine that burns gets the credit", null);
+
+            // a plane on a propeller or an engine that Lonapse does not know: height and speed tell that something pushes
+            var push = new PushWatch();
+            double alt = 1000, speed = 60;
+            Action<double, double, double> fly = (sec, sink, slower) =>
+            {
+                for (double at = 0; at < sec; at += 0.02) { alt -= sink * 0.02; speed -= slower * 0.02; push.Update(true, alt, speed, 9.81, 2, 1, 0.02); }
+            };
+            fly(5, 0, 0); Check(push.Pushes, "push: level at a steady speed", null);
+            fly(5, 4, 0); Check(!push.Pushes, "push: a good glider sinks", null);
+            fly(5, 0, 0.8); Check(!push.Pushes, "push: a plane that holds its height gets slower without an engine", null);
+            fly(5, -5, 0); Check(push.Pushes, "push: a climb at a steady speed", null);
+            push.Update(true, alt, speed, 9.81, 2, 0, 0.02); Check(!push.Pushes, "push: a free fall shows nothing", null);
             // height and sink of descents that a player flew and survived, where the crew screamed
             double[][] flown = { new[] { 280, -35.1 }, new[] { 185, -39.2 }, new[] { 52, -21.5 }, new[] { 123, -35.0 }, new[] { 43, -20.1 }, new[] { 305, -38.2 }, new[] { 200, -43.4 }, new[] { 97, -38.6 } };
             bool wasDoomed = true, doomed = false;
@@ -161,17 +187,17 @@ public static partial class Tests
             Check(capHolds, "launch cap: never Panic under a Tense cap, even at sk 1 going up and down", null);
             Check(unchanged, "launch cap: maxBand Panic gives the same band as the plain NextBand", null);
             Check(KerbalVoice.NextBand(Band.Calm, 0.99f, 0.3f, 0.68f, Band.Panic) == Band.Panic, "launch cap: no cap, sk 0.99 gives Panic", null);
-            Check(StressModel.RealFailure(0.92f, 0.92f, false, 0f), "failure: heat at heatHi is real", null);
-            Check(!StressModel.RealFailure(0.91, 0.92f, false, 1.9f), "failure: heat just below heatHi and loss of control under 2 s is not", null);
-            Check(StressModel.RealFailure(0.1, 0.92f, true, 0f), "failure: an engine flameout is real", null);
-            Check(StressModel.RealFailure(0.1, 0.92f, false, 2f), "failure: loss of control for 2 s is real", null);
+            Check(StressModel.RealFailure(true, false, 0f), "failure: a part at its limit is real", null);
+            Check(!StressModel.RealFailure(false, false, 1.9f), "failure: no part at its limit and loss of control under 2 s is not", null);
+            Check(StressModel.RealFailure(false, true, 0f), "failure: an engine flameout is real", null);
+            Check(StressModel.RealFailure(false, false, 2f), "failure: loss of control for 2 s is real", null);
             StressModel lc = Fresh();
             FlightSample spin = Calm(); spin.omega = 4.5;
             Tests.Run(lc, spin, 1.5f, 0.1f);
-            Check(!StressModel.RealFailure(0, 0.92f, false, lc.lossOfControlTime) && lc.lossOfControlTime > 1.4f,
+            Check(!StressModel.RealFailure(false, false, lc.lossOfControlTime) && lc.lossOfControlTime > 1.4f,
                   "loss of control: 1.5 s at 4.5 rad/s is not yet a failure", "time " + lc.lossOfControlTime.ToString("0.00"));
             Tests.Run(lc, spin, 1f, 0.1f);
-            Check(StressModel.RealFailure(0, 0.92f, false, lc.lossOfControlTime), "loss of control: 2.5 s at 4.5 rad/s is a failure", "time " + lc.lossOfControlTime.ToString("0.00"));
+            Check(StressModel.RealFailure(false, false, lc.lossOfControlTime), "loss of control: 2.5 s at 4.5 rad/s is a failure", "time " + lc.lossOfControlTime.ToString("0.00"));
 
             // ---- only a real danger is scary ----
             StressModel busy = Fresh();

@@ -129,6 +129,24 @@ static class LidTests
             check(bare && outside, "lids: hair over the eye does not colour the lids, head " + n, bare + " " + outside);
         }
 
+        foreach (EyeShape e in EyeShapes.Female)
+        {
+            var m = Make(e);
+            float gap = 0f, eyeball = 0f;
+            int row = LidMesh.LashPoints / 5;
+            foreach (float up in new[] { 0f, 0.3f, 0.6f, 1f })
+                foreach (float slant in new[] { -1f, 0f, 1f })
+                {
+                    m.Set(up, 0.2f, slant);
+                    for (int c = 0; c < row; c++)
+                    {
+                        int line = (2 * row + c) * 3, under = (LidMesh.LashPoints + c) * 3, inner = under + row * 3;
+                        for (int j = 0; j < 3; j++) gap = Math.Max(gap, Math.Abs(m.lash[line + j] - m.lash[under + j]));
+                        eyeball = Math.Max(eyeball, (float)Math.Abs(Math.Sqrt(m.lash[inner] * m.lash[inner] + m.lash[inner + 1] * m.lash[inner + 1] + m.lash[inner + 2] * m.lash[inner + 2]) - 1));
+                    }
+                }
+            check(gap < 0.001f && eyeball < 0.001f, "lids: the lash line of a woman goes around the edge of the lid to the eyeball", gap + " " + eyeball);
+        }
         check(Longest(EyeShapes.Female[0]) > 2f * Longest(EyeShapes.Male[0]), "lids: women have longer lashes than men",
               Longest(EyeShapes.Female[0]).ToString("0.00") + " " + Longest(EyeShapes.Male[0]).ToString("0.00"));
 
@@ -271,6 +289,11 @@ static class LidTests
         check(rest > 0.2f && At(i).up == 0f, "lids: resting lids go up in fear", rest.ToString("0.00"));
         i = Calm; i.glare = 1f;
         check(At(i).up > 0.45f && At(i).low > 0.55f && At(i).low < 0.72f, "lids: the sun gives a squint with both lids", Text(At(i)));
+        LidPose sun = At(i);
+        i.somber = true; LidPose mourns = At(i);
+        i.somber = false; i.emotion = Emotion.Sad; i.emotionW = 1f; LidPose sadSun = At(i);
+        i.emotion = Emotion.Angry; LidPose angry = At(i);
+        check(sun.slant <= 0f && mourns.slant < -0.6f && sadSun.slant < -0.6f && angry.slant > 0.6f && mourns.low > 0.4f, "lids: a sad kerbal in the sun still looks sad", Text(mourns) + ", " + Text(sadSun) + ", " + Text(angry));
 
         // reactions
         s = new LidState(2);
@@ -340,7 +363,7 @@ static class LidTests
         var m = Make(e);
         m.Set(0.4f, 0f, 0f);
         float most = 0f;
-        int row = m.lash.Length / 3 / 5;
+        int row = LidMesh.LashPoints / 5;
         for (int c = 0; c < row; c++)
         {
             int a = (2 * row + c) * 3, b = (4 * row + c) * 3;

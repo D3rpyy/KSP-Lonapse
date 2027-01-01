@@ -55,11 +55,14 @@ namespace Lonapse
         Vessel placeVessel, lastRover;
         int placeParts;
 
+        /// <summary>Not for a rocket or a lander stage with the type Rover while it flies.</summary>
+        bool RoverNow { get { return host.rover != null && host.rover.watch.IsRover && host.sample.rover; } }
+
         /// <summary>Tells the tables which small talk fits here.</summary>
         void PlaceTick()
         {
             Vessel v = ActiveVessel;
-            bool rover = host.rover != null && host.rover.watch.IsRover;
+            bool rover = RoverNow;
             if (rover) lastRover = v;
             else if (host.evaMode && v != null && lastRover != null && lastRover.loaded) rover = (lastRover.CoMD - v.CoMD).sqrMagnitude < RoverNear * RoverNear;
             DialogueTable.InRover = rover;
@@ -78,10 +81,11 @@ namespace Lonapse
             return k != null && SeatedKerbal.Find(k.name, out pcm) != null;
         }
 
-        static bool SitsInRover(KerbalVoice k)
+        bool SitsInRover(KerbalVoice k)
         {
             if (k == null || k.onEva) return false;
             Vessel v = FlightGlobals.VesselsLoaded.Find(x => x != null && x.id == k.vesselId);
+            if (v != null && ReferenceEquals(v, ActiveVessel)) return RoverNow;
             return v != null && v.vesselType == VesselType.Rover;
         }
 
@@ -92,7 +96,7 @@ namespace Lonapse
             nums["falls"] = seatFalls.Count;
             if (r == null) return;
             RoverWatch w = r.watch;
-            nums["rover"] = w.IsRover ? 1 : 0;
+            nums["rover"] = RoverNow ? 1 : 0;
             if (!w.IsRover && !host.evaMode) return;
             // the distance that was reached and not the one of now, a line is filled in a moment later
             nums["drive_km"] = w.LastMark;

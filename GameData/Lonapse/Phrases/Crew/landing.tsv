@@ -134,10 +134,10 @@ bl_snacks_seat_1	bl_snacks_seat_1	bl_snacks_seat	1	kerbal_a	flight.chatter	inter
 bl_snacks_seat_1__v02	bl_snacks_seat_1	bl_snacks_seat	1	kerbal_a	flight.chatter	intercom				0	{other}, si esto sale mal, los aperitivos están bajo mi asiento.	{other}, if this goes wrong, snacks are under my seat.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_snacks_seat_2	bl_snacks_seat_2	bl_snacks_seat	2	kerbal_b	flight.chatter	intercom				0	Si no lo logramos, no los necesitaré.	If we don't make it, I won't need them.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_snacks_seat_3	bl_snacks_seat_3	bl_snacks_seat	3	kerbal_a	flight.chatter	intercom				0	Pues cómelos ahora.	Then eat them now.	calm	chatter	both	blackout	any	any	any	any	any							happy
-bl_hot_1	bl_hot_1	bl_hot	1	kerbal_a	flight.chatter	intercom			danger=0	0	¿Tú también tienes calor?	Are you hot too?	tense	chatter	both	blackout	heat	any	any	any	any							
-bl_hot_1__v02	bl_hot_1	bl_hot	1	kerbal_a	flight.chatter	intercom			danger=0	0	{other}, ¿tú también tienes calor?	{other}, are you hot too?	tense	chatter	both	blackout	heat	any	any	any	any							
-bl_hot_2	bl_hot_2	bl_hot	2	kerbal_b	flight.chatter	intercom			danger=0	0	Fuera hace muchísimo más.	It's much hotter outside.	tense	chatter	both	blackout	heat	any	any	any	any							
-bl_hot_3	bl_hot_3	bl_hot	3	kerbal_a	flight.chatter	intercom			danger=0	0	Eso no me consuela.	That doesn't comfort me.	tense	chatter	both	blackout	heat	any	any	any	any							
+bl_hot_1	bl_hot_1	bl_hot	1	kerbal_a	flight.chatter	intercom			danger=0 hot_cabin=1	0	¿Tú también tienes calor?	Are you hot too?	tense	chatter	both	blackout	heat	any	any	any	any							
+bl_hot_1__v02	bl_hot_1	bl_hot	1	kerbal_a	flight.chatter	intercom			danger=0 hot_cabin=1	0	{other}, ¿tú también tienes calor?	{other}, are you hot too?	tense	chatter	both	blackout	heat	any	any	any	any							
+bl_hot_2	bl_hot_2	bl_hot	2	kerbal_b	flight.chatter	intercom			danger=0 hot_cabin=1	0	Fuera hace muchísimo más.	It's much hotter outside.	tense	chatter	both	blackout	heat	any	any	any	any							
+bl_hot_3	bl_hot_3	bl_hot	3	kerbal_a	flight.chatter	intercom			danger=0 hot_cabin=1	0	Eso no me consuela.	That doesn't comfort me.	tense	chatter	both	blackout	heat	any	any	any	any							
 bl_manual_1	bl_manual_1	bl_manual	1	kerbal_a	flight.chatter	intercom				0	Ya que nadie nos escucha...	Since nobody is listening...	calm	chatter	both	blackout	any	any	any	any	any							
 bl_manual_1__v02	bl_manual_1	bl_manual	1	kerbal_a	flight.chatter	intercom				0	{other}, ya que Control no nos oye...	{other}, since Control can't hear us...	calm	chatter	both	blackout	any	any	any	any	any							
 bl_manual_2	bl_manual_2	bl_manual	2	kerbal_b	flight.chatter	intercom				0	¿Sí?	Yes?	calm	chatter	both	blackout	any	any	any	any	any							
@@ -173,9 +173,9 @@ bl_missing_stars_3	bl_missing_stars_3	bl_missing_stars	3	kerbal_a	flight.chatter
 bl_other_noise_1	bl_other_noise_1	bl_other_noise	1	kerbal_a	flight.chatter	intercom				0	¿Oyes ese ruido?	Do you hear that noise?	calm	chatter	both	blackout	any	any	any	any	any							
 bl_other_noise_2	bl_other_noise_2	bl_other_noise	2	kerbal_b	flight.chatter	intercom				0	Es el aire pasando por fuera.	That's the air rushing past.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_other_noise_3	bl_other_noise_3	bl_other_noise	3	kerbal_a	flight.chatter	intercom				0	Preguntaba por el otro ruido.	I meant the other noise.	calm	chatter	both	blackout	any	any	any	any	any							worried
-bl_window_hand_1	bl_window_hand_1	bl_window_hand	1	kerbal_a	flight.chatter	intercom			danger=0	0	No toques la ventana.	Don't touch the window.	tense	chatter	both	blackout	heat	any	any	any	any							focused
-bl_window_hand_2	bl_window_hand_2	bl_window_hand	2	kerbal_b	flight.chatter	intercom			danger=0	0	No pensaba hacerlo.	I wasn't going to.	tense	chatter	both	blackout	heat	any	any	any	any							
-bl_window_hand_3	bl_window_hand_3	bl_window_hand	3	kerbal_a	flight.chatter	intercom			danger=0	0	Pues aleja la mano.	Then move your hand away.	tense	chatter	both	blackout	heat	any	any	any	any							focused
+bl_window_hand_1	bl_window_hand_1	bl_window_hand	1	kerbal_a	flight.chatter	intercom			danger=0 hot_cabin=1	0	No toques la ventana.	Don't touch the window.	tense	chatter	both	blackout	heat	any	any	any	any							focused
+bl_window_hand_2	bl_window_hand_2	bl_window_hand	2	kerbal_b	flight.chatter	intercom			danger=0 hot_cabin=1	0	No pensaba hacerlo.	I wasn't going to.	tense	chatter	both	blackout	heat	any	any	any	any							
+bl_window_hand_3	bl_window_hand_3	bl_window_hand	3	kerbal_a	flight.chatter	intercom			danger=0 hot_cabin=1	0	Pues aleja la mano.	Then move your hand away.	tense	chatter	both	blackout	heat	any	any	any	any							focused
 bl_checklist_wait_1	bl_checklist_wait_1	bl_checklist_wait	1	kerbal_a	flight.chatter	intercom				0	Repasemos la lista mientras vuelve la señal.	Let's run through the checklist while the signal comes back.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_checklist_wait_2	bl_checklist_wait_2	bl_checklist_wait	2	kerbal_b	flight.chatter	intercom				0	Cinturones puestos. Tripulación despierta.	Belts fastened. Crew awake.	calm	chatter	both	blackout	any	any	any	any	any							
 bl_checklist_wait_3	bl_checklist_wait_3	bl_checklist_wait	3	kerbal_a	flight.chatter	intercom				0	Define despierta.	Define awake.	calm	chatter	both	blackout	any	any	any	any	any							doubtful

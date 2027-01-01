@@ -127,10 +127,11 @@ namespace Lonapse
                 // Flight events
                 case Touchdown: return HappyMood;
                 case Splashdown: return "curious";
-                case "probe_mayday": case "probe_rover_wheel": case "probe_rover_fall": case "probe_rover_rolled": return ScaredMood;
+                case "probe_mayday": case "probe_blade_lost": case "probe_rover_wheel": case "probe_rover_fall": case "probe_rover_rolled": return ScaredMood;
                 case "probe_rover_go": case "probe_rover_fixed": case "probe_rover_upright": case "probe_rover_back": return HappyMood;
                 case "probe_rover_mark": case "probe_rescue": return "proud";
-                case "probe_rover_arrive": case "probe_rover_talk": return "curious";
+                case "probe_rover_arrive": case "probe_rover_talk": case "probe_spin_up": case "probe_spin_talk": return "curious";
+                case "probe_spin_steady": case "probe_spin_down": return HappyMood;
                 case "probe_mayday_down": case "probe_scare_over": case "probe_takeoff": case "probe_touch_go": case "probe_parked": return HappyMood;
                 case "probe_ready": case "probe_again": case "probe_checklist": case "probe_clear": case "probe_approach": case "probe_go_around": case "probe_passing": return "curious";
                 case Docked: return HappyMood;
@@ -300,6 +301,16 @@ namespace Lonapse
     {
         readonly Dictionary<string, float> scenes = new Dictionary<string, float>();
         readonly Dictionary<string, float> causes = new Dictionary<string, float>();
+        /// <summary>s before the same words come again, also when the cause itself may be talked about sooner.</summary>
+        public const float SceneGap = 45f;
+
+        /// <summary>s before the same danger is talked about again. Pressure, heat, G force and plasma belong to most launches and entries
+        /// and go on for a while, so those wait longer.</summary>
+        public static float CauseGap(string cause, float gap)
+        {
+            return cause == "q" || cause == "heat" || cause == "gforce" || cause == "plasma" ? Math.Max(gap, SceneGap) : gap;
+        }
+
         static bool Scheduled(string ev)
         {
             return ev == ProbeRules.StressEvent || ev == ProbeRules.HailEvent || ev == "probe_chat"
@@ -310,9 +321,9 @@ namespace Lonapse
         {
             if (!Scheduled(ev)) return true;
             float last;
-            float gap = ev == ProbeRules.StressEvent && Specific(cause) ? causeGap : Math.Max(causeGap, calmGap);
+            float gap = ev == ProbeRules.StressEvent && Specific(cause) ? Math.Max(causeGap, SceneGap) : Math.Max(causeGap, calmGap);
             if (scenes.TryGetValue(id, out last) && now - last < gap) return false;
-            return !Specific(cause) || !causes.TryGetValue(cause, out last) || now - last >= causeGap;
+            return !Specific(cause) || !causes.TryGetValue(cause, out last) || now - last >= CauseGap(cause, causeGap);
         }
         public void Stamp(string id, string ev, string cause, float now)
         {

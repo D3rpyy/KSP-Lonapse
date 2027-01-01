@@ -52,7 +52,7 @@ namespace Lonapse
         /// <summary>The plane rolls before anybody cleared it: the pilot was faster than the radio. Every frame.</summary>
         bool RollsUncleared(Vessel v, FlightSample s, WarningInput w)
         {
-            if (!s.plane) return false;
+            if (!s.plane || s.heli) return false;   // a helicopter does not roll
             if (!w.onGround) { if (w.height > 10) runwayCleared = stoodStill = false; return false; }
             if (w.speed < 3) stoodStill = true;
             return stoodStill && !runwayCleared && w.speed >= 3 && w.speed < 40 && planeRadio.RollsOff(w.speed, s.throttle) && !AftermathOn && !InWreck(v) && OnTowerRunway(v);
@@ -218,7 +218,8 @@ namespace Lonapse
             Transform t = v.ReferenceTransform;
             TakeoffCall call = takeoffCalls.Update(new TakeoffInput
             {
-                ready = w.ready && w.inAir && t != null, onGround = w.onGround, speed = w.speed, vs = w.vs, height = w.height,
+                // no V1 and no rotate without a runway
+                ready = w.ready && w.inAir && t != null && !host.sample.heli, onGround = w.onGround, speed = w.speed, vs = w.vs, height = w.height,
                 pitch = t != null ? Math.Asin(Math.Max(-1f, Math.Min(1f, Vector3.Dot(t.up, up)))) * 180 / Math.PI : 0,
             }, Time.deltaTime);
             if (takeoffCalls.RotateSpeed > 0) rotateSpeeds[craft] = takeoffCalls.RotateSpeed;
@@ -266,6 +267,7 @@ namespace Lonapse
         {
             if (w.onGround) { climbTalkAt = -1f; return; }
             if (AftermathOn) { climbTalkAt = -1f; return; }
+            if (danger.Spins) climbTalkAt = Math.Max(climbTalkAt, clock + 10f);   // not right behind it either
             if (clock < climbTalkAt || hold || planeEvent != null || planeRadio.Approaching || CriticalNow || !TakeoffAirFree) return;
             if (host.stress.stress > Tu.intercomMaxStress) { climbTalkAt = clock + 10f; return; }
             bool tower = RuntimeDelivery.TowerOnAir && !handingOver;

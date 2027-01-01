@@ -99,10 +99,13 @@ namespace Lonapse
             return host.sample.plane && OnTowerRunway(v) ? "tower_ready" : "launch_pad";
         }
 
+        const double HeliField = 3000;      // m, a helicopter starts and lands anywhere on the airfield, like the launch pad or the roof of the VAB
+
         bool OnTowerRunway(Vessel v)
         {
             try
             {
+                if (host.sample.heli) return TowerWithin(v, HeliField);
                 // what KSP calls the ground of another airfield differs, there being close is enough
                 if (field != null && !field.Home) return TowerWithin(v, 3000) && !OutsideField(v);
                 return v.landedAt != null && v.landedAt.IndexOf("runway", StringComparison.OrdinalIgnoreCase) >= 0 && TowerWithin(v, PlaneRadio.FieldRange);
@@ -115,6 +118,7 @@ namespace Lonapse
         {
             try
             {
+                if (host.sample.heli) return !(TowerDistance(v) < HeliField);
                 RaycastHit hit;
                 bool terrain = Physics.Raycast(v.CoM, -(Vector3)v.upAxis, out hit, 100f, CockpitWarnings.SceneryMask)
                                && hit.collider != null && hit.collider.GetComponentInParent<PQ>() != null;

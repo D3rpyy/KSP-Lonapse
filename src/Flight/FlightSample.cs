@@ -2,7 +2,6 @@
 using System;
 #if !DC_OFFLINE_TEST
 using System.Collections.Generic;
-using Expansions.Serenity;
 using UnityEngine;
 #endif
 
@@ -12,6 +11,7 @@ namespace Lonapse
     {
         public bool valid;
         public double omega;        // rad/s
+        public bool spinCalm;       // the ship turns to make gravity, see CentrifugeWatch
         public double rollRate;     // rad/s around the nose, never more than omega
         public bool plane;          // flies as a plane (PlaneWatch)
         public bool planeCraft;     // built as one, also when it stands on its engines
@@ -28,7 +28,10 @@ namespace Lonapse
         public bool packed;
         public double throttle;
         // 4 Hz group
-        public double heatRatio;
+        public double heatRatio;     // the part that worries the crew most, as a share of its limit
+        public bool heatRead;        // heatFear is measured, see HeatRules
+        public float heatFear;       // 0 to 1
+        public bool heatCabin;       // that part has crew in it
         public double shockTemp;
         public double extTemp;
         public bool shockTempValid;
@@ -37,7 +40,13 @@ namespace Lonapse
         public double fuelFrac;     // ships: liquid/solid/mono rule (FuelMath). EVA: jetpack propellant fraction
         public bool thrust;         // an engine gives thrust now
         public bool rotorTurns;     // a helicopter rotor or a propeller goes round, per tick
+        public bool heli;           // flies as a helicopter, then plane is true too. See HeliWatch
+        public int bladesLost;      // rotor blades that broke off
+        public bool bladesHalf;     // at least half of them
+        public bool bladesFail;     // and the rest does not hold the ship
+        public bool rotorCarries;   // the rotor of that helicopter goes round
         public bool rotorLift;      // and it carries the ship, see RotorWatch
+        public bool rotorUpright;   // a rotor turns around the up axis of the ship as on a helicopter, a propeller turns around the nose
         public bool planeEngineOut; // an engine ran dry or failed where a plane needs it: a jet, or everything that could push
         public bool engineOut;      // an engine flamed out while it still had propellant (launch cap)
         public double ecFrac;       // power events: connected ElectricCharge amount / max, 1 when max is 0
@@ -58,7 +67,8 @@ namespace Lonapse
         public bool evaRagdoll;     // KerbalEVA.isRagdoll, per tick
         public float evaRun;        // 0..1 how hard the EVA kerbal runs on the ground (walk speed 0, run speed 1), per tick
         // rover, per tick. Set for a rover with or without crew.
-        public bool rover;
+        public bool rover;          // it is a rover now, and not a ship that flies or has just landed. See RoverAir
+        public bool roverCraft;     // it is built as a rover, also while it flies
         public float roverRough;    // std dev of vertical acceleration over 1 s, m/s2
         public bool roverCalm;      // the setting for the stress of rough driving is off
         public float roverAirTime;  // s since the wheels last touched the ground
@@ -162,6 +172,9 @@ namespace Lonapse
 
         /// <summary>RoverReader saw that this ship drives, whatever type KSP gives it.</summary>
         public bool Drives;
+        /// <summary>It has wheels with a motor.</summary>
+        public bool MotorWheels;
+        int roverParts;
 
         // cached slow groups
         private double heatRatio, shockTemp, extTemp, fuelFrac = 1.0;
@@ -179,8 +192,9 @@ namespace Lonapse
         private readonly List<Chute> chuteList = new List<Chute>();
         private bool hasWings, hasJets, hasThrust, hasJetThrust;
         private readonly PlaneWatch planeWatch = new PlaneWatch();
-        private readonly List<ModuleRoboticServoRotor> rotors = new List<ModuleRoboticServoRotor>();   // 1 Hz
+        private readonly RotorReader rotors = new RotorReader();   // 1 Hz
         private readonly RotorWatch rotorWatch = new RotorWatch();
+        private readonly PushWatch pushWatch = new PushWatch();
 
         // rover roughness and air time, reset with the vessel
         private RollingStat roverAccel = new RollingStat(1f);
@@ -201,7 +215,7 @@ namespace Lonapse
             fi = null;
             heatTimer = 0f;
             fuelTimer = 0f;
-            heatRatio = 0; shockTemp = 0; extTemp = 0; fuelFrac = 1.0;
+            heatRatio = 0; heatFear = 0; heatCabin = false; heatPart = null; heatDoomed = false; heats.Clear(); shockTemp = 0; extTemp = 0; fuelFrac = 1.0;
             shockValid = false; inPlasma = false;
             engineOut = false;
             flameoutSince.Clear();
@@ -216,8 +230,13 @@ namespace Lonapse
             evaModule = null;
             hasWings = false; hasJets = false; hasThrust = false; hasJetThrust = false;
             planeWatch.Reset();
-            rotors.Clear();
+            heliWatch.Reset();
+            haveUp = false;
+            allEngines.Clear();
+            rotors.Forget();
+            blades.Reset();
             rotorWatch.Reset();
+            pushWatch.Reset();
         }
 
         private void EnsureResourceIds()
@@ -254,8 +273,8 @@ namespace Lonapse
 
             try
             {
-                s.rotorTurns = RotorTurns();
-                s.omega = Spin(v, rotors.Count > 0);
+                s.rotorTurns = rotors.Turns;
+                s.omega = Spin(v);
                 double g = DcMath.Finite(v.geeForce_immediate);
                 s.g = g < 0 ? 0 : (g > tu.gClamp ? tu.gClamp : g);
                 s.qKPa = DcMath.Finite(v.dynamicPressurekPa);
@@ -299,8 +318,8 @@ namespace Lonapse
             heatTimer += dt;
             if (heatTimer >= 0.25f)
             {
+                SampleHeat(v, heatTimer, tu);
                 heatTimer = 0f;
-                SampleHeat(v);
             }
             fuelTimer += dt;
             if (fuelTimer >= 1.0f)
@@ -310,6 +329,9 @@ namespace Lonapse
                 SampleEva(v);
             }
             s.heatRatio = heatRatio;
+            s.heatRead = true;
+            s.heatFear = heatFear;
+            s.heatCabin = heatCabin;
             s.shockTemp = shockTemp;
             s.extTemp = extTemp;
             s.shockTempValid = shockValid;
@@ -317,7 +339,8 @@ namespace Lonapse
             s.fuelFrac = fuelFrac;
             s.engineOut = engineOut;
             s.planeEngineOut = planeEngineOut;
-            s.thrust = hasThrust;
+            bool jetAir;
+            s.thrust = rotors.Pushes(out jetAir) || hasThrust;
             s.ecFrac = ecFrac;
             s.hasSolar = hasSolar;
             s.hasShield = hasShield;
@@ -349,36 +372,74 @@ namespace Lonapse
             }
             SampleRover(v, dt, ref s);
             SamplePlane(v, dt, ref s);
+            // stays out of the rotor: wings that carry a pushed plane are no rotor, and a Firespitter engine can be the rotor itself
+            bool engine = hasThrust;
+            pushWatch.Update(s.plane && !s.landed && !s.packed && !s.chuteOpen && s.atmDensity > 0, s.alt, s.srfSpeed, s.gravity, s.qKPa,
+                             s.gravity > 0 ? s.g * 9.80665 / s.gravity : 0, dt);
+            s.thrust |= pushWatch.Pushes;
             rotorWatch.Update(new RotorInput
             {
-                turns = s.rotorTurns, down = s.landed, air = s.atmDensity > 0, thrust = s.thrust, chute = s.chuteOpen,
+                // a tail rotor that still turns carries nothing
+                turns = s.heli ? s.rotorCarries : s.rotorTurns, down = s.landed, air = s.atmDensity > 0, thrust = engine, chute = s.chuteOpen,
                 felt = s.g * 9.80665, gravity = s.gravity, vs = s.vs,
             }, s.packed ? 0 : dt);
             if (rotorWatch.Lifts != s.rotorLift) Log.Info(rotorWatch.Lifts ? "The rotor carries the ship" : "The rotor does not carry the ship anymore");
             s.rotorLift = rotorWatch.Lifts;
+            s.rotorUpright = rotors.Upright(v);
             s.valid = true;
         }
 
-        /// <summary>The motor has to be on. KSP switches it off when the power or the fuel is gone.</summary>
-        private bool RotorTurns()
+        /// <summary>How fast the ship turns, rad/s. KSP takes the average of all parts by mass, so the blades of a helicopter or a
+        /// gravity ring would make a steady ship spin. The part it is flown from counts, whatever mod turns the rest.</summary>
+        private static double Spin(Vessel v)
         {
-            foreach (ModuleRoboticServoRotor r in rotors)
-                if (r != null && r.servoMotorIsEngaged && !r.servoIsLocked && Math.Abs(r.normalizedOutput * r.rpmLimit) >= RotorWatch.SlowestTurn) return true;
-            return false;
+            Rigidbody rb = ControlBody(v);
+            return DcMath.Finite((double)(rb != null ? rb.angularVelocity : v.angularVelocity).magnitude);
         }
 
-        /// <summary>How fast the ship turns, rad/s. KSP takes the average of all parts by mass, so the blades of a rotor would make
-        /// a steady helicopter spin, also while they run down. Then the part it is flown from counts.</summary>
-        private static double Spin(Vessel v, bool rotorAboard)
+        /// <summary>The body of the part the ship is flown from, or of the root part. Null when neither has one.</summary>
+        internal static Rigidbody ControlBody(Vessel v)
         {
-            if (rotorAboard)
+            Part p = v.GetReferenceTransformPart();
+            Rigidbody rb = p != null ? p.Rigidbody : null;
+            if (rb == null && v.rootPart != null) rb = v.rootPart.Rigidbody;
+            return rb;
+        }
+
+        readonly BladeWatch blades = new BladeWatch();
+        /// <summary>A part broke off or was destroyed. True when it was a rotor blade.</summary>
+        public bool BladeBroke(Part p) { return rotors.Broke(p); }
+
+        readonly HeliWatch heliWatch = new HeliWatch();
+        readonly List<ModuleEngines> allEngines = new List<ModuleEngines>();
+        Vector3 shipUp;         // the way up when it last stood on the ground, seen from the root part
+        bool haveUp;
+
+        /// <summary>The part it is flown from can point anywhere, so the ground tells which side of the ship is up.</summary>
+        bool SampleHeli(Vessel v, ref FlightSample s, PlaneInput p, float dt)
+        {
+            Transform root = v.rootPart != null ? v.rootPart.transform : null;
+            bool rotor = false, tilted = false, turns = false, pushed = false;
+            if (root != null && p.inAir)
             {
-                Part p = v.GetReferenceTransformPart();
-                if (p == null) p = v.rootPart;
-                Rigidbody rb = p != null ? p.Rigidbody : null;
-                if (rb != null) return DcMath.Finite((double)rb.angularVelocity.magnitude);
+                if (p.onGround && s.srfSpeed < 1) { shipUp = root.InverseTransformDirection((Vector3)v.upAxis); haveUp = true; }
+                Vector3 up = haveUp ? root.TransformDirection(shipUp) : v.ReferenceTransform != null ? -v.ReferenceTransform.forward : (Vector3)v.upAxis;
+                rotors.Stand(up, v.totalMass * Math.Max(1, s.gravity), allEngines, out rotor, out tilted, out turns, out pushed);
             }
-            return DcMath.Finite((double)v.angularVelocity.magnitude);
+            blades.Update(rotors.BladesLeft, rotors.BladesLost, !p.onGround, s.vs, dt);
+            s.bladesLost = rotors.BladesLost;
+            s.bladesHalf = blades.Half;
+            s.bladesFail = blades.Dead;
+            s.rotorCarries = turns && !blades.Dead;
+            // a player can give a helicopter any of these types. A Station or a Base is chosen on purpose
+            bool other = v.vesselType == VesselType.Lander || v.vesselType == VesselType.Rover || v.vesselType == VesselType.Relay;
+            bool was = heliWatch.Heli, heli = heliWatch.Update(new HeliInput
+            {
+                may = p.inAir && (p.marked || p.mayBePlane || other), drives = other && MotorWheels, onGround = p.onGround, rotor = rotor, tilted = tilted, turns = turns, pushed = pushed,
+                carried = s.rotorLift || RotorReader.EnginesLift(v, allEngines),
+            }, s.packed && !p.onGround ? 0 : dt);
+            if (heli != was) Log.Info(heli ? "Helicopter mode on" : "Helicopter mode off");
+            return heli;
         }
 
         /// <summary>Plane or not, and the roll around the nose. Per tick.</summary>
@@ -388,7 +449,7 @@ namespace Lonapse
             try
             {
                 Transform nose = v.ReferenceTransform;
-                Rigidbody rb = v.rootPart != null ? v.rootPart.rb : null;
+                Rigidbody rb = ControlBody(v);
                 if (nose != null && rb != null)
                     s.rollRate = Math.Min(s.omega, Math.Abs(DcMath.Finite((double)Vector3.Dot(rb.angularVelocity, nose.up))));
                 PlaneInput i;
@@ -397,9 +458,10 @@ namespace Lonapse
                 i.capsule = root == VesselType.Ship || root == VesselType.Lander;
                 i.mayBePlane = v.vesselType == VesselType.Ship || v.vesselType == VesselType.Probe;
                 i.wings = hasWings;
-                i.jets = hasJets;
-                i.thrust = hasThrust;
-                i.jetThrust = hasJetThrust;
+                bool air, pushes = rotors.Pushes(out air);
+                i.thrust = hasThrust || pushes;
+                i.jets = hasJets || rotors.BreathesAir;
+                i.jetThrust = hasJetThrust || air;
                 i.onGround = FlightPhaseClassifier.OnGround((PhaseSituation)s.situation);
                 i.inAir = s.atmDepth > 0 && s.alt < s.atmDepth;
                 i.airless = !(s.atmDepth > 0);
@@ -407,22 +469,28 @@ namespace Lonapse
                 i.vs = s.vs;
                 i.srfSpeed = s.srfSpeed;
                 bool was = s.plane;
-                s.plane = planeWatch.Update(i, dt);
-                s.planeCraft = planeWatch.Craft;
+                s.heli = SampleHeli(v, ref s, i, dt);
+                if (s.heli) s.rover = s.roverCraft = false;
+                // a tiltrotor is a plane the moment it stops being a helicopter
+                if (s.heli) { i.wings = i.jets = true; i.noseUp = false; }
+                s.plane = planeWatch.Update(i, dt) || s.heli;
+                s.planeCraft = planeWatch.Craft || s.heli;
                 if (s.plane != was) Log.Info(s.plane ? "Plane mode on" : "Plane mode off");
             }
-            catch (Exception e) { s.plane = false; Log.Exception("FlightSampler.plane", e); }
+            catch (Exception e) { s.plane = s.heli = false; Log.Exception("FlightSampler.plane", e); }
         }
 
         /// <summary>Rover: roughness from the spread of vertical acceleration, air time, tilt. Per tick.</summary>
         private void SampleRover(Vessel v, float dt, ref FlightSample s)
         {
-            s.rover = false;
+            s.rover = s.roverCraft = false;
             try
             {
                 if (dt > 0f)
                 {
-                    roverAir.Update(s.landed, s.thrust, dt);
+                    // a rotor lifts it too, and that is no engine for KSP
+                    roverAir.Update(s.landed, s.thrust || rotorWatch.Lifts, (float)s.srfSpeed, dt);
+                    if (v.parts.Count != roverParts) { roverParts = v.parts.Count; roverAir.Split(); }
                     if (hasLastVs) roverAccel.Add((float)((s.vs - lastVs) / dt), dt);
                     lastVs = s.vs;
                     hasLastVs = true;
@@ -430,7 +498,8 @@ namespace Lonapse
                 s.roverRough = roverAccel.StdDev;
                 // Probe rovers too
                 if (v.vesselType != VesselType.Rover && !Drives) return;
-                s.rover = true;
+                s.roverCraft = true;
+                s.rover = !roverAir.Ship;
                 s.roverAirTime = roverAir.Time;
                 s.roverFlies = roverAir.Flies;
                 // Tilt relative to the rover's own resting attitude. The root part's axes say nothing about
@@ -454,7 +523,7 @@ namespace Lonapse
                     if (hasRestUp) s.roverTilt = Vector3.Angle(tr.TransformDirection(restUpLocal), up);
                 }
             }
-            catch (Exception e) { s.rover = false; Log.Exception("FlightSampler.rover", e); }
+            catch (Exception e) { s.rover = s.roverCraft = false; Log.Exception("FlightSampler.rover", e); }
         }
 
         /// <summary>EVA distance to the nearest other crewed vessel on the same body (1 Hz). +infinity when none.</summary>
@@ -479,31 +548,11 @@ namespace Lonapse
             catch (Exception e) { crewDist = double.PositiveInfinity; Log.Exception("FlightSampler.evaDist", e); }
         }
 
-        private void SampleHeat(Vessel v)
+        private void SampleHeat(Vessel v, float dt, Tuning tu)
         {
             try
             {
-                double best = 0;
-                List<Part> parts = v.parts;
-                if (parts != null)
-                {
-                    for (int i = 0; i < parts.Count; i++)
-                    {
-                        Part p = parts[i];
-                        if (p == null) continue;
-                        if (p.skinMaxTemp > 0)
-                        {
-                            double r = p.skinTemperature / p.skinMaxTemp;
-                            if (r > best) best = r;
-                        }
-                        if (p.maxTemp > 0)
-                        {
-                            double r = p.temperature / p.maxTemp;
-                            if (r > best) best = r;
-                        }
-                    }
-                }
-                heatRatio = DcMath.Finite(best);
+                ReadHeat(v, dt, tu);
             }
             catch (Exception e) { Log.Exception("FlightSampler.heat", e); }
 
@@ -624,6 +673,7 @@ namespace Lonapse
             bool wings = false, jets = false, thrust = false, jetThrust = false, jetDry = false, anyDry = false, usable = false;
             float now = Time.unscaledTime;
             rotors.Clear();
+            allEngines.Clear();
             flameoutDrop.Clear();
             foreach (ModuleEngines k in flameoutSince.Keys) flameoutDrop.Add(k);
             try
@@ -643,9 +693,9 @@ namespace Lonapse
                     }
                     for (int m = 0; m < p.Modules.Count; m++)
                     {
-                        var rotor = p.Modules[m] as ModuleRoboticServoRotor;
-                        if (rotor != null) rotors.Add(rotor);
+                        rotors.Add(p, p.Modules[m]);
                         ModuleEngines e = p.Modules[m] as ModuleEngines;
+                        if (e != null) allEngines.Add(e);
                         bool jet = e != null && BreathesAir(e);
                         if (jet) jets = true;
                         if (e != null && e.finalThrust > 0f) { thrust = true; if (jet) jetThrust = true; }

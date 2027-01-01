@@ -17,6 +17,7 @@ namespace Lonapse
         public static SpaceCenterTalk Instance;
 
         const float FirstLook = 4f, LookEvery = 1f;     // s. The scene and the recovery summary come first
+        const float DebriefWait = 3f;                   // s more before a debrief, the scene may still be loading then
         const float BetweenLines = 0.35f, BetweenTalks = 2.5f;
         const float VoiceWait = 20f;                    // s. The voices may still be loading when a save has just opened
         // a recovery can end many contracts at once. A line somebody wrote for the contract gets more room
@@ -50,7 +51,7 @@ namespace Lonapse
         ProbeVoiceSpec probe;
         float look = FirstLook, gap, contractsAt = -1000f;
         int contracts;
-        bool started, destroyed, paused, uiHidden;
+        bool started, destroyed, paused, uiHidden, debriefNext;
 
         // ---------------- lifecycle ----------------
 
@@ -235,7 +236,10 @@ namespace Lonapse
             if (m == null || table == null) return;
             Debrief.Recall(m.book, LonapseAddon.LineMemory);
             DebriefJob job = Debrief.Next(m.book, FlightLogModule.Now());
-            if (job == null) return;
+            if (job == null) { debriefNext = false; return; }
+            // not told yet, so a player who leaves in these seconds still gets it later
+            if (!debriefNext) { debriefNext = true; look = DebriefWait; return; }
+            debriefNext = false;
             // told as soon as it starts, so a talk the player walks out on does not come back
             job.MarkTold();
             Debrief.Remember(job, LonapseAddon.LineMemory);
