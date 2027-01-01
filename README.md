@@ -101,7 +101,7 @@ Want to help with code, lines or sounds? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Inspired by [Chatterer](https://github.com/Athlonic/Chatterer). Lonapse contains none of its code or sounds.
 
-The voices are made with [Piper](https://github.com/rhasspy/piper) by Michael Hansen. I trained the voicemodels myself from a Spanish model base. Everybody else who made them possible
+The voices are made with [Piper](https://github.com/rhasspy/piper) by Michael Hansen. I trained the voicemodels myself from a Spanish model base. The models are available on [Hugging Face](https://huggingface.co/D3rpyy/lonapse-voices) Everybody else who made them possible
 is in [audio/CREDITS.md](audio/CREDITS.md).
 
 I wrote the mod with help from Claude (an AI assistant) for code and documentation. The design, the testing in game
